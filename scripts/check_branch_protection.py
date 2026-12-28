@@ -10,10 +10,10 @@
 # ---
 # [왜] settlebook 브랜치 보호 감시 패턴과 무우회 정책(bypass_actors=[])을 적용해
 #   main 브랜치의 서명 커밋·직선 이력·필수 CI 검사·production 환경 사람 승인 게이트가 풀리지 않았는지 감시한다.
-# [동작] 입력: --repo coralstay/factdiff --branch main ->
+# [동작] 입력: --repo coralstay/basisbook --branch main ->
 #   처리: gh api로 브랜치 보호/규칙셋 및 production 환경 JSON 조회 후 순수 판정 함수 실행 ->
 #   출력: PASS/FAIL 보고서 및 종료 코드 0/1/2.
-# [확인] python3 -B -m unittest scripts/test_ops_and_rollback.py -v 및 coralstay/factdiff 라이브 점검.
+# [확인] python3 -B -m unittest scripts/test_ops_and_rollback.py -v 및 coralstay/basisbook 라이브 점검.
 # [한계] 읽기 전용 감시 CLI이며 규칙 변경은 저장소 관리자 권한으로 별도 적용한다.
 
 """Read-only GitHub branch protection and production environment drift auditor."""
@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_REPO = "coralstay/factdiff"
+DEFAULT_REPO = "coralstay/basisbook"
 DEFAULT_BRANCH = "main"
 DEFAULT_PROD_ENV = "production"
 

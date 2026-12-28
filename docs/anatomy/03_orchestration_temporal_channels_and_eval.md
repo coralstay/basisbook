@@ -30,7 +30,7 @@ updated_date: '2026-12-28'
 
 ## 3. 지금 당장 동작하는 코드 ↔ 온보딩 동기화 장치
 
-`factdiff`는 첫 코드 작성 시점부터 실제 코드와 학습·온보딩 웹 페이지의 드리프트를 막는 3중 동기화 장치를 갖춘다.
+`basisbook`는 첫 코드 작성 시점부터 실제 코드와 학습·온보딩 웹 페이지의 드리프트를 막는 3중 동기화 장치를 갖춘다.
 
 1. **소스 헤더 게이트**: [`.githooks/pre-commit`](../../.githooks/pre-commit)와 [`.source-header.json`](../../.source-header.json)이 모든 파일의 YAML 헤더와 `[왜] [동작] [확인] [한계]` 4절을 강제한다.
 2. **기술 스택 단일 정본**: [`catalog.json`](../tech-stack/catalog.json)을 [`generate_tech_stack_docs.py`](../../scripts/generate_tech_stack_docs.py)가 검증·렌더링해 [`pyproject.toml`](../../pyproject.toml)의 실제 의존성과 1:1 대조한다.

@@ -1,5 +1,5 @@
 ---
-title: factdiff 지속적 통합·배포 파이프라인 및 브랜치 보호 운영 가이드
+title: basisbook 지속적 통합·배포 파이프라인 및 브랜치 보호 운영 가이드
 description: '확장형 트렁크 기반 개발, 무우회 브랜치 보호, CI·Security·Cost·Deploy·Rollout·Watchdog·Drift·Pages 전체 워크플로 정본'
 authors: [coralstay, ai-antigravity]
 license: Apache-2.0
@@ -8,7 +8,7 @@ created_date: '2026-12-28'
 updated_date: '2026-12-28'
 ---
 
-# `factdiff` 지속적 통합·배포 파이프라인 및 브랜치 보호 운영 가이드
+# `basisbook` 지속적 통합·배포 파이프라인 및 브랜치 보호 운영 가이드
 
 <!-- [왜] settlebook 수준의 무우회 CI, 공급망 보안, 비용 가드, 점진적 배포, 이중 태그 롤백, 온보딩 자동 동기화 워크플로 운영 기준을 단일 가이드로 정리한다. -->
 <!-- [동작] 브랜치 보호 정책, 9종 GitHub Actions 워크플로 역할표, 필수 시크릿 및 환경 승인 절차를 명세한다. -->
@@ -22,7 +22,7 @@ updated_date: '2026-12-28'
 - **GitHub Environments 3단 분리**:
   - `development`: `dev` 0% 프리뷰 배포 (`main` 전용)
   - `production`: `coralstay` 사람 승인 필수 (`prod` 카나리·블루-그린 배포·승격·전환)
-  - `production-rollback`: 무대기 비상 복구 (`rollback`, `rollback-tag`, `abort-green`, 최소 권한 `factdiff-ci-rollback`)
+  - `production-rollback`: 무대기 비상 복구 (`rollback`, `rollback-tag`, `abort-green`, 최소 권한 `basisbook-ci-rollback`)
 
 ## 2. 전체 워크플로 구성 (9종 + Dependabot)
 

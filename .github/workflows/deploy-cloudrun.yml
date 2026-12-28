@@ -1,6 +1,6 @@
 # ---
 # title: .github/workflows/deploy-cloudrun
-# description: '사람 수동 실행(workflow_dispatch) 시 CI·Trivy CVE·SBOM·SPDX 라이선스·SLSA v1.0 통과 후 Cloud Run factdiff-api를 dev 0% 프리뷰, prod 카나리 또는 prod 블루-그린으로 배포하는 워크플로'
+# description: '사람 수동 실행(workflow_dispatch) 시 CI·Trivy CVE·SBOM·SPDX 라이선스·SLSA v1.0 통과 후 Cloud Run basisbook-api를 dev 0% 프리뷰, prod 카나리 또는 prod 블루-그린으로 배포하는 워크플로'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
@@ -8,7 +8,7 @@
 # updated_date: '2026-12-28'
 # ---
 # [왜] settlebook의 점진적 배포(카나리·블루그린)·불변 @sha256 다이제스트·SLSA 출처 증명·실패 시 자동 정리를
-#   factdiff-api Cloud Run v2 운영 배포에 그대로 적용한다.
+#   basisbook-api Cloud Run v2 운영 배포에 그대로 적용한다.
 # [동작] ci.yml 통과 -> Docker 빌드 -> Trivy CVE/SBOM/라이선스 -> @sha256 푸시 -> SLSA 증명 ->
 #   dev(0% 프리뷰) / prod canary(1% 개방 + 15건 프로브) / prod blue-green(0% green 스테이징 + 15건 프로브).
 # [확인] ~/githubs/bin/actionlint 및 GitHub Actions 수동 실행.
@@ -50,13 +50,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: rollout-factdiff
+  group: rollout-basisbook
   cancel-in-progress: false
 
 env:
   GCP_REGION: asia-northeast3
-  ARTIFACT_REGISTRY_REPO: factdiff
-  API_SERVICE: factdiff-api
+  ARTIFACT_REGISTRY_REPO: basisbook
+  API_SERVICE: basisbook-api
 
 jobs:
   ci:
@@ -154,7 +154,7 @@ jobs:
         if: env.API_DIGEST != ''
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
         with:
-          subject-name: ${{ env.REGISTRY }}/factdiff-api
+          subject-name: ${{ env.REGISTRY }}/basisbook-api
           subject-digest: ${{ env.API_DIGEST }}
           push-to-registry: false
 
@@ -168,7 +168,7 @@ jobs:
           fi
           gcloud run deploy "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" \
             --image="${API_IMAGE_DIGEST}" --platform=managed --no-traffic --tag=dev \
-            --update-env-vars="FACTDIFF_ENVIRONMENT=dev" --quiet
+            --update-env-vars="BASISBOOK_ENVIRONMENT=dev" --quiet
           DEV_URL="$(gcloud run services describe "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" --format=json --quiet | python3 -c 'import json,sys; t=(json.load(sys.stdin).get("status") or {}).get("traffic",[]) or []; u=[x.get("url","") for x in t if x.get("tag")=="dev" and x.get("url")]; print(u[0] if u else "")')"
           curl -fsS --max-time 30 "${DEV_URL}/health"
           curl -fsS --max-time 30 "${DEV_URL}/api/v1/capabilities"
@@ -192,7 +192,7 @@ jobs:
             --region "${GCP_REGION}" \
             --steps "${CANARY_STEPS}" \
             start --tier api --image "${API_IMAGE_DIGEST}" --soak-seconds "${SOAK_SECONDS}" \
-            --env "FACTDIFF_ENVIRONMENT=prod" | tee rollout-result.json
+            --env "BASISBOOK_ENVIRONMENT=prod" | tee rollout-result.json
           {
             echo "### Cloud Run 카나리 1단계 개방 완료 (\`${CANARY_STEPS}\`)"
             echo '```json'
@@ -215,7 +215,7 @@ jobs:
           fi
           gcloud run deploy "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" \
             --image="${API_IMAGE_DIGEST}" --platform=managed --no-traffic --tag=green \
-            --update-env-vars="FACTDIFF_ENVIRONMENT=prod" --quiet
+            --update-env-vars="BASISBOOK_ENVIRONMENT=prod" --quiet
           GREEN_URL="$(gcloud run services describe "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" --format=json --quiet | python3 -c 'import json,sys; t=(json.load(sys.stdin).get("status") or {}).get("traffic",[]) or []; u=[x.get("url","") for x in t if x.get("tag")=="green" and x.get("url")]; print(u[0] if u else "")')"
           for round in 1 2 3 4 5; do
             for path in "/" "/health" "/api/v1/capabilities"; do

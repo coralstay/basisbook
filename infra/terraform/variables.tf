@@ -1,6 +1,6 @@
 # ---
 # title: infra/terraform/variables.tf
-# description: 'factdiff Google Cloud Run v2 서버리스(tier0 $10 예산 가드레일) 입력 변수 및 검증 제약 정의'
+# description: 'basisbook Google Cloud Run v2 서버리스(tier0 $10 예산 가드레일) 입력 변수 및 검증 제약 정의'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
@@ -16,7 +16,7 @@
 variable "project_id" {
   description = "Google Cloud Platform 프로젝트 ID"
   type        = string
-  default     = "factdiff-coralstay"
+  default     = "basisbook-coralstay"
 }
 
 variable "region" {
@@ -28,7 +28,7 @@ variable "region" {
 variable "github_repository" {
   description = "Workload Identity Federation을 바인딩할 GitHub 저장소 (owner/repo)"
   type        = string
-  default     = "coralstay/factdiff"
+  default     = "coralstay/basisbook"
 }
 
 variable "deploy_mode" {

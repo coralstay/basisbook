@@ -1,5 +1,5 @@
 ---
-title: factdiff 배포 전략 — 서버리스 카나리 · 블루-그린 · 이중 서명 Git 태그 롤백 명세
+title: basisbook 배포 전략 — 서버리스 카나리 · 블루-그린 · 이중 서명 Git 태그 롤백 명세
 description: 'Google Cloud Run v2 스케일-투-제로 배포, 불변 @sha256·SLSA v1.0, WIF 3계정 최소 권한, app-prod-* 및 infra-prod-* 이중 태그 롤백 단일 정본'
 authors: [coralstay, ai-antigravity]
 license: Apache-2.0
@@ -8,7 +8,7 @@ created_date: '2026-12-28'
 updated_date: '2026-12-28'
 ---
 
-# `factdiff` 배포 전략 — 서버리스 카나리 · 블루-그린 · 이중 태그 롤백 명세
+# `basisbook` 배포 전략 — 서버리스 카나리 · 블루-그린 · 이중 태그 롤백 명세
 
 <!-- [왜] 애플리케이션(Cloud Run)과 인프라(Terraform)의 배포·승인·롤백 경로를 단일 정본으로 고정해 전면 배포 장애와 비가역 인프라 파괴를 동시에 차단한다. -->
 <!-- [동작] Why·How·Verify·Limit 구조로 dev 프리뷰, prod 카나리(1%->5%->25%->50%->100%), prod 블루-그린(0% green), 이중 서명 태그 롤백(app-prod-* / infra-prod-*), WIF 3계정 권한 경계를 명세한다. -->
@@ -52,9 +52,9 @@ flowchart TD
 
 | 서비스 계정 | 허용 OIDC 주체 | 부여 권한 | 명시적 차단 |
 | :--- | :--- | :--- | :--- |
-| `factdiff-ci-deployer` | `environment:production`, `environment:development` (`main` 전용) | `artifactregistry.writer`, `run.admin`, `monitoring.viewer`, `actAs(api-runtime)` | Terraform 상태 버킷·IAM·프로젝트 변경 불가 |
-| `factdiff-ci-rollback` | `environment:production-rollback`, `canary-watchdog.yml@refs/heads/main` | 커스텀 `factdiffCloudRunTrafficOperator`(트래픽 전환만), `monitoring.viewer`, `artifactregistry.reader` | 서비스 생성/삭제·이미지 푸시·IAM 변경 불가 |
-| `factdiff-ci-drift-ro` | `drift-check.yml`, `rollout-control.yml`, `terraform-ref-rollback.yml` (`main` 전용) | 읽기 전용 뷰어 + `tfstate` `objectViewer` + `billing.viewer` | 쓰기·배포 권한 `0건` |
+| `basisbook-ci-deployer` | `environment:production`, `environment:development` (`main` 전용) | `artifactregistry.writer`, `run.admin`, `monitoring.viewer`, `actAs(api-runtime)` | Terraform 상태 버킷·IAM·프로젝트 변경 불가 |
+| `basisbook-ci-rollback` | `environment:production-rollback`, `canary-watchdog.yml@refs/heads/main` | 커스텀 `basisbookCloudRunTrafficOperator`(트래픽 전환만), `monitoring.viewer`, `artifactregistry.reader` | 서비스 생성/삭제·이미지 푸시·IAM 변경 불가 |
+| `basisbook-ci-drift-ro` | `drift-check.yml`, `rollout-control.yml`, `terraform-ref-rollback.yml` (`main` 전용) | 읽기 전용 뷰어 + `tfstate` `objectViewer` + `billing.viewer` | 쓰기·배포 권한 `0건` |
 
 ## 3. 무엇으로 확인하는가 (`Verify`)
 
@@ -63,7 +63,7 @@ flowchart TD
 PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_ops_and_rollback.py -v
 
 # 2. 라이브 Cloud Run 상태·고아 과금 자원·보안 헤더 감사
-python3 scripts/check_deploy_status.py --project factdiff-coralstay --region asia-northeast3
+python3 scripts/check_deploy_status.py --project basisbook-coralstay --region asia-northeast3
 
 # 3. 서명 앱 태그 롤백 (드라이런 -> 실행)
 python3 scripts/app_tag_rollback.py rollback --tag app-prod-20261228-1

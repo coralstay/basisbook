@@ -40,14 +40,14 @@ class TestCaptureEvidence(unittest.TestCase):
     """Verify output sanitization, JUnit XML generation, and experiment log capture."""
 
     def test_sanitize_output_text_removes_home_paths(self) -> None:
-        raw_log = "File /Users/alice/githubs/factdiff/tests/a.py and /home/runner/work/factdiff"
+        raw_log = "File /Users/alice/githubs/basisbook/tests/a.py and /home/runner/work/basisbook"
         sanitized = sanitize_output_text(raw_log)
         self.assertNotIn("/Users/alice", sanitized)
         self.assertNotIn("/home/runner", sanitized)
-        self.assertIn("~/githubs/factdiff/tests/a.py", sanitized)
+        self.assertIn("~/githubs/basisbook/tests/a.py", sanitized)
 
     def test_domain_junit_and_experiments_capture_pass(self) -> None:
-        suite_xml, summary = run_unittest_suite_to_junit(REPOSITORY_ROOT / "tests" / "unit", "factdiff.domain")
+        suite_xml, summary = run_unittest_suite_to_junit(REPOSITORY_ROOT / "tests" / "unit", "basisbook.domain")
         self.assertEqual(suite_xml.tag, "testsuite")
         self.assertGreaterEqual(summary["tests"], 7)
         self.assertEqual(summary["failures"], 0)

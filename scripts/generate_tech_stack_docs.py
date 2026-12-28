@@ -16,7 +16,7 @@
 # [확인] python3 -B scripts/generate_tech_stack_docs.py --check, scripts/test_tech_stack_docs.py, ~/githubs/bin/source-header lint --strict ..
 # [한계] 오프라인 정본·매니페스트 커버리지·로컬 파일 실존만 검사하며 외부 공식 문서 HTTP 응답 상태는 검증하지 않는다.
 
-"""Deterministic generator and pyproject reverse-coverage verifier for factdiff tech stack docs."""
+"""Deterministic generator and pyproject reverse-coverage verifier for basisbook tech stack docs."""
 
 from __future__ import annotations
 
@@ -297,7 +297,7 @@ def _atomic_write_text(target_path: Path, content: str) -> None:
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Generate or verify docs/tech-stack Markdown files from catalog.json."""
-    parser = argparse.ArgumentParser(description="Generate or verify factdiff tech stack docs.")
+    parser = argparse.ArgumentParser(description="Generate or verify basisbook tech stack docs.")
     parser.add_argument("--check", action="store_true", help="Verify catalog and generated Markdown parity")
     parser.add_argument("--json", action="store_true", help="Emit JSON report")
     parsed_args = parser.parse_args(argv)
@@ -325,7 +325,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             json.dumps(
                 {
                     "schema_version": 1,
-                    "tool": "factdiff-tech-stack-generator",
+                    "tool": "basisbook-tech-stack-generator",
                     "command": "check" if parsed_args.check else "generate",
                     "verdict": verdict,
                     "summary": {

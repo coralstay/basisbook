@@ -16,7 +16,7 @@
 # [확인] python3 -B infra/terraform/check_cost_guardrails.py 및 tests/unit/test_ops_and_rollback.py.
 # [한계] 동적 아웃바운드 트래픽 과금은 google_billing_budget 경보와 check_deploy_status.py 고아 자원 감사로 보완한다.
 
-"""Offline Fail-Closed Terraform static cost guardrail verifier for factdiff."""
+"""Offline Fail-Closed Terraform static cost guardrail verifier for basisbook."""
 
 from __future__ import annotations
 
@@ -81,7 +81,7 @@ def main() -> int:
             print(f"[COST GATE FAIL] {violation}", file=sys.stderr)
         return 1
     print(
-        "[COST GATE PASS] factdiff Terraform static guardrails verified "
+        "[COST GATE PASS] basisbook Terraform static guardrails verified "
         "(deploy_mode=serverless, capacity_tier=tier0, min=0/cpu_idle=true/max<=3, "
         "no VPC connector/GPU/node_pool, INCLUDE_ALL_CREDITS <= 15,000 KRW budget)."
     )

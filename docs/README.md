@@ -1,6 +1,6 @@
 ---
-title: factdiff 전체 문서 색인
-description: 'factdiff 아키텍처 결정 기록·반증 기반 코드베이스 해부·기술 스택 추적 허브·정적 온보딩 사이트 단일 색인'
+title: basisbook 전체 문서 색인
+description: 'basisbook 아키텍처 결정 기록·반증 기반 코드베이스 해부·기술 스택 추적 허브·정적 온보딩 사이트 단일 색인'
 authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
@@ -8,9 +8,9 @@ created_date: '2026-12-28'
 updated_date: '2026-12-28'
 ---
 
-# factdiff 전체 문서 색인 (`docs/`)
+# basisbook 전체 문서 색인 (`docs/`)
 
-<!-- [왜] factdiff의 설계 결정, 코드 해부 학습 장, 기술 스택 정본, 온보딩 쇼케이스 자산을 단일 진입점에서 탐색한다. -->
+<!-- [왜] basisbook의 설계 결정, 코드 해부 학습 장, 기술 스택 정본, 온보딩 쇼케이스 자산을 단일 진입점에서 탐색한다. -->
 <!-- [동작] 각 하위 문서로의 상대 링크 표와 역할 분류를 유지한다. -->
 <!-- [확인] make site-check (상대 링크 실존·경로 비유출 검증) 및 make lint. -->
 <!-- [한계] 라이브 인프라 운영 리포트와 OpenAPI 스펙은 3단계 서버 구현 이후 추가한다. -->

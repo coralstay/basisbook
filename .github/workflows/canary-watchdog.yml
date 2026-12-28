@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: rollout-factdiff
+  group: rollout-basisbook
   cancel-in-progress: false
 
 env:
@@ -104,10 +104,10 @@ jobs:
         run: |
           RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           STATUS="recovered"
-          TITLE="[RECOVERED] factdiff Canary Watchdog Normal"
+          TITLE="[RECOVERED] basisbook Canary Watchdog Normal"
           if [ "${JOB_RESULT}" != "success" ]; then
             STATUS="failed"
-            TITLE="[SEV-2] factdiff Canary Regression or Watchdog Failure"
+            TITLE="[SEV-2] basisbook Canary Regression or Watchdog Failure"
           fi
           python3 scripts/report_workflow_incident.py \
             --repo "${GITHUB_REPOSITORY}" \

@@ -284,23 +284,23 @@ def capture_tool_artifacts(ci_mode: bool) -> dict[str, int]:
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Execute unit suites and tool checks, writing raw evidence into docs/reports/raw/."""
-    parser = argparse.ArgumentParser(description="Capture raw test, lint, and security evidence for factdiff.")
+    parser = argparse.ArgumentParser(description="Capture raw test, lint, and security evidence for basisbook.")
     parser.add_argument("--ci", action="store_true", help="Allow skipping local-only workspace tools in GitHub Actions")
     parser.add_argument("--json", action="store_true", help="Emit JSON summary on stdout")
     parsed_args = parser.parse_args(argv)
 
     domain_suite_xml, domain_summary = run_unittest_suite_to_junit(
         REPOSITORY_ROOT / "tests" / "unit",
-        "factdiff.domain",
+        "basisbook.domain",
     )
     scripts_suite_xml, scripts_summary = run_unittest_suite_to_junit(
         REPOSITORY_ROOT / "scripts",
-        "factdiff.scripts",
+        "basisbook.scripts",
         exclude_patterns=("test_showcase_site", "test_capture_evidence"),
     )
     references_suite_xml, references_summary = run_unittest_suite_to_junit(
         REPOSITORY_ROOT / "references",
-        "factdiff.references",
+        "basisbook.references",
     )
     testsuites_root = ElementTree.Element("testsuites")
     testsuites_root.append(domain_suite_xml)

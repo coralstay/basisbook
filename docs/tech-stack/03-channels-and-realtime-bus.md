@@ -30,7 +30,7 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://fastapi.tiangolo.com/
 - **오픈소스 저장소**: https://github.com/fastapi/fastapi
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — fastapi, uvicorn, pydantic 선언
-- **사용처**: [`src/factdiff/domain/ports/control_ports.py`](../../src/factdiff/domain/ports/control_ports.py) — ChannelGatewayPort 계약
+- **사용처**: [`src/basisbook/domain/ports/control_ports.py`](../../src/basisbook/domain/ports/control_ports.py) — ChannelGatewayPort 계약
 
 ## Typer · Rich (`typer>=0.15.0 / rich>=13.9.0`)
 
@@ -38,7 +38,7 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://typer.tiangolo.com/
 - **오픈소스 저장소**: https://github.com/fastapi/typer
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — typer 및 rich 의존성 선언
-- **사용처**: [`src/factdiff/domain/models.py`](../../src/factdiff/domain/models.py) — ChannelKind.COMMAND_LINE 채널 정의
+- **사용처**: [`src/basisbook/domain/models.py`](../../src/basisbook/domain/models.py) — ChannelKind.COMMAND_LINE 채널 정의
 
 ## Redis Streams (redis-py) (`>=5.2.0,<6.0.0`)
 
@@ -46,7 +46,7 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://redis.io/docs/latest/develop/data-types/streams/
 - **오픈소스 저장소**: https://github.com/redis/redis-py
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — redis 비동기 클라이언트 선언
-- **사용처**: [`src/factdiff/domain/ports/control_ports.py`](../../src/factdiff/domain/ports/control_ports.py) — EventBusPort 발행·구독 계약
+- **사용처**: [`src/basisbook/domain/ports/control_ports.py`](../../src/basisbook/domain/ports/control_ports.py) — EventBusPort 발행·구독 계약
 
 ## slack-bolt · discord.py · python-telegram-bot · httpx (`slack-bolt>=1.22 / discord.py>=2.4 / ptb>=21.9 / httpx>=0.28`)
 
@@ -54,4 +54,4 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://tools.slack.dev/bolt-python/
 - **오픈소스 저장소**: https://github.com/slackapi/bolt-python
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — 메신저 3종 및 httpx 의존성 선언
-- **사용처**: [`src/factdiff/domain/models.py`](../../src/factdiff/domain/models.py) — ChannelKind.SLACK · DISCORD · TELEGRAM 정의
+- **사용처**: [`src/basisbook/domain/models.py`](../../src/basisbook/domain/models.py) — ChannelKind.SLACK · DISCORD · TELEGRAM 정의

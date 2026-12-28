@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # ---
 # title: scripts.site_data
-# description: 'factdiff 온보딩 정적 허브 데이터 조립 · AST 포트 추출 · 경로 살균 · OWASP ASVS 정적 보안 감사 순수 코어'
+# description: 'basisbook 온보딩 정적 허브 데이터 조립 · AST 포트 추출 · 경로 살균 · OWASP ASVS 정적 보안 감사 순수 코어'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
@@ -17,7 +17,7 @@
 # [확인] python3 -B scripts/build_site.py --check --strict --json, scripts/test_showcase_site.py.
 # [한계] 오프라인 정적 자산·코드 정본 정합성을 감사하며 브라우저 시각 렌더링 스모크는 별도 수행한다.
 
-"""Pure functional core for factdiff onboarding showcase assembly and static security auditing."""
+"""Pure functional core for basisbook onboarding showcase assembly and static security auditing."""
 
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ from showcase_catalog import (
 )
 
 SCHEMA_VERSION = 1
-DATA_JS_PREFIX = '"use strict";\nwindow.FACTDIFF_SHOWCASE_DATA = '
+DATA_JS_PREFIX = '"use strict";\nwindow.BASISBOOK_SHOWCASE_DATA = '
 
 _HOME_PATH_RE = re.compile(r"/(?:Users|home)/[A-Za-z0-9][A-Za-z0-9._-]*")
 _SECRET_LEAK_RE = re.compile(
@@ -244,14 +244,14 @@ def has_unsafe_js_sink(script_text: str) -> bool:
 
 
 def is_allowlisted_external_url(raw_url: str) -> bool:
-    """Allow only factdiff GitHub repository URLs."""
+    """Allow only basisbook GitHub repository URLs."""
     normalized = _normalize_uri(raw_url)
     parts = urlsplit(normalized)
     if parts.scheme.lower() != "https":
         return False
     canonical_path = posixpath.normpath(parts.path or "/")
     return parts.netloc.lower() == "github.com" and (
-        canonical_path == "/coralstay/factdiff" or canonical_path.startswith("/coralstay/factdiff/")
+        canonical_path == "/coralstay/basisbook" or canonical_path.startswith("/coralstay/basisbook/")
     )
 
 
@@ -361,7 +361,7 @@ def _count_files(base_directory: Path, patterns: Sequence[str]) -> int:
 
 def extract_port_contracts(repository_root: Path) -> list[dict[str, Any]]:
     """Extract live Protocol port definitions, docstrings, and method names from control_ports.py AST."""
-    ports_file = repository_root / "src" / "factdiff" / "domain" / "ports" / "control_ports.py"
+    ports_file = repository_root / "src" / "basisbook" / "domain" / "ports" / "control_ports.py"
     if not ports_file.is_file():
         return []
     syntax_tree = ast.parse(ports_file.read_text(encoding="utf-8"))
@@ -385,16 +385,16 @@ def extract_port_contracts(repository_root: Path) -> list[dict[str, Any]]:
             "summary": summary_text,
             "methods": method_names,
             "line_number": node.lineno,
-            "source_path": "src/factdiff/domain/ports/control_ports.py",
-            "github_url": f"{BLOB_BASE}/src/factdiff/domain/ports/control_ports.py#L{node.lineno}",
+            "source_path": "src/basisbook/domain/ports/control_ports.py",
+            "github_url": f"{BLOB_BASE}/src/basisbook/domain/ports/control_ports.py#L{node.lineno}",
         })
     return extracted_ports
 
 
 def collect_codebase_counts(repository_root: Path) -> dict[str, int]:
     """Compute live file counts directly from repository source, test, script, and doc trees."""
-    domain_python_files = _count_files(repository_root / "src" / "factdiff" / "domain", ("**/*.py",))
-    all_src_python_files = _count_files(repository_root / "src" / "factdiff", ("**/*.py",))
+    domain_python_files = _count_files(repository_root / "src" / "basisbook" / "domain", ("**/*.py",))
+    all_src_python_files = _count_files(repository_root / "src" / "basisbook", ("**/*.py",))
     test_python_files = _count_files(repository_root / "tests", ("**/*.py",))
     script_python_files = _count_files(repository_root / "scripts", ("*.py",))
     adr_markdown_files = _count_files(repository_root / "docs" / "adr", ("*.md",))
@@ -619,7 +619,7 @@ def _load_captured_experiments(repository_root: Path) -> dict[str, dict[str, Any
 
 
 def build_showcase_dataset(repository_root: Path) -> dict[str, Any]:
-    """Assemble deterministic, sanitized factdiff onboarding dataset directly from repository SSOTs."""
+    """Assemble deterministic, sanitized basisbook onboarding dataset directly from repository SSOTs."""
     code_counts = collect_codebase_counts(repository_root)
     port_contracts = extract_port_contracts(repository_root)
     tech_domains, tech_stack = _load_tech_stack(repository_root)
@@ -659,7 +659,7 @@ def build_showcase_dataset(repository_root: Path) -> dict[str, Any]:
     }
     return {
         "schema_version": SCHEMA_VERSION,
-        "project_name": "factdiff",
+        "project_name": "basisbook",
         "package_version": "0.1.0",
         "license": "Apache-2.0",
         "repo_url": REPO_URL,

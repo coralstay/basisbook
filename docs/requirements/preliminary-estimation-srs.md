@@ -53,16 +53,16 @@ updated_date: '2026-12-28'
 
 | ID | 우선순위 | EARS 유형 | 요구사항 명세 (`RFC 2119` 규범 동사 필수) | 상위 목표 | 검증 식별자 (`Verify`) |
 | :---: | :---: | :---: | :--- | :---: | :---: |
-| `FR-001` | `P0` | `Ubiquitous` | `factdiff` 가견적 엔진은 항상 모든 단가 후보(`UnitPriceCandidate`)에 출처 구분(`VENDOR_QUOTE`, `ACTUAL_ORDER`, `REFERENCE_RATE_TABLE`, `ESTIMATED_FALLBACK`)과 원본 위치(`SourceLocation`)를 반드시 유지해야 한다. | `G-003` | `TEST-001` |
-| `FR-002` | `P0` | `Event-Driven` | 단가 후보에 부가가치세 포함 단가 또는 포장 단위 수량(`package_quantity > 1`) 또는 외화 통화가 포함될 때, `factdiff`는 기준 단가 비교 전에 부가가치세 별도·기본 단위·기준 통화로 반드시 정규화해야 한다. | `G-002` | `TEST-002` |
-| `FR-003` | `P0` | `State-Driven` | 사용자가 4종 단가 채택 기준(`LOWEST_PRICE`, `MEDIAN_PRICE`/`TRIMMED_MEAN_PRICE`, `LATEST_ACTUAL_ORDER`, `REFERENCE_RATE_TABLE`) 중 하나를 선택한 상태에서 가견적을 산출하는 동안, `factdiff`는 해당 기준에 맞는 후보 단가를 결정론적으로 반드시 선택해야 한다. | `G-002` | `TEST-003` |
-| `FR-004` | `P0` | `Event-Driven` | 재료비·노무비·경비 항목 목록과 `PricingPolicy`가 입력될 때, `factdiff`는 손실률·최소 발주 수량 올림·간접노무비·일반관리비·이윤·예비비·부가가치세·지정 절사 단위를 `Decimal`로 계산하고 하한/기준/상한 총액을 반드시 반환해야 한다. | `G-001` | `TEST-004` |
-| `FR-005` | `P0` | `Event-Driven` | 두 개의 산출 결과(`EstimateSummaryResult`)를 비교할 때, `factdiff`는 항목별 차액·증감률과 총액 차액·총액 증감률을 계산해 비교 표 모델(`EstimateComparisonDiff`)을 반드시 반환해야 한다. | `G-002` | `TEST-005` |
-| `FR-006` | `P0` | `Ubiquitous` | `factdiff`는 항상 모든 확정 항목 결과(`EstimatedLineResult`)에 적용 수식 문자열과 선택된 원본 좌표 목록(`selected_source_locations`) 및 전체 계산 해시(`calculation_hash_sha256`)를 반드시 포함해야 한다. | `G-003` | `TEST-006` |
-| `FR-007` | `P0` | `Unwanted-Behavior` | 만약 단가 근거 누락, 추정 폴백 사용, 유효기간 경과 단가, 또는 승인 임계 금액 초과가 발생하면, `factdiff`는 `requires_human_approval=True`와 구체 사유 코드를 반드시 설정해야 한다. | `G-003` | `TEST-007` |
-| `FR-008` | `P1` | `Event-Driven` | 사용자가 가견적서 마크다운 내보내기를 요청할 때, `factdiff`는 원가 요약표·재료/노무/경비 상세표·출처 좌표 부록을 화면 산출값과 `100%` 일치하게 반드시 렌더링해야 한다. | `G-001` | `TEST-008` |
-| `FR-009` | `P0` | `Unwanted-Behavior` | 만약 입력 파일이 `PDF`(`.pdf`), 바이너리 오피스(`.xlsx`/`.xls`/`.docx`/`.hwp`), 또는 허용 범위 밖 반정형(`.xml`/`.html`)이면, `factdiff`는 파싱을 거부하고 `UnsupportedDocumentFormatError`로 반드시 차단해야 한다. | `G-001` | `TEST-011` |
-| `FR-010` | `P0` | `Event-Driven` | 허용된 7종 파일(`CSV`·`TSV`, 반정형 `JSON`·`JSONL`·`YAML`, 비정형 `Markdown`·`TXT`)이 바이트로 입력될 때, `factdiff`는 원본 `SHA-256`과 행·줄·JSON Pointer 좌표를 유지해 `Decimal` 단가 후보를 결정론적으로 반드시 파싱해야 한다. | `G-003` | `TEST-012` |
+| `FR-001` | `P0` | `Ubiquitous` | `basisbook` 가견적 엔진은 항상 모든 단가 후보(`UnitPriceCandidate`)에 출처 구분(`VENDOR_QUOTE`, `ACTUAL_ORDER`, `REFERENCE_RATE_TABLE`, `ESTIMATED_FALLBACK`)과 원본 위치(`SourceLocation`)를 반드시 유지해야 한다. | `G-003` | `TEST-001` |
+| `FR-002` | `P0` | `Event-Driven` | 단가 후보에 부가가치세 포함 단가 또는 포장 단위 수량(`package_quantity > 1`) 또는 외화 통화가 포함될 때, `basisbook`는 기준 단가 비교 전에 부가가치세 별도·기본 단위·기준 통화로 반드시 정규화해야 한다. | `G-002` | `TEST-002` |
+| `FR-003` | `P0` | `State-Driven` | 사용자가 4종 단가 채택 기준(`LOWEST_PRICE`, `MEDIAN_PRICE`/`TRIMMED_MEAN_PRICE`, `LATEST_ACTUAL_ORDER`, `REFERENCE_RATE_TABLE`) 중 하나를 선택한 상태에서 가견적을 산출하는 동안, `basisbook`는 해당 기준에 맞는 후보 단가를 결정론적으로 반드시 선택해야 한다. | `G-002` | `TEST-003` |
+| `FR-004` | `P0` | `Event-Driven` | 재료비·노무비·경비 항목 목록과 `PricingPolicy`가 입력될 때, `basisbook`는 손실률·최소 발주 수량 올림·간접노무비·일반관리비·이윤·예비비·부가가치세·지정 절사 단위를 `Decimal`로 계산하고 하한/기준/상한 총액을 반드시 반환해야 한다. | `G-001` | `TEST-004` |
+| `FR-005` | `P0` | `Event-Driven` | 두 개의 산출 결과(`EstimateSummaryResult`)를 비교할 때, `basisbook`는 항목별 차액·증감률과 총액 차액·총액 증감률을 계산해 비교 표 모델(`EstimateComparisonDiff`)을 반드시 반환해야 한다. | `G-002` | `TEST-005` |
+| `FR-006` | `P0` | `Ubiquitous` | `basisbook`는 항상 모든 확정 항목 결과(`EstimatedLineResult`)에 적용 수식 문자열과 선택된 원본 좌표 목록(`selected_source_locations`) 및 전체 계산 해시(`calculation_hash_sha256`)를 반드시 포함해야 한다. | `G-003` | `TEST-006` |
+| `FR-007` | `P0` | `Unwanted-Behavior` | 만약 단가 근거 누락, 추정 폴백 사용, 유효기간 경과 단가, 또는 승인 임계 금액 초과가 발생하면, `basisbook`는 `requires_human_approval=True`와 구체 사유 코드를 반드시 설정해야 한다. | `G-003` | `TEST-007` |
+| `FR-008` | `P1` | `Event-Driven` | 사용자가 가견적서 마크다운 내보내기를 요청할 때, `basisbook`는 원가 요약표·재료/노무/경비 상세표·출처 좌표 부록을 화면 산출값과 `100%` 일치하게 반드시 렌더링해야 한다. | `G-001` | `TEST-008` |
+| `FR-009` | `P0` | `Unwanted-Behavior` | 만약 입력 파일이 `PDF`(`.pdf`), 바이너리 오피스(`.xlsx`/`.xls`/`.docx`/`.hwp`), 또는 허용 범위 밖 반정형(`.xml`/`.html`)이면, `basisbook`는 파싱을 거부하고 `UnsupportedDocumentFormatError`로 반드시 차단해야 한다. | `G-001` | `TEST-011` |
+| `FR-010` | `P0` | `Event-Driven` | 허용된 7종 파일(`CSV`·`TSV`, 반정형 `JSON`·`JSONL`·`YAML`, 비정형 `Markdown`·`TXT`)이 바이트로 입력될 때, `basisbook`는 원본 `SHA-256`과 행·줄·JSON Pointer 좌표를 유지해 `Decimal` 단가 후보를 결정론적으로 반드시 파싱해야 한다. | `G-003` | `TEST-012` |
 
 ---
 
@@ -70,6 +70,6 @@ updated_date: '2026-12-28'
 
 | ID | 우선순위 | 품질 속성 (`ISO 25010`) | 정량 요구사항 명세 (수치 · 단위 필수) | 상위 목표 | 검증 식별자 (`Verify`) |
 | :---: | :---: | :--- | :--- | :---: | :---: |
-| `NFR-001` | `P0` | 이식성 · 순수성 | `src/factdiff/domain/estimation/` 모듈은 항상 외부 서드파티 패키지 `0개`, 파이썬 표준 라이브러리만으로 반드시 동작해야 한다. | `G-001` | `TEST-009` |
-| `NFR-002` | `P0` | 정확성 · 결정론 | 동일한 내역과 `PricingPolicy`로 가견적을 `10회` 반복 산출하는 동안, `factdiff`는 `calculation_hash_sha256`과 총액을 `100%` 동일하게 반드시 출력해야 한다. | `G-001` | `TEST-010` |
-| `NFR-003` | `P1` | 성능 효율성 | `100개` 품목과 각 `3개` 단가 후보를 포함한 가견적을 산출할 때, `factdiff`는 로컬 단일 코어 기준 `200ms` 이내에 계산을 반드시 완료해야 한다. | `G-001` | `TEST-010` |
+| `NFR-001` | `P0` | 이식성 · 순수성 | `src/basisbook/domain/estimation/` 모듈은 항상 외부 서드파티 패키지 `0개`, 파이썬 표준 라이브러리만으로 반드시 동작해야 한다. | `G-001` | `TEST-009` |
+| `NFR-002` | `P0` | 정확성 · 결정론 | 동일한 내역과 `PricingPolicy`로 가견적을 `10회` 반복 산출하는 동안, `basisbook`는 `calculation_hash_sha256`과 총액을 `100%` 동일하게 반드시 출력해야 한다. | `G-001` | `TEST-010` |
+| `NFR-003` | `P1` | 성능 효율성 | `100개` 품목과 각 `3개` 단가 후보를 포함한 가견적을 산출할 때, `basisbook`는 로컬 단일 코어 기준 `200ms` 이내에 계산을 반드시 완료해야 한다. | `G-001` | `TEST-010` |

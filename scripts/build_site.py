@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # ---
 # title: scripts.build_site
-# description: 'factdiff 정적 온보딩·쇼케이스(docs/data.json · docs/data.js) 결정론적 생성 및 엄격 검증 CLI'
+# description: 'basisbook 정적 온보딩·쇼케이스(docs/data.json · docs/data.js) 결정론적 생성 및 엄격 검증 CLI'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
@@ -16,7 +16,7 @@
 # [확인] python3 -B scripts/build_site.py --check --strict --json, scripts/test_showcase_site.py.
 # [한계] 오프라인 저장소 정본과 정적 웹 자산만 검증한다.
 
-"""Deterministic builder and strict static security verifier for the factdiff onboarding hub."""
+"""Deterministic builder and strict static security verifier for the basisbook onboarding hub."""
 
 from __future__ import annotations
 
@@ -79,7 +79,7 @@ def _emit_report(
     if as_json:
         payload = {
             "schema_version": SCHEMA_VERSION,
-            "tool": "factdiff-onboarding-builder",
+            "tool": "basisbook-onboarding-builder",
             "command": command,
             "verdict": verdict,
             "summary": summary,
@@ -93,8 +93,8 @@ def _emit_report(
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Build or strictly verify docs/data.json and docs/data.js for factdiff."""
-    parser = argparse.ArgumentParser(description="Build or strictly verify factdiff onboarding site data.")
+    """Build or strictly verify docs/data.json and docs/data.js for basisbook."""
+    parser = argparse.ArgumentParser(description="Build or strictly verify basisbook onboarding site data.")
     parser.add_argument("--dry-run", action="store_true", help="Compute dataset in memory without writing files")
     parser.add_argument("--check", action="store_true", help="Verify security, relative links, privacy, and SSOT parity")
     parser.add_argument("--strict", action="store_true", help="Enable strict leak, metadata, and link checks")

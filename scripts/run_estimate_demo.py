@@ -16,7 +16,7 @@
 # [확인] make estimate-demo 또는 PYTHONPATH=src python3 -B scripts/run_estimate_demo.py.
 # [한계] 샘플 인메모리 픽스처를 사용하며 실제 CSV·TSV·JSON·JSONL·YAML·Markdown·TXT 파일 적재는 domain/ingestion/deterministic_parsers.py로 수행한다(PDF 제외).
 
-"""Runnable command-line demonstration for the factdiff preliminary cost estimation engine."""
+"""Runnable command-line demonstration for the basisbook preliminary cost estimation engine."""
 
 from __future__ import annotations
 
@@ -32,12 +32,12 @@ SRC_ROOT = REPOSITORY_ROOT / "src"
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
-from factdiff.domain.estimation.engine import (  # noqa: E402
+from basisbook.domain.estimation.engine import (  # noqa: E402
     compare_estimates,
     compute_preliminary_estimate,
 )
-from factdiff.domain.estimation.formatter import render_estimate_markdown  # noqa: E402
-from factdiff.domain.estimation.models import (  # noqa: E402
+from basisbook.domain.estimation.formatter import render_estimate_markdown  # noqa: E402
+from basisbook.domain.estimation.models import (  # noqa: E402
     CostCategory,
     EstimateLineRequest,
     EvidenceSourceKind,
@@ -46,7 +46,7 @@ from factdiff.domain.estimation.models import (  # noqa: E402
     UnitPriceCandidate,
     UnitPriceSelectionStrategy,
 )
-from factdiff.domain.models import SourceLocation  # noqa: E402
+from basisbook.domain.models import SourceLocation  # noqa: E402
 
 _STRATEGY_MAP: dict[str, UnitPriceSelectionStrategy] = {
     "lowest": UnitPriceSelectionStrategy.LOWEST_PRICE,
@@ -200,7 +200,7 @@ def build_sample_requests() -> tuple[EstimateLineRequest, ...]:
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run sample preliminary estimation and print Markdown report with policy comparison."""
-    parser = argparse.ArgumentParser(description="Run factdiff preliminary cost estimation demo.")
+    parser = argparse.ArgumentParser(description="Run basisbook preliminary cost estimation demo.")
     parser.add_argument("--strategy", choices=tuple(_STRATEGY_MAP.keys()), default="lowest")
     parsed_args = parser.parse_args(argv)
 

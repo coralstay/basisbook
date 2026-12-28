@@ -1,6 +1,6 @@
 ---
 title: 00. 전체 파일 의존성 역추적 해부도 (3단계 학습 목표)
-description: 'factdiff 순수 도메인 코어·문서 파싱/수치 원장/샌드박스·오케스트레이션/제어 평면/온보딩 동기화를 3단계 의존성 순서로 학습하는 전체 해부 지도'
+description: 'basisbook 순수 도메인 코어·문서 파싱/수치 원장/샌드박스·오케스트레이션/제어 평면/온보딩 동기화를 3단계 의존성 순서로 학습하는 전체 해부 지도'
 authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
@@ -15,7 +15,7 @@ updated_date: '2026-12-28'
 <!-- [확인] python3 -B scripts/build_site.py --check --strict --json (본 문서의 모든 상대 링크 실존 검증). -->
 <!-- [한계] 0단계 시점에는 1차 목표 코어와 온보딩 동기화 장치 코드만 실존하며 2~3차 목표 어댑터 파일은 구현 시점에 링크를 추가한다. -->
 
-> `factdiff` 코드베이스는 바깥의 프레임워크·인프라 어댑터가 안쪽의 순수 도메인 불변식에 의존하는 단방향 구조다. 아래 3단계 순서로 읽고 1줄 파괴 반증 실험을 수행하며 학습한다.
+> `basisbook` 코드베이스는 바깥의 프레임워크·인프라 어댑터가 안쪽의 순수 도메인 불변식에 의존하는 단방향 구조다. 아래 3단계 순서로 읽고 1줄 파괴 반증 실험을 수행하며 학습한다.
 
 ## 1. 3단계 학습 목표 총괄표
 
@@ -31,15 +31,15 @@ updated_date: '2026-12-28'
 
 | 파일 | 역할 |
 | :--- | :--- |
-| [`models.py`](../../src/factdiff/domain/models.py) | `SourceLocation`, `DocumentSnapshot`, `NumericFactRecord`, `CalculationRecord`, `DraftNumericClaim`, `ExecutionBudgetLimit`, `RunOwnershipRecord` 불변 모델 |
-| [`comparison_policy.py`](../../src/factdiff/domain/policies/comparison_policy.py) | 통화·단위·기간 길이·회계기준 비교 가능성 판정 및 잠정치 대 확정치 상충 수치 탐지 |
-| [`claim_verification_policy.py`](../../src/factdiff/domain/policies/claim_verification_policy.py) | 보고서 초안의 수치 주장을 원장·계산 기록과 `Decimal` 정밀도로 1:1 대조하는 강제 검증기 |
-| [`control_guard_policy.py`](../../src/factdiff/domain/policies/control_guard_policy.py) | 단계·토큰·비용·시간 회로 차단기 및 테넌트·소유자·승인자 역할 인가 규칙 |
-| [`control_ports.py`](../../src/factdiff/domain/ports/control_ports.py) | 12개 제어·도메인 계층을 고정하는 14개 추상 `Protocol` 계약 정본 |
-| [`estimation/models.py`](../../src/factdiff/domain/estimation/models.py) · [`estimation/engine.py`](../../src/factdiff/domain/estimation/engine.py) · [`estimation/formatter.py`](../../src/factdiff/domain/estimation/formatter.py) | 재료·노무·경비 가견적 모델, 부가가치세·포장 단위·환율 정규화, 4종 단가 채택, `Decimal` 적산·3구간·시나리오 비교 및 마크다운 보고서 |
-| [`budget_optimizer/optimizer.py`](../../src/factdiff/domain/budget_optimizer/optimizer.py) · [`remodeling/composite_unit_price.py`](../../src/factdiff/domain/remodeling/composite_unit_price.py) · [`remodeling/korea_public_rates.py`](../../src/factdiff/domain/remodeling/korea_public_rates.py) | 증빙 기반 `P0`/`P1` 분리, 다중 선택 배낭 최적화, 대한건설협회 2026 하반기 시중노임·조달청 제비율 호텔 리모델링 일위대가 |
-| [`hotel_operations/standards_2026.py`](../../src/factdiff/domain/hotel_operations/standards_2026.py) · [`hotel_operations/engine.py`](../../src/factdiff/domain/hotel_operations/engine.py) | `USALI 12판` 월간 호텔 운영 가견적, 2026 최저임금·4대보험·야간 50% 가산, 린넨 `3~5 PAR`, 2026 등급보류·레지오넬라 감사 |
-| [`input_format_policy.py`](../../src/factdiff/domain/policies/input_format_policy.py) · [`deterministic_parsers.py`](../../src/factdiff/domain/ingestion/deterministic_parsers.py) | `PDF`·바이너리·`XML`/`HTML` 차단 및 `CSV`·`TSV`·`JSON`·`JSONL`·`YAML`·`Markdown`·`TXT` 7종 결정론적 파싱 |
+| [`models.py`](../../src/basisbook/domain/models.py) | `SourceLocation`, `DocumentSnapshot`, `NumericFactRecord`, `CalculationRecord`, `DraftNumericClaim`, `ExecutionBudgetLimit`, `RunOwnershipRecord` 불변 모델 |
+| [`comparison_policy.py`](../../src/basisbook/domain/policies/comparison_policy.py) | 통화·단위·기간 길이·회계기준 비교 가능성 판정 및 잠정치 대 확정치 상충 수치 탐지 |
+| [`claim_verification_policy.py`](../../src/basisbook/domain/policies/claim_verification_policy.py) | 보고서 초안의 수치 주장을 원장·계산 기록과 `Decimal` 정밀도로 1:1 대조하는 강제 검증기 |
+| [`control_guard_policy.py`](../../src/basisbook/domain/policies/control_guard_policy.py) | 단계·토큰·비용·시간 회로 차단기 및 테넌트·소유자·승인자 역할 인가 규칙 |
+| [`control_ports.py`](../../src/basisbook/domain/ports/control_ports.py) | 12개 제어·도메인 계층을 고정하는 14개 추상 `Protocol` 계약 정본 |
+| [`estimation/models.py`](../../src/basisbook/domain/estimation/models.py) · [`estimation/engine.py`](../../src/basisbook/domain/estimation/engine.py) · [`estimation/formatter.py`](../../src/basisbook/domain/estimation/formatter.py) | 재료·노무·경비 가견적 모델, 부가가치세·포장 단위·환율 정규화, 4종 단가 채택, `Decimal` 적산·3구간·시나리오 비교 및 마크다운 보고서 |
+| [`budget_optimizer/optimizer.py`](../../src/basisbook/domain/budget_optimizer/optimizer.py) · [`remodeling/composite_unit_price.py`](../../src/basisbook/domain/remodeling/composite_unit_price.py) · [`remodeling/korea_public_rates.py`](../../src/basisbook/domain/remodeling/korea_public_rates.py) | 증빙 기반 `P0`/`P1` 분리, 다중 선택 배낭 최적화, 대한건설협회 2026 하반기 시중노임·조달청 제비율 호텔 리모델링 일위대가 |
+| [`hotel_operations/standards_2026.py`](../../src/basisbook/domain/hotel_operations/standards_2026.py) · [`hotel_operations/engine.py`](../../src/basisbook/domain/hotel_operations/engine.py) | `USALI 12판` 월간 호텔 운영 가견적, 2026 최저임금·4대보험·야간 50% 가산, 린넨 `3~5 PAR`, 2026 등급보류·레지오넬라 감사 |
+| [`input_format_policy.py`](../../src/basisbook/domain/policies/input_format_policy.py) · [`deterministic_parsers.py`](../../src/basisbook/domain/ingestion/deterministic_parsers.py) | `PDF`·바이너리·`XML`/`HTML` 차단 및 `CSV`·`TSV`·`JSON`·`JSONL`·`YAML`·`Markdown`·`TXT` 7종 결정론적 파싱 |
 | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) · [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) · [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) · [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) · [`test_input_format_and_parsers.py`](../../tests/unit/test_input_format_and_parsers.py) | 순수 정책, 가견적, 배낭 최적화, 리모델링, `USALI` 호텔 운영, 7종 파서·`PDF` 차단 및 외부 `import` `0`건 AST 테스트 |
 
 ### 2-2. 학습·온보딩 동기화 및 정적 보안 감사 장치

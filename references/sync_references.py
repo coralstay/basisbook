@@ -16,7 +16,7 @@
 # [확인] python3 -B references/sync_references.py --check --json 및 references/test_sync_references.py.
 # [한계] --docs 원격 수집은 외부 네트워크 접근과 대상 사이트의 HTML 구조에 의존한다.
 
-"""Offline integrity verifier and official-doc snapshot synchronizer for factdiff/references."""
+"""Offline integrity verifier and official-doc snapshot synchronizer for basisbook/references."""
 
 from __future__ import annotations
 
@@ -123,7 +123,7 @@ def fetch_doc_snapshots(manifest: Mapping[str, Any], only_missing: bool) -> list
             continue
         request = urllib.request.Request(
             str(doc_entry["url"]),
-            headers={"User-Agent": "factdiff-reference-sync/1.0"},
+            headers={"User-Agent": "basisbook-reference-sync/1.0"},
         )
         try:
             with urllib.request.urlopen(request, timeout=15) as response:
@@ -141,8 +141,8 @@ def fetch_doc_snapshots(manifest: Mapping[str, Any], only_missing: bool) -> list
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Validate or synchronize factdiff/references from manifest.json."""
-    parser = argparse.ArgumentParser(description="Validate or sync factdiff references hub.")
+    """Validate or synchronize basisbook/references from manifest.json."""
+    parser = argparse.ArgumentParser(description="Validate or sync basisbook references hub.")
     parser.add_argument("--check", action="store_true", help="Validate manifest, local snapshots, and privacy")
     parser.add_argument("--docs", action="store_true", help="Fetch official doc snapshots over HTTPS")
     parser.add_argument("--only-missing", action="store_true", help="Skip already-existing snapshots during --docs")
@@ -158,7 +158,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     verdict = "PASS" if not errors else "FAIL"
     payload = {
         "schema_version": 1,
-        "tool": "factdiff-references-sync",
+        "tool": "basisbook-references-sync",
         "command": "docs" if parsed_args.docs else "check",
         "verdict": verdict,
         "summary": {

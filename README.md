@@ -1,6 +1,6 @@
 ---
-title: factdiff 프로젝트 개요
-description: '근거 추적형 문서 연구 및 결정적 수치 비교 에이전트 봇(factdiff) 아키텍처·온보딩 동기화·실행 안내'
+title: basisbook 프로젝트 개요
+description: '근거 추적형 문서 연구 및 결정적 수치 비교 에이전트 봇(basisbook) 아키텍처·온보딩 동기화·실행 안내'
 authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
@@ -8,7 +8,7 @@ created_date: '2026-12-28'
 updated_date: '2026-12-28'
 ---
 
-# factdiff (진행중)
+# basisbook (진행중)
 
 <!-- [왜] 근거 추적형 문서 연구·수치 비교 에이전트 봇의 목적, 12계층 아키텍처, docsync 표준 실측 요약, 온보딩 동기화 명령을 저장소 대문에 집약한다. -->
 <!-- [동작] 5단 요약 카드, docsync 자동 동기화 슬롯, 핵심 구조·저장소 구조·빠른 시작·문서 지도·적용 경계 5절을 유지한다. -->
@@ -26,7 +26,7 @@ updated_date: '2026-12-28'
 - **법적 지위**: 본 프로그램의 모든 산출물은 입력 가정과 공개 산식에 기반한 참고용 시뮬레이션이며, 감정평가서·세무조정계산서·회계감사보고서·노무진단서·건축설계도서·법률의견서·금융상품 자문이 아닙니다. 최종 의사결정과 대외 제출은 반드시 해당 분야 국가 전문자격사(감정평가사·공인회계사·세무사·공인노무사·건축사·기술사·행정사·변호사 등)와 함께 검토·확정합니다.
 - **소개**: `PDF` 변환 오차를 원천 배제하고 정형 2종(`CSV`·`TSV`)·반정형 3종(`JSON`·`JSONL`·`YAML`)·비정형 2종(`Markdown`·`TXT`) 파일에서 수치를 결정론적으로 추출해, 대규모 언어 모델 암산 대신 `Decimal`·`pint`·`pandas` 코드로 비교·가견적·예산 최적화를 수행하고 모든 수치를 원본 좌표에 강제 연결하는 파이썬 에이전트 봇이다.
 - **실측 · 특징**: 외부 의존성 `0`개 순수 도메인 코어(`14`개 `Protocol` 포트 계약 · 호텔 운영 `USALI 12판` · `P0`/`P1` 배낭 최적화 · 리모델링 일위대가 · 7종 파일 파서)와 `scripts/capture_evidence.py` · `docsync` · `scripts/build_site.py` 동기화 파이프라인을 갖추고, 매 푸시마다 GitHub Pages 온보딩 페이지가 코드 정본과 자동 동기화된다.
-- **웹 · API**: [GitHub Pages 정적 온보딩·학습 허브](https://coralstay.github.io/factdiff/) · 로컬 미리보기 [`docs/index.html`](docs/index.html) (`make serve-onboarding`) · `FastAPI` Cloud Run v2 API (`src/factdiff/api/app.py`, `/`, `/health`, `/ready`, `/api/v1/capabilities`, `/api/v1/formats/validate`, `/api/v1/estimates/from-file`, `/api/v1/hotel/operations/estimate`, `/api/v1/budget/optimize`)
+- **웹 · API**: [GitHub Pages 정적 온보딩·학습 허브](https://coralstay.github.io/basisbook/) · 로컬 미리보기 [`docs/index.html`](docs/index.html) (`make serve-onboarding`) · `FastAPI` Cloud Run v2 API (`src/basisbook/api/app.py`, `/`, `/health`, `/ready`, `/api/v1/capabilities`, `/api/v1/formats/validate`, `/api/v1/estimates/from-file`, `/api/v1/hotel/operations/estimate`, `/api/v1/budget/optimize`)
 - **설계 · 운영 문서**: [전체 유즈케이스 지도 (17종)](docs/use-cases/README.md) · [전사 지출 분류·크롤링 경계 다이어그램](docs/use-cases/16-full-expenditure-taxonomy-and-crawl-boundary.md) · [배포·이중 태그 롤백 전략](docs/DEPLOYMENT_STRATEGY.md) · [SRE 운영 표준](docs/SRE_OPERATIONS_STANDARD.md) · [SLA·SLO 계약](docs/SLA_SLO_CONTRACT.md) · [OWASP ASVS 감사](docs/security/owasp-audit-report.md) · [장애 대응 런북](docs/runbooks/incident-response.md) · [전체 문서 색인](docs/README.md)
 - **주간 실측 · 근거**: [표준 실측 리포트 (`docsync v2`)](docs/docsync/VERIFICATION.md) · [통합 레퍼런스·도서 허브 (`references/`)](references/README.md) · [반증 실험 원시 로그 (`experiments.json`)](docs/reports/raw/experiments.json)
 
@@ -50,7 +50,7 @@ flowchart LR
 
 | 경로 | 역할 |
 | :--- | :--- |
-| `src/factdiff/domain/` | 외부 의존성 `0`개 순수 도메인 모델·수치 비교/주장 검증/예산·소유권 정책·14개 `Protocol` 포트 |
+| `src/basisbook/domain/` | 외부 의존성 `0`개 순수 도메인 모델·수치 비교/주장 검증/예산·소유권 정책·14개 `Protocol` 포트 |
 | `tests/unit/` | 순수 정책 경계값·환각 차단·교차 테넌트 차단·외부 `import` `0`건 추상 구문 트리 테스트 |
 | `infra/terraform/` | Google Cloud Run v2 서버리스(`tier0` `min=0`) · 3-SA 키리스 OIDC WIF · 15,000원 예산 · Cloud Monitoring · 정적 비용 가드레일 |
 | `deploy/` · `scripts/` | 카나리·블루그린(`deploy/rollout.json`), 이중 태그 롤백(`app-prod-*` · `infra-prod-*`), SPDX 라이선스·브랜치 보호·고아 과금 자원 감사, 온보딩 동기화 엔진 |

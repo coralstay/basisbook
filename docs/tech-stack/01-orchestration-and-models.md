@@ -32,7 +32,7 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://docs.python.org/3.12/
 - **오픈소스 저장소**: https://github.com/python/cpython
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — requires-python = '>=3.11' 및 pyright pythonVersion = '3.12' 선언
-- **사용처**: [`src/factdiff/domain/models.py`](../../src/factdiff/domain/models.py) — 표준 라이브러리 전용 불변 도메인 값 객체 및 Decimal 기준 정규화
+- **사용처**: [`src/basisbook/domain/models.py`](../../src/basisbook/domain/models.py) — 표준 라이브러리 전용 불변 도메인 값 객체 및 Decimal 기준 정규화
 
 ## LangGraph (`>=0.3.0,<2.0.0`)
 
@@ -40,7 +40,7 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://langchain-ai.github.io/langgraph/
 - **오픈소스 저장소**: https://github.com/langchain-ai/langgraph
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — langgraph 및 langgraph-checkpoint-postgres 의존성 선언
-- **사용처**: [`src/factdiff/domain/ports/control_ports.py`](../../src/factdiff/domain/ports/control_ports.py) — GraphOrchestratorPort 세그먼트 실행 계약
+- **사용처**: [`src/basisbook/domain/ports/control_ports.py`](../../src/basisbook/domain/ports/control_ports.py) — GraphOrchestratorPort 세그먼트 실행 계약
 
 ## LangChain Core (`>=0.3.0,<2.0.0`)
 
@@ -56,7 +56,7 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://docs.litellm.ai/
 - **오픈소스 저장소**: https://github.com/BerriAI/litellm
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — litellm 모델 라우터 의존성 선언
-- **사용처**: [`src/factdiff/domain/ports/control_ports.py`](../../src/factdiff/domain/ports/control_ports.py) — ModelRouterPort 계층화 및 컨텍스트 캐싱 계약
+- **사용처**: [`src/basisbook/domain/ports/control_ports.py`](../../src/basisbook/domain/ports/control_ports.py) — ModelRouterPort 계층화 및 컨텍스트 캐싱 계약
 
 ## Model Context Protocol (파이썬 소프트웨어 개발 키트) (`>=1.3.0,<2.0.0`)
 
@@ -64,7 +64,7 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://modelcontextprotocol.io/introduction
 - **오픈소스 저장소**: https://github.com/modelcontextprotocol/python-sdk
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — mcp 공식 파이썬 소프트웨어 개발 키트 선언
-- **사용처**: [`src/factdiff/domain/ports/control_ports.py`](../../src/factdiff/domain/ports/control_ports.py) — ToolRegistryPort 멱등 호출 계약
+- **사용처**: [`src/basisbook/domain/ports/control_ports.py`](../../src/basisbook/domain/ports/control_ports.py) — ToolRegistryPort 멱등 호출 계약
 
 ## Temporal (temporalio) (`>=1.9.0,<2.0.0`)
 
@@ -72,4 +72,4 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://docs.temporal.io/develop/python
 - **오픈소스 저장소**: https://github.com/temporalio/sdk-python
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — temporalio 파이썬 소프트웨어 개발 키트 선언
-- **사용처**: [`src/factdiff/domain/ports/control_ports.py`](../../src/factdiff/domain/ports/control_ports.py) — RunControlPlanePort 소유권 인가 기반 제어 계약
+- **사용처**: [`src/basisbook/domain/ports/control_ports.py`](../../src/basisbook/domain/ports/control_ports.py) — RunControlPlanePort 소유권 인가 기반 제어 계약

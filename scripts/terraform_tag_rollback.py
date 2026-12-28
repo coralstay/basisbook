@@ -46,9 +46,9 @@ from check_terraform_plan_safety import (  # noqa: E402
     validate_infra_target_ref,
 )
 
-DEFAULT_PROJECT_ID = "factdiff-coralstay"
+DEFAULT_PROJECT_ID = "basisbook-coralstay"
 DEFAULT_REGION = "asia-northeast3"
-DEFAULT_TFSTATE_PREFIX = "factdiff/prod"
+DEFAULT_TFSTATE_PREFIX = "basisbook/prod"
 DEFAULT_BILLING_ACCOUNT_ID = "011993-8376E4-60BCF2"
 DEFAULT_BUDGET_CURRENCY = "KRW"
 DEFAULT_MONTHLY_BUDGET_AMOUNT = "15000"
@@ -243,7 +243,7 @@ def run_worktree_rollback(
     if dry_run:
         return {"mode": "apply" if apply_changes else "plan", "status": "DRY_RUN", "target_ref": validated_ref, "resolved_commit_sha": resolved_sha}
 
-    with tempfile.TemporaryDirectory(prefix="factdiff-tf-rollback-") as temp_parent:
+    with tempfile.TemporaryDirectory(prefix="basisbook-tf-rollback-") as temp_parent:
         worktree_dir = Path(temp_parent) / "worktree"
         plan_file_path = Path(temp_parent) / "rollback.tfplan"
         _run_checked(runner, ["git", "worktree", "add", "--detach", str(worktree_dir), resolved_sha], repository_root, "git worktree add")
@@ -282,7 +282,7 @@ def run_worktree_rollback(
 
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point for infra-prod-* baseline tagging and isolated worktree rollback."""
-    parser = argparse.ArgumentParser(description="factdiff Terraform Git-tag baseline and rollback CLI.")
+    parser = argparse.ArgumentParser(description="basisbook Terraform Git-tag baseline and rollback CLI.")
     subparsers = parser.add_subparsers(dest="subcommand", required=True)
 
     tag_parser = subparsers.add_parser("tag-baseline")

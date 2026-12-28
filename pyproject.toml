@@ -1,6 +1,6 @@
 # ---
 # title: pyproject.toml
-# description: 'factdiff 파이썬 3.12 패키지 메타데이터, 12계층 의존성 선언, ruff·pyright·pytest 품질 게이트 설정'
+# description: 'basisbook 파이썬 3.12 패키지 메타데이터, 12계층 의존성 선언, ruff·pyright·pytest 품질 게이트 설정'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
@@ -13,7 +13,7 @@ requires = ["hatchling>=1.25.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "factdiff"
+name = "basisbook"
 version = "0.1.0"
 description = "Evidence-tracked document research and deterministic numerical comparison agent bot"
 readme = "README.md"
@@ -70,7 +70,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/factdiff"]
+packages = ["src/basisbook"]
 
 [tool.ruff]
 line-length = 110

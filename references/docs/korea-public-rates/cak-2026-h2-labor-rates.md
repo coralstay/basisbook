@@ -10,7 +10,7 @@ updated_date: '2026-12-28'
 
 # 대한건설협회 2026년 하반기 시중노임단가 스냅샷
 
-<!-- [왜] src/factdiff/domain/remodeling/korea_public_rates.py에 고정된 5개 직종 일당의 공표 출처와 적용 기준을 영구 기록한다. -->
+<!-- [왜] src/basisbook/domain/remodeling/korea_public_rates.py에 고정된 5개 직종 일당의 공표 출처와 적용 기준을 영구 기록한다. -->
 <!-- [동작] 2025년 상반기~2026년 하반기 추이와 2026년 하반기(2026-09-01 적용) 일당 표를 보관한다. -->
 <!-- [확인] tests/unit/test_hotel_budget_and_remodeling.py (TEST-105)와 수치 1:1 일치. -->
 <!-- [한계] 1일 8시간 순수 기본급 기준이며 제수당·상여금·퇴직급여는 미포함이다. 타 직종은 공표 원문에서 추가 적재한다. -->

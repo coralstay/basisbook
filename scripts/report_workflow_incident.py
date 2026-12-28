@@ -95,7 +95,7 @@ def _github_request(method: str, url: str, token: str, payload: dict[str, Any] |
             "Authorization": f"Bearer {token}",
             "X-GitHub-Api-Version": "2022-11-28",
             "Content-Type": "application/json",
-            "User-Agent": "factdiff-incident-reporter",
+            "User-Agent": "basisbook-incident-reporter",
         },
     )
     with urllib.request.urlopen(req, timeout=20) as response:
@@ -111,7 +111,7 @@ def _send_webhook(webhook_url: str, message: str) -> bool:
         webhook_url,
         data=json.dumps(payload).encode(),
         method="POST",
-        headers={"Content-Type": "application/json", "User-Agent": "factdiff-incident-reporter"},
+        headers={"Content-Type": "application/json", "User-Agent": "basisbook-incident-reporter"},
     )
     try:
         with urllib.request.urlopen(req, timeout=15):

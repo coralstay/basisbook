@@ -1,0 +1,364 @@
+# ---
+# title: basisbook.api.app
+# description: 'Google Cloud Run v2 서버리스 운영용 FastAPI 앱(보안 헤더·3등급 속도 제한·본문 상한·구조화 로그·가견적/호텔운영/배낭최적화 엔드포인트)'
+# authors: [coralstay, ai-antigravity]
+# license: Apache-2.0
+# status: draft
+# created_date: '2026-12-28'
+# updated_date: '2026-12-28'
+# ---
+# [왜] 순수 도메인 코어(가견적·호텔 운영 USALI 12판·P0/P1 배낭 최적화·7종 입력 형식 정책)를
+#   Google Cloud Run v2에서 HTTPS로 즉시 호출·프로브·카나리·블루그린·태그 롤백 검증할 수 있는 경량 API 서버를 제공한다.
+# [동작] 입력: HTTP 요청 ->
+#   처리: 본문 크기 2 MiB 검사 -> 3등급 토큰 버킷 속도 제한 -> Pydantic 2 검증 -> 순수 도메인 엔진 호출 ->
+#   OWASP 보안 헤더 및 X-Basisbook-Revision(K_REVISION) 주입 -> 구조화 JSON 로그 기록 ->
+#   출력: 결정론적 JSON 응답(Decimal 문자열 보존).
+# [확인] 컨테이너 pytest/unittest 통합 검증, Cloud Run 라이브 프로브(/, /health, /ready, /api/v1/capabilities).
+# [한계] 상태 비저장(stateless) 1단계 운영 API이며, 영속 원장(PostgreSQL/MinIO)은 2단계 어댑터로 확장한다.
+
+"""FastAPI application wiring basisbook pure domain engines for Google Cloud Run v2 deployment."""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import time
+import uuid
+from dataclasses import asdict
+from decimal import Decimal
+from typing import Any
+
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.responses import JSONResponse
+
+from basisbook.api.schemas import (
+    BudgetOptimizeRequest,
+    EstimateFromFileRequest,
+    FormatValidationRequest,
+    HotelOperationsEstimateRequest,
+    ProcurementClassifyBatchRequest,
+    ProcurementOptionSchema,
+)
+from basisbook.api.security import (
+    MAX_REQUEST_BODY_BYTES,
+    STRICT_API_SECURITY_HEADERS,
+    BoundedTokenBucketLimiter,
+    classify_rate_limit_tier,
+    extract_client_ip,
+)
+from basisbook.domain.budget_optimizer.models import BudgetRequestItem, ItemValueScores, ProcurementOption
+from basisbook.domain.budget_optimizer.optimizer import (
+    optimize_budget_allocation,
+    render_budget_plan_markdown,
+)
+from basisbook.domain.estimation.engine import compute_preliminary_estimate
+from basisbook.domain.estimation.formatter import render_estimate_markdown
+from basisbook.domain.estimation.models import EstimateLineRequest, PricingPolicy
+from basisbook.domain.expenditure_taxonomy import (
+    STANDARD_EXPENDITURE_CATALOG,
+    RawPurchaseRequest,
+    classify_and_split_requests,
+    render_classification_report_markdown,
+)
+from basisbook.domain.hotel_operations.engine import estimate_hotel_monthly_operations
+from basisbook.domain.hotel_operations.formatter import format_hotel_operations_markdown
+from basisbook.domain.hotel_operations.models import HotelPropertyProfile
+from basisbook.domain.ingestion.deterministic_parsers import parse_unit_price_candidates_from_bytes
+from basisbook.domain.policies.input_format_policy import (
+    ALLOWED_EXTENSION_REGISTRY,
+    UnsupportedDocumentFormatError,
+    evaluate_document_format,
+)
+
+APP_VERSION = "0.1.0"
+_logger = logging.getLogger("basisbook.api")
+logging.basicConfig(level=logging.INFO, format="%(message)s")
+
+
+def _serialize_json_safe(value: Any) -> Any:
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, dict):
+        return {str(key): _serialize_json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_serialize_json_safe(item) for item in value]
+    if hasattr(value, "value"):
+        return value.value
+    if hasattr(value, "isoformat"):
+        return value.isoformat()
+    return value
+
+
+def _to_procurement_option(schema: ProcurementOptionSchema) -> ProcurementOption:
+    return ProcurementOption(
+        option_id=schema.option_id,
+        option_label=schema.option_label,
+        total_cost_krw=schema.total_cost_krw,
+        value_multiplier=schema.value_multiplier,
+        is_grounded=schema.is_grounded,
+    )
+
+
+def _build_domain_budget_items(payload: BudgetOptimizeRequest) -> tuple[BudgetRequestItem, ...]:
+    return tuple(
+        BudgetRequestItem(
+            request_id=item.request_id,
+            department=item.department,
+            domain_scope=item.domain_scope,
+            title=item.title,
+            value_scores=ItemValueScores(
+                financial_impact_score=item.financial_impact_score,
+                guest_experience_score=item.guest_experience_score,
+                seasonal_urgency_score=item.seasonal_urgency_score,
+                supply_risk_score=item.supply_risk_score,
+            ),
+            mandatory_justification=item.mandatory_justification,
+            mandatory_evidence_summary=item.mandatory_evidence_summary,
+            minimum_mandatory_option=(
+                _to_procurement_option(item.minimum_mandatory_option)
+                if item.minimum_mandatory_option is not None
+                else None
+            ),
+            discretionary_options=tuple(_to_procurement_option(opt) for opt in item.discretionary_options),
+            uncertainty_penalty_points=item.uncertainty_penalty_points,
+        )
+        for item in payload.items
+    )
+
+
+def _apply_security_headers(response: Response, request_path: str, k_revision: str, request_id: str, remaining: int) -> None:
+    for header_name, header_value in STRICT_API_SECURITY_HEADERS.items():
+        if request_path == "/docs" and header_name == "Content-Security-Policy":
+            continue
+        response.headers[header_name] = header_value
+    response.headers["X-Basisbook-Revision"] = k_revision
+    response.headers["X-Request-Id"] = request_id
+    response.headers["X-RateLimit-Remaining"] = str(remaining)
+
+
+def _register_defense_middleware(application: FastAPI, limiter: BoundedTokenBucketLimiter) -> None:
+    @application.middleware("http")
+    async def defense_and_observability_middleware(request: Request, call_next: Any) -> Response:
+        started_at = time.perf_counter()
+        request_id = request.headers.get("x-request-id") or uuid.uuid4().hex[:16]
+        k_revision = os.environ.get("K_REVISION", "local-dev")
+
+        content_length_raw = request.headers.get("content-length")
+        if content_length_raw and content_length_raw.isdigit() and int(content_length_raw) > MAX_REQUEST_BODY_BYTES:
+            return JSONResponse(
+                status_code=413,
+                content={"error": "payload_too_large", "max_bytes": MAX_REQUEST_BODY_BYTES},
+                headers={**STRICT_API_SECURITY_HEADERS, "X-Basisbook-Revision": k_revision, "X-Request-Id": request_id},
+            )
+
+        client_ip = extract_client_ip(
+            request.headers.get("x-forwarded-for"),
+            request.client.host if request.client else None,
+        )
+        tier = classify_rate_limit_tier(request.method, request.url.path)
+        decision = limiter.check_and_consume(client_ip, tier)
+        if not decision.allowed:
+            return JSONResponse(
+                status_code=429,
+                content={"error": "rate_limit_exceeded", "tier": decision.tier_name},
+                headers={
+                    **STRICT_API_SECURITY_HEADERS,
+                    "Retry-After": str(decision.retry_after_seconds),
+                    "X-Basisbook-Revision": k_revision,
+                    "X-Request-Id": request_id,
+                },
+            )
+
+        response: Response = await call_next(request)
+        _apply_security_headers(response, request.url.path, k_revision, request_id, decision.remaining_tokens)
+        latency_millis = round((time.perf_counter() - started_at) * 1000, 2)
+        _logger.info(
+            json.dumps(
+                {
+                    "severity": "ERROR" if response.status_code >= 500 else "INFO",
+                    "event": "http_request",
+                    "request_id": request_id,
+                    "k_revision": k_revision,
+                    "method": request.method,
+                    "path": request.url.path,
+                    "status_code": response.status_code,
+                    "latency_ms": latency_millis,
+                    "rate_tier": tier,
+                },
+                ensure_ascii=False,
+            )
+        )
+        return response
+
+
+def _register_system_routes(application: FastAPI) -> None:
+    @application.get("/")
+    def get_root() -> dict[str, Any]:
+        return {
+            "service": "basisbook-api",
+            "version": APP_VERSION,
+            "environment": os.environ.get("BASISBOOK_ENVIRONMENT", "dev"),
+            "k_revision": os.environ.get("K_REVISION", "local-dev"),
+            "pdf_supported": False,
+            "allowed_extensions": sorted(ALLOWED_EXTENSION_REGISTRY.keys()),
+            "onboarding_hub_url": "https://coralstay.github.io/basisbook/",
+        }
+
+    @application.get("/health")
+    def get_health() -> dict[str, str]:
+        return {"status": "ok", "k_revision": os.environ.get("K_REVISION", "local-dev")}
+
+    @application.get("/ready")
+    def get_ready() -> dict[str, str]:
+        return {"status": "ready", "k_revision": os.environ.get("K_REVISION", "local-dev")}
+
+    @application.get("/api/v1/capabilities")
+    def get_capabilities() -> dict[str, Any]:
+        return {
+            "service": "basisbook-api",
+            "version": APP_VERSION,
+            "k_revision": os.environ.get("K_REVISION", "local-dev"),
+            "input_policy": {
+                "pdf_blocked": True,
+                "tabular_formats": ["csv", "tsv"],
+                "semi_structured_formats": ["json", "jsonl", "yaml"],
+                "unstructured_text_formats": ["markdown", "plain_text"],
+            },
+            "standards": [
+                "USALI 12th Revised Edition (2026)",
+                "Korea Tourism Organization 1-5 Star Hotel Rating Criteria (2026)",
+                "KDCA Legionella Control Guidelines (2026)",
+                "Korea Minimum Wage 10,320 KRW & 2026 Employer Social Insurance",
+                "CAK 2026 H2 Construction Labor Rates & PPS 2026 Building Overhead",
+            ],
+        }
+
+
+def _register_domain_routes(application: FastAPI) -> None:
+    @application.post("/api/v1/formats/validate")
+    def post_validate_format(payload: FormatValidationRequest) -> dict[str, Any]:
+        decision = evaluate_document_format(payload.filename)
+        return _serialize_json_safe(asdict(decision))
+
+    @application.post("/api/v1/estimates/from-file")
+    def post_estimate_from_file(payload: EstimateFromFileRequest) -> dict[str, Any]:
+        try:
+            bundle = parse_unit_price_candidates_from_bytes(payload.filename, payload.raw_text.encode())
+            if not bundle.candidates:
+                raise HTTPException(status_code=422, detail="No unit price candidate rows extracted from input file")
+            policy = PricingPolicy(
+                policy_id="POL-API",
+                policy_name=f"API-{payload.price_selection_strategy.value}",
+                price_selection_strategy=payload.price_selection_strategy,
+                quote_reference_date=payload.quote_reference_date,
+                overhead_rate_percent=payload.overhead_rate_percent,
+                profit_rate_percent=payload.profit_rate_percent,
+                value_added_tax_rate_percent=payload.value_added_tax_rate_percent,
+                rounding_unit_decimal=payload.rounding_unit_decimal,
+                exchange_rates_to_target=payload.exchange_rates_to_target,
+            )
+            line_request = EstimateLineRequest(
+                line_id=payload.line_id,
+                category=payload.category,
+                item_name=payload.item_name,
+                specification=payload.specification,
+                requested_quantity=payload.requested_quantity,
+                unit_name=payload.unit_name,
+                candidates=bundle.candidates,
+                loss_rate_percent=payload.loss_rate_percent,
+                minimum_order_quantity=payload.minimum_order_quantity,
+            )
+            summary = compute_preliminary_estimate(
+                estimate_id=payload.estimate_id,
+                estimate_title=payload.estimate_title,
+                line_requests=(line_request,),
+                pricing_policy=policy,
+            )
+            return {
+                "document_sha256_hex": bundle.document_sha256_hex,
+                "document_format": bundle.document_format.value,
+                "candidate_count": len(bundle.candidates),
+                "summary": _serialize_json_safe(asdict(summary)),
+                "markdown": render_estimate_markdown(summary),
+            }
+        except UnsupportedDocumentFormatError as format_error:
+            raise HTTPException(status_code=415, detail=str(format_error)) from format_error
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/hotel/operations/estimate")
+    def post_hotel_operations_estimate(payload: HotelOperationsEstimateRequest) -> dict[str, Any]:
+        try:
+            profile = HotelPropertyProfile(**payload.model_dump())
+            estimate = estimate_hotel_monthly_operations(profile)
+            return {
+                "estimate": _serialize_json_safe(asdict(estimate)),
+                "markdown": format_hotel_operations_markdown(estimate),
+            }
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/budget/optimize")
+    def post_budget_optimize(payload: BudgetOptimizeRequest) -> dict[str, Any]:
+        try:
+            plan = optimize_budget_allocation(
+                plan_id=payload.plan_id,
+                plan_title=payload.plan_title,
+                total_budget_krw=payload.total_budget_krw,
+                request_items=_build_domain_budget_items(payload),
+                budget_bucket_krw=payload.budget_bucket_krw,
+            )
+            return {
+                "plan": _serialize_json_safe(asdict(plan)),
+                "markdown": render_budget_plan_markdown(plan),
+            }
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+
+def _register_taxonomy_routes(application: FastAPI) -> None:
+    @application.get("/api/v1/taxonomy/catalog")
+    def get_taxonomy_catalog() -> dict[str, Any]:
+        return {
+            "total_items": len(STANDARD_EXPENDITURE_CATALOG),
+            "items": [_serialize_json_safe(asdict(entry)) for entry in STANDARD_EXPENDITURE_CATALOG],
+        }
+
+    @application.post("/api/v1/procurement/classify")
+    def post_classify_procurement(payload: ProcurementClassifyBatchRequest) -> dict[str, Any]:
+        try:
+            raw_requests = tuple(RawPurchaseRequest(**item.model_dump()) for item in payload.requests)
+            report = classify_and_split_requests(raw_requests)
+            return {
+                "report": _serialize_json_safe(asdict(report)),
+                "markdown": render_classification_report_markdown(report),
+            }
+        except (KeyError, ValueError) as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+
+def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI:
+    """Build and configure the hardened FastAPI application instance."""
+    limiter = rate_limiter or BoundedTokenBucketLimiter()
+    is_docs_enabled = os.environ.get("BASISBOOK_PUBLIC_DOCS_ENABLED", "true").lower() == "true"
+
+    application = FastAPI(
+        title="basisbook API",
+        version=APP_VERSION,
+        description=(
+            "Evidence-tracked hotel operations, USALI 12th estimation, P0/P1 knapsack budget optimization, "
+            "and strict 7-format (PDF-free) deterministic parser API."
+        ),
+        docs_url="/docs" if is_docs_enabled else None,
+        redoc_url=None,
+        openapi_url="/openapi.json" if is_docs_enabled else None,
+    )
+    _register_defense_middleware(application, limiter)
+    _register_system_routes(application)
+    _register_domain_routes(application)
+    _register_taxonomy_routes(application)
+    return application
+
+
+app = create_app()

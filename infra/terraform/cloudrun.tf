@@ -1,6 +1,6 @@
 # ---
 # title: infra/terraform/cloudrun.tf
-# description: 'factdiff-api Google Cloud Run v2 스케일-투-제로 서버리스 서비스(min=0, cpu_idle=true, ignore_changes 드리프트 방지)'
+# description: 'basisbook-api Google Cloud Run v2 스케일-투-제로 서버리스 서비스(min=0, cpu_idle=true, ignore_changes 드리프트 방지)'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
@@ -21,7 +21,7 @@ locals {
 
 resource "google_cloud_run_v2_service" "api" {
   project             = var.project_id
-  name                = "factdiff-api"
+  name                = "basisbook-api"
   location            = var.region
   ingress             = "INGRESS_TRAFFIC_ALL"
   deletion_protection = var.cloud_run_deletion_protection
@@ -55,11 +55,11 @@ resource "google_cloud_run_v2_service" "api" {
       }
 
       env {
-        name  = "FACTDIFF_ENVIRONMENT"
+        name  = "BASISBOOK_ENVIRONMENT"
         value = "prod"
       }
       env {
-        name  = "FACTDIFF_PUBLIC_DOCS_ENABLED"
+        name  = "BASISBOOK_PUBLIC_DOCS_ENABLED"
         value = tostring(var.enable_public_docs)
       }
       env {
@@ -101,7 +101,7 @@ resource "google_cloud_run_v2_service" "api" {
 }
 
 resource "google_cloud_run_v2_service_iam_member" "api_public_invoker" {
-  # checkov:skip=CKV_GCP_102:factdiff-api is the public HTTPS gateway protected by FastAPI token-bucket rate limits and strict CSP/security headers
+  # checkov:skip=CKV_GCP_102:basisbook-api is the public HTTPS gateway protected by FastAPI token-bucket rate limits and strict CSP/security headers
   project  = google_cloud_run_v2_service.api.project
   location = google_cloud_run_v2_service.api.location
   name     = google_cloud_run_v2_service.api.name

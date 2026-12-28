@@ -16,7 +16,7 @@
 # [확인] PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_tech_stack_docs.py -v.
 # [한계] 오프라인 정합성과 매니페스트 커버리지 계약만 검증한다.
 
-"""Unit tests for the factdiff tech stack catalog generator and verifier."""
+"""Unit tests for the basisbook tech stack catalog generator and verifier."""
 
 from __future__ import annotations
 

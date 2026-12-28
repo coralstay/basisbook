@@ -32,14 +32,14 @@ SRC_ROOT = REPOSITORY_ROOT / "src"
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
-from factdiff.domain.estimation.engine import (  # noqa: E402
+from basisbook.domain.estimation.engine import (  # noqa: E402
     compare_estimates,
     compute_preliminary_estimate,
     normalize_unit_price_candidate,
     validate_pricing_policy,
 )
-from factdiff.domain.estimation.formatter import render_estimate_markdown  # noqa: E402
-from factdiff.domain.estimation.models import (  # noqa: E402
+from basisbook.domain.estimation.formatter import render_estimate_markdown  # noqa: E402
+from basisbook.domain.estimation.models import (  # noqa: E402
     CostCategory,
     EstimateLineRequest,
     EvidenceSourceKind,
@@ -48,7 +48,7 @@ from factdiff.domain.estimation.models import (  # noqa: E402
     UnitPriceCandidate,
     UnitPriceSelectionStrategy,
 )
-from factdiff.domain.models import SourceLocation  # noqa: E402
+from basisbook.domain.models import SourceLocation  # noqa: E402
 
 
 def _make_location(doc_id: str, quote_text: str, page_number: int = 1) -> SourceLocation:

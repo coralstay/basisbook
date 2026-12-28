@@ -12,7 +12,7 @@ updated_date: '2026-12-28'
 
 <!-- [왜] 호텔 월간 운영 가견적 엔진이 임의의 추정치가 아니라 글로벌 호텔 책임회계 표준(USALI 12th Revised Edition)과 STR 핵심 성과지표 산식에 따라 계정·비율·이탈 경보를 계산하도록 출처 스냅샷을 고정한다. -->
 <!-- [동작] 보유 자료(~/githubs/freeride/business/contents/글로벌-호텔회계-USALI-및-STR-경영지표-레퍼런스)와 글로벌 벤치마킹 기준(CBRE·HVS·STR)의 핵심 계정·비율 표를 수록한다. -->
-<!-- [확인] references/sync_references.py --check 및 src/factdiff/domain/hotel_operations/standards_2026.py 단위 테스트 대조. -->
+<!-- [확인] references/sync_references.py --check 및 src/basisbook/domain/hotel_operations/standards_2026.py 단위 테스트 대조. -->
 <!-- [한계] 업계 벤치마크 비율은 호텔 입지·건물 연식·위탁계약 조건에 따라 달라지므로, 실제 계약 단가가 입력되면 계약 단가를 우선 적용하고 벤치마크는 편차 경보 기준으로만 사용한다. -->
 
 ## 1. 원본 출처
@@ -20,7 +20,7 @@ updated_date: '2026-12-28'
 - 보유 정본 자료: `~/githubs/freeride/business/contents/글로벌-호텔회계-USALI-및-STR-경영지표-레퍼런스/글로벌-호텔회계-USALI-및-STR-경영지표-레퍼런스.md`
 - 회계 표준: American Hotel and Lodging Association / Hospitality Financial and Technology Professionals, *Uniform System of Accounts for the Lodging Industry (USALI) 12th Revised Edition* (2026년 1월 1일 시행)
 
-## 2. USALI 12판 계정 체계 (`factdiff` 매핑 기준)
+## 2. USALI 12판 계정 체계 (`basisbook` 매핑 기준)
 
 | 스케줄 | 계정명 | 포함 주요 비용 항목 |
 | :---: | :--- | :--- |
@@ -36,7 +36,7 @@ updated_date: '2026-12-28'
 
 ## 3. 핵심 성과지표(STR KPI) 및 운영 벤치마크 범위
 
-| 지표 / 항목 | 산식 또는 기준선 | 업계 정상 범위 | 이탈 시 `factdiff` 경고 |
+| 지표 / 항목 | 산식 또는 기준선 | 업계 정상 범위 | 이탈 시 `basisbook` 경고 |
 | :--- | :--- | :---: | :--- |
 | 판매가능객실당 객실매출 (`RevPAR`) | `객실매출 / 판매가능객실·박 = 점유율 × ADR` | 성급·시장별 비교 | 기준 단가 산출 참조 |
 | 판매객실당 직접원가 (`CPOR`) | `객실부문 직접비용 / 판매객실·박` | 어메니티 기준 `1~3성 1,000~3,000원`, `5성 5,000~15,000원` | 성급 벤치마크 대비 과다/과소 경고 |

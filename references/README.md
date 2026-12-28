@@ -1,5 +1,5 @@
 ---
-title: factdiff 통합 레퍼런스 허브
+title: basisbook 통합 레퍼런스 허브
 description: '보유 도서·법령·국가건설기준 선별 목록, 2026 공표 단가·제비율 스냅샷, 공식 문서·오픈소스 동기화 단일 허브'
 authors: [coralstay, ai-antigravity]
 license: Apache-2.0
@@ -8,14 +8,14 @@ created_date: '2026-12-28'
 updated_date: '2026-12-28'
 ---
 
-# `factdiff` 통합 레퍼런스 허브 (`references/`)
+# `basisbook` 통합 레퍼런스 허브 (`references/`)
 
 <!-- [왜] 가견적 엔진·호텔 운영·호텔 리모델링·파이썬 에이전트 아키텍처에 참고한 모든 도서·법령·공표 단가·공식 문서를 프로젝트 아래 한곳에 모아 근거 없는 추측과 출처 유실을 차단한다. -->
 <!-- [동작] manifest.json 단일 정본, books/curated-book-list.md 보유 자료 색인, docs/ 로컬 공표 기준 스냅샷, sync_references.py 검증·동기화 스크립트로 구성한다. -->
 <!-- [확인] python3 -B references/sync_references.py --check, make verify-all. -->
 <!-- [한계] 오픈소스 얕은 클론(oss/)은 Git 추적에서 제외하며 필요 시 sync_references.py --oss로 재현한다. -->
 
-`factdiff`를 설계하고 구현할 때 참고한 **보유 도서·법령·국가건설기준, 한국 공표 노임·제비율 기준, 파이썬 기술 스택 공식 문서**를 한곳에 모아 관리한다. (`settlebook/references/`의 파이썬 판)
+`basisbook`를 설계하고 구현할 때 참고한 **보유 도서·법령·국가건설기준, 한국 공표 노임·제비율 기준, 파이썬 기술 스택 공식 문서**를 한곳에 모아 관리한다. (`settlebook/references/`의 파이썬 판)
 
 ## 1. 디렉터리 구조
 

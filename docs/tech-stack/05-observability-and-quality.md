@@ -28,7 +28,7 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://opentelemetry.io/docs/languages/python/
 - **오픈소스 저장소**: https://github.com/langfuse/langfuse-python
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — opentelemetry-sdk, langfuse, structlog 선언
-- **사용처**: [`src/factdiff/domain/ports/control_ports.py`](../../src/factdiff/domain/ports/control_ports.py) — ObservabilityAuditPort 계약
+- **사용처**: [`src/basisbook/domain/ports/control_ports.py`](../../src/basisbook/domain/ports/control_ports.py) — ObservabilityAuditPort 계약
 
 ## pytest · DeepEval · ruff · pyright · source-header (`pytest>=8.3 / deepeval>=2.1 / ruff>=0.8 / pyright>=1.1.390`)
 

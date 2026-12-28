@@ -18,11 +18,11 @@ data "google_project" "current" {
   project_id = var.project_id
 }
 
-# Zero-secret runtime service account for factdiff-api on Cloud Run v2
+# Zero-secret runtime service account for basisbook-api on Cloud Run v2
 resource "google_service_account" "api_runtime" {
   project      = var.project_id
-  account_id   = "factdiff-api-runtime"
-  display_name = "factdiff API Cloud Run Runtime Service Account"
+  account_id   = "basisbook-api-runtime"
+  display_name = "basisbook API Cloud Run Runtime Service Account"
   depends_on   = [google_project_service.required]
 }
 
@@ -39,8 +39,8 @@ resource "google_project_iam_member" "api_runtime_roles" {
 # 1) ci_deployer: bound ONLY to GitHub Environments 'production' and 'development' on refs/heads/main
 resource "google_service_account" "ci_deployer" {
   project      = var.project_id
-  account_id   = "factdiff-ci-deployer"
-  display_name = "factdiff GitHub Actions Image Builder and Deployer"
+  account_id   = "basisbook-ci-deployer"
+  display_name = "basisbook GitHub Actions Image Builder and Deployer"
   depends_on   = [google_project_service.required]
 }
 
@@ -64,8 +64,8 @@ resource "google_service_account_iam_member" "ci_deployer_act_as_runtime" {
 # 2) ci_rollback_watchdog: custom minimal traffic-only role (zero create/delete/setIamPolicy rights)
 resource "google_project_iam_custom_role" "cloudrun_traffic_operator" {
   project     = var.project_id
-  role_id     = "factdiffCloudRunTrafficOperator"
-  title       = "factdiff Cloud Run Traffic Operator"
+  role_id     = "basisbookCloudRunTrafficOperator"
+  title       = "basisbook Cloud Run Traffic Operator"
   description = "Least-privilege role for canary-watchdog and emergency tag/revision rollback without create/delete/IAM mutation."
   permissions = [
     "resourcemanager.projects.get",
@@ -84,8 +84,8 @@ resource "google_project_iam_custom_role" "cloudrun_traffic_operator" {
 
 resource "google_service_account" "ci_rollback_watchdog" {
   project      = var.project_id
-  account_id   = "factdiff-ci-rollback"
-  display_name = "factdiff GitHub Actions Rollback and Canary Watchdog"
+  account_id   = "basisbook-ci-rollback"
+  display_name = "basisbook GitHub Actions Rollback and Canary Watchdog"
   depends_on   = [google_project_service.required]
 }
 
@@ -118,8 +118,8 @@ resource "google_service_account_iam_member" "ci_rollback_act_as_runtime" {
 # 3) ci_drift_readonly: strictly read-only auditor (drift-check, rollout status, terraform-ref-rollback plan)
 resource "google_service_account" "ci_drift_readonly" {
   project      = var.project_id
-  account_id   = "factdiff-ci-drift-ro"
-  display_name = "factdiff GitHub Actions Read-Only Drift and Status Auditor"
+  account_id   = "basisbook-ci-drift-ro"
+  display_name = "basisbook GitHub Actions Read-Only Drift and Status Auditor"
   depends_on   = [google_project_service.required]
 }
 
@@ -156,8 +156,8 @@ resource "google_billing_account_iam_member" "ci_billing_viewer" {
 # Keyless GitHub Actions OIDC Workload Identity Pool & Provider
 resource "google_iam_workload_identity_pool" "github" {
   project                   = var.project_id
-  workload_identity_pool_id = "factdiff-github-pool"
-  display_name              = "factdiff GitHub Actions Pool"
+  workload_identity_pool_id = "basisbook-github-pool"
+  display_name              = "basisbook GitHub Actions Pool"
   depends_on                = [google_project_service.required]
 }
 
@@ -218,7 +218,7 @@ resource "google_service_account_iam_member" "github_wif_drift_workflow_bindings
 resource "google_billing_budget" "monthly_guard" {
   count           = var.billing_account_id != "" ? 1 : 0
   billing_account = var.billing_account_id
-  display_name    = "factdiff Monthly Budget Guard"
+  display_name    = "basisbook Monthly Budget Guard"
 
   budget_filter {
     projects               = ["projects/${data.google_project.current.number}"]
