@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+# ---
+# title: scripts.test_ops_and_rollback
+# description: '비용 가드레일·이중 태그 롤백(app-prod/infra-prod)·SPDX 라이선스·브랜치 보호·고아 과금 감사·인시던트 보고 단위 테스트'
+# authors: [coralstay, ai-antigravity]
+# license: Apache-2.0
+# status: draft
+# created_date: '2026-12-28'
+# updated_date: '2026-12-28'
+# ---
+# [왜] settlebook 수준의 배포·롤백·보안·비용 방어 게이트가 파이썬 버전(factdiff)에서도
+#   회귀 없이 결정론적으로 동작하는지 오프라인 모의 실행으로 전부 검증한다.
+# [동작] 입력: 실 Terraform 디렉터리, 모의 plan JSON, 모의 SBOM/Git 태그/GCP 상태/브랜치 보호 페이로드 ->
+#   처리: 각 순수 판정 함수 호출 -> 출력: PASS/BLOCK 판정 단언.
+# [확인] PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_ops_and_rollback.py -v.
+# [한계] 실제 원격 GCP/GitHub API 호출은 라이브 배포 및 롤백 훈련 단계에서 별도 검증한다.
+
+"""Comprehensive offline unit tests for factdiff deployment, rollback, license, cost, and ops gates."""
+
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+REPOSITORY_ROOT = SCRIPTS_DIR.parent
+TERRAFORM_DIR = REPOSITORY_ROOT / "infra" / "terraform"
+for path_str in (str(SCRIPTS_DIR), str(TERRAFORM_DIR)):
+    if path_str not in sys.path:
+        sys.path.insert(0, path_str)
+
+from check_cost_guardrails import evaluate_terraform_cost_guardrails  # noqa: E402
+
+from app_tag_rollback import (  # noqa: E402
+    compute_next_app_release_tag,
+    format_app_release_annotation,
+    parse_app_release_annotation,
+    validate_app_release_tag,
+)
+from check_branch_protection import (  # noqa: E402
+    EXPECTED_REQUIRED_CHECKS,
+    evaluate_branch_protection,
+    evaluate_production_environment,
+)
+from check_deploy_status import evaluate_live_snapshot, is_cloud_run_reserved_external_path  # noqa: E402
+from check_license_policy import (  # noqa: E402
+    audit_cyclonedx_sbom,
+    evaluate_spdx_expression,
+    verify_root_license_file,
+)
+from check_terraform_plan_safety import (  # noqa: E402
+    evaluate_terraform_plan_safety,
+    validate_infra_target_ref,
+)
+from report_workflow_incident import marker_for, validate_webhook_url  # noqa: E402
+from terraform_tag_rollback import compute_next_infra_baseline_tag  # noqa: E402
+
+
+class TestOpsAndRollbackGates(unittest.TestCase):
+    """Verify all settlebook-ported GCP ops, cost, license, security, and dual tag-rollback gates."""
+
+    def test_real_terraform_passes_cost_guardrails(self) -> None:
+        violations = evaluate_terraform_cost_guardrails(TERRAFORM_DIR)
+        self.assertEqual(violations, [])
+
+    def test_infra_and_app_tag_validation_blocks_cross_input(self) -> None:
+        self.assertEqual(validate_infra_target_ref("infra-prod-20261228-1"), "infra-prod-20261228-1")
+        with self.assertRaises(ValueError):
+            validate_infra_target_ref("app-prod-20261228-1")
+        self.assertEqual(compute_next_infra_baseline_tag(["infra-prod-20261228-1"], "20261228"), "infra-prod-20261228-2")
+
+        self.assertEqual(validate_app_release_tag("app-prod-20261228-1"), "app-prod-20261228-1")
+        with self.assertRaises(ValueError):
+            validate_app_release_tag("infra-prod-20261228-1")
+        self.assertEqual(compute_next_app_release_tag(["app-prod-20261228-1"], "20261228"), "app-prod-20261228-2")
+
+    def test_app_release_annotation_roundtrip_requires_sha256_digest(self) -> None:
+        digest = "asia-northeast3-docker.pkg.dev/factdiff-coralstay/factdiff/factdiff-api@sha256:" + ("a" * 64)
+        annotation = format_app_release_annotation({
+            "service": "factdiff-api",
+            "revision": "factdiff-api-00001-abc",
+            "image_digest": digest,
+        })
+        parsed = parse_app_release_annotation(annotation)
+        self.assertEqual(parsed["revision"], "factdiff-api-00001-abc")
+        with self.assertRaises(ValueError):
+            format_app_release_annotation({"service": "factdiff-api", "image_digest": "factdiff-api:latest"})
+
+    def test_terraform_plan_safety_blocks_protected_resource_delete(self) -> None:
+        unsafe_plan = {
+            "resource_changes": [
+                {
+                    "address": "google_artifact_registry_repository.docker",
+                    "type": "google_artifact_registry_repository",
+                    "change": {"actions": ["delete", "create"]},
+                }
+            ]
+        }
+        report = evaluate_terraform_plan_safety(unsafe_plan, target_ref="infra-prod-20261228-1")
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["verdict"], "BLOCKED_PROTECTED_RESOURCE")
+
+        safe_plan = {
+            "resource_changes": [
+                {
+                    "address": "google_monitoring_alert_policy.cloudrun_high_latency",
+                    "type": "google_monitoring_alert_policy",
+                    "change": {"actions": ["update"]},
+                }
+            ]
+        }
+        safe_report = evaluate_terraform_plan_safety(safe_plan, target_ref="infra-prod-20261228-1")
+        self.assertTrue(safe_report["passed"])
+        self.assertEqual(safe_report["verdict"], "SAFE_TO_APPLY")
+
+    def test_spdx_license_policy_allows_mit_apache_and_blocks_agpl(self) -> None:
+        policy = json.loads((REPOSITORY_ROOT / "license-policy.json").read_text(encoding="utf-8"))
+        self.assertEqual(verify_root_license_file(REPOSITORY_ROOT / "LICENSE", "Apache-2.0"), [])
+        self.assertEqual(evaluate_spdx_expression("MIT OR AGPL-3.0-only", policy), "ALLOW")
+        self.assertEqual(evaluate_spdx_expression("MIT AND AGPL-3.0-only", policy), "DENY")
+
+        sbom = {
+            "components": [
+                {"name": "fastapi", "purl": "pkg:pypi/fastapi@0.115.0", "licenses": [{"license": {"id": "MIT"}}]},
+                {"name": "badpkg", "purl": "pkg:pypi/badpkg@1.0.0", "licenses": [{"license": {"id": "AGPL-3.0-only"}}]},
+            ]
+        }
+        audit = audit_cyclonedx_sbom(sbom, policy)
+        self.assertFalse(audit["passed"])
+        self.assertEqual(len(audit["denied"]), 1)
+
+    def test_branch_protection_deploy_status_and_incident_helpers(self) -> None:
+        good_protection = {
+            "required_status_checks": {"strict": True, "contexts": list(EXPECTED_REQUIRED_CHECKS)},
+            "enforce_admins": {"enabled": True},
+            "required_signatures": {"enabled": True},
+            "required_linear_history": {"enabled": True},
+            "allow_force_pushes": {"enabled": False},
+            "allow_deletions": {"enabled": False},
+        }
+        self.assertEqual(evaluate_branch_protection(good_protection)["overall_status"], "PASS")
+
+        good_env = {
+            "name": "production",
+            "protection_rules": [
+                {"type": "required_reviewers", "reviewers": [{"reviewer": {"login": "coralstay"}}]},
+                {"type": "branch_policy"},
+            ],
+        }
+        self.assertEqual(evaluate_production_environment(good_env)["overall_status"], "PASS")
+
+        self.assertTrue(is_cloud_run_reserved_external_path("/healthz"))
+        self.assertFalse(is_cloud_run_reserved_external_path("/health"))
+
+        live_pass = evaluate_live_snapshot(
+            {"name": "factdiff-api", "ready": True, "min_instances": 0, "max_instances": 3, "cpu_throttling": True},
+            {"gke_clusters": 0, "cloudsql_instances": 0},
+            [{"url": "https://example.run.app/health", "status_code": 200}],
+        )
+        self.assertEqual(live_pass["overall_status"], "PASS")
+
+        live_orphan_fail = evaluate_live_snapshot(
+            {"name": "factdiff-api", "ready": True, "min_instances": 0, "max_instances": 3, "cpu_throttling": True},
+            {"gke_clusters": 1},
+            [{"url": "https://example.run.app/health", "status_code": 200}],
+        )
+        self.assertEqual(live_orphan_fail["overall_status"], "FAIL")
+
+        self.assertEqual(marker_for("drift-check-prod"), "<!-- incident-key:drift-check-prod -->")
+        with self.assertRaises(ValueError):
+            validate_webhook_url("http://insecure.example/hook")
+
+
+if __name__ == "__main__":
+    unittest.main()
