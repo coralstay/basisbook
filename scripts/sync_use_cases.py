@@ -24,7 +24,6 @@ from __future__ import annotations
 
 import argparse
 import ast
-import copy
 import hashlib
 import json
 import re
@@ -48,22 +47,78 @@ INFRASTRUCTURE_ROUTES: frozenset[str] = frozenset({
 HTTP_ROUTE_METHODS: frozenset[str] = frozenset({"get", "post", "put", "patch", "delete"})
 
 
-def _strip_docstring_from_body(body: list[ast.stmt]) -> None:
-    if (
-        body
-        and isinstance(body[0], ast.Expr)
-        and isinstance(body[0].value, ast.Constant)
-        and isinstance(body[0].value.value, str)
-    ):
-        body.pop(0)
+def _consume_string_literal(source_text: str, start_index: int) -> tuple[str, int]:
+    quote_char = source_text[start_index]
+    triple_quote = source_text[start_index : start_index + 3]
+    delimiter = triple_quote if triple_quote in ('"""', "'''") else quote_char
+    cursor = start_index + len(delimiter)
+    text_length = len(source_text)
+    chunks = [delimiter]
+    while cursor < text_length:
+        if source_text[cursor] == "\\":
+            chunks.append(source_text[cursor : cursor + 2])
+            cursor += 2
+        elif source_text.startswith(delimiter, cursor):
+            chunks.append(delimiter)
+            cursor += len(delimiter)
+            break
+        else:
+            chunks.append(source_text[cursor])
+            cursor += 1
+    return "".join(chunks), cursor
 
 
-def _normalize_ast_node(node: ast.AST) -> ast.AST:
-    cleaned = copy.deepcopy(node)
-    for descendant in ast.walk(cleaned):
-        if isinstance(descendant, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            _strip_docstring_from_body(descendant.body)
-    return cleaned
+def _canonicalize_python_source(source_text: str) -> str:
+    """Strip comments and normalize whitespace outside string literals for Python-version-invariant hashing."""
+    tokens: list[str] = []
+    cursor = 0
+    text_length = len(source_text)
+    while cursor < text_length:
+        char = source_text[cursor]
+        if char in ('"', "'"):
+            literal_text, cursor = _consume_string_literal(source_text, cursor)
+            tokens.append(literal_text)
+        elif char == "#":
+            while cursor < text_length and source_text[cursor] != "\n":
+                cursor += 1
+        elif char in " \t\r\n":
+            if tokens and tokens[-1] != " ":
+                tokens.append(" ")
+            cursor += 1
+        else:
+            tokens.append(char)
+            cursor += 1
+    return "".join(tokens).strip()
+
+
+def _collect_docstring_lines(node: ast.AST) -> set[int]:
+    excluded_lines: set[int] = set()
+    for descendant in ast.walk(node):
+        if not isinstance(descendant, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            continue
+        if not descendant.body:
+            continue
+        first_stmt = descendant.body[0]
+        if (
+            isinstance(first_stmt, ast.Expr)
+            and isinstance(first_stmt.value, ast.Constant)
+            and isinstance(first_stmt.value.value, str)
+            and first_stmt.end_lineno is not None
+        ):
+            excluded_lines.update(range(first_stmt.lineno, first_stmt.end_lineno + 1))
+    return excluded_lines
+
+
+def _hash_symbol_node(source_lines: Sequence[str], node: ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef) -> str:
+    end_line = node.end_lineno or node.lineno
+    docstring_lines = _collect_docstring_lines(node)
+    kept_source = "\n".join(
+        source_lines[line_index - 1]
+        for line_index in range(node.lineno, end_line + 1)
+        if line_index not in docstring_lines
+    )
+    canonical_source = _canonicalize_python_source(kept_source)
+    return hashlib.sha256(canonical_source.encode("utf-8")).hexdigest()
 
 
 def _format_symbol_signature(node: ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef) -> str:
@@ -79,18 +134,19 @@ def _format_symbol_signature(node: ast.FunctionDef | ast.AsyncFunctionDef | ast.
 def extract_symbol_fingerprint(
     repository_root: Path, relative_code_path: str, symbol_name: str
 ) -> dict[str, Any] | None:
-    """Return line number, canonical signature, and normalized AST SHA-256 for a top-level symbol."""
+    """Return line number, canonical signature, and Python-version-invariant SHA-256 for a top-level symbol."""
     target_path = repository_root / relative_code_path
     if not target_path.is_file():
         return None
-    syntax_tree = ast.parse(target_path.read_text(encoding="utf-8"))
+    raw_source = target_path.read_text(encoding="utf-8")
+    source_lines = raw_source.splitlines()
+    syntax_tree = ast.parse(raw_source)
     for node in syntax_tree.body:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.name == symbol_name:
-            normalized_dump = ast.dump(_normalize_ast_node(node), include_attributes=False)
             return {
                 "line_number": int(node.lineno),
                 "signature": _format_symbol_signature(node),
-                "ast_sha256": hashlib.sha256(normalized_dump.encode("utf-8")).hexdigest(),
+                "ast_sha256": _hash_symbol_node(source_lines, node),
             }
     return None
 
@@ -111,11 +167,13 @@ def discover_domain_packages(repository_root: Path) -> set[str]:
 
 
 def discover_api_business_routes(repository_root: Path) -> dict[str, dict[str, Any]]:
-    """Extract all non-infrastructure FastAPI routes and handler AST fingerprints from api/app.py."""
+    """Extract all non-infrastructure FastAPI routes and handler fingerprints from api/app.py."""
     app_path = repository_root / "src" / "basisbook" / "api" / "app.py"
     if not app_path.is_file():
         return {}
-    syntax_tree = ast.parse(app_path.read_text(encoding="utf-8"))
+    raw_source = app_path.read_text(encoding="utf-8")
+    source_lines = raw_source.splitlines()
+    syntax_tree = ast.parse(raw_source)
     discovered: dict[str, dict[str, Any]] = {}
     for node in ast.walk(syntax_tree):
         if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
@@ -130,12 +188,11 @@ def discover_api_business_routes(repository_root: Path) -> dict[str, dict[str, A
             route_key = f"{method_lower.upper()} {route_path}"
             if route_key in INFRASTRUCTURE_ROUTES:
                 continue
-            normalized_dump = ast.dump(_normalize_ast_node(node), include_attributes=False)
             discovered[route_key] = {
                 "handler": node.name,
                 "line_number": int(node.lineno),
                 "signature": _format_symbol_signature(node),
-                "ast_sha256": hashlib.sha256(normalized_dump.encode("utf-8")).hexdigest(),
+                "ast_sha256": _hash_symbol_node(source_lines, node),
             }
     return dict(sorted(discovered.items()))
 

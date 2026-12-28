@@ -17,35 +17,35 @@
   "symbols": {
     "scripts/run_estimate_demo.py::build_sample_requests": {
       "signature": "def build_sample_requests() -> tuple[EstimateLineRequest, ...]",
-      "ast_sha256": "13f20c91c91e51bbd414f755c1856a0ff8322d2142c397cbae171b29554c38e9",
+      "ast_sha256": "7eb209bd45d7eb44c464c1911f4b68506a41a98da30687f8bed763525f20918a",
       "use_cases": [
         "UC-04"
       ]
     },
     "scripts/run_hotel_budget_demo.py::main": {
       "signature": "def main(argv: Sequence[str] | None=None) -> int",
-      "ast_sha256": "29995e4c53019b7dedfb7557b3d2138c76c3ec05c55e875cb294a406736b4b7d",
+      "ast_sha256": "c4291d7d13cf54807c973428ab843f5079075b9a1df17bd0b1c4c12fac29be03",
       "use_cases": [
         "UC-10"
       ]
     },
     "src/basisbook/api/security.py::classify_rate_limit_tier": {
       "signature": "def classify_rate_limit_tier(method: str, path: str) -> str",
-      "ast_sha256": "4d10e080f8108c8fdbe37f22709f1d77c45cf9b304d3aed596b2c866687fcfbc",
+      "ast_sha256": "f766c80f6cf48ee6b051d1b1be329b95a6f43a7c52acace7223c0e393c6f4f9b",
       "use_cases": [
         "UC-27"
       ]
     },
     "src/basisbook/domain/budget_optimizer/models.py::BudgetDomainScope": {
       "signature": "class BudgetDomainScope(StrEnum)",
-      "ast_sha256": "2f2259f52683f64a7bbc7d5b463f017043d77ef47d0ca732712812f89bbf0315",
+      "ast_sha256": "489fea97641919a34d49c1096527e656d9fe75031cd27ca7834c35ee3047a82e",
       "use_cases": [
         "UC-12"
       ]
     },
     "src/basisbook/domain/budget_optimizer/optimizer.py::_collect_plan_approval_reasons": {
       "signature": "def _collect_plan_approval_reasons(mandatory_deficit_krw: Decimal, warnings: Sequence[str], allocations: Sequence[SelectedBudgetAllocation]) -> tuple[str, ...]",
-      "ast_sha256": "852bb529ed5590421f71c00b041b152d12d31a0687b859a280a6bb1d0f67912e",
+      "ast_sha256": "4c4eb7a5d28ebbb2000883de4f70481b89b903408d06a952321b78f40adb7d12",
       "use_cases": [
         "UC-05",
         "UC-07"
@@ -53,7 +53,7 @@
     },
     "src/basisbook/domain/budget_optimizer/optimizer.py::_partition_requests": {
       "signature": "def _partition_requests(request_items: Sequence[BudgetRequestItem], value_weights: ValueScoreWeights) -> tuple[list[SelectedBudgetAllocation], list[tuple[BudgetRequestItem, tuple[tuple[ProcurementOption, Decimal], ...]]], list[str]]",
-      "ast_sha256": "12ad80b93ef57f43188bb5d960903a57ec11e88fdad9c61f588d83b87454d087",
+      "ast_sha256": "3ddc785bd508480ebca5d68f652bae7c617c4ad859dbf897285b03072c766732",
       "use_cases": [
         "UC-05",
         "UC-06"
@@ -61,21 +61,21 @@
     },
     "src/basisbook/domain/budget_optimizer/optimizer.py::_solve_multiple_choice_knapsack": {
       "signature": "def _solve_multiple_choice_knapsack(remaining_budget_krw: Decimal, discretionary_groups: Sequence[tuple[BudgetRequestItem, tuple[tuple[ProcurementOption, Decimal], ...]]], bucket_krw: Decimal) -> dict[str, tuple[ProcurementOption, Decimal]]",
-      "ast_sha256": "5cc9594e2d8e7e036b3971c16d6dc1f47de3a03fb2a1c0a1e5a432b48f5163b8",
+      "ast_sha256": "f72f43b30fa24fd420f09446517a3e207bf6e7d6f94da8aadaeb84074f668f1e",
       "use_cases": [
         "UC-08"
       ]
     },
     "src/basisbook/domain/budget_optimizer/optimizer.py::compute_option_value_score": {
       "signature": "def compute_option_value_score(item_scores: ItemValueScores, value_weights: ValueScoreWeights, uncertainty_penalty_points: Decimal, value_multiplier: Decimal) -> Decimal",
-      "ast_sha256": "e604751cd3a1315463cc6a915d0b02627aa4eb6e9022c5b67685df1ff34e14a3",
+      "ast_sha256": "d3f7d4764e47ccbae86952eab89339cda2b811a24c9facf63159da3212484a2f",
       "use_cases": [
         "UC-08"
       ]
     },
     "src/basisbook/domain/budget_optimizer/optimizer.py::optimize_budget_allocation": {
       "signature": "def optimize_budget_allocation(plan_id: str, plan_title: str, total_budget_krw: Decimal, request_items: Sequence[BudgetRequestItem], value_weights: ValueScoreWeights | None=None, budget_bucket_krw: Decimal=Decimal('10000')) -> BudgetOptimizationPlan",
-      "ast_sha256": "615db915f17456be64392d2d0e2391569e22d895b425c21f1e1cb5daccee1210",
+      "ast_sha256": "f298549b632065e832ece039bbdcc0a8d1219ea251ba42124f51bdf48da304e0",
       "use_cases": [
         "UC-06",
         "UC-07",
@@ -84,49 +84,49 @@
     },
     "src/basisbook/domain/budget_optimizer/optimizer.py::render_budget_plan_markdown": {
       "signature": "def render_budget_plan_markdown(plan: BudgetOptimizationPlan) -> str",
-      "ast_sha256": "90d145d1441eba7a4b9e5ff0fe5be0a68a2472318e31fb5c50fc2042ae44c89b",
+      "ast_sha256": "ed7c9f72671e3b72980d1b454ca617fc5261d0ed11790424ed9420d6e11880c8",
       "use_cases": [
         "UC-08"
       ]
     },
     "src/basisbook/domain/estimation/engine.py::_compute_effective_quantity": {
       "signature": "def _compute_effective_quantity(line_request: EstimateLineRequest) -> Decimal",
-      "ast_sha256": "74e94082131eec8b840c93f6cb7fb9ab636b1c7f8eaeb574a34e9cb0c7482109",
+      "ast_sha256": "6e43a0d7740712c67aa083f0d7ba49a5123c36c51f6ec53e26fc3f0060e9f721",
       "use_cases": [
         "UC-03"
       ]
     },
     "src/basisbook/domain/estimation/engine.py::_compute_rollup_amounts": {
       "signature": "def _compute_rollup_amounts(material_subtotal: Decimal, labor_subtotal: Decimal, expense_subtotal: Decimal, pricing_policy: PricingPolicy) -> tuple[Decimal, Decimal, Decimal, Decimal, Decimal, Decimal, Decimal, Decimal]",
-      "ast_sha256": "e6e3da21fc47d310d2d4c085a81a0feb744d13c5f4b5634c621bf43035b591dd",
+      "ast_sha256": "c59086046e43782de319ff325699c84e3e5831bee21441539773802d146f31f4",
       "use_cases": [
         "UC-03"
       ]
     },
     "src/basisbook/domain/estimation/engine.py::_estimate_single_line": {
       "signature": "def _estimate_single_line(line_request: EstimateLineRequest, pricing_policy: PricingPolicy) -> EstimatedLineResult",
-      "ast_sha256": "cab60ac24bd963667492be1174438ca3f0cc79676e757e2014ec7a0bd47298c7",
+      "ast_sha256": "e9adb6a304e94148509a295500d6e24ff36f38fa1d99985f9042d13ccff89020",
       "use_cases": [
         "UC-03"
       ]
     },
     "src/basisbook/domain/estimation/engine.py::_select_unit_price": {
       "signature": "def _select_unit_price(normalized_candidates: Sequence[NormalizedCandidate], strategy: UnitPriceSelectionStrategy) -> tuple[Decimal, tuple[NormalizedCandidate, ...], tuple[str, ...]]",
-      "ast_sha256": "ff94a24b6653338a0bf7180ffe422bd376e421a016d470e7cc0d30b60041410d",
+      "ast_sha256": "77be2ca7c0c98b2804fa5dc43adb03da9270b2f14eb801decd7c166e6b9c9797",
       "use_cases": [
         "UC-02"
       ]
     },
     "src/basisbook/domain/estimation/engine.py::compare_estimates": {
       "signature": "def compare_estimates(baseline_estimate: EstimateSummaryResult, alternative_estimate: EstimateSummaryResult) -> EstimateComparisonDiff",
-      "ast_sha256": "a899be280ea0589a948fd57c40c89761176b375e327297c75ff90caa68a9c050",
+      "ast_sha256": "b013022ddb9483858c30a16fba52081e5bb176dac9e49f964414b111a5ffab3e",
       "use_cases": [
         "UC-02"
       ]
     },
     "src/basisbook/domain/estimation/engine.py::compute_preliminary_estimate": {
       "signature": "def compute_preliminary_estimate(estimate_id: str, estimate_title: str, line_requests: Sequence[EstimateLineRequest], pricing_policy: PricingPolicy) -> EstimateSummaryResult",
-      "ast_sha256": "5a8cc0962400be97f6cf12bf47087ba29b3275de3fc3b9cbf281b4a21a01a9e5",
+      "ast_sha256": "09e6a582faad2995e462dfba31c31fb13572d361a59731c809d7be4e500f4d56",
       "use_cases": [
         "UC-02",
         "UC-04",
@@ -137,56 +137,56 @@
     },
     "src/basisbook/domain/estimation/engine.py::normalize_unit_price_candidate": {
       "signature": "def normalize_unit_price_candidate(candidate: UnitPriceCandidate, target_unit_name: str, pricing_policy: PricingPolicy) -> tuple[NormalizedCandidate | None, str | None]",
-      "ast_sha256": "b5a752c0c393f5a6dd57aca97707209f18da28776e75bd6d4b6df251325f2795",
+      "ast_sha256": "8bce2b1cf6f804e5b04ecfea75840998fae8244d69f59c02a05c74b7c3ee34bc",
       "use_cases": [
         "UC-01"
       ]
     },
     "src/basisbook/domain/estimation/engine.py::validate_pricing_policy": {
       "signature": "def validate_pricing_policy(pricing_policy: PricingPolicy) -> None",
-      "ast_sha256": "73debf3e28c3fb9524ed92e6aa44072ac07d0aab99823d6146d0de17b30b5760",
+      "ast_sha256": "17b6985360915977b58de77f8a181e3b2d42e187fb7031efb76706e4f20eea35",
       "use_cases": [
         "UC-01"
       ]
     },
     "src/basisbook/domain/estimation/formatter.py::render_estimate_markdown": {
       "signature": "def render_estimate_markdown(estimate: EstimateSummaryResult, comparison: EstimateComparisonDiff | None=None) -> str",
-      "ast_sha256": "5dbe6f28ccbbe9ea7d718c6b92ade1dd68da5c5a0021f725463bb936ecee5108",
+      "ast_sha256": "231e16838a9ab70a0b786eca32f6dbaee790eef990742ca916bdcef6350c187b",
       "use_cases": [
         "UC-04"
       ]
     },
     "src/basisbook/domain/expenditure_taxonomy/classifier.py::_resolve_intake_route": {
       "signature": "def _resolve_intake_route(raw_request: RawPurchaseRequest) -> IntakeChannelRoute",
-      "ast_sha256": "93171893ae0283dc1efd9fd7bd7ee4a0f2091e4af7faa06939c26887f913e007",
+      "ast_sha256": "3e00c83319710c8e569e9a216c608c883972c7d35f57949cacf2371f86b19127",
       "use_cases": [
         "UC-17"
       ]
     },
     "src/basisbook/domain/expenditure_taxonomy/classifier.py::classified_request_to_budget_item": {
       "signature": "def classified_request_to_budget_item(classified: ClassifiedPurchaseRequest, raw_request: RawPurchaseRequest, value_scores: ItemValueScores, *, is_grounded: bool=True) -> BudgetRequestItem",
-      "ast_sha256": "8b3a0431d297a6e138308ea63f045036a76a94cc20e5018f327c4d0f0691022c",
+      "ast_sha256": "e49955fedd430749ef64c71fa2fdabea91c3382832138cb5a0f06fb78355f0c8",
       "use_cases": [
         "UC-16"
       ]
     },
     "src/basisbook/domain/expenditure_taxonomy/classifier.py::classify_and_split_requests": {
       "signature": "def classify_and_split_requests(raw_requests: Sequence[RawPurchaseRequest]) -> TrackSplitClassificationReport",
-      "ast_sha256": "ca2a2d621a91d7cb62787eac5d901249ae8f5944577103c4edab54e8c8dd60e0",
+      "ast_sha256": "ac7b7321f0906b6ced1961cc83f472b3248dc1675cacfa3e9a4681b073e4cd9f",
       "use_cases": [
         "UC-16"
       ]
     },
     "src/basisbook/domain/expenditure_taxonomy/classifier.py::classify_purchase_request": {
       "signature": "def classify_purchase_request(raw_request: RawPurchaseRequest) -> ClassifiedPurchaseRequest",
-      "ast_sha256": "564cf3074766a9290096c36bcb64edfcfbd1d42e4392771eda6f565940cc9a92",
+      "ast_sha256": "d0707a3e5819355ccc37d29c6c3246d3406990795a365d46e554311c5d8517e9",
       "use_cases": [
         "UC-16"
       ]
     },
     "src/basisbook/domain/hotel_operations/engine.py::audit_star_rating_and_statutory_compliance": {
       "signature": "def audit_star_rating_and_statutory_compliance(profile: HotelPropertyProfile) -> tuple[ComplianceGapAlert, ...]",
-      "ast_sha256": "d7ae1bb181af0954f36f71523ff21d2d0ee44fae22f2d520ab654c58e004d323",
+      "ast_sha256": "30ebf54811e63e7adbc4453871baa79b66ee74ce3d04afbd2aee77d5566c4201",
       "use_cases": [
         "UC-14",
         "UC-18"
@@ -194,14 +194,14 @@
     },
     "src/basisbook/domain/hotel_operations/engine.py::build_budget_requests_from_hotel_estimate": {
       "signature": "def build_budget_requests_from_hotel_estimate(estimate: HotelMonthlyBudgetEstimate) -> tuple[BudgetRequestItem, ...]",
-      "ast_sha256": "0c3bbf36b1e8006cd2b97cd38c6037d7c0a6daeabd81457301361e4ef9621b81",
+      "ast_sha256": "91741c67b0f73584d0838f299f36bcc5a37d76714c540520bdd41f7b61371ba7",
       "use_cases": [
         "UC-14"
       ]
     },
     "src/basisbook/domain/hotel_operations/engine.py::calculate_employer_payroll_breakdown": {
       "signature": "def calculate_employer_payroll_breakdown(company_size_tier: CompanySizeTier=CompanySizeTier.UNDER_150, include_severance_accrual: bool=True) -> EmployerPayrollBreakdown",
-      "ast_sha256": "aad6d8ff76f2b930ac002d42017f053694e8825e2ba0580f6d4b367b1249a0c0",
+      "ast_sha256": "5ccb0dde3acb0e67e9dd2e306de77a085144c19a319309d5b29af3e86eab9595",
       "use_cases": [
         "UC-13",
         "UC-23",
@@ -210,7 +210,7 @@
     },
     "src/basisbook/domain/hotel_operations/engine.py::calculate_ffe_annual_depreciation_krw": {
       "signature": "def calculate_ffe_annual_depreciation_krw(asset_category_key: str, purchase_price_krw: Decimal) -> tuple[int, Decimal]",
-      "ast_sha256": "2631ce6ad2ae1a93e51c3200f5d12cc2761790dbd12f2cfcef3814f47d983d62",
+      "ast_sha256": "c474db877856a411a0d940c63d437162c1f7f533adcd6b3c077a728a541f3f94",
       "use_cases": [
         "UC-14",
         "UC-19"
@@ -218,14 +218,14 @@
     },
     "src/basisbook/domain/hotel_operations/engine.py::determine_target_linen_par": {
       "signature": "def determine_target_linen_par(laundry_mode: LaundryOperatingMode, expected_occupancy_percent: Decimal) -> int",
-      "ast_sha256": "edd22924e4b3d4ea35e2d6cac43d89c6497759eefc74b184ed7224b1adf18be8",
+      "ast_sha256": "8508ff062a635f85726aea203464c7b734e993a7dd76c3e247455650f5322be5",
       "use_cases": [
         "UC-13"
       ]
     },
     "src/basisbook/domain/hotel_operations/engine.py::estimate_hotel_monthly_operations": {
       "signature": "def estimate_hotel_monthly_operations(profile: HotelPropertyProfile) -> HotelMonthlyBudgetEstimate",
-      "ast_sha256": "8d163c8db422e37f79073d90e320bb14ab18b5d3a4c3e5c16ae03442d3a0258e",
+      "ast_sha256": "3ed5169092840b763ee7c1c6f9b19b4ee6945b6d92f2e318ece313599a8345f0",
       "use_cases": [
         "UC-13",
         "UC-23"
@@ -233,21 +233,21 @@
     },
     "src/basisbook/domain/hotel_operations/models.py::HotelPropertyProfile": {
       "signature": "class HotelPropertyProfile",
-      "ast_sha256": "4342516a485cc54a7e33b8d3358397dccb25c3b005257ec0058655e77474619c",
+      "ast_sha256": "48b51cf8456e1541e7eaf7c3da007ce80ada7ca478c034dc12d3d036587e0336",
       "use_cases": [
         "UC-18"
       ]
     },
     "src/basisbook/domain/ingestion/deterministic_parsers.py::parse_markdown_or_text_lines": {
       "signature": "def parse_markdown_or_text_lines(filename_or_path: str, raw_bytes: bytes, document_id: str | None=None) -> tuple[ParsedTextLine, ...]",
-      "ast_sha256": "43c5cd28807e1b79a5311a8b5aec700df4e2a5dfbe85d3ab05a3d0fbe87d78cc",
+      "ast_sha256": "b1aecaf8df3dd959bdc5cc743c4c05288ea1b55e08ff2242d9ba8b3f4bdf550f",
       "use_cases": [
         "UC-15"
       ]
     },
     "src/basisbook/domain/ingestion/deterministic_parsers.py::parse_unit_price_candidates_from_bytes": {
       "signature": "def parse_unit_price_candidates_from_bytes(filename_or_path: str, raw_bytes: bytes, document_id: str | None=None) -> ParsedUnitPriceBundle",
-      "ast_sha256": "263b7d0f24d17f8751aff06abe737673569821ee79aa8e0ad44b63e281d20269",
+      "ast_sha256": "036be57dadec9dfb4e5002618136e3e00c3132fc6b1a1f811049acba9839dca4",
       "use_cases": [
         "UC-15",
         "UC-17"
@@ -255,7 +255,7 @@
     },
     "src/basisbook/domain/policies/claim_verification_policy.py::verify_numeric_claims": {
       "signature": "def verify_numeric_claims(run_id: str, draft_claims: Sequence[DraftNumericClaim], available_facts: Sequence[NumericFactRecord], available_calculations: Sequence[CalculationRecord], decimal_tolerance: Decimal=Decimal('0.0001')) -> ClaimVerificationReport",
-      "ast_sha256": "df81dc5412fdacda59387bc620c005929cefa20eed531e0765173d9fe1da9fe1",
+      "ast_sha256": "9ab3354d2a4e8ed5c6437c561fdb551aa3ec7166434ebe300c840ef82d605145",
       "use_cases": [
         "UC-11",
         "UC-28"
@@ -263,7 +263,7 @@
     },
     "src/basisbook/domain/policies/comparison_policy.py::detect_conflicting_facts": {
       "signature": "def detect_conflicting_facts(fact_records: tuple[NumericFactRecord, ...]) -> tuple[FactConflictFinding, ...]",
-      "ast_sha256": "e0fff53bc81b255774301493e6df489220e11530aaa0c9824fe71eecfe6bd721",
+      "ast_sha256": "c681653a715c3bac397fdcd0deb57961c6c814d066bc629321e7496134d0d88a",
       "use_cases": [
         "UC-11",
         "UC-26"
@@ -271,7 +271,7 @@
     },
     "src/basisbook/domain/policies/comparison_policy.py::evaluate_comparison_compatibility": {
       "signature": "def evaluate_comparison_compatibility(baseline_fact: NumericFactRecord, target_fact: NumericFactRecord, explicit_currency_exchange_rate: Decimal | None=None) -> ComparisonCompatibilityVerdict",
-      "ast_sha256": "af9f8bdf43ab8ea8b701b3d09548276c1a3c203cf34b83835022522a004937a1",
+      "ast_sha256": "dd17053cfa61854dc9b5c0ec70fbd5e7cda4edea619fbe0675790f30986ecec0",
       "use_cases": [
         "UC-01",
         "UC-22",
@@ -280,7 +280,7 @@
     },
     "src/basisbook/domain/policies/control_guard_policy.py::authorize_run_control_action": {
       "signature": "def authorize_run_control_action(ownership_record: RunOwnershipRecord, actor_tenant_id: str, actor_user_id: str, actor_roles: Sequence[str], require_approver_role: bool) -> ControlGuardVerdict",
-      "ast_sha256": "2bb7609aff13c4b1d5d505f256071b14e99c38a4c24a569b9c303ca2321ac01a",
+      "ast_sha256": "451ad6e2b04381b9e174faf6d371d9ec808be96e4e8dd9da00c4c9977ed73d31",
       "use_cases": [
         "UC-11",
         "UC-28"
@@ -288,35 +288,35 @@
     },
     "src/basisbook/domain/policies/input_format_policy.py::validate_supported_document_format": {
       "signature": "def validate_supported_document_format(filename_or_path: str) -> DocumentFormatPolicyDecision",
-      "ast_sha256": "8c1143bb02d87a490762b995b6bee679750b85fbb052f6e75abb9e60c1127552",
+      "ast_sha256": "1ad7d9efc5c19040fbff49025c7d9920eee252b5115a49c10d7630cdb0bbce40",
       "use_cases": [
         "UC-15"
       ]
     },
     "src/basisbook/domain/ports/control_ports.py::GuardrailPolicyPort": {
       "signature": "class GuardrailPolicyPort(Protocol)",
-      "ast_sha256": "0431f7cb699d30e5c8adcd3a646c91649a076e9d150ce465444e9356e77fd6a2",
+      "ast_sha256": "50331564115c3dd29425f24b8f8cff0503e04bf972d4cc8f328cc4a5c7a7d132",
       "use_cases": [
         "UC-27"
       ]
     },
     "src/basisbook/domain/ports/control_ports.py::ModelRouterPort": {
       "signature": "class ModelRouterPort(Protocol)",
-      "ast_sha256": "777221a3dfcb943ca009091a291af9e5d635c662f60f50230863168dd619b681",
+      "ast_sha256": "6ef2a663cafe8879895e97bc96d7b958942fe4ae298e21a70ed65753173a9291",
       "use_cases": [
         "UC-27"
       ]
     },
     "src/basisbook/domain/ports/control_ports.py::NumericFactLedgerPort": {
       "signature": "class NumericFactLedgerPort(Protocol)",
-      "ast_sha256": "9061a581ff7842086d571e882b9c12e9c91046aed2c4c1878c2ef51bdaa61fe6",
+      "ast_sha256": "f565bbffa4ec7536ea00a5268553c88f7f44825e11cfcd741c6a8108e348e201",
       "use_cases": [
         "UC-25"
       ]
     },
     "src/basisbook/domain/remodeling/composite_unit_price.py::compute_composite_unit_price": {
       "signature": "def compute_composite_unit_price(recipe: CompositeRateRecipe, labor_rates: Mapping[str, PublicLaborRateEntry] | None=None) -> CompositeUnitPriceBreakdown",
-      "ast_sha256": "c8fa717dbb6ef8aba3b256a587986fe39eb6c64ade1671db8f5459e0246175f9",
+      "ast_sha256": "19f030c62640621e05e62fd81530fec030c43c5dab4ffe6cb7d8176925154ca0",
       "use_cases": [
         "UC-09",
         "UC-21"
@@ -324,7 +324,7 @@
     },
     "src/basisbook/domain/remodeling/composite_unit_price.py::compute_remodeling_estimate": {
       "signature": "def compute_remodeling_estimate(project_id: str, project_title: str, project_lines: Sequence[RemodelingProjectLine], overhead_policy: PpsConstructionOverheadPolicy, *, labor_rates: Mapping[str, PublicLaborRateEntry] | None=None, closed_room_count: int=0, average_daily_room_revenue_krw: Decimal=_ZERO, construction_days: int=0) -> RemodelingCostSummary",
-      "ast_sha256": "51b4d88e4149f25c63e751cd2bdd19ee80b93458c11e77605b8d266c25c7ac03",
+      "ast_sha256": "904b3abe50dec825b9a5f5b4b3126726e1be9ac1cd67fbed90bc513b0ddd06ae",
       "use_cases": [
         "UC-10",
         "UC-20"
@@ -332,7 +332,7 @@
     },
     "src/basisbook/domain/remodeling/composite_unit_price.py::remodeling_summary_to_procurement_option": {
       "signature": "def remodeling_summary_to_procurement_option(summary: RemodelingCostSummary, *, option_id: str, option_label: str, value_multiplier: Decimal=_ONE, include_closure_opportunity_cost: bool=False) -> ProcurementOption",
-      "ast_sha256": "547a2e54e95808eb6f61df2e382233dbb6b339762fb64406522afbe9690baab1",
+      "ast_sha256": "921d826dffe050a62916a24db8d103b65d343c6040e82b4b4baa231c440a7dbd",
       "use_cases": [
         "UC-10",
         "UC-20"
@@ -340,14 +340,14 @@
     },
     "src/basisbook/domain/remodeling/korea_public_rates.py::PpsConstructionOverheadPolicy": {
       "signature": "class PpsConstructionOverheadPolicy",
-      "ast_sha256": "0bf581449d1bccc28b07b3cfca3a172b6ea06d490263ebd359badf16d0196351",
+      "ast_sha256": "34a50cc3c4411eb52b34962708a096733b58b9cce38faf719627224324044df7",
       "use_cases": [
         "UC-21"
       ]
     },
     "src/basisbook/domain/remodeling/korea_public_rates.py::PublicLaborRateEntry": {
       "signature": "class PublicLaborRateEntry",
-      "ast_sha256": "a6c9760a6a947b1e5980bda3ae559ab623d987b15cdf373cdb1618929222ad35",
+      "ast_sha256": "3eefed6c9b1ebe31ec3d232956bc7de019018de9820a81954a88d1a56da6be56",
       "use_cases": [
         "UC-24"
       ]
@@ -357,7 +357,7 @@
     "GET /api/v1/taxonomy/catalog": {
       "handler": "get_taxonomy_catalog",
       "signature": "def get_taxonomy_catalog() -> dict[str, Any]",
-      "ast_sha256": "ec013643e9ad92b2da98b6e8dfd15e5555d01d63e1c89338676f34ff6fd5583c",
+      "ast_sha256": "3175ee53e235bf311f448878dc2bc07ca830f2e4abc7f38896b7aa6160f6719b",
       "use_cases": [
         "UC-16"
       ]
@@ -365,7 +365,7 @@
     "POST /api/v1/budget/optimize": {
       "handler": "post_budget_optimize",
       "signature": "def post_budget_optimize(payload: BudgetOptimizeRequest) -> dict[str, Any]",
-      "ast_sha256": "a6d69e0f1c576955d39563e2e8a4bc38b0b7b8814c5df1f647904b2d7a1174b6",
+      "ast_sha256": "e25868e1b1e4cae4278c22c639ece6bee34efe8f12e2026c8e638144272b7b19",
       "use_cases": [
         "UC-05",
         "UC-06",
@@ -376,7 +376,7 @@
     "POST /api/v1/estimates/from-file": {
       "handler": "post_estimate_from_file",
       "signature": "def post_estimate_from_file(payload: EstimateFromFileRequest) -> dict[str, Any]",
-      "ast_sha256": "4aac809ae19aceee965d8753c78c8def117fef7d2069bbc0c6e1ff1db9421386",
+      "ast_sha256": "8e02db712e6e7b363beced1bf4fbcfd74cf6780cf9525b23a0c28b9ea651edb7",
       "use_cases": [
         "UC-01",
         "UC-02",
@@ -388,7 +388,7 @@
     "POST /api/v1/formats/validate": {
       "handler": "post_validate_format",
       "signature": "def post_validate_format(payload: FormatValidationRequest) -> dict[str, Any]",
-      "ast_sha256": "dd2fbb1c06765bd759bbfd96bcff5155673b59414929fec51c9a9348d400188e",
+      "ast_sha256": "eabe6646a6b6929544c114e23514dcba9a9d4643059960e2afc6627e69f60455",
       "use_cases": [
         "UC-15"
       ]
@@ -396,7 +396,7 @@
     "POST /api/v1/hotel/operations/estimate": {
       "handler": "post_hotel_operations_estimate",
       "signature": "def post_hotel_operations_estimate(payload: HotelOperationsEstimateRequest) -> dict[str, Any]",
-      "ast_sha256": "768d852032a414a9ff5b4b55846fe6540e43190411ae9e017c7fb5aae4bdd0b4",
+      "ast_sha256": "0dd50824b53686fc48aa9e1ce6e9d271d92537461302de004d622e772be76d71",
       "use_cases": [
         "UC-13",
         "UC-14"
@@ -405,7 +405,7 @@
     "POST /api/v1/procurement/classify": {
       "handler": "post_classify_procurement",
       "signature": "def post_classify_procurement(payload: ProcurementClassifyBatchRequest) -> dict[str, Any]",
-      "ast_sha256": "23d25fe9b3aac5efe5eceeb014c8580928a1a8a91e6616b3cffd6ae061376381",
+      "ast_sha256": "cfcdb8d7d3c4a2544dbabb1422b43843402cc2edb8806757fa3c95717b1fe4cf",
       "use_cases": [
         "UC-16",
         "UC-17"

@@ -4,7 +4,7 @@
     "01-comparison-basis-guard": {
       "status": "PASS",
       "tests_run": 1,
-      "duration_millis": 26,
+      "duration_millis": 23,
       "output": "test_comparison_blocks_currency_period_and_basis_mismatch (tests.unit.test_domain_policies.TestDomainPolicies.test_comparison_blocks_currency_period_and_basis_mismatch) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     "02-claim-evidence-verifier": {
@@ -22,14 +22,14 @@
     "04-domain-purity-ast-gate": {
       "status": "PASS",
       "tests_run": 1,
-      "duration_millis": 35,
+      "duration_millis": 34,
       "output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.034s\n\nOK"
     },
     "05-onboarding-ssot-security-gate": {
       "status": "PASS",
       "tests_run": 1,
       "duration_millis": 6,
-      "output": "test_real_catalog_passes_validation_and_cli_check (scripts.test_tech_stack_docs.TestTechStackDocs.test_real_catalog_passes_validation_and_cli_check) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK"
+      "output": "test_real_catalog_passes_validation_and_cli_check (scripts.test_tech_stack_docs.TestTechStackDocs.test_real_catalog_passes_validation_and_cli_check) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK"
     },
     "06-estimation-four-strategies": {
       "status": "PASS",
