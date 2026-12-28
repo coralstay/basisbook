@@ -22,7 +22,7 @@ DOCSYNC_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/docsync,docsync)
 ACTIONLINT_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/actionlint,actionlint)
 REQ_LINT_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/req-lint,req-lint)
 
-.PHONY: help hooks lint security test test-domain test-scripts capture docsync-sync docsync-check tech-stack tech-stack-check references-check cost-check license-check tf-validate site site-check sync-all estimate-demo hotel-demo hotel-ops-demo serve-onboarding verify-all
+.PHONY: help hooks lint security test test-domain test-scripts capture docsync-sync docsync-check tech-stack tech-stack-check use-cases-sync use-cases-check references-check cost-check license-check tf-validate site site-check sync-all estimate-demo hotel-demo hotel-ops-demo serve-onboarding verify-all
 
 help: ## 사용 가능한 타깃 목록 출력
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-22s %s\n", $$1, $$2}'
@@ -63,6 +63,12 @@ tech-stack: ## 기술 스택 정본(docs/tech-stack/catalog.json)에서 마크�
 tech-stack-check: ## 기술 스택 정본과 생성 마크다운 · pyproject 매니페스트 1:1 정합성 검증
 	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/generate_tech_stack_docs.py --check
 
+use-cases-sync: ## 코드 AST 지문 잠금(code-sync.lock.json) 및 유즈케이스 추적 표 자동 동기화
+	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync_use_cases.py --sync
+
+use-cases-check: ## 코드-유즈케이스 양방향 커버리지·정규화 AST 지문·문서 드리프트 엄격 검증
+	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync_use_cases.py --check
+
 references-check: ## 참고 도서·공표 기준·공식 문서 매니페스트(references/) 정합성 및 경로 비유출 검증
 	PYTHONDONTWRITEBYTECODE=1 python3 -B references/sync_references.py --check
 
@@ -81,7 +87,7 @@ site: ## 정적 무의존 온보딩 허브 데이터(docs/data.json · docs/data
 site-check: ## 정적 온보딩 웹 보안(OWASP ASVS) · 경로 비유출 · 해부 링크 · 정본 동기화 엄격 검증
 	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/build_site.py --check --strict --json
 
-sync-all: tech-stack capture docsync-sync site ## 코드 기준 기술 스택 · 실측 캡처 · docsync · 온보딩 페이지 일괄 동기화
+sync-all: tech-stack use-cases-sync capture docsync-sync site ## 코드 기준 기술 스택 · 유즈케이스 · 실측 캡처 · docsync · 온보딩 페이지 일괄 동기화
 
 estimate-demo: ## 재료·노무·경비 가견적 및 2종 가격 기준 비교 마크다운 데모 실행
 	PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/run_estimate_demo.py
@@ -95,4 +101,4 @@ hotel-ops-demo: ## USALI 12판·2026 관광호텔업 등급지표·노무/4대�
 serve-onboarding: ## 로컬 브라우저에서 온보딩·학습 페이지 미리보기 (http://127.0.0.1:8787)
 	python3 -m http.server 8787 --bind 127.0.0.1 --directory docs
 
-verify-all: lint tech-stack-check references-check cost-check license-check tf-validate docsync-check site-check test ## 린트·기술스택·레퍼런스·비용·라이선스·Terraform·docsync·온보딩·테스트 일괄 검증
+verify-all: lint tech-stack-check use-cases-check references-check cost-check license-check tf-validate docsync-check site-check test ## 린트·기술스택·유즈케이스·레퍼런스·비용·라이선스·Terraform·docsync·온보딩·테스트 일괄 검증

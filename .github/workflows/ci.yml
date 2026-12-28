@@ -61,9 +61,10 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s scripts -p "test_*.py" -v
           PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s references -p "test_*.py" -v
 
-      - name: Verify tech-stack, references, license, and onboarding hub parity
+      - name: Verify tech-stack, use-cases, references, license, and onboarding hub parity
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/generate_tech_stack_docs.py --check
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync_use_cases.py --check
           PYTHONDONTWRITEBYTECODE=1 python3 -B references/sync_references.py --check
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_license_policy.py --root-license LICENSE
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/build_site.py --check --strict --json

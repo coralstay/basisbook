@@ -19,7 +19,7 @@ updated_date: '2026-12-28'
 [![단위 테스트](docs/badges/tests.svg)](docs/docsync/VERIFICATION.md)
 
 <!-- docsync:start id="verification.summary" -->
-> **표준 문서일치 요약 (`docsync v2`)**: 종합 판정 **`PASS`** · `단위 테스트 46/46` (`3 스위트`) · `ruff 위반 0건` · `gitleaks 유출 0건` · `source-header 종료 코드 0` — [표준 실측 리포트](docs/docsync/VERIFICATION.md)
+> **표준 문서일치 요약 (`docsync v2`)**: 종합 판정 **`PASS`** · `단위 테스트 50/50` (`3 스위트`) · `ruff 위반 0건` · `gitleaks 유출 0건` · `source-header 종료 코드 0` — [표준 실측 리포트](docs/docsync/VERIFICATION.md)
 <!-- docsync:end id="verification.summary" -->
 
 - **진행 상황 (진행중)**: 구현·검증 완료 — GitHub 공개 저장소·Pages·무우회 `main` 보호, 8대 페르소나 28개 유즈케이스 완전 명세(`UC-01~28`)·`ADR-0002` 확정 정본, 7종 파일 파서, `USALI 12판` 호텔 운영 가견적, `P0`/`P1` 배낭 최적화, 실내건축 일위대가, 전사 지출 36종 분류, `FastAPI` 보안 서버·비루트 컨테이너(취약점 `HIGH/CRITICAL` `0`건, 라이선스 `129`종 `PASS`), Terraform·이중 태그 롤백 도구 · 다음 단계 — P0 봉합(`privacy_guard`·`ComplianceGuardedArtifact`·인증/프로브 정합·드리프트 수정) -> `Tier 0` Cloud Run 실배포·이중 태그 롤백 실증 -> 2·3차 플러그인(시설관리·고용노무·인허가/조례·가치평가·한국 5대 세목·`K-IFRS`).

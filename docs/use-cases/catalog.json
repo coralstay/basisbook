@@ -63,7 +63,14 @@
           "code_path": "src/basisbook/domain/policies/comparison_policy.py",
           "symbol_name": "evaluate_comparison_compatibility"
         }
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/estimation",
+      "target_module": "src/basisbook/domain/estimation",
+      "api_routes": [
+        "POST /api/v1/estimates/from-file"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-02",
@@ -99,7 +106,14 @@
           "code_path": "src/basisbook/domain/estimation/engine.py",
           "symbol_name": "compare_estimates"
         }
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/estimation",
+      "target_module": "src/basisbook/domain/estimation",
+      "api_routes": [
+        "POST /api/v1/estimates/from-file"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-03",
@@ -135,7 +149,14 @@
           "code_path": "src/basisbook/domain/estimation/engine.py",
           "symbol_name": "_compute_rollup_amounts"
         }
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/estimation",
+      "target_module": "src/basisbook/domain/estimation",
+      "api_routes": [
+        "POST /api/v1/estimates/from-file"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-04",
@@ -171,7 +192,14 @@
           "code_path": "src/basisbook/domain/estimation/formatter.py",
           "symbol_name": "render_estimate_markdown"
         }
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/estimation",
+      "target_module": "src/basisbook/domain/estimation",
+      "api_routes": [
+        "POST /api/v1/estimates/from-file"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-05",
@@ -200,7 +228,14 @@
           "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
           "symbol_name": "_collect_plan_approval_reasons"
         }
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/budget_optimizer",
+      "target_module": "src/basisbook/domain/budget_optimizer",
+      "api_routes": [
+        "POST /api/v1/budget/optimize"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-06",
@@ -229,7 +264,14 @@
           "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
           "symbol_name": "optimize_budget_allocation"
         }
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/budget_optimizer",
+      "target_module": "src/basisbook/domain/budget_optimizer",
+      "api_routes": [
+        "POST /api/v1/budget/optimize"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-07",
@@ -258,7 +300,14 @@
           "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
           "symbol_name": "_collect_plan_approval_reasons"
         }
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/budget_optimizer",
+      "target_module": "src/basisbook/domain/budget_optimizer",
+      "api_routes": [
+        "POST /api/v1/budget/optimize"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-08",
@@ -294,7 +343,14 @@
           "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
           "symbol_name": "render_budget_plan_markdown"
         }
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/budget_optimizer",
+      "target_module": "src/basisbook/domain/budget_optimizer",
+      "api_routes": [
+        "POST /api/v1/budget/optimize"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-09",
@@ -323,6 +379,13 @@
           "code_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
           "symbol_name": "compute_composite_unit_price"
         }
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/remodeling",
+      "target_module": "src/basisbook/domain/remodeling",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/remodeling/estimate"
       ]
     },
     {
@@ -359,6 +422,13 @@
           "code_path": "scripts/run_hotel_budget_demo.py",
           "symbol_name": "main"
         }
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/remodeling",
+      "target_module": "src/basisbook/domain/remodeling",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/remodeling/estimate"
       ]
     },
     {
@@ -395,7 +465,12 @@
           "code_path": "src/basisbook/domain/policies/control_guard_policy.py",
           "symbol_name": "authorize_run_control_action"
         }
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/policies",
+      "target_module": "src/basisbook/domain/policies",
+      "api_routes": [],
+      "target_api_routes": []
     },
     {
       "id": "UC-12",
@@ -424,6 +499,13 @@
           "code_path": "src/basisbook/domain/estimation/engine.py",
           "symbol_name": "compute_preliminary_estimate"
         }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/budget_optimizer",
+      "target_module": "src/basisbook/domain/partner_packages",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/partners/package-estimate"
       ]
     },
     {
@@ -460,7 +542,14 @@
           "code_path": "src/basisbook/domain/hotel_operations/engine.py",
           "symbol_name": "estimate_hotel_monthly_operations"
         }
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/hotel_operations",
+      "target_module": "src/basisbook/domain/hotel_operations",
+      "api_routes": [
+        "POST /api/v1/hotel/operations/estimate"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-14",
@@ -496,7 +585,14 @@
           "code_path": "src/basisbook/domain/hotel_operations/engine.py",
           "symbol_name": "build_budget_requests_from_hotel_estimate"
         }
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/hotel_operations",
+      "target_module": "src/basisbook/domain/hotel_operations",
+      "api_routes": [
+        "POST /api/v1/hotel/operations/estimate"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-15",
@@ -532,7 +628,15 @@
           "code_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
           "symbol_name": "parse_markdown_or_text_lines"
         }
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/ingestion",
+      "target_module": "src/basisbook/domain/ingestion",
+      "api_routes": [
+        "POST /api/v1/formats/validate",
+        "POST /api/v1/estimates/from-file"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-16",
@@ -568,7 +672,15 @@
           "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
           "symbol_name": "classified_request_to_budget_item"
         }
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/expenditure_taxonomy",
+      "target_module": "src/basisbook/domain/expenditure_taxonomy",
+      "api_routes": [
+        "GET /api/v1/taxonomy/catalog",
+        "POST /api/v1/procurement/classify"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-17",
@@ -597,7 +709,14 @@
           "code_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
           "symbol_name": "parse_unit_price_candidates_from_bytes"
         }
-      ]
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/expenditure_taxonomy",
+      "target_module": "src/basisbook/domain/expenditure_taxonomy",
+      "api_routes": [
+        "POST /api/v1/procurement/classify"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-18",
@@ -626,6 +745,13 @@
           "code_path": "src/basisbook/domain/hotel_operations/engine.py",
           "symbol_name": "audit_star_rating_and_statutory_compliance"
         }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/hotel_operations",
+      "target_module": "src/basisbook/domain/facility_mgmt",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/facility/statutory-audit"
       ]
     },
     {
@@ -655,6 +781,13 @@
           "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
           "symbol_name": "optimize_budget_allocation"
         }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/hotel_operations",
+      "target_module": "src/basisbook/domain/facility_mgmt",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/facility/lcc-compare"
       ]
     },
     {
@@ -684,6 +817,13 @@
           "code_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
           "symbol_name": "remodeling_summary_to_procurement_option"
         }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/remodeling",
+      "target_module": "src/basisbook/domain/remodeling_permit",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/permitting/total-project-cost"
       ]
     },
     {
@@ -713,6 +853,13 @@
           "code_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
           "symbol_name": "compute_composite_unit_price"
         }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/remodeling",
+      "target_module": "src/basisbook/domain/remodeling_permit",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/permitting/regional-ordinance"
       ]
     },
     {
@@ -742,6 +889,13 @@
           "code_path": "src/basisbook/domain/policies/comparison_policy.py",
           "symbol_name": "evaluate_comparison_compatibility"
         }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/estimation",
+      "target_module": "src/basisbook/domain/valuation",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/valuation/simulate"
       ]
     },
     {
@@ -771,6 +925,13 @@
           "code_path": "src/basisbook/domain/hotel_operations/engine.py",
           "symbol_name": "estimate_hotel_monthly_operations"
         }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/hotel_operations",
+      "target_module": "src/basisbook/domain/labor_hr_kr",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/labor/payroll-projection"
       ]
     },
     {
@@ -800,6 +961,13 @@
           "code_path": "src/basisbook/domain/remodeling/korea_public_rates.py",
           "symbol_name": "PublicLaborRateEntry"
         }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/hotel_operations",
+      "target_module": "src/basisbook/domain/labor_hr_kr",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/labor/shift-and-contractor-audit"
       ]
     },
     {
@@ -829,6 +997,13 @@
           "code_path": "src/basisbook/domain/estimation/engine.py",
           "symbol_name": "compute_preliminary_estimate"
         }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/ports",
+      "target_module": "src/basisbook/domain/tax_accounting_kr",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/tax/korea-five-taxes"
       ]
     },
     {
@@ -858,6 +1033,13 @@
           "code_path": "src/basisbook/domain/policies/comparison_policy.py",
           "symbol_name": "detect_conflicting_facts"
         }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/policies",
+      "target_module": "src/basisbook/domain/tax_accounting_kr",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/accounting/kifrs-bridge"
       ]
     },
     {
@@ -894,6 +1076,13 @@
           "code_path": "src/basisbook/domain/ports/control_ports.py",
           "symbol_name": "ModelRouterPort"
         }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/api",
+      "target_module": "src/basisbook/api/privacy_guard.py",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/* (ingress privacy guard)"
       ]
     },
     {
@@ -923,6 +1112,13 @@
           "code_path": "src/basisbook/domain/policies/control_guard_policy.py",
           "symbol_name": "authorize_run_control_action"
         }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/policies",
+      "target_module": "src/basisbook/domain/compliance",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/* (ComplianceGuardedArtifact)"
       ]
     }
   ]
