@@ -19,8 +19,10 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -55,7 +57,12 @@ from check_terraform_plan_safety import (  # noqa: E402
     validate_infra_target_ref,
 )
 from report_workflow_incident import marker_for, validate_webhook_url  # noqa: E402
-from terraform_tag_rollback import compute_next_infra_baseline_tag  # noqa: E402
+from terraform_tag_rollback import (  # noqa: E402
+    DEFAULT_BILLING_ACCOUNT_ID,
+    _add_runtime_var_arguments,
+    _build_runtime_variables,
+    compute_next_infra_baseline_tag,
+)
 
 
 class TestOpsAndRollbackGates(unittest.TestCase):
@@ -171,6 +178,32 @@ class TestOpsAndRollbackGates(unittest.TestCase):
         self.assertEqual(marker_for("drift-check-prod"), "<!-- incident-key:drift-check-prod -->")
         with self.assertRaises(ValueError):
             validate_webhook_url("http://insecure.example/hook")
+
+    def test_tampered_root_license_and_hardcoded_billing_id_are_blocked(self) -> None:
+        self.assertEqual(DEFAULT_BILLING_ACCOUNT_ID, "")
+        parser = argparse.ArgumentParser()
+        _add_runtime_var_arguments(parser)
+        parsed = parser.parse_args([
+            "--billing-account-id",
+            "000000-111111-222222",
+            "--alert-email",
+            "ops@example.com",
+            "--alert-webhook-url",
+            "https://hooks.example.com/alert",
+        ])
+        runtime_vars = _build_runtime_variables(parsed)
+        self.assertEqual(runtime_vars.billing_account_id, "000000-111111-222222")
+        self.assertEqual(runtime_vars.alert_email, "ops@example.com")
+        self.assertEqual(runtime_vars.alert_webhook_url, "https://hooks.example.com/alert")
+
+        valid_text = (REPOSITORY_ROOT / "LICENSE").read_text(encoding="utf-8")
+        tampered_text = valid_text.replace("non-exclusive", "non-commercial")
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tampered_path = Path(tmp_dir) / "LICENSE"
+            tampered_path.write_text(tampered_text, encoding="utf-8")
+            errors = verify_root_license_file(tampered_path, "Apache-2.0")
+            self.assertTrue(any("non-commercial" in message for message in errors))
+            self.assertTrue(any("SHA-256 mismatch" in message for message in errors))
 
 
 if __name__ == "__main__":

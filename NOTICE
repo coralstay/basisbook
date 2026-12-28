@@ -1,0 +1,38 @@
+basisbook
+Copyright 2026 coralstay
+
+This product includes software developed by coralstay
+(https://github.com/coralstay/basisbook) licensed under the
+Apache License, Version 2.0.
+
+Third-Party Reference, Public Domain, and Trademark Notices
+-----------------------------------------------------------
+
+1. Republic of Korea Public Statutes and Administrative Notices:
+   Pure statutory texts and official administrative notices cited from the
+   Korea Law Information Center (law.go.kr) are excluded from copyright
+   protection under Article 7 of the Copyright Act of the Republic of Korea.
+   Private annotations and third-party standards incorporated by reference
+   are excluded and not redistributed in this repository.
+
+2. Korea Open Government License (KOGL) Type 1 Materials:
+   Where public institution documents explicitly bearing KOGL Type 1
+   (Attribution) are referenced or included, original source attribution
+   is retained in references/manifest.json and the corresponding document
+   header. Materials under KOGL Types 2, 3, or 4 are not committed to this
+   public Apache-2.0 repository.
+
+3. Trademarks and Proprietary Standards Non-Affiliation:
+   USALI (Uniform System of Accounts for the Lodging Industry), STR, IVS
+   (International Valuation Standards), RICS, and ISO are trademarks or
+   proprietary standards of their respective owners (HFTP, AHLA, CoStar/STR,
+   IVSC, RICS, ISO). basisbook is an independent software project and is not
+   affiliated with, endorsed by, or sponsored by any of those organizations.
+   Proprietary standard texts and commercial books are not distributed in
+   this repository.
+
+4. Continuous Integration Tooling Boundary:
+   GitHub Actions deployment workflows invoke coralstay/canary-rollout-lab
+   (licensed under AGPL-3.0-only) strictly as an external CI execution tool.
+   No code from canary-rollout-lab is packaged into the basisbook Python
+   package or runtime container image.

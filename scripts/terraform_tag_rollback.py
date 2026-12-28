@@ -49,7 +49,7 @@ from check_terraform_plan_safety import (  # noqa: E402
 DEFAULT_PROJECT_ID = "basisbook-coralstay"
 DEFAULT_REGION = "asia-northeast3"
 DEFAULT_TFSTATE_PREFIX = "basisbook/prod"
-DEFAULT_BILLING_ACCOUNT_ID = "011993-8376E4-60BCF2"
+DEFAULT_BILLING_ACCOUNT_ID = ""
 DEFAULT_BUDGET_CURRENCY = "KRW"
 DEFAULT_MONTHLY_BUDGET_AMOUNT = "15000"
 
@@ -280,14 +280,59 @@ def run_worktree_rollback(
             runner(["git", "worktree", "remove", "--force", str(worktree_dir)], repository_root)
 
 
+def _add_runtime_var_arguments(subparser: argparse.ArgumentParser) -> None:
+    """Attach Terraform runtime variable CLI arguments with environment fallbacks."""
+    subparser.add_argument("--project-id", default=os.environ.get("GCP_PROJECT_ID", DEFAULT_PROJECT_ID))
+    subparser.add_argument("--region", default=os.environ.get("GCP_REGION", DEFAULT_REGION))
+    subparser.add_argument("--tfstate-bucket", default=os.environ.get("GCP_TFSTATE_BUCKET", ""))
+    subparser.add_argument("--tfstate-prefix", default=os.environ.get("GCP_TFSTATE_PREFIX", DEFAULT_TFSTATE_PREFIX))
+    subparser.add_argument("--capacity-tier", default=os.environ.get("GCP_CAPACITY_TIER", "tier0"))
+    subparser.add_argument("--max-instances", default=os.environ.get("GCP_CLOUD_RUN_MAX_INSTANCES", "3"))
+    subparser.add_argument(
+        "--deletion-protection",
+        default=os.environ.get("GCP_CLOUD_RUN_DELETION_PROTECTION", "false"),
+    )
+    subparser.add_argument("--enable-public-docs", default=os.environ.get("GCP_ENABLE_PUBLIC_DOCS", "true"))
+    subparser.add_argument(
+        "--billing-account-id",
+        default=os.environ.get("GCP_BILLING_ACCOUNT_ID", DEFAULT_BILLING_ACCOUNT_ID),
+    )
+    subparser.add_argument("--budget-currency", default=os.environ.get("GCP_BUDGET_CURRENCY", DEFAULT_BUDGET_CURRENCY))
+    subparser.add_argument(
+        "--monthly-budget-amount",
+        default=os.environ.get("GCP_MONTHLY_BUDGET_AMOUNT", DEFAULT_MONTHLY_BUDGET_AMOUNT),
+    )
+    subparser.add_argument("--alert-email", default=os.environ.get("GCP_ALERT_EMAIL", ""))
+    subparser.add_argument("--alert-webhook-url", default=os.environ.get("GCP_ALERT_WEBHOOK_URL", ""))
+
+
+def _build_runtime_variables(parsed: argparse.Namespace) -> TerraformRuntimeVariables:
+    """Construct TerraformRuntimeVariables from parsed CLI options and env fallbacks."""
+    tfstate_bucket = parsed.tfstate_bucket or f"{parsed.project_id}-tfstate"
+    return TerraformRuntimeVariables(
+        project_id=parsed.project_id,
+        region=parsed.region,
+        tfstate_bucket=tfstate_bucket,
+        tfstate_prefix=parsed.tfstate_prefix,
+        capacity_tier=parsed.capacity_tier,
+        cloud_run_max_instances=parsed.max_instances,
+        cloud_run_deletion_protection=parsed.deletion_protection,
+        enable_public_docs=parsed.enable_public_docs,
+        billing_account_id=parsed.billing_account_id,
+        budget_currency=parsed.budget_currency,
+        monthly_budget_amount=parsed.monthly_budget_amount,
+        alert_email=parsed.alert_email,
+        alert_webhook_url=parsed.alert_webhook_url,
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point for infra-prod-* baseline tagging and isolated worktree rollback."""
     parser = argparse.ArgumentParser(description="basisbook Terraform Git-tag baseline and rollback CLI.")
     subparsers = parser.add_subparsers(dest="subcommand", required=True)
 
     tag_parser = subparsers.add_parser("tag-baseline")
-    tag_parser.add_argument("--project-id", default=os.environ.get("GCP_PROJECT_ID", DEFAULT_PROJECT_ID))
-    tag_parser.add_argument("--region", default=os.environ.get("GCP_REGION", DEFAULT_REGION))
+    _add_runtime_var_arguments(tag_parser)
     tag_parser.add_argument("--date", default=dt.datetime.now(dt.UTC).strftime("%Y%m%d"))
     tag_parser.add_argument("--tag", default="")
     tag_parser.add_argument("--note", default="")
@@ -297,8 +342,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     for mode_name in ("plan", "apply"):
         sub = subparsers.add_parser(mode_name)
-        sub.add_argument("--project-id", default=os.environ.get("GCP_PROJECT_ID", DEFAULT_PROJECT_ID))
-        sub.add_argument("--region", default=os.environ.get("GCP_REGION", DEFAULT_REGION))
+        _add_runtime_var_arguments(sub)
         sub.add_argument("--ref", required=True)
         sub.add_argument("--confirm-ref", default="")
         sub.add_argument("--allow-destructive", action="store_true")
@@ -307,11 +351,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         sub.add_argument("--json", action="store_true")
 
     parsed = parser.parse_args(argv)
-    runtime_vars = TerraformRuntimeVariables(
-        project_id=parsed.project_id,
-        region=parsed.region,
-        tfstate_bucket=f"{parsed.project_id}-tfstate",
-    )
+    runtime_vars = _build_runtime_variables(parsed)
     try:
         if parsed.subcommand == "tag-baseline":
             result = run_tag_baseline(
