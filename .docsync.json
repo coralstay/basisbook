@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "repository": "coralstay/factdiff",
+  "project_type": "web_service",
+  "mode": "service",
+  "documents": {
+    "architecture": "docs/adr/0001-architecture-and-control-layers.md",
+    "tech_stack": "docs/tech-stack/README.md",
+    "docs_index": "docs/README.md",
+    "verification": "docs/docsync/VERIFICATION.md",
+    "references": "references/README.md"
+  },
+  "not_applicable": {
+    "database": "1~2단계 PostgreSQL numeric_facts 스키마 및 Alembic 마이그레이션 작성 시 추가 예정",
+    "api": "3단계 FastAPI 서버 및 OpenAPI 3.1 계약 생성 시 추가 예정",
+    "deployment": "3~4단계 자체 호스팅 컨테이너 배포 구성 완료 시 추가 예정",
+    "cicd": "0단계 단일 ci.yml · pages.yml만 운영하며 확장 시 별도 가이드 추가 예정",
+    "runbook": "라이브 서비스 운영 전 단계로 장애 런북은 3단계 이후 작성 예정",
+    "security": "독립 보안 감사 문서는 2~3단계 어댑터·샌드박스 구현 후 작성 예정",
+    "ops_report": "라이브 배포 전 단계로 주간 운영 리포트는 미적용",
+    "weekly_review": "초기 구축 단계로 주간 코드 리뷰 누적 인덱스는 추후 활성화 예정"
+  },
+  "readme_format": {
+    "files": ["README.md", "docs/README.md"],
+    "check_summary_card": true,
+    "check_sections": true,
+    "forbid_heading_emoji": true,
+    "check_relative_links": true,
+    "check_tables": true,
+    "max_readme_lines": 220,
+    "min_doc_chars": 40
+  },
+  "facts_output": "docs/docsync/facts.v1.json",
+  "evidence_output": "docs/docsync/evidence.v1.json",
+  "verification_doc": "docs/docsync/VERIFICATION.md",
+  "raw_collectors": [
+    {
+      "id": "unit_tests",
+      "parser": "junit_file",
+      "raw_path": "docs/reports/raw/unit-tests.xml",
+      "title": "도메인 코어 및 동기화 스크립트 단위 테스트 (JUnit XML)"
+    },
+    {
+      "id": "ruff_lint",
+      "parser": "ruff_json",
+      "raw_path": "docs/reports/raw/ruff.json",
+      "title": "파이썬 정적 린트 및 복잡도 검사 (ruff)"
+    },
+    {
+      "id": "gitleaks",
+      "parser": "gitleaks_json",
+      "raw_path": "docs/reports/raw/gitleaks.json",
+      "title": "비밀 키 유출 감사 (gitleaks)"
+    },
+    {
+      "id": "source_header",
+      "parser": "exit_code_json",
+      "raw_path": "docs/reports/raw/source-header.json",
+      "title": "소스·문서 4절 헤더 엄격 검사 (source-header)"
+    },
+    {
+      "id": "tech_stack_sync",
+      "parser": "exit_code_json",
+      "raw_path": "docs/reports/raw/tech-stack.json",
+      "title": "기술 스택 정본 및 pyproject 역방향 커버리지 검사"
+    }
+  ],
+  "slots": [
+    {
+      "file": "README.md",
+      "bindings": {
+        "verification.summary": {
+          "kind": "block",
+          "template": "> **표준 문서일치 요약 (`docsync v2`)**: 종합 판정 **`{overall_status}`** · `단위 테스트 {snapshots.unit_tests.metrics.passed}/{snapshots.unit_tests.metrics.tests}` (`{snapshots.unit_tests.metrics.suites} 스위트`) · `ruff 위반 {snapshots.ruff_lint.metrics.violations}건` · `gitleaks 유출 {snapshots.gitleaks.metrics.findings}건` · `source-header 종료 코드 {snapshots.source_header.metrics.exit_code}` — [표준 실측 리포트](docs/docsync/VERIFICATION.md)"
+        }
+      }
+    }
+  ],
+  "badges": [
+    {
+      "output": "docs/badges/verification.svg",
+      "label": "검증 체계",
+      "value_template": "{overall_status} · ruff {snapshots.ruff_lint.metrics.violations} · gitleaks {snapshots.gitleaks.metrics.findings}",
+      "color": "#1f883d"
+    },
+    {
+      "output": "docs/badges/tests.svg",
+      "label": "단위 테스트",
+      "value_template": "{snapshots.unit_tests.metrics.passed}/{snapshots.unit_tests.metrics.tests} 통과",
+      "color": "#0969da"
+    }
+  ]
+}

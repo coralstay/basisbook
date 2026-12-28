@@ -1,0 +1,26 @@
+{
+  "include": ["**"],
+  "exclude": [
+    "**/.venv/**",
+    "**/.terraform/**",
+    "**/.terraform.lock.hcl",
+    "**/__pycache__/**",
+    "**/.pytest_cache/**",
+    "**/.ruff_cache/**",
+    "**/dist/**",
+    "**/build/**",
+    "LICENSE",
+    ".dockerignore",
+    "deploy/rollout.json",
+    "license-policy.json",
+    "docs/data.json",
+    "docs/data.js",
+    "docs/docsync/facts.v1.json",
+    "docs/docsync/evidence.v1.json",
+    "docs/reports/raw/**",
+    "docs/badges/**",
+    "references/oss/**",
+    "**/*.bak",
+    "**/*.bak/**"
+  ]
+}

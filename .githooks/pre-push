@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+# ---
+# title: .githooks/pre-push
+# description: '원격 푸시 직전에 린트·기술스택·docsync·온보딩 동기화·단위 테스트(make verify-all)를 fail-closed로 강제하는 git pre-push 훅'
+# authors: [coralstay, ai-antigravity]
+# license: Apache-2.0
+# status: draft
+# created_date: '2026-12-28'
+# updated_date: '2026-12-28'
+# ---
+# [왜] 코드만 수정하고 make sync-all을 실행하지 않아 온보딩 페이지·docsync·기술 스택 정본이 어긋난 상태로
+#   원격 저장소에 푸시되는 드리프트를 로컬 푸시 단계에서 선제 차단한다.
+# [동작] 입력: git pre-push 훅 실행 -> 처리: 저장소 루트에서 make verify-all 실행 ->
+#   출력: 전 게이트 통과 시 종료 코드 0, 하나라도 실패하면 종료 코드 1(fail-closed).
+# [확인] python3 -m py_compile .githooks/pre-push, ~/githubs/bin/source-header lint --strict .githooks/pre-push.
+# [한계] git push --no-verify로 우회할 수 있으므로 원격 ci.yml 및 pages.yml 게이트와 함께 운용한다.
+
+"""Git pre-push hook enforcing make verify-all before pushing."""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
+
+
+def main() -> int:
+    """Run make verify-all in repository root and fail closed on any error."""
+    make_binary = shutil.which("make")
+    if make_binary is None:
+        sys.stderr.write("pre-push: make binary not found; blocking push (fail-closed).\n")
+        return 1
+    completed = subprocess.run(
+        [make_binary, "verify-all"],
+        cwd=str(REPOSITORY_ROOT),
+        check=False,
+    )
+    return completed.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

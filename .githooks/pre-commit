@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+# ---
+# title: .githooks/pre-commit
+# description: '커밋 직전에 source-header 4절 헤더 검사를 fail-closed로 강제하는 git pre-commit 훅'
+# authors: [coralstay, ai-antigravity]
+# license: Apache-2.0
+# status: draft
+# created_date: '2026-12-28'
+# updated_date: '2026-12-28'
+# ---
+# [왜] 셸 명령이나 수동 편집으로 YAML 헤더나 [왜] [동작] [확인] [한계] 4절이 누락된 파일이
+#   저장소에 커밋되지 않도록 커밋 직전 단계에서 차단한다.
+# [동작] 입력: git 스테이징 인덱스 -> 처리: ~/githubs/bin/source-header(또는 PATH)를 탐색해
+#   병합 중이면 lint --staged --strict만, 일반 커밋이면 fix --staged 후 lint --staged --strict를 실행 ->
+#   출력: 통과 시 종료 코드 0, 도구 부재 또는 위반 시 종료 코드 1(fail-closed).
+# [확인] python3 -m py_compile .githooks/pre-commit, ~/githubs/bin/source-header lint --strict .githooks/pre-commit.
+# [한계] git config core.hooksPath .githooks(make hooks)를 실행해야 활성화되며 --no-verify 우회는 CI에서 차단해야 한다.
+
+"""Git pre-commit hook enforcing source-header strict lint in fail-closed mode."""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+WORKSPACE_BIN_FALLBACK = Path.home() / "githubs" / "bin" / "source-header"
+
+
+def find_source_header_binary() -> str | None:
+    """Resolve executable path for source-header CLI."""
+    override_path = os.environ.get("SOURCE_HEADER_BIN")
+    if override_path:
+        candidate_path = Path(override_path)
+        return override_path if candidate_path.is_file() and os.access(candidate_path, os.X_OK) else None
+    discovered_binary = shutil.which("source-header")
+    if discovered_binary:
+        return discovered_binary
+    if WORKSPACE_BIN_FALLBACK.is_file() and os.access(WORKSPACE_BIN_FALLBACK, os.X_OK):
+        return str(WORKSPACE_BIN_FALLBACK)
+    return None
+
+
+def is_merge_in_progress() -> bool:
+    """Return True when git is currently inside a merge or squash commit."""
+    for state_filename in ("MERGE_HEAD", "SQUASH_MSG"):
+        try:
+            probe_result = subprocess.run(
+                ["git", "rev-parse", "--git-path", state_filename],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        except OSError:
+            return False
+        if probe_result.returncode == 0:
+            raw_path = probe_result.stdout.strip()
+            if raw_path:
+                resolved_path = Path(raw_path)
+                if not resolved_path.is_absolute():
+                    resolved_path = Path.cwd() / resolved_path
+                if resolved_path.is_file():
+                    return True
+    return False
+
+
+def main() -> int:
+    """Run staged header fix (non-merge) and strict lint."""
+    source_header_binary = find_source_header_binary()
+    if source_header_binary is None:
+        sys.stderr.write(
+            "pre-commit: source-header binary not found; blocking commit (fail-closed).\n"
+        )
+        return 1
+    command_steps = (
+        (["lint", "--staged", "--strict"],)
+        if is_merge_in_progress()
+        else (
+            ["fix", "--staged"],
+            ["lint", "--staged", "--strict"],
+        )
+    )
+    for command_step in command_steps:
+        exit_code = subprocess.call([source_header_binary, *command_step])
+        if exit_code != 0:
+            return exit_code
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

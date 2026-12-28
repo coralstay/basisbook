@@ -1,0 +1,85 @@
+---
+title: factdiff 프로젝트 개요
+description: '근거 추적형 문서 연구 및 결정적 수치 비교 에이전트 봇(factdiff) 아키텍처·온보딩 동기화·실행 안내'
+authors: [coralstay, ai-antigravity]
+license: Apache-2.0
+status: draft
+created_date: '2026-12-28'
+updated_date: '2026-12-28'
+---
+
+# factdiff (진행중)
+
+<!-- [왜] 근거 추적형 문서 연구·수치 비교 에이전트 봇의 목적, 12계층 아키텍처, docsync 표준 실측 요약, 온보딩 동기화 명령을 저장소 대문에 집약한다. -->
+<!-- [동작] 5단 요약 카드, docsync 자동 동기화 슬롯, 핵심 구조·저장소 구조·빠른 시작·문서 지도·적용 경계 5절을 유지한다. -->
+<!-- [확인] make sync-all && make verify-all (docsync check --strict, source-header lint --strict, ruff, site-check, 단위 테스트). -->
+<!-- [한계] 현재 단계는 0단계(온보딩·실측 동기화 장치 및 순수 도메인 코어·포트 기준선)이며 외부 어댑터 구현은 1~4단계에서 순차 추가한다. -->
+
+[![검증 체계](docs/badges/verification.svg)](docs/docsync/VERIFICATION.md)
+[![단위 테스트](docs/badges/tests.svg)](docs/docsync/VERIFICATION.md)
+
+<!-- docsync:start id="verification.summary" -->
+> **표준 문서일치 요약 (`docsync v2`)**: 종합 판정 **`PASS`** · `단위 테스트 45/45` (`3 스위트`) · `ruff 위반 0건` · `gitleaks 유출 0건` · `source-header 종료 코드 0` — [표준 실측 리포트](docs/docsync/VERIFICATION.md)
+<!-- docsync:end id="verification.summary" -->
+
+- **진행 상황 (진행중)**: 구현·로컬 검증 완료 — 7종 파일 파서, `USALI 12판` 호텔 운영 가견적, `P0`/`P1` 배낭 최적화, 실내건축 일위대가, 전사 지출 36종 분류, `FastAPI` 보안 서버·비루트 컨테이너(취약점 `HIGH/CRITICAL` `0`건, 라이선스 `129`종 `PASS`), Terraform·이중 태그 롤백 도구 · 미완료 — GitHub 원격 공개(커밋 `0`건), Cloud Run 실배포, 이중 태그 롤백 실증, 3차 무문맥 재검증, 누락 법령 다운로드 · 설계·반증 단계(코드 미착수) — 시설관리 법정 점검, 다중 가치평가, 한국 5대 세목·`K-IFRS` 회계 연계, 고용·노무, 신축·리모델링 인허가·지역 조례.
+- **법적 지위**: 본 프로그램의 모든 산출물은 입력 가정과 공개 산식에 기반한 참고용 시뮬레이션이며, 감정평가서·세무조정계산서·회계감사보고서·노무진단서·건축설계도서·법률의견서·금융상품 자문이 아닙니다. 최종 의사결정과 대외 제출은 반드시 해당 분야 국가 전문자격사(감정평가사·공인회계사·세무사·공인노무사·건축사·기술사·행정사·변호사 등)와 함께 검토·확정합니다.
+- **소개**: `PDF` 변환 오차를 원천 배제하고 정형 2종(`CSV`·`TSV`)·반정형 3종(`JSON`·`JSONL`·`YAML`)·비정형 2종(`Markdown`·`TXT`) 파일에서 수치를 결정론적으로 추출해, 대규모 언어 모델 암산 대신 `Decimal`·`pint`·`pandas` 코드로 비교·가견적·예산 최적화를 수행하고 모든 수치를 원본 좌표에 강제 연결하는 파이썬 에이전트 봇이다.
+- **실측 · 특징**: 외부 의존성 `0`개 순수 도메인 코어(`14`개 `Protocol` 포트 계약 · 호텔 운영 `USALI 12판` · `P0`/`P1` 배낭 최적화 · 리모델링 일위대가 · 7종 파일 파서)와 `scripts/capture_evidence.py` · `docsync` · `scripts/build_site.py` 동기화 파이프라인을 갖추고, 매 푸시마다 GitHub Pages 온보딩 페이지가 코드 정본과 자동 동기화된다.
+- **웹 · API**: [GitHub Pages 정적 온보딩·학습 허브](https://coralstay.github.io/factdiff/) · 로컬 미리보기 [`docs/index.html`](docs/index.html) (`make serve-onboarding`) · `FastAPI` Cloud Run v2 API (`src/factdiff/api/app.py`, `/`, `/health`, `/ready`, `/api/v1/capabilities`, `/api/v1/formats/validate`, `/api/v1/estimates/from-file`, `/api/v1/hotel/operations/estimate`, `/api/v1/budget/optimize`)
+- **설계 · 운영 문서**: [전체 유즈케이스 지도 (17종)](docs/use-cases/README.md) · [전사 지출 분류·크롤링 경계 다이어그램](docs/use-cases/16-full-expenditure-taxonomy-and-crawl-boundary.md) · [배포·이중 태그 롤백 전략](docs/DEPLOYMENT_STRATEGY.md) · [SRE 운영 표준](docs/SRE_OPERATIONS_STANDARD.md) · [SLA·SLO 계약](docs/SLA_SLO_CONTRACT.md) · [OWASP ASVS 감사](docs/security/owasp-audit-report.md) · [장애 대응 런북](docs/runbooks/incident-response.md) · [전체 문서 색인](docs/README.md)
+- **주간 실측 · 근거**: [표준 실측 리포트 (`docsync v2`)](docs/docsync/VERIFICATION.md) · [통합 레퍼런스·도서 허브 (`references/`)](references/README.md) · [반증 실험 원시 로그 (`experiments.json`)](docs/reports/raw/experiments.json)
+
+---
+
+## 1. 핵심 구조
+
+```mermaid
+flowchart LR
+    Channels["계층 1: 5개 채널 · Redis Streams"] --> Guardrails["계층 2: 가드레일 · 소유권 인가"]
+    Guardrails --> Temporal["계층 10: Temporal 제어 평면"]
+    Temporal --> LangGraph["계층 4: LangGraph 상태 그래프"]
+    LangGraph --> Gemini["계층 3: LiteLLM · Gemini 계층화"]
+    LangGraph --> Ingestion["계층 6~7: PDF 제외 7종 파일 파싱 · MinIO · PostgreSQL 수치 원장"]
+    LangGraph --> Sandbox["계층 8: Docker · gVisor 결정적 계산 샌드박스"]
+    Sandbox --> Verifier["계층 9: 주장-근거 강제 검증기"]
+    Verifier --> Channels
+```
+
+## 2. 저장소 구조
+
+| 경로 | 역할 |
+| :--- | :--- |
+| `src/factdiff/domain/` | 외부 의존성 `0`개 순수 도메인 모델·수치 비교/주장 검증/예산·소유권 정책·14개 `Protocol` 포트 |
+| `tests/unit/` | 순수 정책 경계값·환각 차단·교차 테넌트 차단·외부 `import` `0`건 추상 구문 트리 테스트 |
+| `infra/terraform/` | Google Cloud Run v2 서버리스(`tier0` `min=0`) · 3-SA 키리스 OIDC WIF · 15,000원 예산 · Cloud Monitoring · 정적 비용 가드레일 |
+| `deploy/` · `scripts/` | 카나리·블루그린(`deploy/rollout.json`), 이중 태그 롤백(`app-prod-*` · `infra-prod-*`), SPDX 라이선스·브랜치 보호·고아 과금 자원 감사, 온보딩 동기화 엔진 |
+| `docs/` | 정적 무의존 온보딩 웹 허브(`index.html` · `app.js` · `data.json`), 유즈케이스(`use-cases/`), 해부 장(`anatomy/`), 배포·SRE·SLO·보안·장애 대응 런북, `docsync` 원장 |
+| `references/` | 보유 도서·법령·국가건설기준 선별 목록, 2026 공표 단가·제비율 스냅샷, 공식 문서 동기화 매니페스트 |
+| `.github/workflows/` | CI · 보안/SBOM/라이선스 · 비용 정책 · GitHub Pages · Cloud Run 배포 · 카나리 워치독 · 드리프트 감사 · 이중 태그 롤백(9개 워크플로) |
+
+## 3. 빠른 시작
+
+| 목적 | 명령 |
+| :--- | :--- |
+| 커밋·푸시 전 훅 연결 | `make hooks` |
+| 코드 -> 실측 캡처 -> `docsync` -> 온보딩 페이지 일괄 동기화 | `make sync-all` |
+| 전체 린트·정본·보안·단위 테스트 검증 | `make verify-all` |
+| 로컬 브라우저에서 온보딩·학습 페이지 열기 | `make serve-onboarding` (`http://127.0.0.1:8787`) |
+
+## 4. 문서 지도
+
+| 문서 | 다루는 범위 |
+| :--- | :--- |
+| [ADR-0001](docs/adr/0001-architecture-and-control-layers.md) | 12계층 아키텍처, `Temporal`-`LangGraph` 경계, 결정적 수치 계산 분리, Google AI Ultra 크레딧 연동 |
+| [00. 전체 파일 의존성 역추적 해부도](docs/anatomy/00_full_dependency_blueprint.md) | 1차 -> 2차 -> 3차 학습 순서와 파일 매핑 |
+| [01. 순수 도메인 모델 · 정책 · 14개 포트](docs/anatomy/01_core_numeric_policies_and_ports.md) | 줄 번호 역추적, 1줄 파괴 반증 실험, 자가 점검 문항 5선 |
+| [기술 스택 추적 허브](docs/tech-stack/README.md) | `pyproject.toml` 역방향 커버리지 5개 영역 20항목 추적 |
+| [표준 실측 리포트](docs/docsync/VERIFICATION.md) | 원시 JUnit XML · `ruff` · `gitleaks` · `source-header` SHA-256 검증 원장 |
+
+## 5. 적용 경계 및 라이선스
+
+- **구현 완료 (0~1단계 + 클라우드 배포/롤백 기준선)**: 순수 도메인 코어·정책·14개 포트 계약, 7종 결정론적 파일 파서, `FastAPI` 보안 서버·하드닝 멀티스테이지 컨테이너, Google Cloud Run v2 Terraform·3-SA WIF·비용/라이선스/브랜치 보호/고아 자원 게이트, 이중 태그 롤백(`app-prod-*` · `infra-prod-*`), `docsync` 원장 및 GitHub Pages 자동 배포 파이프라인.
+- **미구현 (2~4단계 예정)**: `Docker Compose` 인프라·`Alembic` 스키마·`MinIO`·`PostgreSQL` 수치 원장·`Docker`/`gVisor` 샌드박스·`LiteLLM`/`Gemini`(2단계), `LangGraph`·`Temporal`·`Redis Streams`·`FastAPI`·명령줄 인터페이스·관측성(3단계), 메신저 3종·외부 도구·`DeepEval` 평가셋(4단계).
+- **의도적 제외**: `PDF`·바이너리 오피스 변환, `XML`·`HTML` 웹 스크래핑, 실시간 양방향 음성·영상 스트리밍.
+- **라이선스**: `Apache-2.0`
