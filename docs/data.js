@@ -10,22 +10,22 @@ window.BASISBOOK_SHOWCASE_DATA = {
     "domain_python_files": 31,
     "src_python_files": 37,
     "test_python_files": 7,
-    "script_python_files": 19,
-    "adr_files": 1,
-    "use_cases": 17,
+    "script_python_files": 21,
+    "adr_files": 2,
+    "use_cases": 28,
     "references_official_docs": 15,
     "control_layers": 12,
     "port_contracts": 14,
     "experiments": 13,
     "anatomy_chapters": 3,
-    "reference_pillars": 7,
+    "reference_pillars": 9,
     "tech_domains": 5,
     "tech_stack_total": 18
   },
   "verification_summary": {
     "overall_status": "PASS",
-    "tests_passed": 45,
-    "tests_total": 45,
+    "tests_passed": 50,
+    "tests_total": 50,
     "test_suites": 3,
     "ruff_violations": 0,
     "gitleaks_findings": 0,
@@ -36,19 +36,27 @@ window.BASISBOOK_SHOWCASE_DATA = {
   "use_case_categories": [
     {
       "id": "hotel-procurement",
-      "label": "호텔 조달 · 인력 · 경비 가견적"
+      "label": "호텔 조달 · 운영 가견적"
     },
     {
       "id": "budget-knapsack",
-      "label": "P0/P1 분리 · 예산 배낭 최적화"
+      "label": "전사 36종 · P0/P1 배낭"
+    },
+    {
+      "id": "facility-and-labor",
+      "label": "시설관리(FM) · 고용·노무"
     },
     {
       "id": "hotel-remodeling",
-      "label": "호텔 리모델링 (건축 · 실내건축)"
+      "label": "실내건축 · 인허가 · 조례"
+    },
+    {
+      "id": "valuation-tax-accounting",
+      "label": "가치평가 · 세무 · 회계"
     },
     {
       "id": "safety-and-partners",
-      "label": "예외 방어 · 근거 검증 · 제휴 확장"
+      "label": "보안 · 개인정보 · 제휴 · 자격사"
     }
   ],
   "use_cases": [
@@ -93,6 +101,13 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/comparison_policy.py#L56"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/estimation",
+      "target_module": "src/basisbook/domain/estimation",
+      "api_routes": [
+        "POST /api/v1/estimates/from-file"
+      ],
+      "target_api_routes": [],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_estimation_engine.py"
     },
     {
@@ -136,6 +151,13 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L432"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/estimation",
+      "target_module": "src/basisbook/domain/estimation",
+      "api_routes": [
+        "POST /api/v1/estimates/from-file"
+      ],
+      "target_api_routes": [],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_estimation_engine.py"
     },
     {
@@ -179,6 +201,13 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L284"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/estimation",
+      "target_module": "src/basisbook/domain/estimation",
+      "api_routes": [
+        "POST /api/v1/estimates/from-file"
+      ],
+      "target_api_routes": [],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_estimation_engine.py"
     },
     {
@@ -222,6 +251,13 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/formatter.py#L69"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/estimation",
+      "target_module": "src/basisbook/domain/estimation",
+      "api_routes": [
+        "POST /api/v1/estimates/from-file"
+      ],
+      "target_api_routes": [],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_estimation_engine.py"
     },
     {
@@ -256,6 +292,13 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py#L254"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/budget_optimizer",
+      "target_module": "src/basisbook/domain/budget_optimizer",
+      "api_routes": [
+        "POST /api/v1/budget/optimize"
+      ],
+      "target_api_routes": [],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
     },
     {
@@ -290,6 +333,13 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py#L271"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/budget_optimizer",
+      "target_module": "src/basisbook/domain/budget_optimizer",
+      "api_routes": [
+        "POST /api/v1/budget/optimize"
+      ],
+      "target_api_routes": [],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
     },
     {
@@ -324,6 +374,13 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py#L254"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/budget_optimizer",
+      "target_module": "src/basisbook/domain/budget_optimizer",
+      "api_routes": [
+        "POST /api/v1/budget/optimize"
+      ],
+      "target_api_routes": [],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
     },
     {
@@ -367,6 +424,13 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py#L402"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/budget_optimizer",
+      "target_module": "src/basisbook/domain/budget_optimizer",
+      "api_routes": [
+        "POST /api/v1/budget/optimize"
+      ],
+      "target_api_routes": [],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
     },
     {
@@ -400,6 +464,13 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "line_number": 170,
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/remodeling/composite_unit_price.py#L170"
         }
+      ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/remodeling",
+      "target_module": "src/basisbook/domain/remodeling",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/remodeling/estimate"
       ],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
     },
@@ -444,6 +515,13 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/scripts/run_hotel_budget_demo.py#L127"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/remodeling",
+      "target_module": "src/basisbook/domain/remodeling",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/remodeling/estimate"
+      ],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
     },
     {
@@ -487,6 +565,11 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/control_guard_policy.py#L69"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/policies",
+      "target_module": "src/basisbook/domain/policies",
+      "api_routes": [],
+      "target_api_routes": [],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_domain_policies.py"
     },
     {
@@ -520,6 +603,13 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "line_number": 361,
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L361"
         }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/budget_optimizer",
+      "target_module": "src/basisbook/domain/partner_packages",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/partners/package-estimate"
       ],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
     },
@@ -564,6 +654,13 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py#L758"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/hotel_operations",
+      "target_module": "src/basisbook/domain/hotel_operations",
+      "api_routes": [
+        "POST /api/v1/hotel/operations/estimate"
+      ],
+      "target_api_routes": [],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_operations_engine.py"
     },
     {
@@ -607,6 +704,13 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py#L834"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/hotel_operations",
+      "target_module": "src/basisbook/domain/hotel_operations",
+      "api_routes": [
+        "POST /api/v1/hotel/operations/estimate"
+      ],
+      "target_api_routes": [],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_operations_engine.py"
     },
     {
@@ -650,6 +754,14 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ingestion/deterministic_parsers.py#L317"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/ingestion",
+      "target_module": "src/basisbook/domain/ingestion",
+      "api_routes": [
+        "POST /api/v1/formats/validate",
+        "POST /api/v1/estimates/from-file"
+      ],
+      "target_api_routes": [],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_input_format_and_parsers.py"
     },
     {
@@ -693,6 +805,14 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py#L230"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/expenditure_taxonomy",
+      "target_module": "src/basisbook/domain/expenditure_taxonomy",
+      "api_routes": [
+        "GET /api/v1/taxonomy/catalog",
+        "POST /api/v1/procurement/classify"
+      ],
+      "target_api_routes": [],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_expenditure_taxonomy.py"
     },
     {
@@ -727,7 +847,474 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ingestion/deterministic_parsers.py#L354"
         }
       ],
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/expenditure_taxonomy",
+      "target_module": "src/basisbook/domain/expenditure_taxonomy",
+      "api_routes": [
+        "POST /api/v1/procurement/classify"
+      ],
+      "target_api_routes": [],
       "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_expenditure_taxonomy.py"
+    },
+    {
+      "id": "UC-18",
+      "order": 18,
+      "category": "facility-and-labor",
+      "category_label": "시설관리(FM) · 고용·노무",
+      "status": "명세 확정 (2차 구현 예정)",
+      "actor": "시설관리(FM) · 안전·에너지 관리자",
+      "title": "연면적·층수·설비 기반 6대+ 법정 안전점검 의무 자동 판정 및 P0 바닥원가 산출",
+      "situation": "호텔 연면적, 층수, 수전용량, 냉각탑, 승강기, 소방 설비 제원에 따라 시설물안전법·소방시설법·전기안전관리법·기계설비법·승강기법·감염병예방법 의무 점검과 선임 비용을 누락 없이 P0 고정 바닥원가로 확보해야 한다.",
+      "expected_outcome": "건물 제원 기반 법정 안전 의무 매트릭스와 연간 P0 고정 바닥원가·점검 캘린더를 자동 산출하고 소방시설관리사·안전진단전문기관·전기/기계/승강기 법정 관리자 검토용 체크리스트를 첨부한다.",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_hotel_operations_engine.py -v",
+      "test_path": "tests/unit/test_hotel_operations_engine.py",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "건물 연면적·설비 제원 모델 확장 지점",
+          "plain_explanation": "HotelPropertyProfile의 연면적·냉각탑·등급 제원을 기반으로 6대+ 법정 안전 의무 입력 스키마를 확장한다(2차 구현).",
+          "code_path": "src/basisbook/domain/hotel_operations/models.py",
+          "symbol_name": "HotelPropertyProfile",
+          "line_number": 76,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/models.py#L76"
+        },
+        {
+          "step": 2,
+          "label": "법정 준수 감사 및 P0 바닥원가 생성 브리지",
+          "plain_explanation": "기존 등급·레지오넬라 준수 감사 파이프라인을 6대+ 시설안전법 P0 바닥원가 엔진(engines/facility_mgmt/)으로 확장 연결한다.",
+          "code_path": "src/basisbook/domain/hotel_operations/engine.py",
+          "symbol_name": "audit_star_rating_and_statutory_compliance",
+          "line_number": 661,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py#L661"
+        }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/hotel_operations",
+      "target_module": "src/basisbook/domain/facility_mgmt",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/facility/statutory-audit"
+      ],
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_operations_engine.py"
+    },
+    {
+      "id": "UC-19",
+      "order": 19,
+      "category": "facility-and-labor",
+      "category_label": "시설관리(FM) · 고용·노무",
+      "status": "명세 확정 (2차 구현 예정)",
+      "actor": "시설관리(FM) · 자산운용 담당자",
+      "title": "ISO 41001/55001/15686-5 기반 설비 대장 및 15~30년 생애주기비용(LCC) 수리 대 교체 비교",
+      "situation": "노후 냉동기·보일러·승강기를 계속 수리하며 쓸지, 고효율 설비로 선제 교체할지 15~30년 에너지비·정비비·교체비 현재가치(NPV·EUAC)로 비교해야 한다.",
+      "expected_outcome": "단기 OPEX 배낭과 분리된 다년 LCC 순현재가치(NPV)·연간등가비용(EUAC)·Yield on Cost 순위표를 산출해 기술사·공인회계사 검토 자료로 제공한다.",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_hotel_operations_engine.py -v",
+      "test_path": "tests/unit/test_hotel_operations_engine.py",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "내용연수 기반 연차 교체 적립 기준선",
+          "plain_explanation": "기존 공정위 내용연수 교체 적립 계산을 ISO 15686-5 15~30년 LCC(NPV/EUAC) 모델로 확장한다(2차 구현).",
+          "code_path": "src/basisbook/domain/hotel_operations/engine.py",
+          "symbol_name": "calculate_ffe_annual_depreciation_krw",
+          "line_number": 121,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py#L121"
+        },
+        {
+          "step": 2,
+          "label": "단기 OPEX 배낭 대 다년 CAPEX 투자 순위 분리 경계",
+          "plain_explanation": "단기 예산 배낭 최적화와 다년 설비 투자 순위(NPV/IRR)를 분리 운영해 예산 혼선을 차단한다.",
+          "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
+          "symbol_name": "optimize_budget_allocation",
+          "line_number": 271,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py#L271"
+        }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/hotel_operations",
+      "target_module": "src/basisbook/domain/facility_mgmt",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/facility/lcc-compare"
+      ],
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_operations_engine.py"
+    },
+    {
+      "id": "UC-20",
+      "order": 20,
+      "category": "hotel-remodeling",
+      "category_label": "실내건축 · 인허가 · 조례",
+      "status": "명세 확정 (2차 구현 예정)",
+      "actor": "신축 · 리모델링 · 개발 PM",
+      "title": "신축 10단계 · 리모델링 5분기 인허가 절차 및 3단 총사업비(공사·부담금·공기이자) 산출",
+      "situation": "호텔 신축이나 오피스에서 호텔로의 상위군 용도변경·대수선·증축을 검토할 때 직접 공사비만 보면 인허가 용역비, 법정 부담금, 6~18개월 착공 대기 브리지 대출 이자와 휴업 공헌이익 손실이 빠져 수억~수십억 오차가 난다.",
+      "expected_outcome": "신축 10단계/리모델링 5분기 인허가 체크리스트와 3단 총사업비(직간접 공사비 + 인허가·부담금 + 공기이자·공헌이익 휴업손실)를 분리 산출해 건축사·기술사·행정사 검토 패키지를 생성한다.",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_hotel_budget_and_remodeling.py -v",
+      "test_path": "tests/unit/test_hotel_budget_and_remodeling.py",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "리모델링 직접·간접 공사비 적산 코어 확장 지점",
+          "plain_explanation": "기존 리모델링 공사 원가 적산 위에 인허가 용역·법정 부담금·공기 브리지 이자 3단 합산 계층을 추가한다(2차 구현).",
+          "code_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
+          "symbol_name": "compute_remodeling_estimate",
+          "line_number": 212,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/remodeling/composite_unit_price.py#L212"
+        },
+        {
+          "step": 2,
+          "label": "총사업비 대안 비교 옵션 변환",
+          "plain_explanation": "신축·전면 리모델링·부분 리프레시 시나리오를 표준 비교 옵션으로 변환해 의사결정 대조표를 생성한다.",
+          "code_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
+          "symbol_name": "remodeling_summary_to_procurement_option",
+          "line_number": 327,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/remodeling/composite_unit_price.py#L327"
+        }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/remodeling",
+      "target_module": "src/basisbook/domain/remodeling_permit",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/permitting/total-project-cost"
+      ],
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
+    },
+    {
+      "id": "UC-21",
+      "order": 21,
+      "category": "hotel-remodeling",
+      "category_label": "실내건축 · 인허가 · 조례",
+      "status": "명세 확정 (2차 구현 예정)",
+      "actor": "개발 PM · 소유주 · 인수 실사 담당자",
+      "title": "지자체 연도 고시 조례 팩 적용 + 위반건축·생활숙박시설·관광진흥개발기금·상가 환산보증금 실사",
+      "situation": "서울·부산·제주·강원·경기는 하수도원인자부담금이 최대 3.5배, 부설주차장 기준이 2배 차이 난다. 또한 인수·리모델링 시 위반건축물 이행강제금, 생활숙박시설 유예, 상가 환산보증금, 관광진흥개발기금 저리융자(1.25%p 우대)를 함께 따져야 한다.",
+      "expected_outcome": "지자체 코드·연도 고시 외부 데이터팩으로 부담금·주차·교육환경보호구역(50m/200m)·ZEB 5등급(신축·증축)을 계산하고, 미등록 시·군은 타 지역 대체 없이 Fail-Closed 미검증 밴드로 차단한다.",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_hotel_budget_and_remodeling.py -v",
+      "test_path": "tests/unit/test_hotel_budget_and_remodeling.py",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "기준일·고시 버전 관리 공표 요율 팩 확장 지점",
+          "plain_explanation": "기존 공표 요율 정책 구조에 5대 권역 지자체 코드·연도 고시 YAML/JSON 조례 팩 로더와 만료 경고를 결합한다(2차 구현).",
+          "code_path": "src/basisbook/domain/remodeling/korea_public_rates.py",
+          "symbol_name": "PpsConstructionOverheadPolicy",
+          "line_number": 84,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/remodeling/korea_public_rates.py#L84"
+        },
+        {
+          "step": 2,
+          "label": "공사비·부담금·금융조건 통합 산출 연결",
+          "plain_explanation": "조례 부담금, 경미공사 면허 예외(5,000만/1,500만), 관광진흥개발기금 융자, 위반건축물 실사 경고를 총사업비에 연결한다.",
+          "code_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
+          "symbol_name": "compute_composite_unit_price",
+          "line_number": 170,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/remodeling/composite_unit_price.py#L170"
+        }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/remodeling",
+      "target_module": "src/basisbook/domain/remodeling_permit",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/permitting/regional-ordinance"
+      ],
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
+    },
+    {
+      "id": "UC-22",
+      "order": 22,
+      "category": "valuation-tax-accounting",
+      "category_label": "가치평가 · 세무 · 회계",
+      "status": "명세 확정 (3차 구현 예정)",
+      "actor": "소유주 · 자산운용 · 투자심의 담당자",
+      "title": "다중 가치평가 시뮬레이션(Tier 1 5종 + Tier 2 4종) · 러시모어 가치분리 · 리파이낸싱 3중 제약",
+      "situation": "호텔 인수·매각·리파이낸싱·손상검사를 검토할 때 10년 DCF, 직접환원법, 거래사례비교법, 러시모어(계속기업 대 순수 부동산), 최유효이용 바닥가와 LTV·DSCR·Debt Yield 한도를 비교해야 한다.",
+      "expected_outcome": "시장가치·K-IFRS 1113·K-IFRS 1036 3모드를 분리해 참고 가치 밴드와 민감도 표를 산출하며, 금지 명칭(감정평가서/감정평가액)을 차단하고 감정평가사 공동 검토 패키지를 제공한다.",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_estimation_engine.py -v",
+      "test_path": "tests/unit/test_estimation_engine.py",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "결정론적 Decimal 금융·현금흐름 산출 코어 확장 지점",
+          "plain_explanation": "공통 Decimal 산출 기반 위에 9종 가치평가 엔진(engines/valuation/)과 러시모어 분리·리파이낸싱 3중 제약을 구현한다(3차 구현).",
+          "code_path": "src/basisbook/domain/estimation/engine.py",
+          "symbol_name": "compute_preliminary_estimate",
+          "line_number": 361,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L361"
+        },
+        {
+          "step": 2,
+          "label": "평가 기준·통화·기간 불일치 비교 차단",
+          "plain_explanation": "시장가치·공정가치(1113)·사용가치(1036) 간 이종 기준 비교 혼입을 정책 계층에서 차단한다.",
+          "code_path": "src/basisbook/domain/policies/comparison_policy.py",
+          "symbol_name": "evaluate_comparison_compatibility",
+          "line_number": 56,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/comparison_policy.py#L56"
+        }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/estimation",
+      "target_module": "src/basisbook/domain/valuation",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/valuation/simulate"
+      ],
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_estimation_engine.py"
+    },
+    {
+      "id": "UC-23",
+      "order": 23,
+      "category": "facility-and-labor",
+      "category_label": "시설관리(FM) · 고용·노무",
+      "status": "명세 확정 (2차 구현 예정)",
+      "actor": "인사 · 노무 · 현장 인력 관리자",
+      "title": "2026~2033 국민연금 단계 인상·통상임금·8단계 규모 임계치 반영 익명 집계 노무비 시뮬레이션",
+      "situation": "국민연금 사업주 부담률은 2026년 4.75%에서 2033년 6.50%로 매년 인상되며, 2024.12 통상임금 판결과 상시근로자 5/10/30/50/100/150/200/300명 임계치(중대재해·장애인부담금 5구간·공휴일 15일)에 따라 총인건비가 급변한다.",
+      "expected_outcome": "개인식별정보 없는 익명 집계 인력표만으로 2026~2033년 총노무비, 연금 상한(637만/659만) 반영분, 8단계 임계치 경보 및 장애인고용부담금을 산출하고 공인노무사 검토 자료를 생성한다.",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_hotel_operations_engine.py -v",
+      "test_path": "tests/unit/test_hotel_operations_engine.py",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "2026 4대보험·노무비 계산 코어 확장 지점",
+          "plain_explanation": "기존 단일 연도 4대보험 계산을 2026~2033 연금 인상·상한·2024.12 통상임금·8단계 임계치 공통 엔진(engines/labor_hr_kr/)으로 승격한다(2차 구현).",
+          "code_path": "src/basisbook/domain/hotel_operations/engine.py",
+          "symbol_name": "calculate_employer_payroll_breakdown",
+          "line_number": 87,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py#L87"
+        },
+        {
+          "step": 2,
+          "label": "운영 손익과 5인 미만·공휴일 분기 연동",
+          "plain_explanation": "5인 미만 가산수당 미적용, 5인 이상 공휴일 15일 가산 및 대체인력비를 월간 운영 가견적에 단방향 연동한다.",
+          "code_path": "src/basisbook/domain/hotel_operations/engine.py",
+          "symbol_name": "estimate_hotel_monthly_operations",
+          "line_number": 758,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py#L758"
+        }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/hotel_operations",
+      "target_module": "src/basisbook/domain/labor_hr_kr",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/labor/payroll-projection"
+      ],
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_operations_engine.py"
+    },
+    {
+      "id": "UC-24",
+      "order": 24,
+      "category": "facility-and-labor",
+      "category_label": "시설관리(FM) · 고용·노무",
+      "status": "명세 확정 (2차 구현 예정)",
+      "actor": "인사 · 노무 · 현장 인력 관리자",
+      "title": "4조3교대(4.75명)·E-9 외국인근로자·건설일용(월 8일/원천징수 2.97%/퇴직공제)·불법파견 점검",
+      "situation": "24시간 프런트·시설 교대, 호텔 청소·주방보조·음식서비스 E-9 외국인근로자, 건설·연회 일용직 원천징수(1일 15만 공제, 지방 포함 2.97%) 및 민간 50억 이상 퇴직공제(8,700원/일), 하우스키핑 외주 파견 리스크를 점검해야 한다.",
+      "expected_outcome": "교대 예비인력(4.75명)·야간 휴게 1시간·E-9 부대비용·일용직 4대보험/원천징수 분기 및 외주 위장도급 사전 점검표를 출력하고 공인노무사·변호사·특수건강진단기관 경계를 명시한다.",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_hotel_operations_engine.py -v",
+      "test_path": "tests/unit/test_hotel_operations_engine.py",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "교대·야간 노무비 산출 경계 확장 지점",
+          "plain_explanation": "기존 프런트 야간 가산 로직에 4조3교대 4.75명, 법정 휴게 1시간, E-9 상시근로자 합산, 불법파견 체크리스트를 확장한다(2차 구현).",
+          "code_path": "src/basisbook/domain/hotel_operations/engine.py",
+          "symbol_name": "calculate_employer_payroll_breakdown",
+          "line_number": 87,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py#L87"
+        },
+        {
+          "step": 2,
+          "label": "건설일용 노임·퇴직공제(민간 50억+) 연동 경계",
+          "plain_explanation": "공표 건설 노임단가 구조에 월 8일 4대보험 전환, 일용 원천징수 2.97%, 2026-04-01 퇴직공제 8,700원/일(민간 50억+ 임계치)을 연결한다.",
+          "code_path": "src/basisbook/domain/remodeling/korea_public_rates.py",
+          "symbol_name": "PublicLaborRateEntry",
+          "line_number": 28,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/remodeling/korea_public_rates.py#L28"
+        }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/hotel_operations",
+      "target_module": "src/basisbook/domain/labor_hr_kr",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/labor/shift-and-contractor-audit"
+      ],
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_operations_engine.py"
+    },
+    {
+      "id": "UC-25",
+      "order": 25,
+      "category": "valuation-tax-accounting",
+      "category_label": "가치평가 · 세무 · 회계",
+      "status": "명세 확정 (3차 구현 예정)",
+      "actor": "소유주 · 재무 · 세무 담당자",
+      "title": "2026 한국 5대 세목 시뮬레이션 (법인세·대도시 6분기 취득세·보유세·부가세·특례)",
+      "situation": "호텔 취득·리모델링·보유·운영 시 2026년 시행 법인세(10~25%, 리츠/PFV 소규모 제외), 과밀억제권역 5년 미만 6분기 취득세(9.4%/5.08%/9.08%/2.2%/6.6%/0%), 리츠/PFV 2년 추징, 스프링클러 감면(47조의6), 창업감면, 사치성 중과(13.4%/4.0%), 재산·종부세, 부가세(외국인 환급 2028-12-31·식음료 의제매입 6/106)를 시뮬레이션해야 한다.",
+      "expected_outcome": "2026년 시행일 버전 세율 팩으로 5대 세목 참고 추정치와 세후 현금흐름을 산출하며, 금지 명칭(세무조정계산서·확정 환급액)을 차단하고 세무사 검토 명세를 제공한다.",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_domain_policies.py -v",
+      "test_path": "tests/unit/test_domain_policies.py",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "시행일 기반 세무 사실 원장 계약",
+          "plain_explanation": "NumericFactLedgerPort의 기준일·단위 계약 위에 2026 한국 5대 세목 버전 팩 및 세무 시뮬레이션 엔진(engines/tax_accounting_kr/)을 구축한다(3차 구현).",
+          "code_path": "src/basisbook/domain/ports/control_ports.py",
+          "symbol_name": "NumericFactLedgerPort",
+          "line_number": 157,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L157"
+        },
+        {
+          "step": 2,
+          "label": "Decimal 세액·부가세 안분 산출 연결",
+          "plain_explanation": "공통 Decimal 반올림 규격으로 대도시 6분기 취득세, 보유세(도시지역 0.14%·교육세 20%·종부세 80억/100%), 부가세 10년 재계산을 계산한다.",
+          "code_path": "src/basisbook/domain/estimation/engine.py",
+          "symbol_name": "compute_preliminary_estimate",
+          "line_number": 361,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L361"
+        }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/ports",
+      "target_module": "src/basisbook/domain/tax_accounting_kr",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/tax/korea-five-taxes"
+      ],
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_domain_policies.py"
+    },
+    {
+      "id": "UC-26",
+      "order": 26,
+      "category": "valuation-tax-accounting",
+      "category_label": "가치평가 · 세무 · 회계",
+      "status": "명세 확정 (3차 구현 예정)",
+      "actor": "재무 · 회계 결산 담당자",
+      "title": "K-IFRS 8개 기준서 이중 원장 요약 브리지 및 2027 K-IFRS 1118 MPM 차이조정표",
+      "situation": "직영 호텔(K-IFRS 1016)과 통임대 부동산(1040)의 회계·세무 일시적 차이(1012 비할인 이연법인세), 리스부채(1116), 손상검사(1036), 2027년 시행 K-IFRS 1118 경영진 정의 성과측정치(MPM) 차이조정을 순환참조 없이 요약해야 한다.",
+      "expected_outcome": "단방향 비순환 그래프(DAG)로 회계-세무 이중 원장 요약표와 K-IFRS 1118 MPM 차이조정 초안을 출력하고 공인회계사·외부감사인 독립성 자가점검 경고를 부착한다.",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_domain_policies.py -v",
+      "test_path": "tests/unit/test_domain_policies.py",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "회계 기준(K-IFRS) 비교 정합성 경계",
+          "plain_explanation": "기존 회계기준 비교 차단 정책을 K-IFRS 8개 기준서(1012/1016/1023/1036/1040/1113/1116/1118) 이중 원장 브리지로 확장한다(3차 구현).",
+          "code_path": "src/basisbook/domain/policies/comparison_policy.py",
+          "symbol_name": "evaluate_comparison_compatibility",
+          "line_number": 56,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/comparison_policy.py#L56"
+        },
+        {
+          "step": 2,
+          "label": "회계·세무 기준 상충 및 잠정치 탐지",
+          "plain_explanation": "회계 장부가액과 세무 기준액 차이를 덮어쓰지 않고 명시적 일시적 차이 및 상충 보고서로 보존한다.",
+          "code_path": "src/basisbook/domain/policies/comparison_policy.py",
+          "symbol_name": "detect_conflicting_facts",
+          "line_number": 112,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/comparison_policy.py#L112"
+        }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/policies",
+      "target_module": "src/basisbook/domain/tax_accounting_kr",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/accounting/kifrs-bridge"
+      ],
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_domain_policies.py"
+    },
+    {
+      "id": "UC-27",
+      "order": 27,
+      "category": "safety-and-partners",
+      "category_label": "보안 · 개인정보 · 제휴 · 자격사",
+      "status": "명세 확정 (P0 최우선 구현 예정)",
+      "actor": "보안 · 개인정보 보호 책임자 · 전 API 이용자",
+      "title": "개인정보 보호법·신용정보법 입구 HTTP 422 차단, 원문 비반사 및 국외이전(제28조의8) 게이트",
+      "situation": "급여·노무·금융 파일 업로드 중 주민등록번호(동의 있어도 금지), 외국인등록번호, 여권번호, 야간작업 특수건강진단 결과(민감정보), 개인신용정보가 유입되거나 해외 LLM·추적 서버로 국외이전되면 중대 법령 위반이 발생한다.",
+      "expected_outcome": "파싱·로그·저장 전 순수 표준 라이브러리 입구 차단기(api/privacy_guard.py)가 HTTP 422로 즉시 거부하고 예외·로그 원문 반사를 금지하며, 해외 LLM 전송은 BASISBOOK_ALLOW_OVERSEAS_LLM=false 및 익명 증명 토큰으로 차단한다.",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_api_security.py -v",
+      "test_path": "tests/unit/test_api_security.py",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "API 입구 보안·속도제한·인증 계층 확장 지점",
+          "plain_explanation": "기존 API 보안 계층 앞단에 순수 표준 라이브러리 개인정보·민감정보·개인신용정보 HTTP 422 Fail-Closed 차단기와 JWT/IAM 인증을 결합한다(P0 구현).",
+          "code_path": "src/basisbook/api/security.py",
+          "symbol_name": "classify_rate_limit_tier",
+          "line_number": 74,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/api/security.py#L74"
+        },
+        {
+          "step": 2,
+          "label": "보안 가드레일 포트 계약",
+          "plain_explanation": "GuardrailPolicyPort를 통해 익명 집계 전용 스키마와 불변 원장 개인정보 적재 금지를 강제한다.",
+          "code_path": "src/basisbook/domain/ports/control_ports.py",
+          "symbol_name": "GuardrailPolicyPort",
+          "line_number": 66,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L66"
+        },
+        {
+          "step": 3,
+          "label": "모델 라우터 국외이전(개인정보 보호법 제28조의8) 차단 경계",
+          "plain_explanation": "ModelRouterPort에서 국내 리전(Vertex AI asia-northeast3) 우선 및 해외 엔드포인트 익명 증명 토큰 없이는 Fail-Closed 차단한다.",
+          "code_path": "src/basisbook/domain/ports/control_ports.py",
+          "symbol_name": "ModelRouterPort",
+          "line_number": 85,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L85"
+        }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/api",
+      "target_module": "src/basisbook/api/privacy_guard.py",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/* (ingress privacy guard)"
+      ],
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_api_security.py"
+    },
+    {
+      "id": "UC-28",
+      "order": 28,
+      "category": "safety-and-partners",
+      "category_label": "보안 · 개인정보 · 제휴 · 자격사",
+      "status": "명세 확정 (P0 최우선 구현 예정)",
+      "actor": "감사 담당자 · 경영진 · 15개 국가 전문자격사 협업자",
+      "title": "ComplianceGuardedArtifact 비우회 면책 봉투 · 금지명칭 차단 · 15개 국가 전문자격사 핸드오프",
+      "situation": "참고용 시뮬레이션 결과가 법정 감정평가서·세무조정계산서·회계감사보고서·노무진단서·설계도서로 오인되거나, 약관법 제7조 무효 포괄면책·인공지능 기본법 제31조 미표시·고영향 AI(채용/대출심사) 위반이 발생하면 안 된다.",
+      "expected_outcome": "모든 응답·마크다운·웹 UI에 비우회 면책 봉투(약관법 제7조·표시광고법 제10조·AI 기본법 제31조)와 15개 법정 업역 핸드오프 패키지를 주입하고, 금지 명칭 발견 시 Fail-Closed 차단 및 사전 고지 증적을 GCS Bucket Lock에 3~5년 보관한다.",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_domain_policies.py -v",
+      "test_path": "tests/unit/test_domain_policies.py",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "출력 검증기 -> ComplianceGuardedArtifact 비우회 봉투 확장",
+          "plain_explanation": "기존 수치·근거 주장 검증기에 금지 명칭 린터, 표준 면책 메타데이터, AI 기본법 제31조 표시, 15개 법정 업역 매핑을 결합한다(P0 구현).",
+          "code_path": "src/basisbook/domain/policies/claim_verification_policy.py",
+          "symbol_name": "verify_numeric_claims",
+          "line_number": 143,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/claim_verification_policy.py#L143"
+        },
+        {
+          "step": 2,
+          "label": "사전 고지 확인 및 권한 제어 게이트",
+          "plain_explanation": "이용자 사전 고지 확인(notice_acknowledged)과 테넌트 인가 검증을 거쳐 비식별 증적 해시만 Cloud Logging Sink -> GCS Bucket Lock으로 보존한다.",
+          "code_path": "src/basisbook/domain/policies/control_guard_policy.py",
+          "symbol_name": "authorize_run_control_action",
+          "line_number": 69,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/control_guard_policy.py#L69"
+        }
+      ],
+      "implementation_state": "PLANNED",
+      "primary_module": "src/basisbook/domain/policies",
+      "target_module": "src/basisbook/domain/compliance",
+      "api_routes": [],
+      "target_api_routes": [
+        "POST /api/v1/* (ComplianceGuardedArtifact)"
+      ],
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_domain_policies.py"
     }
   ],
   "references_summary": {
@@ -1270,7 +1857,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "tests/unit/test_domain_policies.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_domain_policies.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 32,
+      "captured_duration_millis": 23,
       "captured_output": "test_comparison_blocks_currency_period_and_basis_mismatch (tests.unit.test_domain_policies.TestDomainPolicies.test_comparison_blocks_currency_period_and_basis_mismatch) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -1333,8 +1920,8 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/ports/control_ports.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 58,
-      "captured_output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.058s\n\nOK"
+      "captured_duration_millis": 34,
+      "captured_output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.034s\n\nOK"
     },
     {
       "id": "05-onboarding-ssot-security-gate",
@@ -1354,8 +1941,8 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "scripts/build_site.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/scripts/build_site.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 10,
-      "captured_output": "test_real_catalog_passes_validation_and_cli_check (scripts.test_tech_stack_docs.TestTechStackDocs.test_real_catalog_passes_validation_and_cli_check) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.007s\n\nOK"
+      "captured_duration_millis": 6,
+      "captured_output": "test_real_catalog_passes_validation_and_cli_check (scripts.test_tech_stack_docs.TestTechStackDocs.test_real_catalog_passes_validation_and_cli_check) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK"
     },
     {
       "id": "06-estimation-four-strategies",
@@ -1375,8 +1962,8 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/estimation/engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 5,
-      "captured_output": "test_003_supports_all_four_unit_price_selection_strategies (tests.unit.test_estimation_engine.TestEstimationEngine.test_003_supports_all_four_unit_price_selection_strategies) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+      "captured_duration_millis": 2,
+      "captured_output": "test_003_supports_all_four_unit_price_selection_strategies (tests.unit.test_estimation_engine.TestEstimationEngine.test_003_supports_all_four_unit_price_selection_strategies) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
       "id": "07-estimation-decimal-rollup-approval",
@@ -1396,7 +1983,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "tests/unit/test_estimation_engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_estimation_engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 1,
+      "captured_duration_millis": 0,
       "captured_output": "test_007_triggers_human_approval_on_ungrounded_expired_or_threshold (tests.unit.test_estimation_engine.TestEstimationEngine.test_007_triggers_human_approval_on_ungrounded_expired_or_threshold) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -1417,8 +2004,8 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 11,
-      "captured_output": "test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+      "captured_duration_millis": 2,
+      "captured_output": "test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
       "id": "09-hotel-remodeling-2026-rates",
@@ -1438,8 +2025,8 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/remodeling/composite_unit_price.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 3,
-      "captured_output": "test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+      "captured_duration_millis": 0,
+      "captured_output": "test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
       "id": "10-hotel-ops-usali-payroll-par",
@@ -1459,7 +2046,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/hotel_operations/engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 4,
+      "captured_duration_millis": 2,
       "captured_output": "test_110_housekeeping_and_front_desk_night_shift_50pct_premium (tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_110_housekeeping_and_front_desk_night_shift_50pct_premium) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -1480,7 +2067,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "tests/unit/test_hotel_operations_engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_operations_engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 1,
+      "captured_duration_millis": 0,
       "captured_output": "test_112_star_rating_and_legionella_compliance_audit (tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_112_star_rating_and_legionella_compliance_audit) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -1501,8 +2088,8 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ingestion/deterministic_parsers.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 3,
-      "captured_output": "test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance (tests.unit.test_input_format_and_parsers.TestInputFormatAndParsers.test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+      "captured_duration_millis": 1,
+      "captured_output": "test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance (tests.unit.test_input_format_and_parsers.TestInputFormatAndParsers.test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
       "id": "13-expenditure-taxonomy-opex-capex-split",
@@ -1523,8 +2110,8 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 5,
-      "captured_output": "test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex (tests.unit.test_expenditure_taxonomy.TestExpenditureTaxonomy.test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK"
+      "captured_duration_millis": 2,
+      "captured_output": "test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex (tests.unit.test_expenditure_taxonomy.TestExpenditureTaxonomy.test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
     }
   ],
   "anatomy_chapters": [
@@ -1578,6 +2165,24 @@ window.BASISBOOK_SHOWCASE_DATA = {
     }
   ],
   "reference_pillars": [
+    {
+      "id": "complete-user-use-cases",
+      "badge": "전 이용자 유즈케이스 (UC-01~28)",
+      "title": "8대 페르소나 · 28개 전체 유즈케이스 완전 명세서 (15개 전문자격사 협업 · 개인정보 차단 포함)",
+      "summary": "호텔 구매·총지배인·컨시어지·인사노무·시설관리·신축리모델링PM·재무세무·감사/전문자격사 8대 페르소나의 28개 유즈케이스 사전조건·입력·흐름·예외차단·구현 상태 단일 정본.",
+      "path": "docs/use-cases/00-complete-user-use-case-specification.md",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/use-cases/00-complete-user-use-case-specification.md",
+      "markdown": "# `basisbook` 전 이용자 유즈케이스 완전 명세서 (`UC-01` ~ `UC-28`)\n\n<\!-- [왜] 호텔·부동산·전사 운영에서 basisbook을 사용하는 모든 사람(구매·총지배인·컨시어지·인사노무·시설관리·리모델링PM·재무세무·감사/전문자격사)의 업무 시나리오와 차단 경계를 코드 구현 전에 완전 명세해 기능 누락과 법적 경계 이탈을 막는다. -->\n<\!-- [동작] 8대 이용자 페르소나, 6개 업무 영역, 28개 유즈케이스(구현·검증 완료 16건 + 명세 확정·후속 구현 예정 12건)의 사전조건·입력·정상흐름·예외차단·산출물·15개 전문자격사 협업 경계를 표와 아스키 다이어그램으로 구조화한다. -->\n<\!-- [확인] docs/use-cases/catalog.json(28건 1:1 일치), make site-check (AST 코드 심볼 실존 검증), make docsync-check. -->\n<\!-- [한계] UC-12 및 UC-18~UC-28은 명세 확정·후속 구현 예정 상태이며, 본 명세의 모든 산출물은 참고용 시뮬레이션으로 최종 의사결정은 해당 분야 국가 전문자격사와 함께 확정해야 한다. -->\n\n> 정본 카탈로그: [`catalog.json`](catalog.json) · 요약 지도: [`README.md`](README.md) · 확정 의사결정 정본: [`ADR-0002`](../adr/0002-master-decisions-and-v3-architecture.md) · 36종 분류 다이어그램: [`16-full-expenditure-taxonomy-and-crawl-boundary.md`](16-full-expenditure-taxonomy-and-crawl-boundary.md)\n\n---\n\n## 1. 법적 경계 및 이용 전제 (모든 유즈케이스 공통)\n\n1. **참고용 시뮬레이션 원칙**: `basisbook`의 모든 가견적·예산 배분·노무·인허가·가치평가·세무·회계 산출물은 입력된 가정과 공표 기준일 데이터 팩을 바탕으로 계산한 **참고용 시뮬레이션 자료**이며 법적 효력을 갖지 않는다.\n2. **15개 국가 전문자격사·법정 등록업종 공동 의사결정 경계**: 최종 거래·신고·결산·고용·설계·인허가·점검·보험·금융 의사결정은 반드시 해당 분야 국가 전문자격사 및 법정 등록업종과 함께 검증·확정한다.\n   - 감정평가사 · 공인회계사 · 세무사 · 공인노무사 · 건축사 · 기술사 · 행정사 · 변호사 · 공인중개사 · 보험설계사/대리점/중개사/계리사/손해사정사 · 등록 금융상품/투자자문업자 · 소방시설관리업자/소방시설관리사 · 안전진단전문기관 · 전기안전관리자/기계설비유지관리자/승강기 안전검사기관 · 지정 특수건강진단기관/의사\n3. **입력 데이터 및 개인정보 원칙**: `PDF`·바이너리 오피스·`XML`·`HTML`은 앞단에서 차단하고 7종 계약 파일(`CSV`·`TSV`·`JSON`·`JSONL`·`YAML`·`Markdown`·`TXT`)과 **익명·법인 집계 데이터**만 수용한다. 주민등록번호·외국인등록번호·여권번호·야간작업 특수건강진단 결과(민감정보)·개인신용정보는 입구에서 즉시 차단한다(`UC-27`).\n4. **고영향 인공지능 및 금지 업무 경계**: 개인 단위 채용·인사평가·해고 판정, 개인 대출 심사(`인공지능 기본법 제2조 제4호 사목`), 법정 감정평가서·세무조정계산서·회계감사보고서·설계도서·법률의견서 작성 대체는 영구 비범위다.\n\n---\n\n## 2. 8대 이용자 페르소나 및 전체 유즈케이스 지도 (아스키 아트)\n\n```text\n[도식 1] basisbook 8대 이용자 페르소나 -> 28개 유즈케이스 지도\n====================================================================\n[P1] 호텔 구매·객실·자재 담당자\n     -> UC-01 견적 단위/부가세/외화 정규화       [구현 완료]\n     -> UC-02 4종 가격 기준 시나리오 비교        [구현 완료]\n     -> UC-03 손실률·MOQ·3구간 가견적 적산       [구현 완료]\n     -> UC-04 성수기 외주 인력·경비·출처 부록    [구현 완료]\n     -> UC-06 단일 요청 최소 P0 / 여유 P1 분리   [구현 완료]\n     -> UC-15 PDF/XML/HTML 차단 · 7종 파싱       [구현 완료]\n\n[P2] 총지배인(GM) · 전사 구매요청자 · 예산 결재자\n     -> UC-05 무증빙 P0 남발 차단 (자동 P1 강등) [구현 완료]\n     -> UC-07 P0 예산 적자 경보 및 P1 중단       [구현 완료]\n     -> UC-08 잔여 예산 다중 선택 배낭 최적화    [구현 완료]\n     -> UC-13 USALI 12판 월간 운영 가견적        [구현 완료]\n     -> UC-14 2026 등급보류·레지오넬라·내용연수  [구현 완료]\n     -> UC-16 전사 36종(OPEX/CAPEX) 자동 분류    [구현 완료]\n\n[P3] 컨시어지 · 제휴 상품 기획자\n     -> UC-12 고객군별 주변 식당·액티비티 패키지 [2차 예정]\n     -> UC-17 비정형 웹 URL -> 격리 크롤러 경계  [구현 완료]\n\n[P4] 인사 · 노무 · 현장 인력 관리자\n     -> UC-23 2026~33 연금·통상임금·8단계 임계치 [2차 예정]\n     -> UC-24 4조3교대·E-9·건설일용·불법파견점검 [2차 예정]\n\n[P5] 시설관리(FM) · 안전·에너지 관리자\n     -> UC-18 연면적/층수 기반 6대+ 법정 P0 원가 [2차 예정]\n     -> UC-19 ISO 55001 설비대장·15~30년 LCC     [2차 예정]\n\n[P6] 신축 · 리모델링 · 실내건축 PM · 개발 담당자\n     -> UC-09 2026 공표 노임 실내건축 일위대가   [구현 완료]\n     -> UC-10 조달청 제비율·휴업손실 통합 비교   [구현 완료]\n     -> UC-20 신축10/리모5 인허가·3단 총사업비   [2차 예정]\n     -> UC-21 지자체 조례·위반건축·기금융자·상가 [2차 예정]\n\n[P7] 소유주 · 자산운용 · 재무 · 회계 · 세무 담당자\n     -> UC-22 다중 가치평가(9종)·러시모어·리파이 [3차 예정]\n     -> UC-25 2026 한국 5대 세목·6분기 취득세    [3차 예정]\n     -> UC-26 K-IFRS 8종 이중원장·1118 MPM 공시  [3차 예정]\n\n[P8] 감사 · 보안/개인정보 책임자 · 15개 국가 전문자격사 협업자\n     -> UC-11 환각 수치·만료·예산·타테넌트 차단  [구현 완료]\n     -> UC-27 개인정보·신용정보·국외이전 차단    [P0 예정]\n     -> UC-28 면책 봉투·금지명칭·15업역 핸드오프 [P0 예정]\n====================================================================\n현황 요약: 총 28건 = 구현·검증 완료 16건 | P0 우선 2건 | 2차 7건 | 3차 3건\n```\n\n---\n\n## 3. 영역별 유즈케이스 상세 명세 (`UC-01` ~ `UC-28`)\n\n### 영역 A. 호텔 조달 · 운영 가견적 (`USALI 12판`) — `UC-01 ~ UC-04, UC-13`\n\n#### `UC-01` 서로 다른 조건의 거래처 견적서(박스·부가세 포함·외화)를 한 기준으로 통일하기 `[구현·검증 완료]`\n- **주 행위자**: 호텔 구매 담당자 (`P1`)\n- **사전 조건**: 품목별 기본 단위(`EA`, `m2`, `hour` 등), 부가세율, 외화 기준 환율 정책(`PricingPolicy`)이 설정되어 있다.\n- **입력(In)**: 7종 허용 파일 또는 API JSON으로 제출된 거래처별 원시 단가 후보(포장 수량, 부가세 포함 여부, 통화 코드, 원본 파일 좌표).\n- **정상 흐름**:\n  1. 정책 유효성(음수 세율·비정상 환율 여부)을 검사한다.\n  2. 박스 수량으로 나누고, 부가세 포함 단가는 `1 + vat_rate`로 나누어 별도 단가로 맞추며, 외화는 명시된 환율을 곱해 원화(`KRW`) 기본 단위로 `Decimal` 정규화한다.\n  3. 원본 파일 SHA-256과 행·줄·JSON Pointer 좌표를 모든 정규화 단가에 유지한다.\n- **예외 · 차단 흐름**: 환율 미기재 외화 또는 환산표가 없는 이종 단위는 임의 추측 없이 비교 불일치 사유 코드와 함께 제외한다.\n- **산출물(Out)**: 정규화 단가 목록 및 제외 사유 보고.\n- **협업 전문자격사**: 없음(사내 구매 검토; 대규모 수입 계약은 관세사·변호사 검토).\n\n#### `UC-02` 4가지 가격 결정 기준(최저가·절사평균·최근 실거래가·표준단가표)으로 가견적 비교하기 `[구현·검증 완료]`\n- **주 행위자**: 구매 팀장 · 의사결정자 (`P1`)\n- **사전 조건**: 동일 품목군에 2개 이상의 정규화 단가 후보가 존재한다.\n- **입력(In)**: 품목 요청 목록, 기준안 가격 전략(예: 최저가), 비교안 가격 전략(예: 최근 실거래가 또는 절사평균).\n- **정상 흐름**:\n  1. 4종 전략(`LOWEST`, `TRIMMED_MEAN`, `LATEST_ACTUAL`, `STANDARD_RATE_TABLE`) 중 지정된 두 정책으로 각각 독립 가견적을 계산한다.\n  2. 품목별 단가 차액(원), 소계 차액(원), 총액 증감률(%)을 대조표로 산출한다.\n- **예외 · 차단 흐름**: 선택한 전략에 해당하는 근거 단가가 없으면 임의 대체하지 않고 미근거 승인 대기 플래그를 켠다.\n- **산출물(Out)**: 2개 기준안 비교표(JSON 및 마크다운).\n- **협업 전문자격사**: 없음(사내 결재).\n\n#### `UC-03` 자재 손실률과 최소 발주 수량(MOQ)을 반영해 3구간(하한·기준·상한) 가견적 뽑기 `[구현·검증 완료]`\n- **주 행위자**: 객실 · 자재 담당자 (`P1`)\n- **사전 조건**: 요청 수량, 시공·파손 손실률(%), 거래처 최소 발주 수량(MOQ), 간접비·이윤·절사 규칙이 입력되어 있다.\n- **입력(In)**: 품목 요청 목록 및 후보 단가 집합.\n- **정상 흐름**:\n  1. 요청 수량에 손실률을 곱해 올림한 뒤 MOQ와 비교해 큰 값을 실제 발주 수량으로 확정한다.\n  2. 후보 단가의 최솟값·선택값·최댓값 기준으로 하한/기준/상한 3구간 소계를 `Decimal` 원 단위로 적산한다.\n  3. 간접노무비·관리비·이윤·부가가치세·천원 절사를 거쳐 입력 단가 대비 산술 반올림 오차 0원 총액을 확정한다.\n- **예외 · 차단 흐름**: 음수 수량·음수 손실률·0 이하 MOQ 입력 시 즉시 `ValueError`로 거부한다.\n- **산출물(Out)**: 3구간 가견적 총액표 및 결정론적 입력-결과 해시.\n- **협업 전문자격사**: 없음(사내 발주 검토).\n\n#### `UC-04` 성수기 하우스키핑 외주 인력·경비 가견적과 출처 부록 자동 생성 `[구현·검증 완료]`\n- **주 행위자**: 객실 · 인사 담당자 (`P1`)\n- **사전 조건**: 재료비·노무비·경비 구분과 거래처 출처 문서 메타데이터가 준비되어 있다.\n- **입력(In)**: 성수기 객실 정비 인력·운송·세탁 경비 항목 목록 및 7종 파일 출처.\n- **정상 흐름**:\n  1. 항목 유형(재료·노무·경비)별로 소계를 분리 적산한다.\n  2. 본문 모든 금액에 원본 파일명·해시·좌표를 1:1 매핑한 출처 부록 마크다운을 자동 생성한다.\n- **예외 · 차단 흐름**: 출처 좌표가 누락된 단가는 승인 대기 경고를 부착한다. (향후 `UC-24`와 연계해 외주 하우스키핑 위장도급·불법파견 체크리스트를 병기한다.)\n- **산출물(Out)**: 품목별 가견적표 + 출처 부록 마크다운 보고서.\n- **협업 전문자격사**: 공인노무사(외주 도급 계약 적법성 검토).\n\n#### `UC-13` 성급(1~5성)·객실 수·점유율 기반 `USALI 12판` 월간 운영 가견적 뽑기 `[구현·검증 완료 · Schedule 10/11 확장 예정]`\n- **주 행위자**: 총지배인 · 재무·객실 팀장 (`P2`)\n- **사전 조건**: 호텔 프로필(성급 1~5성, 객실 수, 예상 점유율, 평균객실단가, 세탁 방식, 시급)이 입력된다.\n- **입력(In)**: `HotelPropertyProfile` 익명 집계 입력.\n- **정상 흐름**:\n  1. 2026년 최저시급(`10,320원`) 미만 입력을 검증하고, 사업주 4대보험(국민연금 `4.75%`·건강 `3.595%`·장기요양 `0.4724%`·고용·숙박업 산재 `0.86%`)과 퇴직급여 충당금을 합산한다.\n  2. 성급별 하우스키핑 생산성과 3교대 프런트 야간 `50%` 가산, 린넨 목표 `3~5 PAR` 부족분(`P0`)과 마모 교체분(`P1`)을 산출한다.\n  3. `USALI 12판` 부서별 손익(`Rooms`, `F&B`, `POM`, `EWW`, `A&G`, `IT`, `S&M`, `FF&E Reserve 4%`)과 `RevPAR`·`CPOR`·`GOP`·`GOPPAR`를 계산한다.\n  4. *(2차 보강 예정)* `Schedule 10`(위탁경영수수료)·`Schedule 11`(비운영세금·보험·임차료)·`Schedule 1-1/15/16` 및 일회성 표식(`is_non_recurring`), `AnnualStabilizedNoiAdapter`를 연결해 가치평가(`UC-22`)의 순영업소득(`NOI`) 과대계상을 차단한다.\n- **예외 · 차단 흐름**: 법정 최저임금 미만 시급 입력 시 즉시 `ValueError`로 차단한다.\n- **산출물(Out)**: `USALI 12판` 월간 운영 가견적 보고서 및 벤치마크 이탈 경고.\n- **협업 전문자격사**: 공인회계사(재무제표 결산) · 공인노무사(근로조건·임금 설계).\n\n---\n\n### 영역 B. 전사 36종 지출 분류 · `P0`/`P1` 배낭 예산 최적화 — `UC-05 ~ UC-08, UC-16`\n\n#### `UC-05` 증빙 없는 `P0` 요청을 자동 `P1` 강등해 남발 차단하기 `[구현·검증 완료]`\n- **주 행위자**: 총지배인 · 예산 결재자 (`P2`)\n- **사전 조건**: 구매 요청에 희망 우선순위(`P0`/`P1`/`P2`), 법정·안전·판매중단·계약 사유 코드, 증빙 요약이 제출된다.\n- **입력(In)**: 복수 부서의 구매·리모델링 예산 요청 목록.\n- **정상 흐름**: 객관적 `P0` 사유와 유효 증빙(최소 길이 및 향후 구조화 `SHA-256`·만기일·계측값)이 모두 있는 항목만 `CONFIRMED_P0`로 확정한다.\n- **예외 · 차단 흐름**: 사유 또는 증빙이 누락된 `P0` 요청은 `DOWNGRADED_UNVERIFIED_P0` 경고와 함께 자동 `P1`으로 강등하고 필수 증빙 체크리스트를 반환한다.\n- **산출물(Out)**: 검증된 `P0` 목록, 자동 강등 목록, 보완 증빙 체크리스트.\n- **협업 전문자격사**: 해당 없음(사내 내부통제).\n\n#### `UC-06` 단일 요청을 최소 필수 수량(`P0`)과 여유·업그레이드(`P1`)로 분리하기 `[구현·검증 완료]`\n- **주 행위자**: 객실 · 구매 담당자 (`P1`)\n- **사전 조건**: 하나의 요청 항목에 최소 필수 옵션(`minimum_mandatory_option`)과 추가 수량/상위 등급 옵션(`discretionary_options`)이 정의되어 있다.\n- **입력(In)**: 예) 타월 500장 요청(운영 유지 최소 200장 `P0` + 여유 300장 `P1`).\n- **정상 흐름**: 최소 200장 비용만 `P0` 예산에 선배정하고, 나머지 300장의 증분 비용과 증분 가치를 `P1` 배낭 후보로 분리 투입한다.\n- **예외 · 차단 흐름**: 추가 옵션 금액이 최소 필수 옵션보다 작거나 음수 증분인 모순 입력은 즉시 거부한다.\n- **산출물(Out)**: 최소 `P0` 확정분 + 잔여 예산 경쟁 대상 `P1` 증분 후보.\n- **협업 전문자격사**: 해당 없음.\n\n#### `UC-07` 검증된 `P0` 합계가 예산을 넘는 적자 비상 상황 경보 및 `P1` 중단하기 `[구현·검증 완료]`\n- **주 행위자**: 시설팀 · 총지배인 (`P2`)\n- **사전 조건**: 가용 예산 상한(`total_budget_krw`)과 검증된 `P0` 목록이 존재한다.\n- **입력(In)**: 가용 예산보다 큰 검증 `P0` 필수 지출 목록.\n- **정상 흐름**: 검증된 `P0` 총합에서 가용 예산을 뺀 정확한 적자 금액(`mandatory_deficit_krw`)을 계산한다.\n- **예외 · 차단 흐름**: `is_mandatory_budget_deficit=True`, `requires_human_approval=True`를 반환하고 모든 `P1`/`P2` 배낭 선택을 즉시 중단해 예산 초과 집행을 막는다.\n- **산출물(Out)**: 적자 경보 보고서 및 증액 결재 요청 요약.\n- **협업 전문자격사**: 해당 없음(경영진 예산 승인).\n\n#### `UC-08` 잔여 예산에서 대체 옵션(표준 대 프리미엄) 다중 선택 배낭 최적화 `[구현·검증 완료 · 버킷 상한 보강 예정]`\n- **주 행위자**: 총지배인 · 예산 결재자 (`P2`)\n- **사전 조건**: `P0` 선배정 후 잔여 예산이 0원 이상이며, `P1`·`P2` 후보와 각 항목별 상호배타 대체 옵션(최대 1개 선택)이 존재한다.\n- **입력(In)**: 단기 `OPEX` 잔여 예산, 버킷 단위, 4축 가치 점수(재무 기여·고객군 영향·성수기 임박도·공급 위험도), 불확실성 패널티.\n- **정상 흐름**: 다중 선택 배낭 동적 계획법(MCKP DP)으로 잔여 예산을 1원도 넘기지 않으면서 총 가치를 최대화하는 조합과 보류 항목 사유를 산출한다.\n- **예외 · 차단 흐름**: *(P0 보강 예정)* `budget / bucket > 50,000` 메모리 고갈(OOM DoS) 입력은 차단하고, 다년 `CAPEX`/`LCC` 투자는 단기 배낭에서 분리해 `NPV`/`IRR`/`Yield on Cost` 순위 모델(`UC-19`)로 라우팅한다.\n- **산출물(Out)**: 최적 채택 조합, 보류 목록, 잔여 예산, 결정론적 해시.\n- **협업 전문자격사**: 해당 없음.\n\n#### `UC-16` 전사 36종 지출(호텔·사무/IT·주변 액티비티·금융상품 `OPEX` 대 실내건축 10대 공종 `CAPEX`) 자동 분리 `[구현·검증 완료 · 3트랙 자본화 보강 예정]`\n- **주 행위자**: 전사 구매요청자 · 재무·시설 결재자 (`P2`)\n- **사전 조건**: 36종 표준 지출 사전(`USALI 12판`·`K-IFRS`·`ITAM/FinOps`·`보험업법`·`KCS`/조달청)이 적재되어 있다.\n- **입력(In)**: 혼합 구매·공사·구독·보험 요청 배치(`RawPurchaseRequest` 목록).\n- **정상 흐름**:\n  1. 각 요청을 트랙 A 일상 운영(`OPEX` 26종: 호텔 8·사무/IT 7·주변 액티비티 5·금융/보험 6)과 트랙 B 실내건축·리모델링(`CAPEX` 10대 공종)으로 분리한다.\n  2. *(2차 보강 예정)* 계약 의무 `FF&E Reserve`를 별도 제3트랙으로 분리하고, 단순 부분문자열 오분류를 방지한다.\n  3. 트랙별 결재선(부서·IT FinOps·재무·시설위원회·이사회)을 지정하고 트랙별 배낭 입력으로 변환한다.\n- **예외 · 차단 흐름**: 분류 불가 항목은 보수적 수동 검토 큐로 보내고, 미증빙 `P0`는 자동 `P1` 강등한다.\n- **산출물(Out)**: 트랙별 분리 집계표, 강등 건수, 결재선 지정 보고서.\n- **협업 전문자격사**: 공인회계사·세무사(자본적지출 대 수익적지출 회계·세무 경계), 보험·금융 등록 전문가(보험·금융상품 비교 경계).\n\n---\n\n### 영역 C. 시설관리(`FM`) · 생애주기비용(`LCC`) · 고용·노무(`Labor/HR`) — `UC-18, UC-19, UC-23, UC-24`\n\n#### `UC-18` 연면적·층수·준공연도·설비 기반 6대+ 법정 안전점검 의무 판정 및 `P0` 바닥원가 산출 `[명세 확정 · 2차 구현 예정]`\n- **주 행위자**: 시설관리(FM) · 안전·에너지 관리자 (`P5`)\n- **사전 조건**: 건물 제원(연면적, 층수, 준공연도, 수전용량, 냉각탑 수, 승강기 대수, 가스·보일러·스프링클러 유무)과 법정 안전 기준 팩이 입력되어 있다.\n- **입력(In)**: 건물·설비 제원 JSON/YAML/CSV(익명·물리 자산 데이터).\n- **정상 흐름**:\n  1. `시설물안전법`(연면적 5,000m2 이상 안전점검·정밀안전진단), `소방시설법`(자체점검·방염·스프링클러), `전기안전관리법`(수전용량별 선임/대행), `기계설비법`(유지관리자·성능점검), `승강기 안전관리법`(정기검사), `감염병예방법`(냉각탑 레지오넬라), `도시가스사업법` 의무 여부를 자동 판정한다.\n  2. 연간 필수 점검·선임·유지보수 `P0` 바닥원가와 법정 점검 주기 캘린더를 산출한다.\n- **예외 · 차단 흐름**: 연면적·설비 핵심 제원이 누락되면 임의 면제로 판정하지 않고 `INSUFFICIENT_BUILDING_DATA` 보류 경고를 반환한다.\n- **산출물(Out)**: 법정 의무 매트릭스, 연간 `P0` 시설 바닥원가표, 배낭 최적화용 `P0` 항목 목록.\n- **협업 전문자격사**: 소방시설관리업자·소방시설관리사, 안전진단전문기관, 전기안전관리자·기계설비유지관리자·승강기 안전검사기관, 기술사.\n\n#### `UC-19` `ISO 41001/55001/15686-5` 기반 설비 대장 및 15~30년 생애주기비용(`LCC`) 수리 대 교체 시뮬레이션 `[명세 확정 · 2차 구현 예정]`\n- **주 행위자**: 시설관리(FM) 관리자 · 자산운용 담당자 (`P5`, `P7`)\n- **사전 조건**: 주요 설비(냉동기·보일러·승강기·변압기·배관 등) 대장, 잔존 수명, 연간 정비비·에너지비·교체 투자비·할인율이 입력되어 있다.\n- **입력(In)**: 설비 대장 CSV/YAML/JSON 및 할인율·물가상승률 가정.\n- **정상 흐름**:\n  1. `ISO 15686-5` 생애주기비용 산식으로 `현행 유지(수리)` 대 `선제 교체(고효율 설비)` 대 `단계 리트로핏` 시나리오의 순현재가치(`NPV`)와 연간등가비용(`EUAC`)을 계산한다.\n  2. 단기 `OPEX` 배낭(`UC-08`)과 분리된 다년 `CAPEX` 투자 순위(`NPV`/`IRR`/`Yield on Cost`)를 제시한다.\n  3. 읽기 전용 포트로 기존 `CMMS`/`BEMS`에서 내보낸 7종 집계 파일을 수용한다.\n- **예외 · 차단 흐름**: 할인율 0% 이하 또는 내용연수 0년 이하 입력 시 즉시 차단한다.\n- **산출물(Out)**: 15~30년 `LCC` 현금흐름표, `NPV`/`EUAC` 비교표, 연도별 `FF&E`/`CAPEX` 적립 권고안.\n- **협업 전문자격사**: 기술사(설비 수명·에너지 진단), 공인회계사(구성요소 감가상각 반영).\n\n#### `UC-23` 2026~2033 국민연금 인상·통상임금·8단계 규모 임계치 반영 익명 집계 노무비 시뮬레이션 `[명세 확정 · 2차 구현 예정]`\n- **주 행위자**: 인사 · 노무 · 현장 인력 관리자 (`P4`)\n- **사전 조건**: 개인식별정보가 제거된 직군·교대·급여 구간별 **익명 집계 인력 계획**과 기준 연도(`2026~2033`)가 입력되어 있다.\n- **입력(In)**: 익명 직군별 인원수, 기본급, 정기상여금(재직·일수 조건부 포함), 연장/야간/휴일 시간, 총 상시근로자 수. (개인 성명·주민번호·건강정보 컬럼 존재 시 `UC-27`에서 즉시 차단.)\n- **정상 흐름**:\n  1. `2024.12.19` 대법원 전원합의체 통상임금 판결(고정성 폐기)에 따라 재직·일수 조건부 정기상여금을 통상임금 4계층에 반영해 연장·야간·연차수당을 재계산한다.\n  2. `국민연금법` 부칙에 따른 2026~2033년 사업주 부담률 자동 인상(`4.75% -> 6.50%`, 연 `+0.25%p`)과 기준소득월액 상한(`2026 상반기 637만 / 하반기 659만 원`)을 적용한다.\n  3. **8단계 상시근로자 임계치(`5 / 10 / 30 / 50 / 100 / 150 / 200 / 300`명)**를 판정해 5인 미만 가산수당 미적용, 5인 이상 중대재해처벌법·연차·관공서 공휴일 15일, 10인 취업규칙, 30인 노사협의회, 50인 숙박업 안전보건관리책임자·안전관리자·장애인 의무고용(`3.1%`), 100인 산업안전보건위원회·장애인고용부담금 5구간(`1,295,000 ~ 2,156,880원`), 150인 고용보험료율 경계, 200인 숙박업 우선지원대상기업 경계, 300인 전담 선임을 자동 계산·경고한다.\n- **예외 · 차단 흐름**: 개인 단위 성명·주민등록번호·건강정보 컬럼이나 최저시급(`10,320원`) 미만 입력 시 즉시 `HTTP 422` 차단한다.\n- **산출물(Out)**: 연도별(2026~2033) 총노무비 시뮬레이션표, 8단계 규모 임계치 경보 및 장애인부담금 추정표.\n- **협업 전문자격사**: 공인노무사(임금체계·취업규칙·통상임금 확정), 세무사(원천징수 신고).\n\n#### `UC-24` 4조3교대·E-9 외국인근로자·건설일용·외주 위장도급/불법파견 리스크 점검 `[명세 확정 · 2차 구현 예정]`\n- **주 행위자**: 인사 · 노무 · 현장 인력 관리자 (`P4`)\n- **사전 조건**: 24시간 포스트 수, 교대 방식, 외국인근로자(E-9) 배치 계획, 단기/건설 일용직 투입 일수, 외주 도급 구조가 익명 집계 형태로 입력되어 있다.\n- **입력(In)**: 교대 편성표(익명), E-9 허용 권역·직종(청소·주방보조·음식서비스), 일용직 일당·월 투입일수, 민간 공사 예정금액.\n- **정상 흐름**:\n  1. 24시간 상시 포스트당 법정 예비인력(`4.75명`), 야간 8시간 교대 시 법정 휴게 1시간(`근로기준법 제54조`), 야간작업 특수건강진단 비용 예산(`산업안전보건법 제130조`, 개인 진단결과 미수집)을 반영한다.\n  2. E-9 직접 고용 인력을 상시근로자 수에 합산하고 출국만기·귀국비용보험 등 법정 부대비용을 가산한다.\n  3. 건설·연회 일용직의 월 8일 이상 4대보험 강제 전환, `일용근로소득 원천징수`(1일 `15만 원` 공제, 지방 포함 `2.97%`, 합산 지급 시 소액부징수 판정), 민간 `50억 원 이상`(공공 `1억 원 이상`) 건설근로자 퇴직공제(`2026-04-01` `8,700원/일`)를 분기 계산한다.\n  4. 하우스키핑·시설 외주 시 지휘·명령 혼재 여부를 체크리스트로 진단해 `파견법` 위장도급·불법파견 위험 경고를 출력한다.\n- **예외 · 차단 흐름**: 개인별 건강진단 결과나 외국인등록번호가 포함되면 `UC-27`에서 즉시 차단한다.\n- **산출물(Out)**: 교대 인원·인건비 산출표, 일용직 세무/4대보험 분기표, 외주 적법성 사전 점검표.\n- **협업 전문자격사**: 공인노무사(도급·파견 적법성, E-9 고용허가), 지정 특수건강진단기관·의사(야간작업 건강진단 판정), 변호사(파견법 분쟁 예방).\n\n---\n\n### 영역 D. 실내건축 `CAPEX` · 신축·리모델링 인허가 · 지자체 조례 — `UC-09, UC-10, UC-20, UC-21`\n\n#### `UC-09` 2026 공표 노임 + 영업중 할증으로 `m2`당 실내건축 일위대가 산출 `[구현·검증 완료 · 6직종/면허예외 보강 예정]`\n- **주 행위자**: 시설 · 실내건축 PM (`P6`)\n- **사전 조건**: 대한건설협회 공표 시중노임단가(공표일 명시)와 공종별 자재·노무 품·경비 레시피가 준비되어 있다.\n- **입력(In)**: 실내건축 공종 레시피(자재·노무 품·장비 경비·영업중 할증률·공사 예정금액).\n- **정상 흐름**:\n  1. 공표 노임단가(현재 5직종 + 향후 누락 6직종: 전기·배관·덕트·유리·소방·목공 추가)와 할증률을 적용해 `m2`당 일위대가(`UnitPriceCandidate`)를 산출한다.\n  2. *(2차 보강 예정)* `건설산업기본법 시행령 제8조` 경미한 공사 면허 예외(종합 `5,000만 원`·전문 `1,500만 원` 미만, 단 가스·철강·삭도·승강기·궤도·난방 6대 안전공종 제외, 분할발주 합산 및 무등록 하도급 차단) 경보를 병기한다.\n- **예외 · 차단 흐름**: 미검증 자체 품셈은 `requires_human_approval=True`를 강제하며, 모든 공사 가견적에 `AACE Class 4~5` 정밀도 한계를 고정 표기한다.\n- **산출물(Out)**: 공종별 일위대가표 및 면허 예외 검토 경고.\n- **협업 전문자격사**: 건축사 · 기술사(실시설계 및 물량 확정).\n\n#### `UC-10` 조달청 제비율 + 휴업 객실 기회비용 반영 리모델링 통합 예산 비교 `[구현·검증 완료 · 2025 산안비/산재 보정 예정]`\n- **주 행위자**: 호텔 대표 · 리모델링 PM (`P6`)\n- **사전 조건**: 공종별 직접공사비와 공사 기간, 폐쇄 객실 수, 객실 공헌이익 정보가 입력되어 있다.\n- **입력(In)**: 부분 리프레시 대 전면 리모델링 2개 이상의 시나리오 입력.\n- **정상 흐름**:\n  1. 조달청 제비율(간접노무비·사회보험료·산업안전보건관리비·일반관리비·재료비 제외 이윤·부가가치세)을 분리 적산한다.\n  2. *(P0/2차 보정 예정)* 2024년 구 산안비(`2.93%`)를 2025년 개정 건축공사 기준(`2,000만 원 미만` 미계상 / `5억 미만 3.11%` / `5~50억 2.28% + 4,325,000원` / `50억+ 2.37%`)으로 교체하고, 건설 산재(`3.56%`)·고용·민간 `50억+` 퇴직공제·31일 미만 임계치·소규모 일반관리비 상한(`8%/6.5%`)을 반영한다.\n  3. 휴업 객실 손실을 단순 총매출이 아닌 변동비 차감 **공헌이익 기준**으로 합산해 시나리오별 통합 예산을 비교한다.\n- **예외 · 차단 흐름**: 음수 공사비 또는 비정상 요율 입력 시 차단한다.\n- **산출물(Out)**: 직접·간접 공사비 + 휴업 기회비용 통합 비교표.\n- **협업 전문자격사**: 건축사 · 기술사 · 공인회계사.\n\n#### `UC-20` 신축 10단계 · 리모델링 5분기 인허가 절차 및 3단 총사업비 산출 `[명세 확정 · 2차 구현 예정]`\n- **주 행위자**: 신축 · 리모델링 · 개발 PM (`P6`)\n- **사전 조건**: 사업 유형(신축 / 증축 / 대수선 / 용도변경 / 단순 실내 리모델링), 연면적, 용도지역, 자금 조달 구조(브리지 대출 금리·기간)가 입력되어 있다.\n- **입력(In)**: 개발·리모델링 프로젝트 프로필 YAML/JSON.\n- **정상 흐름**:\n  1. 사업 유형에 따라 신축 10단계(입지·건축심의·영향평가·건축허가·착공·사용승인·관광숙박업 등록·등급심사 등) 또는 리모델링 5분기(단순 인테리어 / 대수선 / 증축 / 상위군 용도변경 내진·소방 소급 / 해체허가·감리) 인허가 체크리스트와 예상 소요일정을 생성한다.\n  2. **3단 총사업비 가견적**을 분리 산출한다: `① 직·간접 공사비` + `② 인허가 설계·감리·영향평가 용역비 및 법정 부담금` + `③ 착공 전 인허가 6~18개월 브리지 대출 이자 및 공헌이익 휴업손실`.\n- **예외 · 차단 흐름**: 상위군 용도변경(예: 오피스 -> 호텔) 시 내진·소방 소급 보강 비용 누락을 자동 경고한다.\n- **산출물(Out)**: 단계별 인허가 로드맵, 3단 총사업비 산출표, 필수 용역·부담금 목록.\n- **협업 전문자격사**: 건축사(인허가·설계·감리), 기술사(구조·소방·교통·지하안전), 행정사(관광숙박업 등록 등 인허가 절차).\n\n#### `UC-21` 지자체 연도 고시 조례 팩 적용 + 위반건축·생활숙박시설·기금융자·상가 임대차 실사 `[명세 확정 · 2차 구현 예정]`\n- **주 행위자**: 개발 PM · 소유주 · 인수 실사 담당자 (`P6`, `P7`)\n- **사전 조건**: 대상 부지의 시·군·구 코드, 연도별 지자체 조례 데이터 팩(5대 핵심 권역: 서울·부산·제주·강원·경기 우선), 학교 거리, 기존 건물 적법성 여부가 입력되어 있다.\n- **입력(In)**: 부지·건물 위치 및 조례 변수 JSON/YAML, 상가 임대 조건(보증금·월차임), 자금조달 옵션.\n- **정상 흐름**:\n  1. 지자체 연도 고시 단가 팩으로 `하수도원인자부담금`(1일 오수 `10m3` 이상 증가 시, 관광호텔 `0.01 m3/m2·일` 원단위), `부설주차장`(서울·부산 `134m2` / 제주 동 `150m2` + 기계식 `50%` 상한 / 전국 `200m2`), `과밀부담금`(서울 복합건물 한정, 2026 표준건축비 `2,392,000원/m2`), `교육환경보호구역`(출입문 `50m` 절대금지 / 경계 `200m` 위원회 심의), `ZEB 5등급`(1,000m2 이상 신축·증축 인허가 한정), `미술작품`(10,000m2+)을 계산·판정한다.\n  2. 기존 건물 인수·전환 시 `건축법 제80조` 위반건축물 이행강제금(영리·50m2+ 최대 100% 가중, 연 2회)과 생활숙박시설 2025-09-30 사전 신청 여부·2027년 말 유예 종료 실사 경고를 산출한다.\n  3. 호텔 내 임차 상가(F&B·스파·리테일)에 `상가건물 임대차보호법` 지역별 환산보증금(`9억/6.9억/5.4억/3.7억`)을 적용해 5% 증액 상한 적용 여부와 강행 규정(10년 갱신권·권리금)을 구분한다.\n  4. `관광진흥개발기금` 2026 시설자금 우대융자(`1.25%p` 우대, 신축 최대 `150~300억`·개보수 `80억`) 적용 시 금융비용 절감 시나리오를 비교한다.\n- **예외 · 차단 흐름**: 미등록 시·군 코드는 서울 등 타 지역 단가로 절대 대체하지 않고 `Fail-Closed` 미검증 밴드로 차단한다. 학교 출입문 `50m` 이내는 즉시 불가 경보를 반환한다.\n- **산출물(Out)**: 지자체 조례 부담금·주차·입지 판정표, 실사 리스크 보고서, 기금융자 비교표.\n- **협업 전문자격사**: 건축사 · 기술사 · 행정사 · 변호사(상가 임대차·위반건축물) · 공인중개사(부동산 거래 실사).\n\n---\n\n### 영역 E. 다중 자산 가치평가 · 한국 5대 세목 · `K-IFRS` 회계 브리지 — `UC-22, UC-25, UC-26`\n\n#### `UC-22` 다중 가치평가 시뮬레이션(`Tier 1` 5종 + `Tier 2` 4종)·러시모어 분리·리파이낸싱 검증 `[명세 확정 · 3차 구현 예정]`\n- **주 행위자**: 소유주 · 자산운용 · 투자심의 담당자 (`P7`)\n- **사전 조건**: 안정화 연간 `NOI`(`UC-13` `AnnualStabilizedNoiAdapter` 출력), 시장 비교사례, 할인율·환원이율, 부채 조건이 입력되어 있다.\n- **입력(In)**: 10개년 운영 가정, 비교 거래사례(7종 파일), 평가 목적 모드(시장가치 / `K-IFRS 1113` / `K-IFRS 1036`), 대출 조건.\n- **정상 흐름**:\n  1. `Tier 1` 필수 5종(10년 `DCF` · 직접환원법 · 거래사례비교법 · 러시모어 가치분리[계속기업 대 순수 부동산] · 최유효이용 바닥가)을 상시 산출하고, 목적에 따라 `Tier 2` 4종(원가법·개발법·공시지가기준법·`EV/EBITDA(R)`)을 병렬 산출한다(`Tier 3` `GRM`/`GIM`·엘우드·잔여법은 호텔 코어 제외).\n  2. 평가 목적 3모드(시장가치 10년·매도비용 포함 / `K-IFRS 1113` 매도비용 0% / `K-IFRS 1036` 5년·세전·성능향상 CAPEX 차단)를 엄격히 분리한다.\n  3. 리파이낸싱 3중 제약(`LTV` · `DSCR` · `Debt Yield`)으로 최대 조달 가능 대출 한도를 계산한다.\n- **예외 · 차단 흐름**: 출력 문구에 `감정평가서`·`감정평가액` 등 금지 명칭이 포함되면 `UC-28` 게이트에서 즉시 차단한다. 보유세는 외생 공시가격으로만 단방향 주입해 순환참조를 막는다.\n- **산출물(Out)**: 다중 가치평가 참고 시뮬레이션 밴드, 민감도 표(할인율 × 출구환원이율), 리파이낸싱 한도표.\n- **협업 전문자격사**: 감정평가사(법정 감정평가), 공인회계사(공정가치·손상 감사), 등록 금융상품/투자자문업자(자금조달·투자 자문).\n\n#### `UC-25` 2026 한국 5대 세목 시뮬레이션 (법인세·6분기 취득세·보유세·부가세·특례) `[명세 확정 · 3차 구현 예정]`\n- **주 행위자**: 소유주 · 재무 · 세무 담당자 (`P7`)\n- **사전 조건**: 법인 유형(일반 / 소규모 부동산임대 / 리츠·부동산펀드·PFV), 취득 유형·지역, 공시가격, 매출·매입 구조가 입력되어 있다.\n- **입력(In)**: 법인·거래·보유·매출 집계 입력(개인신용·주민번호 미포함).\n- **정상 흐름**:\n  1. **법인세(2026 시행)**: `10/20/22/25%`(지방소득세 포함 `11.0/22.0/24.2/27.5%`), 성실신고 소규모 임대법인 `22.0%` 시작(단 리츠·PFV 제외 분기).\n  2. **취득세(대도시 6분기 및 특례)**: 과밀억제권역 5년 미만 법인 호텔의 **유상승계 `9.4%` / 신축·증축 `5.08%` / 본점 신증축 `9.08%` / 비본점 개수 `2.2%` / 본점 개수 `6.6%` / 단순 인테리어 `0%`** 분기; 외국인투자 감면(`제78조의3`) 2025-12-31 일몰 반영, 관광단지 3단계(`10/25/40%`+조례·농특세 20%), 리츠/PFV(`제180조의2`) `2027-12-31` 일몰 + **2년 내 지위 상실 추징** 경고; 비의무 숙박시설 스프링클러 자진 설치(`제47조의6` + 최소납부 85%·농특세 20% 게이트); 비수도권 관광숙박업 창업 감면(`조특법 제6조`·`지특법 제58조의3`); 사치성 재산 중과(`13.4%`/재산 `4.0%`) 경고.\n  3. **보유세**: 재산세 공정시장가액비율 `70%` + 도시지역분 `0.14%` + 지방교육세 `20%` + 지역자원시설세, 기준면적 배율 초과 종합합산 전환, 별도합산토지 종부세 `80억` 공제·`100%`·농특세 `20%`.\n  4. **부가가치세**: 외국인 관광객 숙박 환급(`조특법 제107조의2` `2028-12-31` 연장 + 객실가 인상률 `10%` 상한 체크 + 조기 종료 입법 추적 플래그), 구 건물 철거 토지 불공제, 겸영 면세비율 10년 재계산, 식음료 면세농산물 의제매입세액공제(`6/106`, 한도 `50%`).\n- **예외 · 차단 흐름**: 세율 팩 기준일 만료 시 만료 경고와 사람 승인을 강제한다. 세무조정계산서·확정 환급액 명칭은 `UC-28`에서 차단한다.\n- **산출물(Out)**: 5대 세목별 참고 추정표, 세후 현금흐름 요약, 세무사 검토용 가정 명세.\n- **협업 전문자격사**: 세무사(세무조정·신고·감면 적격 확정) · 공인회계사.\n\n#### `UC-26` `K-IFRS` 8개 기준서 이중 원장 요약 브리지 및 `K-IFRS 1118` 공시 차이조정 `[명세 확정 · 3차 구현 예정]`\n- **주 행위자**: 재무 · 회계 결산 담당자 (`P7`)\n- **사전 조건**: 세전 운영·공사·평가 결과와 세무 시뮬레이션(`UC-25`) 출력이 단방향 비순환 그래프(DAG)로 전달된다.\n- **입력(In)**: 자산 분류(자가운영·위탁 대 통임대), 구성요소별 내용연수, 리스 계약 집계, 이연법인세 기초 차이.\n- **정상 흐름**:\n  1. `K-IFRS 1016`(유형자산·구성요소 감가상각) 대 `K-IFRS 1040`(투자부동산) 분류를 분기한다.\n  2. 회계상 장부가액과 세무상 기준액의 일시적 차이에 대해 `K-IFRS 1012` 비할인 이연법인세부채/자산을 요약 산출한다.\n  3. 임차 자산의 `K-IFRS 1116` 사용권자산·리스부채 차이, `K-IFRS 1036` 현금창출단위 손상 징후, `2027-01-01` 시행 `K-IFRS 1118`의 5대 범주·종전 영업이익 병기·경영진 정의 성과측정치(`MPM`, 예: Adjusted EBITDA) 차이조정표 초안을 생성한다.\n  4. 목표 세후 `IRR`에 맞는 입찰가 역산은 코어 외부 1차원 수치 탐색기(`Brent`)로만 수행해 순환참조를 원천 차단한다.\n- **예외 · 차단 흐름**: `회계감사보고서`·`적정의견` 표현과 공식 전표 자동 기장 요청은 차단한다.\n- **산출물(Out)**: 회계-세무 이중 원장 요약표, `K-IFRS 1118` `MPM` 차이조정 초안.\n- **협업 전문자격사**: 공인회계사(회계처리 확정·외부감사, 외부감사인 독립성 자가점검 경고 포함) · 세무사.\n\n---\n\n### 영역 F. 입력 통제 · 개인정보/신용정보 차단 · 제휴/크롤링 · 15개 자격사 협업 — `UC-11, UC-12, UC-14, UC-15, UC-17, UC-27, UC-28`\n\n#### `UC-11` 환각 수치·만료 견적·상충 문서·예산 폭주·타 테넌트 무단 승인 차단 `[구현·검증 완료]`\n- **주 행위자**: 감사 담당자 · 시스템 가드레일 (`P8`)\n- **사전 조건**: 원장 수치(`numeric_facts`), 결정적 계산 기록(`calculation_records`), 테넌트 권한 정책이 활성화되어 있다.\n- **입력(In)**: 보고서 초안 주장, 상충 문서 쌍, 실행 제어(승인/취소) 요청.\n- **정상 흐름**: 원장·계산 기록과 1:1 일치하는 수치와 정당한 테넌트 승인자의 제어 요청만 통과시킨다.\n- **예외 · 차단 흐름**: 1자리라도 어긋난 수치(`VALUE_MISMATCH`), 미근거 숫자(`UNVERIFIED_MISSING_SOURCE`), 잠정/확정 상충, 토큰/비용 상한 초과, 타 테넌트 승인 요청을 즉시 `BLOCK`한다.\n- **산출물(Out)**: 검증 통과 보고서 또는 차단 사유·위반 좌표 목록.\n- **협업 전문자격사**: 사내 감사 · 외부감사인 참고 자료.\n\n#### `UC-12` 고객군별(가족·커플·비즈니스·단체) 주변 음식점·액티비티 제휴 패키지 원가·마진 가견적 `[명세 확정 · 2차 구현 예정]`\n- **주 행위자**: 컨시어지 · 제휴 상품 기획자 (`P3`)\n- **사전 조건**: 내부 조달과 분리된 `GUEST_PARTNER_PACKAGE` 경계와 정제된 제휴 단가 파일(7종)이 존재한다.\n- **입력(In)**: 고객군 세그먼트, 제휴 식당·액티비티·셔틀 단가 및 수수료율, 목표 판매가.\n- **정상 흐름**: 공통 `Decimal` 가견적 코어로 패키지 원가, 제휴 수수료, 예상 마진율 및 손익분기 수량을 시뮬레이션한다.\n- **예외 · 차단 흐름**: 비정형 웹 URL이 그대로 들어오면 `UC-17` 격리 크롤러 경계로 라우팅한다.\n- **산출물(Out)**: 고객군별 제휴 패키지 원가·마진 비교표.\n- **협업 전문자격사**: 변호사(제휴·위탁 계약서 검토), 세무사(수수료·부가세 처리).\n\n#### `UC-14` 2026 관광호텔업 등급보류 필수 항목·레지오넬라 수온·공정위 내용연수 자동 감사 `[구현·검증 완료]`\n- **주 행위자**: 총지배인 · 시설·안전 관리자 (`P2`, `P5`)\n- **사전 조건**: 호텔 등급 목표(1~5성), 설비 운영 상태(PMS·외국어 인력·식음업장·연회·CCTV·온수/냉수 수온)가 입력되어 있다.\n- **입력(In)**: `HotelPropertyProfile` 및 위생·시설 점검 측정값.\n- **정상 흐름**: 한국관광공사 2026 등급평가지표, 질병관리청 2026 레지오넬라 수온 기준(`온수탱크 >=60C`, `말단 >=50C`, `냉수 <=20C`), 공정거래위원회 내용연수 기준을 대조해 `ComplianceGapAlert`와 배낭 최적화 `P0` 요청 목록을 생성한다.\n- **예외 · 차단 흐름**: 결격 항목 발견 시 `RATING_HOLD_RISK` 또는 `STATUTORY_RISK` 경보를 즉시 반환한다.\n- **산출물(Out)**: 등급·위생 감사 경보 목록, 가전 연차 교체 적립액, 배낭 연계 입력.\n- **협업 전문자격사**: 한국관광공사 등급심사 공식 절차 및 관할 보건·위생 기관 확인.\n\n#### `UC-15` `PDF`·`XML`·`HTML` 차단 및 허용 7종 파일 결정론적 파싱 `[구현·검증 완료]`\n- **주 행위자**: 견적 담당자 · 자동 파싱 게이트 (`P1`)\n- **사전 조건**: 허용 확장자 레지스트리(`CSV`, `TSV`, `JSON`, `JSONL`, `YAML`, `Markdown`, `TXT`)가 활성화되어 있다.\n- **입력(In)**: 업로드 파일명 및 원본 바이트.\n- **정상 흐름**: 허용 7종 파일의 바이트 `SHA-256`을 봉인하고 행·줄·JSON Pointer 좌표와 함께 `Decimal` 단가 후보로 파싱한다.\n- **예외 · 차단 흐름**: `PDF`, `XLSX`, `DOCX`, `HWP`, `XML`, `HTML` 등은 `UnsupportedDocumentFormatError`로 즉시 거부한다.\n- **산출물(Out)**: 출처 좌표가 부착된 단가 후보 목록 또는 형식 차단 사유.\n- **협업 전문자격사**: 해당 없음.\n\n#### `UC-17` 비정형 웹 가격 출처(주변 상점·액티비티 URL) 격리 크롤링 경계 라우팅 `[구현·검증 완료]`\n- **주 행위자**: 컨시어지 · 조달 기획자 (`P3`)\n- **사전 조건**: `basisbook` 도메인 코어는 아웃바운드 네트워크 0 원칙을 유지한다.\n- **입력(In)**: `http://`/`https://` URL 또는 비정형 웹 출처 플래그가 포함된 가격 조사 요청.\n- **정상 흐름**: 코어가 직접 크롤링하지 않고 `EXTERNAL_CRAWLER_NORMALIZATION_REQUIRED`로 분류해 외부 격리 수집 서비스(`crawl-forge` 설계 경계 또는 공공 `Open API` 팩)로 안내한다.\n- **예외 · 차단 흐름**: 외부 수집기가 생성한 `JSONL`/`YAML`/`Markdown` + `source_url`·`fetched_at`·`sha256` 봉투가 없는 비정형 웹 본문은 코어 진입을 차단한다.\n- **산출물(Out)**: 격리 크롤러 라우팅 지시 및 계약 아티팩트 요구 명세.\n- **협업 전문자격사**: 해당 없음(외부 수집 시 `robots.txt`·저작권 준수는 수집 계층 책임).\n\n#### `UC-27` 개인정보·민감정보·개인신용정보 입구 `HTTP 422` 차단 및 국외이전(`제28조의8`) 게이트 `[명세 확정 · P0 최우선 구현 예정]`\n- **주 행위자**: 보안·개인정보 보호 책임자 · 전 API 이용자 (`P8`)\n- **사전 조건**: 순수 표준 라이브러리 기반 `api/privacy_guard.py`가 파싱·로깅·저장 이전 단계에 배치되어 있고, `BASISBOOK_ALLOW_OVERSEAS_LLM=false`가 기본값으로 고정되어 있다.\n- **입력(In)**: 모든 `POST` API 요청 본문(`raw_text`, 자유 텍스트, 급여·금융 집계 JSON) 및 향후 LLM/추적 외부 호출 페이로드.\n- **정상 흐름**: 개인식별·민감·신용정보 패턴이 0건인 익명·법인 집계 입력만 파서와 계산 엔진으로 통과시키고, 국내 리전(`Vertex AI asia-northeast3`) 우선 정책을 적용한다.\n- **예외 · 차단 흐름**:\n  1. 주민등록번호(13자리+체크섬, `개인정보 보호법 제24조의2`), 외국인등록번호(`5~8`), 한국 여권번호, 운전면허번호, 카드번호, 야간작업 특수건강진단 결과(`제23조` 민감정보), 개인신용등급·연체이력(`신용정보법`)이 1건이라도 탐지되면 즉시 `HTTP 422 (prohibited_personal_or_sensitive_data)`로 거부하며 메모리·로그·원장 어디에도 저장하지 않는다.\n  2. 파싱 오류 예외 응답 및 구조화 로그에서 원문 값(`raw_value`) 반사를 전면 금지하고 오류 코드와 컬럼 좌표만 반환한다.\n  3. 해외 추론/관측/메신저 전송 시 익명 증명 토큰(`PrivacyClearanceToken`)과 2차 재스캔이 없으면 `Fail-Closed` 차단한다.\n- **산출물(Out)**: 통과된 익명 집계 입력 또는 원문 비반사 `HTTP 422` 차단 응답.\n- **협업 전문자격사**: 개인정보 보호 책임자(CPO) · 변호사(향후 유료 위탁 계약·국외이전 적법성 검토).\n\n#### `UC-28` `ComplianceGuardedArtifact` 비우회 출력 봉투 및 15개 국가 전문자격사 핸드오프 패키지 `[명세 확정 · P0 최우선 구현 예정]`\n- **주 행위자**: 감사 담당자 · 경영진 · 15개 국가 전문자격사 협업자 (`P8`)\n- **사전 조건**: 모든 계산·분류·가치평가·세무·노무·인허가 응답은 `ComplianceGuardedArtifact` 최종 직렬화 게이트를 거쳐야 한다.\n- **입력(In)**: 이용자의 사전 고지 확인(`notice_version`, `notice_acknowledged: true`) 및 각 도메인 엔진의 계산 결과.\n- **정상 흐름**:\n  1. 모든 응답 JSON·마크다운 보고서·웹 화면에 `statutory_legal_effect: false`, `submittable_as_statutory_filing: false`, `qualified_human_signoff_required: true`, `data_effective_date`, `ai_generation_disclosure`(`인공지능 기본법 제31조`), 고의·중과실 유보 표준 면책 문구(`약관법 제7조`), 산술 한정 문구(`표시광고법 제10조`)를 비우회 주입한다.\n  2. 도메인에 해당하는 **15개 법정 전문자격사·등록업종** 목록과 전문가 검토용 입력·가정·근거 좌표 체크리스트(핸드오프 패키지)를 자동 부착한다.\n  3. `Tier 0`에서는 사전 고지 확인과 검토 증적의 비식별 해시 로그만 `Cloud Logging Sink -> GCS Bucket Lock(3~5년)`에 불변 기록한다.\n- **예외 · 차단 흐름**: 사전 고지 미확인 요청은 `HTTP 428`로 차단한다. 출력 본문에 금지 명칭(`감정평가서`, `감정평가액`, `세무조정계산서`, `회계감사보고서`, `적정의견`, `노무관리진단서`, `건축설계도서`, `법률의견서`, `투자권유`, `확정 환급액`)이 1건이라도 포함되면 직렬화 직전 `Fail-Closed` 차단한다.\n- **산출물(Out)**: `ComplianceGuardedArtifact` 봉투가 결합된 최종 보고서 및 15개 업역별 전문가 핸드오프 패키지.\n- **협업 전문자격사**: 해당 도메인 국가 전문자격사·법정 등록업종 전원(15개 업역 매핑).\n\n---\n\n## 4. 구현 단계별 추적 요약 (`1안` 로드맵 정합)\n\n| 구현 단계 | 포함 유즈케이스 | 건수 | 검증 기준 |\n| :--- | :--- | :---: | :--- |\n| **1단계 (구현·검증 완료)** | `UC-01 ~ UC-11`, `UC-13 ~ UC-17` | `16`건 | 단위 테스트 `54/54` · 반증 실험 `13/13` · `make verify-all` 통과 |\n| **P0 차단 해제 (즉시 후속 PR)** | `UC-27`, `UC-28` + `UC-08`(버킷 상한)·`UC-10`(산안비 2025 보정) + `D03`/`D31`/`D32` | `2`건 신규 + `2`건 보강 | PII `HTTP 422` 차단 · 금지명칭 차단 · 인증/프로브 정합 · `Tier 0` GCP 실배포 및 이중 태그 롤백 실증 |\n| **2단계 (운영·노무·FM·인허가 PR)** | `UC-12`, `UC-18`, `UC-19`, `UC-20`, `UC-21`, `UC-23`, `UC-24` | `7`건 | 2026~33 노무·8단계 임계치·6대+ 법정안전·5대권역 지자체 조례 팩 골든 테스트 |\n| **3단계 (가치평가·세무·회계 PR)** | `UC-22`, `UC-25`, `UC-26` | `3`건 | 다중 가치평가 9종·러시모어·6분기 취득세·5대세목·`K-IFRS` 8종 이중원장 골든 테스트 |\n\n---\n\n## 5. 코드-유즈케이스 양방향 추적성 및 자동 동기화 정본 (`scripts/sync_use_cases.py`)\n\n코드가 바뀌었을 때 유즈케이스 명세가 뒤처지는 드리프트를 차단하기 위해 `scripts/sync_use_cases.py`가 아래 4중 게이트를 `pre-push` 및 GitHub Actions `CI`에서 강제한다.\n\n1. **정방향 AST 검증 (`Use Case -> Code`)**: 모든 `UC-01~28`의 `primary_module`, `target_module`, `logic_flow[].code_path`, `symbol_name`, `test_path` 실존 및 구현 상태 모순 검사(`PLANNED`인데 `target_module`이 이미 실존하면 실패).\n2. **역방향 100% 커버리지 (`Code -> Use Case`)**: `src/basisbook/domain/*`의 모든 도메인 패키지와 `src/basisbook/api/app.py`의 모든 비즈니스 FastAPI 라우트가 최소 1개 `IMPLEMENTED` 유즈케이스에 연결되어야 통과.\n3. **정규화 AST 지문 잠금 (`docs/use-cases/code-sync.lock.json`)**: 주석·줄 번호를 제거한 파이썬 AST 구조와 함수 시그니처의 `SHA-256`을 기록해, 로직·매개변수가 1줄이라도 바뀌면 영향받는 `UC-xx` 목록을 출력하고 `make use-cases-sync` 전까지 CI 차단.\n4. **삼각 문서 자동 동기화**: `catalog.json`과 실제 코드 AST에서 본 절과 `docs/use-cases/README.md`, `GitHub Pages`(`docs/data.json`)를 자동 생성해 수동 불일치 원천 차단.\n\n<\!-- use-case-sync:start id=\"spec.code-map\" -->\n> 자동 동기화 정본: [`catalog.json`](catalog.json) · AST 지문 잠금: [`code-sync.lock.json`](code-sync.lock.json) · 총 `28`건(구현 `16` · 명세 확정 `12`) · 추적 심볼 `45`개 · 추적 API `6`개 · 도메인 모듈 역방향 커버리지 `7/7 (100%)`\n\n### 5.1 도메인 모듈 · API 역방향 추적 표 (Code -> Use Case)\n\n| 구현 모듈 / API 경로 | 연결된 유즈케이스 (`UC`) | 지문 검증 방식 |\n| :--- | :--- | :--- |\n| `src/basisbook/domain/budget_optimizer` | `UC-05`, `UC-06`, `UC-07`, `UC-08` | AST 심볼 실존 + 정규화 AST SHA-256 잠금 |\n| `src/basisbook/domain/estimation` | `UC-01`, `UC-02`, `UC-03`, `UC-04` | AST 심볼 실존 + 정규화 AST SHA-256 잠금 |\n| `src/basisbook/domain/expenditure_taxonomy` | `UC-16`, `UC-17` | AST 심볼 실존 + 정규화 AST SHA-256 잠금 |\n| `src/basisbook/domain/hotel_operations` | `UC-13`, `UC-14` | AST 심볼 실존 + 정규화 AST SHA-256 잠금 |\n| `src/basisbook/domain/ingestion` | `UC-15` | AST 심볼 실존 + 정규화 AST SHA-256 잠금 |\n| `src/basisbook/domain/policies` | `UC-11` | AST 심볼 실존 + 정규화 AST SHA-256 잠금 |\n| `src/basisbook/domain/remodeling` | `UC-09`, `UC-10` | AST 심볼 실존 + 정규화 AST SHA-256 잠금 |\n| `GET /api/v1/taxonomy/catalog` (`app.py::get_taxonomy_catalog`) | `UC-16` | FastAPI 라우트 역방향 커버리지 + 핸들러 AST SHA-256 |\n| `POST /api/v1/budget/optimize` (`app.py::post_budget_optimize`) | `UC-05`, `UC-06`, `UC-07`, `UC-08` | FastAPI 라우트 역방향 커버리지 + 핸들러 AST SHA-256 |\n| `POST /api/v1/estimates/from-file` (`app.py::post_estimate_from_file`) | `UC-01`, `UC-02`, `UC-03`, `UC-04`, `UC-15` | FastAPI 라우트 역방향 커버리지 + 핸들러 AST SHA-256 |\n| `POST /api/v1/formats/validate` (`app.py::post_validate_format`) | `UC-15` | FastAPI 라우트 역방향 커버리지 + 핸들러 AST SHA-256 |\n| `POST /api/v1/hotel/operations/estimate` (`app.py::post_hotel_operations_estimate`) | `UC-13`, `UC-14` | FastAPI 라우트 역방향 커버리지 + 핸들러 AST SHA-256 |\n| `POST /api/v1/procurement/classify` (`app.py::post_classify_procurement`) | `UC-16`, `UC-17` | FastAPI 라우트 역방향 커버리지 + 핸들러 AST SHA-256 |\n\n### 5.2 전 유즈케이스별 담당 모듈 · 핵심 코드 · API · 테스트 매핑 (`UC-01` ~ `UC-28`)\n\n| ID | 영역 | 누가 | 상태 | 담당 · 목표 모듈 | 핵심 코드 · 심볼 (AST 추적) | API 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :---: | :--- | :--- | :--- | :--- |\n| `UC-01` | 호텔 조달 · 인력 · 경비 가견적 | 호텔 구매 담당자 | 구현·검증 완료 | `src/basisbook/domain/estimation` | [`engine.py::validate_pricing_policy`](../../src/basisbook/domain/estimation/engine.py)<br>[`engine.py::normalize_unit_price_candidate`](../../src/basisbook/domain/estimation/engine.py)<br>[`comparison_policy.py::evaluate_comparison_compatibility`](../../src/basisbook/domain/policies/comparison_policy.py) | `POST /api/v1/estimates/from-file` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |\n| `UC-02` | 호텔 조달 · 인력 · 경비 가견적 | 구매 팀장 · 의사결정자 | 구현·검증 완료 | `src/basisbook/domain/estimation` | [`engine.py::_select_unit_price`](../../src/basisbook/domain/estimation/engine.py)<br>[`engine.py::compute_preliminary_estimate`](../../src/basisbook/domain/estimation/engine.py)<br>[`engine.py::compare_estimates`](../../src/basisbook/domain/estimation/engine.py) | `POST /api/v1/estimates/from-file` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |\n| `UC-03` | 호텔 조달 · 인력 · 경비 가견적 | 객실 · 자재 담당자 | 구현·검증 완료 | `src/basisbook/domain/estimation` | [`engine.py::_compute_effective_quantity`](../../src/basisbook/domain/estimation/engine.py)<br>[`engine.py::_estimate_single_line`](../../src/basisbook/domain/estimation/engine.py)<br>[`engine.py::_compute_rollup_amounts`](../../src/basisbook/domain/estimation/engine.py) | `POST /api/v1/estimates/from-file` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |\n| `UC-04` | 호텔 조달 · 인력 · 경비 가견적 | 객실팀 · 인사 담당자 | 구현·검증 완료 | `src/basisbook/domain/estimation` | [`run_estimate_demo.py::build_sample_requests`](../../scripts/run_estimate_demo.py)<br>[`engine.py::compute_preliminary_estimate`](../../src/basisbook/domain/estimation/engine.py)<br>[`formatter.py::render_estimate_markdown`](../../src/basisbook/domain/estimation/formatter.py) | `POST /api/v1/estimates/from-file` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |\n| `UC-05` | P0/P1 분리 · 예산 배낭 최적화 | 총지배인 · 재무 승인자 | 구현·검증 완료 | `src/basisbook/domain/budget_optimizer` | [`optimizer.py::_partition_requests`](../../src/basisbook/domain/budget_optimizer/optimizer.py)<br>[`optimizer.py::_collect_plan_approval_reasons`](../../src/basisbook/domain/budget_optimizer/optimizer.py) | `POST /api/v1/budget/optimize` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-06` | P0/P1 분리 · 예산 배낭 최적화 | 객실팀 · 구매 담당자 | 구현·검증 완료 | `src/basisbook/domain/budget_optimizer` | [`optimizer.py::_partition_requests`](../../src/basisbook/domain/budget_optimizer/optimizer.py)<br>[`optimizer.py::optimize_budget_allocation`](../../src/basisbook/domain/budget_optimizer/optimizer.py) | `POST /api/v1/budget/optimize` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-07` | P0/P1 분리 · 예산 배낭 최적화 | 시설팀 · 총지배인 | 구현·검증 완료 | `src/basisbook/domain/budget_optimizer` | [`optimizer.py::optimize_budget_allocation`](../../src/basisbook/domain/budget_optimizer/optimizer.py)<br>[`optimizer.py::_collect_plan_approval_reasons`](../../src/basisbook/domain/budget_optimizer/optimizer.py) | `POST /api/v1/budget/optimize` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-08` | P0/P1 분리 · 예산 배낭 최적화 | 총지배인 · 운영 총괄 | 구현·검증 완료 | `src/basisbook/domain/budget_optimizer` | [`optimizer.py::compute_option_value_score`](../../src/basisbook/domain/budget_optimizer/optimizer.py)<br>[`optimizer.py::_solve_multiple_choice_knapsack`](../../src/basisbook/domain/budget_optimizer/optimizer.py)<br>[`optimizer.py::render_budget_plan_markdown`](../../src/basisbook/domain/budget_optimizer/optimizer.py) | `POST /api/v1/budget/optimize` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-09` | 호텔 리모델링 (건축 · 실내건축) | 시설 · 리모델링 담당자 | 구현·검증 완료 | `src/basisbook/domain/remodeling` | [`composite_unit_price.py::compute_composite_unit_price`](../../src/basisbook/domain/remodeling/composite_unit_price.py)<br>[`composite_unit_price.py::compute_composite_unit_price`](../../src/basisbook/domain/remodeling/composite_unit_price.py) | `POST /api/v1/remodeling/estimate` *(예정)* | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-10` | 호텔 리모델링 (건축 · 실내건축) | 호텔 대표 · 시설 총괄 | 구현·검증 완료 | `src/basisbook/domain/remodeling` | [`composite_unit_price.py::compute_remodeling_estimate`](../../src/basisbook/domain/remodeling/composite_unit_price.py)<br>[`composite_unit_price.py::remodeling_summary_to_procurement_option`](../../src/basisbook/domain/remodeling/composite_unit_price.py)<br>[`run_hotel_budget_demo.py::main`](../../scripts/run_hotel_budget_demo.py) | `POST /api/v1/remodeling/estimate` *(예정)* | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-11` | 예외 방어 · 근거 검증 · 제휴 확장 | 감사 담당자 · 시스템 가드레일 | 구현·검증 완료 | `src/basisbook/domain/policies` | [`claim_verification_policy.py::verify_numeric_claims`](../../src/basisbook/domain/policies/claim_verification_policy.py)<br>[`comparison_policy.py::detect_conflicting_facts`](../../src/basisbook/domain/policies/comparison_policy.py)<br>[`control_guard_policy.py::authorize_run_control_action`](../../src/basisbook/domain/policies/control_guard_policy.py) | 도메인/CLI 전용 | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |\n| `UC-12` | 예외 방어 · 근거 검증 · 제휴 확장 | 제휴 · 컨시어지 상품 기획자 | 2차 예정 (경계 모델 확정) | 목표: `src/basisbook/domain/partner_packages`<br>(기점: `src/basisbook/domain/budget_optimizer`) | [`models.py::BudgetDomainScope`](../../src/basisbook/domain/budget_optimizer/models.py)<br>[`engine.py::compute_preliminary_estimate`](../../src/basisbook/domain/estimation/engine.py) | `POST /api/v1/partners/package-estimate` *(예정)* | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-13` | 호텔 운영 조달 · 인력 · 경비 가견적 | 총지배인 · 재무·객실 팀장 | 구현·검증 완료 | `src/basisbook/domain/hotel_operations` | [`engine.py::calculate_employer_payroll_breakdown`](../../src/basisbook/domain/hotel_operations/engine.py)<br>[`engine.py::determine_target_linen_par`](../../src/basisbook/domain/hotel_operations/engine.py)<br>[`engine.py::estimate_hotel_monthly_operations`](../../src/basisbook/domain/hotel_operations/engine.py) | `POST /api/v1/hotel/operations/estimate` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |\n| `UC-14` | 예외 방어 · 근거 검증 · 제휴 확장 | 총지배인 · 시설·안전 관리자 | 구현·검증 완료 | `src/basisbook/domain/hotel_operations` | [`engine.py::audit_star_rating_and_statutory_compliance`](../../src/basisbook/domain/hotel_operations/engine.py)<br>[`engine.py::calculate_ffe_annual_depreciation_krw`](../../src/basisbook/domain/hotel_operations/engine.py)<br>[`engine.py::build_budget_requests_from_hotel_estimate`](../../src/basisbook/domain/hotel_operations/engine.py) | `POST /api/v1/hotel/operations/estimate` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |\n| `UC-15` | 예외 방어 · 근거 검증 · 제휴 확장 | 견적 담당자 · 자동 파싱 게이트 | 구현·검증 완료 | `src/basisbook/domain/ingestion` | [`input_format_policy.py::validate_supported_document_format`](../../src/basisbook/domain/policies/input_format_policy.py)<br>[`deterministic_parsers.py::parse_unit_price_candidates_from_bytes`](../../src/basisbook/domain/ingestion/deterministic_parsers.py)<br>[`deterministic_parsers.py::parse_markdown_or_text_lines`](../../src/basisbook/domain/ingestion/deterministic_parsers.py) | `POST /api/v1/formats/validate`<br>`POST /api/v1/estimates/from-file` | [`test_input_format_and_parsers.py`](../../tests/unit/test_input_format_and_parsers.py) |\n| `UC-16` | P0/P1 분리 · 예산 배낭 최적화 | 전사 구매요청 당사자 · 재무·시설 결재자 | 구현·검증 완료 | `src/basisbook/domain/expenditure_taxonomy` | [`classifier.py::classify_purchase_request`](../../src/basisbook/domain/expenditure_taxonomy/classifier.py)<br>[`classifier.py::classify_and_split_requests`](../../src/basisbook/domain/expenditure_taxonomy/classifier.py)<br>[`classifier.py::classified_request_to_budget_item`](../../src/basisbook/domain/expenditure_taxonomy/classifier.py) | `GET /api/v1/taxonomy/catalog`<br>`POST /api/v1/procurement/classify` | [`test_expenditure_taxonomy.py`](../../tests/unit/test_expenditure_taxonomy.py) |\n| `UC-17` | 예외 방어 · 근거 검증 · 제휴 확장 | 컨시어지·조달 기획자 · 수집 경계 게이트 | 구현·검증 완료 | `src/basisbook/domain/expenditure_taxonomy` | [`classifier.py::_resolve_intake_route`](../../src/basisbook/domain/expenditure_taxonomy/classifier.py)<br>[`deterministic_parsers.py::parse_unit_price_candidates_from_bytes`](../../src/basisbook/domain/ingestion/deterministic_parsers.py) | `POST /api/v1/procurement/classify` | [`test_expenditure_taxonomy.py`](../../tests/unit/test_expenditure_taxonomy.py) |\n| `UC-18` | 시설관리(FM) · 고용·노무 | 시설관리(FM) · 안전·에너지 관리자 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/facility_mgmt`<br>(기점: `src/basisbook/domain/hotel_operations`) | [`models.py::HotelPropertyProfile`](../../src/basisbook/domain/hotel_operations/models.py)<br>[`engine.py::audit_star_rating_and_statutory_compliance`](../../src/basisbook/domain/hotel_operations/engine.py) | `POST /api/v1/facility/statutory-audit` *(예정)* | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |\n| `UC-19` | 시설관리(FM) · 고용·노무 | 시설관리(FM) · 자산운용 담당자 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/facility_mgmt`<br>(기점: `src/basisbook/domain/hotel_operations`) | [`engine.py::calculate_ffe_annual_depreciation_krw`](../../src/basisbook/domain/hotel_operations/engine.py)<br>[`optimizer.py::optimize_budget_allocation`](../../src/basisbook/domain/budget_optimizer/optimizer.py) | `POST /api/v1/facility/lcc-compare` *(예정)* | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |\n| `UC-20` | 실내건축 · 인허가 · 조례 | 신축 · 리모델링 · 개발 PM | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/remodeling_permit`<br>(기점: `src/basisbook/domain/remodeling`) | [`composite_unit_price.py::compute_remodeling_estimate`](../../src/basisbook/domain/remodeling/composite_unit_price.py)<br>[`composite_unit_price.py::remodeling_summary_to_procurement_option`](../../src/basisbook/domain/remodeling/composite_unit_price.py) | `POST /api/v1/permitting/total-project-cost` *(예정)* | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-21` | 실내건축 · 인허가 · 조례 | 개발 PM · 소유주 · 인수 실사 담당자 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/remodeling_permit`<br>(기점: `src/basisbook/domain/remodeling`) | [`korea_public_rates.py::PpsConstructionOverheadPolicy`](../../src/basisbook/domain/remodeling/korea_public_rates.py)<br>[`composite_unit_price.py::compute_composite_unit_price`](../../src/basisbook/domain/remodeling/composite_unit_price.py) | `POST /api/v1/permitting/regional-ordinance` *(예정)* | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-22` | 가치평가 · 세무 · 회계 | 소유주 · 자산운용 · 투자심의 담당자 | 명세 확정 (3차 구현 예정) | 목표: `src/basisbook/domain/valuation`<br>(기점: `src/basisbook/domain/estimation`) | [`engine.py::compute_preliminary_estimate`](../../src/basisbook/domain/estimation/engine.py)<br>[`comparison_policy.py::evaluate_comparison_compatibility`](../../src/basisbook/domain/policies/comparison_policy.py) | `POST /api/v1/valuation/simulate` *(예정)* | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |\n| `UC-23` | 시설관리(FM) · 고용·노무 | 인사 · 노무 · 현장 인력 관리자 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/labor_hr_kr`<br>(기점: `src/basisbook/domain/hotel_operations`) | [`engine.py::calculate_employer_payroll_breakdown`](../../src/basisbook/domain/hotel_operations/engine.py)<br>[`engine.py::estimate_hotel_monthly_operations`](../../src/basisbook/domain/hotel_operations/engine.py) | `POST /api/v1/labor/payroll-projection` *(예정)* | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |\n| `UC-24` | 시설관리(FM) · 고용·노무 | 인사 · 노무 · 현장 인력 관리자 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/labor_hr_kr`<br>(기점: `src/basisbook/domain/hotel_operations`) | [`engine.py::calculate_employer_payroll_breakdown`](../../src/basisbook/domain/hotel_operations/engine.py)<br>[`korea_public_rates.py::PublicLaborRateEntry`](../../src/basisbook/domain/remodeling/korea_public_rates.py) | `POST /api/v1/labor/shift-and-contractor-audit` *(예정)* | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |\n| `UC-25` | 가치평가 · 세무 · 회계 | 소유주 · 재무 · 세무 담당자 | 명세 확정 (3차 구현 예정) | 목표: `src/basisbook/domain/tax_accounting_kr`<br>(기점: `src/basisbook/domain/ports`) | [`control_ports.py::NumericFactLedgerPort`](../../src/basisbook/domain/ports/control_ports.py)<br>[`engine.py::compute_preliminary_estimate`](../../src/basisbook/domain/estimation/engine.py) | `POST /api/v1/tax/korea-five-taxes` *(예정)* | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |\n| `UC-26` | 가치평가 · 세무 · 회계 | 재무 · 회계 결산 담당자 | 명세 확정 (3차 구현 예정) | 목표: `src/basisbook/domain/tax_accounting_kr`<br>(기점: `src/basisbook/domain/policies`) | [`comparison_policy.py::evaluate_comparison_compatibility`](../../src/basisbook/domain/policies/comparison_policy.py)<br>[`comparison_policy.py::detect_conflicting_facts`](../../src/basisbook/domain/policies/comparison_policy.py) | `POST /api/v1/accounting/kifrs-bridge` *(예정)* | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |\n| `UC-27` | 보안 · 개인정보 · 제휴 · 자격사 | 보안 · 개인정보 보호 책임자 · 전 API 이용자 | 명세 확정 (P0 최우선 구현 예정) | 목표: `src/basisbook/api/privacy_guard.py`<br>(기점: `src/basisbook/api`) | [`security.py::classify_rate_limit_tier`](../../src/basisbook/api/security.py)<br>[`control_ports.py::GuardrailPolicyPort`](../../src/basisbook/domain/ports/control_ports.py)<br>[`control_ports.py::ModelRouterPort`](../../src/basisbook/domain/ports/control_ports.py) | `POST /api/v1/* (ingress privacy guard)` *(예정)* | [`test_api_security.py`](../../tests/unit/test_api_security.py) |\n| `UC-28` | 보안 · 개인정보 · 제휴 · 자격사 | 감사 담당자 · 경영진 · 15개 국가 전문자격사 협업자 | 명세 확정 (P0 최우선 구현 예정) | 목표: `src/basisbook/domain/compliance`<br>(기점: `src/basisbook/domain/policies`) | [`claim_verification_policy.py::verify_numeric_claims`](../../src/basisbook/domain/policies/claim_verification_policy.py)<br>[`control_guard_policy.py::authorize_run_control_action`](../../src/basisbook/domain/policies/control_guard_policy.py) | `POST /api/v1/* (ComplianceGuardedArtifact)` *(예정)* | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |\n<\!-- use-case-sync:end -->"
+    },
+    {
+      "id": "adr-0002",
+      "badge": "ADR-0002 (확정 정본)",
+      "title": "마스터 의사결정 정본 (D01~D32 · 1안 확정 · D26=C) 및 v3.0 비순환 아키텍처",
+      "summary": "3차례 11개 독립 적대적 반증 감사를 거쳐 확정된 basisbook 1안(D01~D32), 개인정보·저작권·15개 전문업역·2026 세법/노무/조례 기준 및 P0->Tier 0->플러그인 PR 로드맵.",
+      "path": "docs/adr/0002-master-decisions-and-v3-architecture.md",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/adr/0002-master-decisions-and-v3-architecture.md",
+      "markdown": "# ADR-0002: `basisbook` 마스터 의사결정 정본 (`D01` ~ `D32`) 및 `v3.0` 비순환 아키텍처\n\n<\!-- [왜] 3차례 11개 독립 적대적 반증 감사(호텔/FM·가치평가·세법·노무·인허가·개인정보·저작권·운영 파이프라인)를 거쳐 사용자가 확정한 1안(D01~D32, D26=C)을 저장소 내부 단일 정본으로 고정해 후속 PR 간 모순과 재논의를 차단한다. -->\n<\!-- [동작] Why·How·Verify·Limit 프레임워크로 v3.0 5계층 플러그인 아키텍처, D01~D32 확정표, 15개 국가 전문자격사 협업 경계, 4등급 저작권 위생 규칙, P0->Tier 0->플러그인 PR 실행 순서를 명문화한다. -->\n<\!-- [확인] docs/use-cases/00-complete-user-use-case-specification.md(UC-01~28 1:1 매핑), make verify-all. -->\n<\!-- [한계] 본 문서는 의사결정 정본이며 각 결정의 실제 코드 반영 여부는 PR별 테스트와 docs/docsync/VERIFICATION.md 기계 실측으로만 완료 판정한다. -->\n\n## 1. 왜 이 결정이 필요한가 (Why · 배경과 반증 요약)\n\n- 초기 `factdiff`에서 확장된 `basisbook`은 호텔 운영 구매·시설관리·고용/노무·실내건축/인허가·다중 가치평가·한국 5대 세목·`K-IFRS` 회계 브리지를 포괄하는 **근거 추적형 가견적·의사결정 지원 엔진**이다.\n- 3차례 11개 독립 적대적 반증(1차 3종, 2차 5종, 3차 무문맥 Cold-Read 3종)에서 아래 핵심 결함과 경계 조건이 실측 확인되었다.\n  1. **공개 저장소 위생 결함**: 루트 `LICENSE` 변조(`non-commercial` 및 고의·중과실 유보 삭제), `scripts/terraform_tag_rollback.py` 청구 계정 식별자 하드코딩, `references/` 4등급 저작권·공공누리 비호환 위험.\n  2. **개인정보·신용정보·국외이전 공백**: 고용·노무 및 금융 모듈 유입 시 `개인정보 보호법`(제23·24·24조의2·28조의8·37조의2)·`신용정보법`·`인공지능 기본법`(제31조·제2조 제4호 사목) 위반 위험과 422 원문 반사.\n  3. **인증·프로브·배포 드리프트 충돌**: `/api/v1/*` 인증 시 5개 비인증 CI/프로브 경로 동시 실패, `cloudrun.tf` `env` 드리프트, `check_deploy_status.py` 거짓 통과, `apis_and_registry.tf` 태그 이미지 무한 누적.\n  4. **2026년 한국 법령·수리 정정**: 대도시 5년 미만 법인 취득세 6분기(`9.4%/5.08%/9.08%/2.2%/6.6%/0%`), 2025 개정 산업안전보건관리비(`2,000만` 임계치·`3.11%/2.28%+432.5만/2.37%`), 민간 `50억+` 퇴직공제(`8,700원/일`), 8단계 상시근로자 임계치(`5~300인`), 15개 국가 전문자격사·법정 등록업종 경계.\n- 사용자는 **`1안` 확정 + `D26=C`(`~/githubs/freeride`는 타 세션 작업 중이므로 수정·OCR 보강 없이 현 상태 유지) + 전체 이용자 유즈케이스 완전 명세 최우선**을 지시했다(2026-12-28).\n\n---\n\n## 2. 어떻게 동작하는가 (How · `v3.0` 확정 구조와 `D01` ~ `D32` 정본)\n\n### 2.1 `v3.0` 단방향 비순환 5계층 플러그인 구조\n\n```text\n[외곽 전처리] Document Pre-Staging | 공공 Open API 팩 | crawl-forge(동결)\n                             | (7종 계약 파일 · 익명 집계만 유입)\n                             v\n[Ingress Guard] api/privacy_guard.py (HTTP 422 차단 + 비반사) + JWT/IAM\n                             |\n                             v\n[Layer 0: kernel/]      Decimal · SourceLocation · 7종 파서 · 금융수학\n[Layer 1: ref_packs/]   시행일 버전 팩 · 4등급 저작권 위생 · 15업역 면책팩\n[Layer 2: engines/]     8대 순수 stdlib 엔진 (형제 import 0건 AST 강제)\n[Layer 3: orch/]        단방향 비순환 그래프(DAG) · 순환참조 원천 차단\n[Layer 4: compliance/]  ComplianceGuardedArtifact (금지명칭·면책·AI표시)\n[Layer 5: Stage]        Tier 0($0~$10 + GCS Lock) -> Tier 1($35~$80)\n```\n\n### 2.2 확정 의사결정 정본표 (`D01` ~ `D32`, 1안 기준 · `D26=C` 예외 반영)\n\n| ID | 영역 | 확정 결정 | 핵심 구현 경계 |\n| :---: | :--- | :---: | :--- |\n| `D01` | 배포 순서 | **A** | 전 이용자 유즈케이스 명세 -> P0 차단 7건 봉합 -> `Tier 0` GCP 실배포·이중 태그 롤백 실증 -> 8대 플러그인 순차 PR |\n| `D02` | 클라우드 티어 | **A** | `Tier 0`(`$0~$10/월`) 무상태 8엔진 + 증적 `Cloud Logging Sink -> GCS Bucket Lock(3~5년, <$0.05/월)` -> 영속 필요 시 `Tier 1` |\n| `D03` | 인증·프로브 계약 | **A** | Cloud Run `allUsers` 유지 + `/`,`/health`,`/ready` 공개 프로브, 계산·분류(`/api/v1/*`) 앱 계층 `JWT/IAM` + `X-Forwarded-For` 우측 홉 + CI/프로브 동시 정합 |\n| `D04` | 수집·전처리 | **A** | `crawl-forge` 독립 동결 보관(삭제 안 함) + 공공 `Open API` 우선 + 외곽 사람 서명 `Document Pre-Staging Gate` |\n| `D05` | AI·오케스트레이션 | **A** | 고정 결정론 파이썬 수식 전용(`gVisor` 동적 재무코드 금지), `Gemini` 추출·요약 한정 + `AI 기본법 제31조` 표시 + 고영향 AI(채용·대출심사) 차단 |\n| `D06` | 유통·사업 경계 | **A** | 1단계 사내 자가 의사결정 전용 -> 2단계 국가 전문자격사 협업 보조 도구 |\n| `D07` | 면책·금지명칭 강제 | **A** | `ComplianceGuardedArtifact` 비우회 내장 + 금지명칭 Fail-Closed + `약관법 제7조` 고의·중과실 유보 + `표시광고법 제10조` 산술 한정 + `HTTP 428` 동의 확인 |\n| `D08` | 전문자격사 핸드오프 | **A** | **15개 법정 업역**(기존 8 + 공인중개사·보험·금융자문·소방시설관리·안전진단전문기관·전기/기계/승강기·특수건강진단기관) 자동 매핑·핸드오프(유상 알선 금지) |\n| `D09` | 지출 분류·3트랙 | **A** | 전사 36+ 유지 + 3트랙(`OPEX` / `FF&E Reserve` / `CAPEX`) + 구조화 `P0` 증빙(`SHA-256`·만기·계측값) |\n| `D10` | `USALI 12판` 깊이 | **A** | `Schedule 1~11, 1-1, 15, 16` 완전형 + 일회성 표식 + 별도 `AnnualStabilizedNoiAdapter` 단방향 연결 |\n| `D11` | 시설관리·`LCC` | **A** | 연면적·층수·설비 기반 6대+ 법정 의무·`P0` 바닥원가 + `ISO 55001/15686-5` `LCC`(`NPV`/`EUAC`) + 읽기 포트 |\n| `D12` | 공통 노무 엔진 | **A** | `engines/labor_hr_kr/` 신설(2026~33 연금 인상·상한·통상임금·건설 4대보험, 익명 집계 스키마 전용) |\n| `D13` | 고용·노무 범위 | **A** | 1단계 8단계 임계치(`5/10/30/50/100/150/200/300`)·장애인부담금 5구간·5인미만/휴게/공휴일·일용세(`2.97%`)·민간 `50억+` 퇴직공제 -> 2단계 4조3교대·E-9·불법파견 |\n| `D14` | 배낭·다년투자 분리 | **A** | 배낭은 단기 `OPEX` 전용 + `max_buckets <= 50,000` 상한, 다년 투자는 `NPV`/`IRR`/`Yield on Cost` 분리 |\n| `D15` | 인허가·3단 총사업비 | **A** | 신축 10/리모 5분기 인허가 + 3단 총사업비(공사+부담금+공기이자/공헌이익 휴업손실) + 위반건축·생활숙박·관광진흥개발기금·상가 환산보증금 |\n| `D16` | 지자체 조례 팩 | **A** | 5대 권역 + 지자체 코드·연도 고시 외부 데이터팩(YAML/JSON), 미등록 시·군 타지역 대체 금지(`Fail-Closed`) |\n| `D17` | 실내건축·제비율 | **A** | 누락 6직종 + 2025 산안비(`2,000만` 임계치·`3.11%/2.28%+432.5만/2.37%`) + 산재 `3.56%` + 경미공사 면허 예외 + `AACE Class 4~5` 표기 |\n| `D18` | 기준 팩 만료 정책 | **A** | `effective_from`/`effective_to` 버전 조회 + 만료 시 경고 및 사람 승인 강제 |\n| `D19` | 가치평가 기법 | **A** | `Tier 1` 5종 상시 + `Tier 2` 4종 목적별 선택, `Tier 3` 코어 제외 |\n| `D20` | 소유권·회계 3모드 | **A** | 1단계 자가소유 + 시장가치 / `K-IFRS 1113` / `K-IFRS 1036` 3모드 엄격 분리 |\n| `D21` | 가치분리·금융제약 | **A** | 러시모어 방법론 기본 + 리파이낸싱 3중 제약(`LTV`/`DSCR`/`Debt Yield`) |\n| `D22` | 한국 5대 세목 | **A** | 2026 법인세(리츠/PFV 제외), 대도시 취득세 6분기(`9.4%/5.08%/9.08%/2.2%/6.6%/0%`), 외투 일몰, 리츠/PFV 2년 추징, 스프링클러 `47조의6`, 창업감면, 사치성 중과, 보유세, 부가세(`2028-12-31`+`10%`·의제매입 `6/106`) |\n| `D23` | `K-IFRS` 8종 브리지 | **A** | 이중 원장 요약(`1016/1040`, `1012` 비할인 이연법인세, `1116`, `1036`, `1118` 2027 `MPM` 차이조정표) |\n| `D24` | 순환참조 차단 | **A** | 단방향 비순환 그래프(DAG) + 외생 공시가격 보유세 + 세후 `IRR` 역산은 외부 `Brent` 1차원 탐색기 전용 |\n| `D25` | `references/` 저작권 | **A** | 8주제 재편성 + 4등급 저작권(`Public-Domain-KR-Copyright-Art7`, `KOGL-Type-1`+`NOTICE`만 커밋 허용; `KOGL-2~4`·민간 DB권·유료 표준·상업 PDF 커밋 금지) + 무단 HTML 스크래핑 제거 |\n| `D26` | `freeride` 보강 | **C (예외 확정)** | **타 세션에서 `freeride` 도서 배치·교안 작업 진행 중이므로 `~/githubs/freeride`는 현 상태 유지(수정·법령 추가·OCR 미수행)** |\n| `D27` | GitHub 거버넌스 | **A** | `coralstay/basisbook` `Public`·Pages·무우회 `main` 보호 완료; `app-prod-*`/`infra-prod-*` Tag Protection Ruleset 및 워크스페이스 등록 보강 |\n| `D28` | 아키텍처 경계 | **A** | 형제 엔진 임포트 `0`건 AST 테스트 + `hotel_operations/engine.py` 분해 + 4대보험 요율 단일화 + 아스키 아트 통일 |\n| `D29` | 개인·신용정보 차단 | **A** | `api/privacy_guard.py` 입구 `HTTP 422 Fail-Closed` 차단 + 예외/로그 원문 비반사 + 익명 집계 스키마 + 불변 원장 개인정보 적재 금지 |\n| `D30` | 국외이전 차단 | **A** | `BASISBOOK_ALLOW_OVERSEAS_LLM=false` 기본 + 국내 `Vertex AI asia-northeast3` 우선 + 해외 전송 시 익명 증명 토큰·2차 재스캔 강제 |\n| `D31` | 라이선스·`NOTICE` | **A** | 루트 `LICENSE` 공식 `Apache-2.0` 정본 복구·SHA-256 검증 + `NOTICE` 신설 + `references/` 라이선스 세탁 차단 + `canary-rollout-lab`(`AGPL-3.0-only`) CI 비배포 경계 명문화 |\n| `D32` | P0 운영 결함 7건 | **A** | 청구계정 하드코딩 제거·인자화, `cloudrun.tf` `env` ignore, `check_deploy_status.py` 고아자원/`nosniff` Fail-Closed, Rulesets 지원, Artifact Registry `ANY` 정리, `pages.yml` SHA 고정, `app_tag_rollback.py` 서명·태그정리·프로브, 최초 롤백 실증 |\n\n---\n\n## 3. 무엇으로 확인하는가 (Verify · 판정 기준)\n\n1. **명세 정합성**: [`docs/use-cases/00-complete-user-use-case-specification.md`](../use-cases/00-complete-user-use-case-specification.md)와 [`docs/use-cases/catalog.json`](../use-cases/catalog.json)의 28개 유즈케이스가 1:1 일치하고 `make site-check`가 `0`건 위반으로 통과한다.\n2. **공개 저장소 위생**: `scripts/check_license_policy.py`가 루트 `LICENSE` 공식 `Apache-2.0` 본문 무결성을 검증하고, 저장소 전체에서 청구 계정 하드코딩 문자열이 `0`건임을 확인한다.\n3. **후속 PR 단계 검증**: 각 PR에서 P0 차단 해제 -> `Tier 0` 실배포·이중 태그 롤백(`10~20초`) 실증 -> 도메인별 골든 테스트 및 추상 구문 트리 경계 테스트 통과로 단계별 완료를 판정한다.\n\n---\n\n## 4. 어디까지이고 대가 · 한계는 무엇인가 (Limit & Trade-off)\n\n- **적용 경계**: `D26=C`에 따라 `~/githubs/freeride` 저장소는 읽기 전용으로만 취급하며 일절 쓰기·OCR·법령 다운로드를 수행하지 않는다. 공개 법령 스냅샷이 필요하면 `basisbook/references/` 내부에만 저작권 4등급 규칙(`저작권법 제7조`)에 맞춰 저장한다.\n- **대가 · 한계**: 1안은 P0 봉합과 `Tier 0` 실배포·롤백 실증을 먼저 끝낸 뒤 2차(노무·시설·인허가·조례)와 3차(가치평가·5대세목·`K-IFRS`) 엔진을 순차 PR로 합류시키므로, 첫 라이브 배포 직후에는 `UC-01~11, 13~17, 27~28` 범위가 먼저 가동된다."
+    },
     {
       "id": "expenditure-taxonomy-diagrams",
       "badge": "전사 지출 36종 · 다이어그램",

@@ -22,7 +22,7 @@ updated_date: '2026-12-28'
 | **대상 저장소** | `coralstay/basisbook` |
 | **프로젝트 유형** | `web_service` |
 | **종합 판정** | **`PASS`** (`5/5` 스냅샷 통과) |
-| **단일 사실 원장 (`facts.v1.json`)** | `docs/docsync/facts.v1.json` (`SHA-256` `d57e5ef4746c60e5...`) |
+| **단일 사실 원장 (`facts.v1.json`)** | `docs/docsync/facts.v1.json` (`SHA-256` `6e9060e6357de4c0...`) |
 | **증거 매니페스트 (`evidence.v1.json`)** | `docs/docsync/evidence.v1.json` |
 | **구 포맷 아카이브 (`.legacy`)** | `docs/.legacy` |
 
@@ -34,7 +34,7 @@ updated_date: '2026-12-28'
 | **파이썬 정적 린트 및 복잡도 검사 (ruff)** | `PASS` | `collected` | security_s_violations=0, violations=0 | `docs/reports/raw/ruff.json` | `37517e5f3dc66819...` |
 | **소스·문서 4절 헤더 엄격 검사 (source-header)** | `PASS` | `collected` | exit_code=0 | `docs/reports/raw/source-header.json` | `81868a6e94ffc017...` |
 | **기술 스택 정본 및 pyproject 역방향 커버리지 검사** | `PASS` | `collected` | exit_code=0 | `docs/reports/raw/tech-stack.json` | `81868a6e94ffc017...` |
-| **도메인 코어 및 동기화 스크립트 단위 테스트 (JUnit XML)** | `PASS` | `collected` | 45/45 통과 (3 스위트) | `docs/reports/raw/unit-tests.xml` | `f9460a8b649b0338...` |
+| **도메인 코어 및 동기화 스크립트 단위 테스트 (JUnit XML)** | `PASS` | `collected` | 50/50 통과 (3 스위트) | `docs/reports/raw/unit-tests.xml` | `ba15afa6185a0c36...` |
 
 ## 3. 재현 및 무결성 검증 명령
 

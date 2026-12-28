@@ -359,6 +359,20 @@
         head.appendChild(createElement("span", statusClass, useCase.status));
         card.appendChild(head);
         card.appendChild(createElement("h3", "", useCase.title));
+        const moduleMeta = createElement("div", "tag-row");
+        if (useCase.implementation_state === "IMPLEMENTED") {
+          moduleMeta.appendChild(createElement("span", "chip chip-pass", "모듈: " + String(useCase.primary_module || "")));
+        } else {
+          moduleMeta.appendChild(createElement("span", "chip chip-warn", "목표 모듈: " + String(useCase.target_module || "")));
+          moduleMeta.appendChild(createElement("span", "chip", "확장 기점: " + String(useCase.primary_module || "")));
+        }
+        (useCase.api_routes || []).forEach(function (routeText) {
+          moduleMeta.appendChild(createElement("span", "chip", "API: " + routeText));
+        });
+        (useCase.target_api_routes || []).forEach(function (routeText) {
+          moduleMeta.appendChild(createElement("span", "chip", "예정 API: " + routeText));
+        });
+        card.appendChild(moduleMeta);
         card.appendChild(createElement("p", "", "상황: " + useCase.situation));
         card.appendChild(createElement("p", "", "결과: " + useCase.expected_outcome));
 

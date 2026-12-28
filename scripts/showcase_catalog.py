@@ -334,6 +334,22 @@ FALSIFICATION_EXPERIMENTS: tuple[dict[str, Any], ...] = (
 
 REFERENCE_PILLAR_DEFINITIONS: tuple[dict[str, Any], ...] = (
     {
+        "id": "complete-user-use-cases",
+        "badge": "전 이용자 유즈케이스 (UC-01~28)",
+        "title": "8대 페르소나 · 28개 전체 유즈케이스 완전 명세서 (15개 전문자격사 협업 · 개인정보 차단 포함)",
+        "summary": "호텔 구매·총지배인·컨시어지·인사노무·시설관리·신축리모델링PM·재무세무·감사/전문자격사 8대 페르소나의 28개 유즈케이스 사전조건·입력·흐름·예외차단·구현 상태 단일 정본.",
+        "path": "docs/use-cases/00-complete-user-use-case-specification.md",
+        "embed_markdown": True,
+    },
+    {
+        "id": "adr-0002",
+        "badge": "ADR-0002 (확정 정본)",
+        "title": "마스터 의사결정 정본 (D01~D32 · 1안 확정 · D26=C) 및 v3.0 비순환 아키텍처",
+        "summary": "3차례 11개 독립 적대적 반증 감사를 거쳐 확정된 basisbook 1안(D01~D32), 개인정보·저작권·15개 전문업역·2026 세법/노무/조례 기준 및 P0->Tier 0->플러그인 PR 로드맵.",
+        "path": "docs/adr/0002-master-decisions-and-v3-architecture.md",
+        "embed_markdown": True,
+    },
+    {
         "id": "expenditure-taxonomy-diagrams",
         "badge": "전사 지출 36종 · 다이어그램",
         "title": "OPEX 4대 영역 · CAPEX 실내건축 10대 공종 · P0/P1 자동 분류 · 크롤링 분리 경계",

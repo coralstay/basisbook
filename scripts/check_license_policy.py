@@ -22,6 +22,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 from collections.abc import Sequence
@@ -30,6 +31,8 @@ from typing import Any
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_POLICY_PATH = REPOSITORY_ROOT / "license-policy.json"
+APACHE_2_0_END_MARKER = "END OF TERMS AND CONDITIONS"
+APACHE_2_0_TERMS_SHA256 = "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe"
 
 DECISION_RANK = {"ALLOW": 0, "NOTICE": 1, "UNKNOWN": 2, "DENY": 3}
 
@@ -204,13 +207,25 @@ def audit_cyclonedx_sbom(sbom_data: dict[str, Any], policy: dict[str, Any]) -> d
 
 
 def verify_root_license_file(root_license_path: Path, expected_license: str) -> list[str]:
-    """Verify that root LICENSE exists and matches the declared project license."""
+    """Verify root LICENSE exists and matches canonical Apache-2.0 terms without tampering."""
     if not root_license_path.is_file():
         return [f"Missing root LICENSE file at {root_license_path}"]
-    content = root_license_path.read_text(encoding="utf-8")
-    if expected_license == "Apache-2.0" and "Apache License" not in content:
-        return ["Root LICENSE file does not contain Apache License text"]
-    return []
+    content = root_license_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    if expected_license != "Apache-2.0":
+        return []
+    errors: list[str] = []
+    if "Apache License" not in content or APACHE_2_0_END_MARKER not in content:
+        return ["Root LICENSE file does not contain canonical Apache License 2.0 terms"]
+    if "non-commercial" in content.lower():
+        errors.append("Root LICENSE file contains tampered non-commercial clause")
+    terms_end = content.index(APACHE_2_0_END_MARKER) + len(APACHE_2_0_END_MARKER)
+    terms_block = content[:terms_end].strip()
+    actual_sha256 = hashlib.sha256(terms_block.encode("utf-8")).hexdigest()
+    if actual_sha256 != APACHE_2_0_TERMS_SHA256:
+        errors.append(
+            f"Root LICENSE Apache-2.0 terms SHA-256 mismatch: actual={actual_sha256} expected={APACHE_2_0_TERMS_SHA256}"
+        )
+    return errors
 
 
 def main(argv: Sequence[str] | None = None) -> int:
