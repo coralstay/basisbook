@@ -1,6 +1,6 @@
 ---
-title: factdiff 기술 스택 · 공식 문서 · 코드 역추적 허브
-description: 'factdiff의 12개 제어·문서 연구 계층 기술 스택을 pyproject.toml 매니페스트 및 실제 코드 경로와 1:1 역추적하는 단일 정본'
+title: basisbook 기술 스택 · 공식 문서 · 코드 역추적 허브
+description: 'basisbook의 12개 제어·문서 연구 계층 기술 스택을 pyproject.toml 매니페스트 및 실제 코드 경로와 1:1 역추적하는 단일 정본'
 authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
@@ -8,7 +8,7 @@ created_date: '2026-12-28'
 updated_date: '2026-12-28'
 ---
 
-# factdiff 기술 스택 · 공식 문서 · 코드 역추적 허브
+# basisbook 기술 스택 · 공식 문서 · 코드 역추적 허브
 
 <!-- [왜] 프로젝트 전체 기술 스택과 공식 문서·실제 코드 사용처를 catalog.json 단일 정본에서 자동 생성해 드리프트를 차단한다. -->
 <!-- [동작] scripts/generate_tech_stack_docs.py가 docs/tech-stack/catalog.json을 파싱해 영역별 요약 표를 렌더링한다. -->

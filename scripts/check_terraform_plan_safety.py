@@ -146,7 +146,7 @@ def evaluate_terraform_plan_safety(
 
     return {
         "schema_version": SCHEMA_VERSION,
-        "tool": "factdiff-terraform-plan-safety",
+        "tool": "basisbook-terraform-plan-safety",
         "target_ref": validated_ref,
         "verdict": verdict,
         "passed": passed,

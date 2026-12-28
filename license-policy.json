@@ -79,7 +79,7 @@
     "SSPL-"
   ],
   "ownPurlPrefixes": [
-    "pkg:pypi/factdiff@"
+    "pkg:pypi/basisbook@"
   ],
   "verifiedMetadataBackfills": {},
   "exceptions": []

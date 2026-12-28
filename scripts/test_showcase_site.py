@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # ---
 # title: scripts.test_showcase_site
-# description: 'factdiff 정적 온보딩 허브(docs/ · scripts/site_data.py · scripts/build_site.py) 보안·AST 동기화·정본 단위 테스트'
+# description: 'basisbook 정적 온보딩 허브(docs/ · scripts/site_data.py · scripts/build_site.py) 보안·AST 동기화·정본 단위 테스트'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'
 # ---
-# [왜] factdiff 온보딩 정적 페이지와 코드 동기화 엔진이 OWASP ASVS 정적 보안, 경로·비밀키 비유출,
+# [왜] basisbook 온보딩 정적 페이지와 코드 동기화 엔진이 OWASP ASVS 정적 보안, 경로·비밀키 비유출,
 #   AST 포트 추출 정확도, 해부 상대 링크 실존, HTML 정적 폴백 1:1 일치를 지속적으로 만족하는지 검증한다.
 # [동작] 입력: site_data 순수 코어 함수 및 실저장소 build_site.py --check --strict --json ->
 #   처리: 보안 변이 차단, 데이터 이스케이프, 포트 추출, 실저장소 엄격 감사 실행 ->
@@ -16,7 +16,7 @@
 # [확인] PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_showcase_site.py -v.
 # [한계] 오프라인 정적 보안·데이터 정합성만 검증하며 실제 브라우저 픽셀 렌더링은 별도 확인한다.
 
-"""Unit and strict static security tests for the factdiff onboarding hub."""
+"""Unit and strict static security tests for the basisbook onboarding hub."""
 
 from __future__ import annotations
 
@@ -51,12 +51,12 @@ class TestOnboardingSite(unittest.TestCase):
     """Verify static onboarding security guards, AST port extraction, and strict SSOT parity."""
 
     def test_sanitize_public_text_strips_local_home_paths(self) -> None:
-        raw_text = "local=/Users/alice/githubs/factdiff ci=/home/runner/work/factdiff"
+        raw_text = "local=/Users/alice/githubs/basisbook ci=/home/runner/work/basisbook"
         sanitized = sanitize_public_text(raw_text)
         self.assertNotIn("/Users/alice", sanitized)
         self.assertNotIn("/home/runner", sanitized)
-        self.assertIn("~/githubs/factdiff", sanitized)
-        self.assertIn("~/work/factdiff", sanitized)
+        self.assertIn("~/githubs/basisbook", sanitized)
+        self.assertIn("~/work/basisbook", sanitized)
 
     def test_unsafe_js_css_svg_detectors_block_forbidden_sinks(self) -> None:
         self.assertTrue(has_unsafe_js_sink("node.innerHTML = payload;"))
@@ -70,7 +70,7 @@ class TestOnboardingSite(unittest.TestCase):
         self.assertFalse(has_unsafe_svg('<svg viewBox="0 0 64 64"><rect width="64" height="64"/></svg>'))
 
     def test_allowlist_and_markdown_strip_and_data_js_escaping(self) -> None:
-        self.assertTrue(is_allowlisted_external_url("https://github.com/coralstay/factdiff/blob/main/README.md"))
+        self.assertTrue(is_allowlisted_external_url("https://github.com/coralstay/basisbook/blob/main/README.md"))
         self.assertFalse(is_allowlisted_external_url("https://github.com/other/repo"))
         self.assertFalse(is_allowlisted_external_url("javascript:alert(1)"))
         self.assertEqual(strip_inline_markdown("01. 코어 ([`models.py`](../../models.py)) **핵심**"), "01. 코어 (models.py) 핵심")
@@ -93,13 +93,13 @@ class TestOnboardingSite(unittest.TestCase):
     def test_use_case_symbol_resolver_tracks_live_functions(self) -> None:
         knapsack_line = resolve_python_symbol_line(
             REPOSITORY_ROOT,
-            "src/factdiff/domain/budget_optimizer/optimizer.py",
+            "src/basisbook/domain/budget_optimizer/optimizer.py",
             "_solve_multiple_choice_knapsack",
         )
         self.assertIsNotNone(knapsack_line)
         missing_line = resolve_python_symbol_line(
             REPOSITORY_ROOT,
-            "src/factdiff/domain/budget_optimizer/optimizer.py",
+            "src/basisbook/domain/budget_optimizer/optimizer.py",
             "nonexistent_symbol",
         )
         self.assertIsNone(missing_line)

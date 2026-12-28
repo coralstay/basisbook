@@ -11,7 +11,7 @@ updated_date: '2026-12-28'
 # 보유 도서 · 법령 · 국가건설기준 선별 목록 (`~/githubs/freeride`)
 
 <!-- [왜] 프로젝트 설계와 가견적 규칙에 실제로 근거로 삼을 보유 도서·호텔 기준·국가건설기준(KCS)·법령을 한 표에 모아 추후 2단계 문서 파싱 정본으로 연결한다. -->
-<!-- [동작] 5개 도메인 영역별로 보유 자료명, 적용 단계, factdiff 활용 지점, ~/githubs/freeride 기준 상대 경로를 유지한다. -->
+<!-- [동작] 5개 도메인 영역별로 보유 자료명, 적용 단계, basisbook 활용 지점, ~/githubs/freeride 기준 상대 경로를 유지한다. -->
 <!-- [확인] python3 -B references/sync_references.py --check 및 make site-check (로컬 사용자 홈 절대 경로 미유출 검증). -->
 <!-- [한계] 원본 PDF 파일 자체는 본 저장소에 복사하지 않고 ~/githubs/freeride 경로 참조만 보관한다. -->
 
@@ -19,7 +19,7 @@ updated_date: '2026-12-28'
 
 ## 1. 호텔 운영 · 시설관리 · 호텔회계 · 위생·등급 기준 (`business/`)
 
-| 우선순위 | 도서 · 기준명 | 활용 영역 | `factdiff` 적용 포인트 | 보유 경로 |
+| 우선순위 | 도서 · 기준명 | 활용 영역 | `basisbook` 적용 포인트 | 보유 경로 |
 | :---: | :--- | :--- | :--- | :--- |
 | 1순위 | **글로벌 호텔회계 USALI 및 STR 경영지표 레퍼런스** | 경계 A · 원가 분류 | 객실·식음·시설 부서별 원가 분류, `Cost Per Occupied Room (점유 객실당 변동비)` 기준 | `~/githubs/freeride/business/contents/글로벌-호텔회계-USALI-및-STR-경영지표-레퍼런스` |
 | 1순위 | **호텔 시설 관리론** · **최신 호텔 경영 관리론** | 경계 A · 운영 조달 | 예방 보전 주기, 객실·설비 교체 기준, 인력 투입 공수 산정 기준 | `~/githubs/freeride/business/contents/호텔-시설-관리론` |
@@ -30,7 +30,7 @@ updated_date: '2026-12-28'
 
 ## 2. 호텔 리모델링 · 실내건축 · 국가건설기준(KCS) · 가치공학 (`architecture/`)
 
-| 우선순위 | 도서 · 기준명 | 활용 영역 | `factdiff` 적용 포인트 | 보유 경로 |
+| 우선순위 | 도서 · 기준명 | 활용 영역 | `basisbook` 적용 포인트 | 보유 경로 |
 | :---: | :--- | :--- | :--- | :--- |
 | 1순위 | **실내 건축기사** · **건축기사 4주완성** | 경계 B · 실내건축 적산 | 마감 공종별 적산 절차, 수량 산출 규칙, 실내건축 재료·시공 기준 | `~/githubs/freeride/architecture/contents/실내-건축기사` |
 | 1순위 | **공정 · 생산성 · 사업비 관리 · 경제성 분석** | 경계 B · 사업비 관리 | 공종별 사업비 적산, 공기 지연·휴업 객실 기회비용 경제성 비교 | `~/githubs/freeride/architecture/contents/공정-생산성-사업비-관리-경제성-분석` |
@@ -41,7 +41,7 @@ updated_date: '2026-12-28'
 
 ## 3. 대한민국 관계 법령 (`law/`)
 
-| 우선순위 | 법령명 | 활용 영역 | `factdiff` 적용 포인트 | 보유 경로 |
+| 우선순위 | 법령명 | 활용 영역 | `basisbook` 적용 포인트 | 보유 경로 |
 | :---: | :--- | :--- | :--- | :--- |
 | 1순위 | **건축법 · 건설산업기본법 · 건축물관리법** | 리모델링 법규 | 대수선·용도변경·실내건축 공사 범위 및 안전 점검 기준 | `~/githubs/freeride/law/contents/건축법` |
 | 1순위 | **소방기본법 · 방염성능기준 · 공중위생관리법 · 전기안전관리법** | `P0` 안전 필수 | 객실 커튼·카펫 방염, 위생 점검, 전기 안전 필수 시정 항목 근거 | `~/githubs/freeride/law/contents/방염성능기준` |
@@ -50,7 +50,7 @@ updated_date: '2026-12-28'
 
 ## 4. 파이썬 · 인공지능 에이전트 · 정보검색 · 최적화 알고리즘 (`handcrafted-python/`)
 
-| 우선순위 | 도서명 | 활용 영역 | `factdiff` 적용 포인트 | 보유 경로 |
+| 우선순위 | 도서명 | 활용 영역 | `basisbook` 적용 포인트 | 보유 경로 |
 | :---: | :--- | :--- | :--- | :--- |
 | 1순위 | **LLM을 활용한 실전 AI 애플리케이션 개발** | 계층 3~4 | 에이전트 오케스트레이션, 프롬프트 구조화, 평가 파이프라인 설계 | `~/githubs/freeride/handcrafted-python/contents/LLM을-활용한-실전-AI-애플리케이션-개발` |
 | 1순위 | **CPython 앤 AI 툴콜링 핸드크래프티드** | 계층 5 | 파이썬 도구 호출 계약, 스키마 검증, 실행 격리 원리 | `~/githubs/freeride/handcrafted-python/contents/CPython-앤-AI-툴콜링-핸드크래프티드` |
@@ -61,7 +61,7 @@ updated_date: '2026-12-28'
 
 ## 5. 데이터베이스 · 분산 아키텍처 · 보안 · 관찰 가능성 (`databases/`, `software-architecture/`, `cloud-devops/`)
 
-| 우선순위 | 도서명 | 활용 영역 | `factdiff` 적용 포인트 | 보유 경로 |
+| 우선순위 | 도서명 | 활용 영역 | `basisbook` 적용 포인트 | 보유 경로 |
 | :---: | :--- | :--- | :--- | :--- |
 | 1순위 | **데이터 중심 애플리케이션 설계** | 계층 7·10 | 불변 원장, 멱등성, `Temporal` 내구성 실행, 이벤트 스트림 설계 | `~/githubs/freeride/software-architecture/contents/데이터-중심-어플리케이션-설계` |
 | 1순위 | **SQL 안티패턴** · **친절한 SQL 튜닝** | 계층 7 | `Decimal`/`NUMERIC` 금액 저장, 테넌트 인덱스, `pgvector` 조회 최적화 | `~/githubs/freeride/databases/contents/SQL-안티패턴` |

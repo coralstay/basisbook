@@ -16,7 +16,7 @@
 resource "google_monitoring_notification_channel" "email" {
   count        = var.alert_email != "" ? 1 : 0
   project      = var.project_id
-  display_name = "factdiff Operator Email"
+  display_name = "basisbook Operator Email"
   type         = "email"
   labels = {
     email_address = var.alert_email
@@ -27,7 +27,7 @@ resource "google_monitoring_notification_channel" "email" {
 resource "google_monitoring_notification_channel" "webhook" {
   count        = var.alert_webhook_url != "" ? 1 : 0
   project      = var.project_id
-  display_name = "factdiff Operator Webhook"
+  display_name = "basisbook Operator Webhook"
   type         = "webhook_tokenauth"
   labels = {
     url = var.alert_webhook_url
@@ -44,9 +44,9 @@ locals {
 
 resource "google_logging_metric" "api_severe_errors" {
   project     = var.project_id
-  name        = "factdiff_api_severe_errors"
-  description = "Counts ERROR/CRITICAL logs emitted by factdiff-api on Cloud Run"
-  filter      = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"factdiff-api\" AND severity>=ERROR"
+  name        = "basisbook_api_severe_errors"
+  description = "Counts ERROR/CRITICAL logs emitted by basisbook-api on Cloud Run"
+  filter      = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"basisbook-api\" AND severity>=ERROR"
 
   metric_descriptor {
     metric_kind = "DELTA"
@@ -58,19 +58,19 @@ resource "google_logging_metric" "api_severe_errors" {
 
 resource "google_monitoring_alert_policy" "cloudrun_5xx_spike" {
   project      = var.project_id
-  display_name = "factdiff Cloud Run 5xx Spike Alert (SEV-1)"
+  display_name = "basisbook Cloud Run 5xx Spike Alert (SEV-1)"
   combiner     = "OR"
   severity     = "CRITICAL"
 
   documentation {
     mime_type = "text/markdown"
-    content   = "Cloud Run `factdiff-api`에서 5분 내 HTTP 5xx 오류가 5건을 초과했습니다. 즉시 `gh workflow run rollout-control.yml --ref main -f action=rollback -f tier=api`로 직전 안정 리비전(`prev-stable`)으로 복구하고 `docs/runbooks/incident-response.md` 시나리오 1을 따르세요."
+    content   = "Cloud Run `basisbook-api`에서 5분 내 HTTP 5xx 오류가 5건을 초과했습니다. 즉시 `gh workflow run rollout-control.yml --ref main -f action=rollback -f tier=api`로 직전 안정 리비전(`prev-stable`)으로 복구하고 `docs/runbooks/incident-response.md` 시나리오 1을 따르세요."
   }
 
   conditions {
-    display_name = "factdiff-api 5xx count > 5 in 5m"
+    display_name = "basisbook-api 5xx count > 5 in 5m"
     condition_threshold {
-      filter          = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"factdiff-api\" AND metric.type=\"run.googleapis.com/request_count\" AND metric.labels.response_code_class=\"5xx\""
+      filter          = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"basisbook-api\" AND metric.type=\"run.googleapis.com/request_count\" AND metric.labels.response_code_class=\"5xx\""
       duration        = "300s"
       comparison      = "COMPARISON_GT"
       threshold_value = 5
@@ -87,19 +87,19 @@ resource "google_monitoring_alert_policy" "cloudrun_5xx_spike" {
 
 resource "google_monitoring_alert_policy" "cloudrun_high_latency" {
   project      = var.project_id
-  display_name = "factdiff Cloud Run High Latency p95 > 4s (SEV-2)"
+  display_name = "basisbook Cloud Run High Latency p95 > 4s (SEV-2)"
   combiner     = "OR"
   severity     = "WARNING"
 
   documentation {
     mime_type = "text/markdown"
-    content   = "Cloud Run `factdiff-api` 응답 지연 p95가 5분간 4,000ms를 초과했습니다. `docs/runbooks/incident-response.md` 시나리오 1~2를 확인하세요."
+    content   = "Cloud Run `basisbook-api` 응답 지연 p95가 5분간 4,000ms를 초과했습니다. `docs/runbooks/incident-response.md` 시나리오 1~2를 확인하세요."
   }
 
   conditions {
-    display_name = "factdiff-api p95 latency > 4000ms"
+    display_name = "basisbook-api p95 latency > 4000ms"
     condition_threshold {
-      filter          = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"factdiff-api\" AND metric.type=\"run.googleapis.com/request_latencies\""
+      filter          = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"basisbook-api\" AND metric.type=\"run.googleapis.com/request_latencies\""
       duration        = "300s"
       comparison      = "COMPARISON_GT"
       threshold_value = 4000
@@ -116,17 +116,17 @@ resource "google_monitoring_alert_policy" "cloudrun_high_latency" {
 
 resource "google_monitoring_alert_policy" "api_severe_errors" {
   project      = var.project_id
-  display_name = "factdiff API Severe Errors >= 3 in 5m (SEV-1)"
+  display_name = "basisbook API Severe Errors >= 3 in 5m (SEV-1)"
   combiner     = "OR"
   severity     = "CRITICAL"
 
   documentation {
     mime_type = "text/markdown"
-    content   = "`factdiff-api`에서 5분 내 ERROR 이상 구조화 로그가 3건 이상 발생했습니다. `docs/runbooks/incident-response.md`를 참조하세요."
+    content   = "`basisbook-api`에서 5분 내 ERROR 이상 구조화 로그가 3건 이상 발생했습니다. `docs/runbooks/incident-response.md`를 참조하세요."
   }
 
   conditions {
-    display_name = "factdiff_api_severe_errors >= 3 in 5m"
+    display_name = "basisbook_api_severe_errors >= 3 in 5m"
     condition_threshold {
       filter          = "resource.type=\"cloud_run_revision\" AND metric.type=\"logging.googleapis.com/user/${google_logging_metric.api_severe_errors.name}\""
       duration        = "300s"
@@ -143,10 +143,10 @@ resource "google_monitoring_alert_policy" "api_severe_errors" {
   depends_on            = [google_logging_metric.api_severe_errors]
 }
 
-resource "google_monitoring_dashboard" "factdiff_ops" {
+resource "google_monitoring_dashboard" "basisbook_ops" {
   project = var.project_id
   dashboard_json = jsonencode({
-    displayName = "factdiff Serverless Four Golden Signals"
+    displayName = "basisbook Serverless Four Golden Signals"
     gridLayout = {
       columns = 2
       widgets = [
@@ -156,7 +156,7 @@ resource "google_monitoring_dashboard" "factdiff_ops" {
             dataSets = [{
               timeSeriesQuery = {
                 timeSeriesFilter = {
-                  filter = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"factdiff-api\" AND metric.type=\"run.googleapis.com/request_count\""
+                  filter = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"basisbook-api\" AND metric.type=\"run.googleapis.com/request_count\""
                   aggregation = {
                     alignmentPeriod    = "60s"
                     perSeriesAligner   = "ALIGN_RATE"
@@ -174,7 +174,7 @@ resource "google_monitoring_dashboard" "factdiff_ops" {
             dataSets = [{
               timeSeriesQuery = {
                 timeSeriesFilter = {
-                  filter = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"factdiff-api\" AND metric.type=\"run.googleapis.com/request_latencies\""
+                  filter = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"basisbook-api\" AND metric.type=\"run.googleapis.com/request_latencies\""
                   aggregation = {
                     alignmentPeriod  = "60s"
                     perSeriesAligner = "ALIGN_PERCENTILE_95"
@@ -190,7 +190,7 @@ resource "google_monitoring_dashboard" "factdiff_ops" {
             dataSets = [{
               timeSeriesQuery = {
                 timeSeriesFilter = {
-                  filter = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"factdiff-api\" AND metric.type=\"run.googleapis.com/container/instance_count\""
+                  filter = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"basisbook-api\" AND metric.type=\"run.googleapis.com/container/instance_count\""
                   aggregation = {
                     alignmentPeriod    = "60s"
                     perSeriesAligner   = "ALIGN_MAX"
@@ -207,7 +207,7 @@ resource "google_monitoring_dashboard" "factdiff_ops" {
             dataSets = [{
               timeSeriesQuery = {
                 timeSeriesFilter = {
-                  filter = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"factdiff-api\" AND metric.type=\"run.googleapis.com/container/memory/utilizations\""
+                  filter = "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"basisbook-api\" AND metric.type=\"run.googleapis.com/container/memory/utilizations\""
                   aggregation = {
                     alignmentPeriod  = "60s"
                     perSeriesAligner = "ALIGN_PERCENTILE_95"

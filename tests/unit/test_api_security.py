@@ -14,13 +14,13 @@
 # [확인] PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest tests/unit/test_api_security.py -v.
 # [한계] 실제 HTTP 왕복 통합 테스트는 Docker Python 3.12 컨테이너 빌드 검증 단계에서 병행한다.
 
-"""Unit tests for pure stdlib API defense primitives in factdiff.api.security."""
+"""Unit tests for pure stdlib API defense primitives in basisbook.api.security."""
 
 from __future__ import annotations
 
 import unittest
 
-from factdiff.api.security import (
+from basisbook.api.security import (
     STRICT_API_SECURITY_HEADERS,
     BoundedTokenBucketLimiter,
     RateLimitBucketSpec,

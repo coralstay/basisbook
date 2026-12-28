@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # ---
 # title: scripts.showcase_catalog
-# description: 'factdiff 온보딩·쇼케이스 허브의 12계층 정의·반증 실험·핵심 문서 기둥 정적 메타데이터 정본'
+# description: 'basisbook 온보딩·쇼케이스 허브의 12계층 정의·반증 실험·핵심 문서 기둥 정적 메타데이터 정본'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
@@ -15,15 +15,15 @@
 # [확인] python3 -B scripts/build_site.py --check --strict --json, scripts/test_showcase_site.py.
 # [한계] 동적 파일·포트·테스트 수치는 본 파일에 하드코딩하지 않으며 실코드 파생 결과로만 채운다.
 
-"""Curated static metadata catalog for the factdiff onboarding and showcase hub."""
+"""Curated static metadata catalog for the basisbook onboarding and showcase hub."""
 
 from __future__ import annotations
 
 from typing import Any
 
-REPO_URL = "https://github.com/coralstay/factdiff"
+REPO_URL = "https://github.com/coralstay/basisbook"
 BLOB_BASE = f"{REPO_URL}/blob/main"
-PAGES_URL = "https://coralstay.github.io/factdiff/"
+PAGES_URL = "https://coralstay.github.io/basisbook/"
 
 CONTROL_LAYER_DEFINITIONS: tuple[dict[str, Any], ...] = (
     {
@@ -35,7 +35,7 @@ CONTROL_LAYER_DEFINITIONS: tuple[dict[str, Any], ...] = (
         "summary": "웹(FastAPI · 서버 전송 이벤트), 명령줄 인터페이스(Typer · Rich), Slack · Discord · Telegram 5개 접점을 정규화하고 Redis Streams로 실시간 이벤트를 중계한다.",
         "stack": ["FastAPI", "Typer", "Redis Streams", "Slack/Discord/Telegram"],
         "ports": ["ChannelGatewayPort", "EventBusPort"],
-        "source_path": "src/factdiff/domain/ports/control_ports.py",
+        "source_path": "src/basisbook/domain/ports/control_ports.py",
     },
     {
         "id": "layer-02-guardrails-authz",
@@ -46,7 +46,7 @@ CONTROL_LAYER_DEFINITIONS: tuple[dict[str, Any], ...] = (
         "summary": "예산·단계·토큰 회로 차단기와 테넌트·소유권 인가 순수 정책을 구현했고, Microsoft Presidio 개인식별정보 마스킹과 사설망 차단 수집기를 결합한다.",
         "stack": ["Pydantic 2", "Presidio", "RBAC", "Budget Circuit Breaker"],
         "ports": ["GuardrailPolicyPort"],
-        "source_path": "src/factdiff/domain/policies/control_guard_policy.py",
+        "source_path": "src/basisbook/domain/policies/control_guard_policy.py",
     },
     {
         "id": "layer-03-model-router",
@@ -57,7 +57,7 @@ CONTROL_LAYER_DEFINITIONS: tuple[dict[str, Any], ...] = (
         "summary": "Google AI Ultra 월간 공식 크레딧을 Gemini 인증 키에 연결해 LiteLLM으로 경량 Flash·상위 Pro·차트 멀티모달 3계층 라우팅과 컨텍스트 캐싱을 수행한다.",
         "stack": ["LiteLLM", "Google Gemini", "Context Caching"],
         "ports": ["ModelRouterPort"],
-        "source_path": "src/factdiff/domain/ports/control_ports.py",
+        "source_path": "src/basisbook/domain/ports/control_ports.py",
     },
     {
         "id": "layer-04-orchestration",
@@ -68,7 +68,7 @@ CONTROL_LAYER_DEFINITIONS: tuple[dict[str, Any], ...] = (
         "summary": "목차·표 색인 -> 후보 표 조회 -> 수치 원장 질의 -> 샌드박스 계산 -> 주장 검증 순환 그래프와 interrupt 기반 사람 개입 승인 중단점을 제어한다.",
         "stack": ["LangGraph", "langchain-core", "PostgreSQL Checkpointer"],
         "ports": ["GraphOrchestratorPort"],
-        "source_path": "src/factdiff/domain/ports/control_ports.py",
+        "source_path": "src/basisbook/domain/ports/control_ports.py",
     },
     {
         "id": "layer-05-tool-protocol",
@@ -79,7 +79,7 @@ CONTROL_LAYER_DEFINITIONS: tuple[dict[str, Any], ...] = (
         "summary": "외부 환율·저장소·검색 도구를 표준 프로토콜과 멱등성 키 원장으로 연결해 재시도 시 중복 부수효과를 차단한다.",
         "stack": ["Model Context Protocol", "OpenAPI", "Idempotency Ledger"],
         "ports": ["ToolRegistryPort"],
-        "source_path": "src/factdiff/domain/ports/control_ports.py",
+        "source_path": "src/basisbook/domain/ports/control_ports.py",
     },
     {
         "id": "layer-06-ingestion-minio",
@@ -90,7 +90,7 @@ CONTROL_LAYER_DEFINITIONS: tuple[dict[str, Any], ...] = (
         "summary": "PDF·바이너리·XML·HTML을 앞단에서 차단하고, 정형 2종(CSV·TSV)·반정형 3종(JSON·JSONL·YAML)·비정형 2종(Markdown·TXT)만 SHA-256과 행·줄·JSON Pointer 좌표로 결정론적 파싱한다.",
         "stack": ["stdlib csv/json", "PyYAML", "markdown-it-py", "MinIO"],
         "ports": ["ArtifactStorePort", "DocumentIngestionPort"],
-        "source_path": "src/factdiff/domain/ingestion/deterministic_parsers.py",
+        "source_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
     },
     {
         "id": "layer-07-numeric-ledger",
@@ -101,7 +101,7 @@ CONTROL_LAYER_DEFINITIONS: tuple[dict[str, Any], ...] = (
         "summary": "Decimal 원형 수치와 단위·통화·기간·회계기준을 numeric_facts에 저장하고, 단위·기준 불일치 비교 차단과 잠정치/확정치 상충 탐지를 강제한다.",
         "stack": ["PostgreSQL 16+", "pgvector", "psycopg 3", "Alembic"],
         "ports": ["NumericFactLedgerPort"],
-        "source_path": "src/factdiff/domain/policies/comparison_policy.py",
+        "source_path": "src/basisbook/domain/policies/comparison_policy.py",
     },
     {
         "id": "layer-08-sandbox",
@@ -123,7 +123,7 @@ CONTROL_LAYER_DEFINITIONS: tuple[dict[str, Any], ...] = (
         "summary": "보고서 초안의 모든 수치 주장이 원장 좌표 또는 샌드박스 계산 해시와 정확히 일치하는지 Decimal 정밀도로 대조해 미근거 숫자를 차단한다.",
         "stack": ["Decimal Verifier", "SourceLocation", "CalculationRecord"],
         "ports": ["ClaimVerificationPort"],
-        "source_path": "src/factdiff/domain/policies/claim_verification_policy.py",
+        "source_path": "src/basisbook/domain/policies/claim_verification_policy.py",
     },
     {
         "id": "layer-10-temporal",
@@ -145,7 +145,7 @@ CONTROL_LAYER_DEFINITIONS: tuple[dict[str, Any], ...] = (
         "summary": "모델 호출·토큰·크레딧 비용·도구 실행·승인 이력을 run_id 단일 추적 트리와 구조화 감사 로그로 영속화한다.",
         "stack": ["OpenTelemetry", "Langfuse", "structlog"],
         "ports": ["ObservabilityAuditPort"],
-        "source_path": "src/factdiff/domain/ports/control_ports.py",
+        "source_path": "src/basisbook/domain/ports/control_ports.py",
     },
     {
         "id": "layer-12-eval-sync",
@@ -185,7 +185,7 @@ FALSIFICATION_EXPERIMENTS: tuple[dict[str, Any], ...] = (
         "metrics_badge": "환각 통과 0건 · 근거 연결 100%",
         "command": "make test-domain",
         "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_domain_policies.TestDomainPolicies.test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers -v",
-        "evidence_path": "src/factdiff/domain/policies/claim_verification_policy.py",
+        "evidence_path": "src/basisbook/domain/policies/claim_verification_policy.py",
     },
     {
         "id": "03-budget-and-tenant-guard",
@@ -198,7 +198,7 @@ FALSIFICATION_EXPERIMENTS: tuple[dict[str, Any], ...] = (
         "metrics_badge": "교차 테넌트 0건 · 예산 초과 즉시 차단",
         "command": "make test-domain",
         "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_domain_policies.TestDomainPolicies.test_budget_circuit_breaker_and_ownership_authorization -v",
-        "evidence_path": "src/factdiff/domain/policies/control_guard_policy.py",
+        "evidence_path": "src/basisbook/domain/policies/control_guard_policy.py",
     },
     {
         "id": "04-domain-purity-ast-gate",
@@ -206,12 +206,12 @@ FALSIFICATION_EXPERIMENTS: tuple[dict[str, Any], ...] = (
         "category": "architecture-gate",
         "category_label": "아키텍처 불변식",
         "title": "F4. 순수 도메인 코어 외부 라이브러리 의존성 0개 AST 경계 반증",
-        "summary": "src/factdiff/domain 하위 모든 파이썬 파일의 추상 구문 트리를 전수 검사해 표준 라이브러리 외 외부 프레임워크 import 유입을 즉시 차단하고 14개 포트 계약을 고정한다.",
+        "summary": "src/basisbook/domain 하위 모든 파이썬 파일의 추상 구문 트리를 전수 검사해 표준 라이브러리 외 외부 프레임워크 import 유입을 즉시 차단하고 14개 포트 계약을 고정한다.",
         "tools": ["Python AST", "Protocol", "Functional Core"],
         "metrics_badge": "외부 import 0건 · 포트 14개 고정",
         "command": "make test-domain",
         "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules -v",
-        "evidence_path": "src/factdiff/domain/ports/control_ports.py",
+        "evidence_path": "src/basisbook/domain/ports/control_ports.py",
     },
     {
         "id": "05-onboarding-ssot-security-gate",
@@ -237,7 +237,7 @@ FALSIFICATION_EXPERIMENTS: tuple[dict[str, Any], ...] = (
         "metrics_badge": "4종 기준 100% 일치 · 정규화 오차 0원",
         "command": "make estimate-demo",
         "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_estimation_engine.TestEstimationEngine.test_003_supports_all_four_unit_price_selection_strategies -v",
-        "evidence_path": "src/factdiff/domain/estimation/engine.py",
+        "evidence_path": "src/basisbook/domain/estimation/engine.py",
     },
     {
         "id": "07-estimation-decimal-rollup-approval",
@@ -263,7 +263,7 @@ FALSIFICATION_EXPERIMENTS: tuple[dict[str, Any], ...] = (
         "metrics_badge": "전수 대조 100% 일치 · 20항목 < 250ms",
         "command": "make hotel-demo",
         "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options -v",
-        "evidence_path": "src/factdiff/domain/budget_optimizer/optimizer.py",
+        "evidence_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
     },
     {
         "id": "09-hotel-remodeling-2026-rates",
@@ -276,7 +276,7 @@ FALSIFICATION_EXPERIMENTS: tuple[dict[str, Any], ...] = (
         "metrics_badge": "사회보험·이윤 0원 오차 · 미검증 품셈 차단",
         "command": "make hotel-demo",
         "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead -v",
-        "evidence_path": "src/factdiff/domain/remodeling/composite_unit_price.py",
+        "evidence_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
     },
     {
         "id": "10-hotel-ops-usali-payroll-par",
@@ -289,7 +289,7 @@ FALSIFICATION_EXPERIMENTS: tuple[dict[str, Any], ...] = (
         "metrics_badge": "최저임금 위반 차단 · 야간 50%·PAR 정확 산출",
         "command": "make hotel-ops-demo",
         "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_110_housekeeping_and_front_desk_night_shift_50pct_premium -v",
-        "evidence_path": "src/factdiff/domain/hotel_operations/engine.py",
+        "evidence_path": "src/basisbook/domain/hotel_operations/engine.py",
     },
     {
         "id": "11-hotel-star-rating-compliance-audit",
@@ -315,7 +315,7 @@ FALSIFICATION_EXPERIMENTS: tuple[dict[str, Any], ...] = (
         "metrics_badge": "PDF/XML/HTML 100% 차단 · 7종 파일 파싱 PASS",
         "command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_input_format_and_parsers.py -v",
         "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_input_format_and_parsers.TestInputFormatAndParsers.test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance -v",
-        "evidence_path": "src/factdiff/domain/ingestion/deterministic_parsers.py",
+        "evidence_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
     },
     {
         "id": "13-expenditure-taxonomy-opex-capex-split",
@@ -328,7 +328,7 @@ FALSIFICATION_EXPERIMENTS: tuple[dict[str, Any], ...] = (
         "metrics_badge": "36종 표준 사전 · OPEX/CAPEX 100% 분리 · P0 강등 PASS",
         "command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_expenditure_taxonomy.py -v",
         "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_expenditure_taxonomy.TestExpenditureTaxonomy.test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex -v",
-        "evidence_path": "src/factdiff/domain/expenditure_taxonomy/classifier.py",
+        "evidence_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
     },
 )
 
@@ -361,7 +361,7 @@ REFERENCE_PILLAR_DEFINITIONS: tuple[dict[str, Any], ...] = (
         "id": "adr-0001",
         "badge": "ADR-0001",
         "title": "12계층 아키텍처 · Temporal/LangGraph 경계 · 수치 비교 3단계",
-        "summary": "Why·How·Verify·Limit 프레임워크로 확정한 factdiff 핵심 설계 결정과 Google AI Ultra 공식 크레딧 활용 경계.",
+        "summary": "Why·How·Verify·Limit 프레임워크로 확정한 basisbook 핵심 설계 결정과 Google AI Ultra 공식 크레딧 활용 경계.",
         "path": "docs/adr/0001-architecture-and-control-layers.md",
         "embed_markdown": True,
     },
@@ -384,7 +384,7 @@ REFERENCE_PILLAR_DEFINITIONS: tuple[dict[str, Any], ...] = (
     {
         "id": "docs-index",
         "badge": "문서 색인",
-        "title": "factdiff 전체 문서 색인 (docs/README.md)",
+        "title": "basisbook 전체 문서 색인 (docs/README.md)",
         "summary": "아키텍처 결정 기록, 코드베이스 해부 장, 기술 스택 문서 단일 진입점.",
         "path": "docs/README.md",
         "embed_markdown": False,

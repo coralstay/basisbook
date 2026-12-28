@@ -15,7 +15,7 @@
 #   처리: app-prod-YYYYMMDD-N 형식 검증(infra-prod-* 오입력 차단) -> 태그 주석 내 JSON 메타데이터(revision·image_digest) 추출 ->
 #   리비전 존재 시 즉시 update-traffic 100%(prev-stable 보존), 삭제된 구 리비전이면 불변 @sha256 재기동 후 전환 ->
 #   출력: JSON 결과 및 종료 코드 0/1.
-# [확인] python3 -B -m unittest scripts/test_ops_and_rollback.py -v 및 라이브 factdiff-coralstay 롤백 훈련.
+# [확인] python3 -B -m unittest scripts/test_ops_and_rollback.py -v 및 라이브 basisbook-coralstay 롤백 훈련.
 # [한계] 실제 Cloud Run 트래픽 전환은 gcloud 인증(로컬 운영자 또는 production-rollback WIF SA)이 필요하다.
 
 """Signed Git-tag (app-prod-YYYYMMDD-N) release tagging and instant Cloud Run rollback CLI."""
@@ -36,11 +36,11 @@ from typing import Any
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 APP_TAG_PATTERN = re.compile(r"^app-prod-(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])-([1-9]\d*)$")
 DIGEST_IMAGE_PATTERN = re.compile(r"^[^@\s]+@sha256:[0-9a-f]{64}$")
-META_MARKER_PREFIX = "FACTDIFF_APP_RELEASE_META:"
+META_MARKER_PREFIX = "BASISBOOK_APP_RELEASE_META:"
 
-DEFAULT_PROJECT_ID = "factdiff-coralstay"
+DEFAULT_PROJECT_ID = "basisbook-coralstay"
 DEFAULT_REGION = "asia-northeast3"
-DEFAULT_SERVICE = "factdiff-api"
+DEFAULT_SERVICE = "basisbook-api"
 
 CommandRunner = Callable[[Sequence[str], Path], subprocess.CompletedProcess[str]]
 
@@ -273,7 +273,7 @@ def run_app_tag_rollback(
 
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point for app-prod-* signed tagging, inspection, and Cloud Run rollback."""
-    parser = argparse.ArgumentParser(description="factdiff Cloud Run app-prod-* tag release and rollback CLI.")
+    parser = argparse.ArgumentParser(description="basisbook Cloud Run app-prod-* tag release and rollback CLI.")
     subparsers = parser.add_subparsers(dest="subcommand", required=True)
 
     tag_cmd = subparsers.add_parser("tag-release")

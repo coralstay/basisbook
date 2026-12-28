@@ -64,12 +64,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: rollout-factdiff
+  group: rollout-basisbook
   cancel-in-progress: false
 
 env:
   GCP_REGION: asia-northeast3
-  API_SERVICE: factdiff-api
+  API_SERVICE: basisbook-api
 
 jobs:
   rollout-status:
@@ -112,7 +112,7 @@ jobs:
             --steps "${CANARY_STEPS}" \
             status | tee control-result.json
           {
-            echo "### factdiff Rollout Status"
+            echo "### basisbook Rollout Status"
             echo '```json'
             cat control-result.json
             echo '```'

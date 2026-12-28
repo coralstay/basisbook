@@ -14,7 +14,7 @@
 # [한계] 민감 시크릿은 생성하지 않으므로 모든 출력값은 비민감 리소스 식별자다.
 
 output "api_service_url" {
-  description = "공개 Cloud Run v2 factdiff-api HTTPS URL"
+  description = "공개 Cloud Run v2 basisbook-api HTTPS URL"
   value       = google_cloud_run_v2_service.api.uri
 }
 

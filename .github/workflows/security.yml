@@ -57,12 +57,12 @@ jobs:
           skip_check: CKV_GHA_7
           soft_fail: false
 
-      - name: Build factdiff-api container image and run in-container HTTP smoke tests
+      - name: Build basisbook-api container image and run in-container HTTP smoke tests
         run: |
-          docker build -t factdiff-api:security-scan .
-          docker run --rm --entrypoint python factdiff-api:security-scan -c '
+          docker build -t basisbook-api:security-scan .
+          docker run --rm --entrypoint python basisbook-api:security-scan -c '
           import json, subprocess, time, urllib.request
-          proc = subprocess.Popen(["python", "-m", "factdiff.api"])
+          proc = subprocess.Popen(["python", "-m", "basisbook.api"])
           try:
               for _ in range(30):
                   try:
@@ -73,7 +73,7 @@ jobs:
                   except Exception:
                       time.sleep(0.25)
               else:
-                  raise RuntimeError("factdiff-api failed to become healthy")
+                  raise RuntimeError("basisbook-api failed to become healthy")
               for fname, expected in (("quote.pdf", False), ("quote.csv", True)):
                   req = urllib.request.Request(
                       "http://127.0.0.1:8080/api/v1/formats/validate",
@@ -93,7 +93,7 @@ jobs:
       - name: Trivy Container CVE Gate (HIGH/CRITICAL)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image-ref: factdiff-api:security-scan
+          image-ref: basisbook-api:security-scan
           format: table
           severity: HIGH,CRITICAL
           ignore-unfixed: true
@@ -103,31 +103,31 @@ jobs:
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         if: always()
         with:
-          image-ref: factdiff-api:security-scan
+          image-ref: basisbook-api:security-scan
           format: sarif
-          output: trivy-factdiff-api.sarif
+          output: trivy-basisbook-api.sarif
           severity: HIGH,CRITICAL
           ignore-unfixed: true
 
       - name: Upload Trivy SARIF to GitHub Security
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
-        if: always() && hashFiles('trivy-factdiff-api.sarif') != ''
+        if: always() && hashFiles('trivy-basisbook-api.sarif') != ''
         with:
-          sarif_file: trivy-factdiff-api.sarif
-          category: trivy-factdiff-api
+          sarif_file: trivy-basisbook-api.sarif
+          category: trivy-basisbook-api
 
       - name: Generate CycloneDX SBOM
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image-ref: factdiff-api:security-scan
+          image-ref: basisbook-api:security-scan
           format: cyclonedx
-          output: sbom-factdiff-api.cdx.json
+          output: sbom-basisbook-api.cdx.json
 
       - name: Enforce SPDX open-source license compliance gate
         run: |
           python3 scripts/check_license_policy.py \
             --root-license LICENSE \
-            --sbom sbom-factdiff-api.cdx.json \
+            --sbom sbom-basisbook-api.cdx.json \
             --json-out license-compliance-report.json \
             --step-summary "$GITHUB_STEP_SUMMARY"
 
@@ -136,5 +136,5 @@ jobs:
         with:
           name: container-sbom-cyclonedx
           path: |
-            sbom-factdiff-api.cdx.json
+            sbom-basisbook-api.cdx.json
             license-compliance-report.json

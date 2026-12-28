@@ -32,7 +32,7 @@ SRC_ROOT = REPOSITORY_ROOT / "src"
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
-from factdiff.domain.models import (  # noqa: E402
+from basisbook.domain.models import (  # noqa: E402
     CalculationRecord,
     ClaimVerificationStatus,
     DraftNumericClaim,
@@ -43,16 +43,16 @@ from factdiff.domain.models import (  # noqa: E402
     RunOwnershipRecord,
     SourceLocation,
 )
-from factdiff.domain.policies.claim_verification_policy import verify_numeric_claims  # noqa: E402
-from factdiff.domain.policies.comparison_policy import (  # noqa: E402
+from basisbook.domain.policies.claim_verification_policy import verify_numeric_claims  # noqa: E402
+from basisbook.domain.policies.comparison_policy import (  # noqa: E402
     detect_conflicting_facts,
     evaluate_comparison_compatibility,
 )
-from factdiff.domain.policies.control_guard_policy import (  # noqa: E402
+from basisbook.domain.policies.control_guard_policy import (  # noqa: E402
     authorize_run_control_action,
     evaluate_budget_circuit_breaker,
 )
-from factdiff.domain.ports.control_ports import PORT_CONTRACTS  # noqa: E402
+from basisbook.domain.ports.control_ports import PORT_CONTRACTS  # noqa: E402
 
 
 def _make_sample_fact(
@@ -251,8 +251,8 @@ class TestDomainPolicies(unittest.TestCase):
         )
 
     def test_domain_core_imports_only_stdlib_and_domain_modules(self) -> None:
-        domain_root = SRC_ROOT / "factdiff" / "domain"
-        allowed_top_modules = set(sys.stdlib_module_names) | {"factdiff"}
+        domain_root = SRC_ROOT / "basisbook" / "domain"
+        allowed_top_modules = set(sys.stdlib_module_names) | {"basisbook"}
         for python_file in sorted(domain_root.rglob("*.py")):
             syntax_tree = ast.parse(python_file.read_text(encoding="utf-8"))
             for node in ast.walk(syntax_tree):

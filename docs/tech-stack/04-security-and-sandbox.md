@@ -28,7 +28,7 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://microsoft.github.io/presidio/
 - **오픈소스 저장소**: https://github.com/microsoft/presidio
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — presidio-analyzer 및 presidio-anonymizer 선언
-- **사용처**: [`src/factdiff/domain/ports/control_ports.py`](../../src/factdiff/domain/ports/control_ports.py) — GuardrailPolicyPort 계약
+- **사용처**: [`src/basisbook/domain/ports/control_ports.py`](../../src/basisbook/domain/ports/control_ports.py) — GuardrailPolicyPort 계약
 
 ## Docker SDK · gVisor (runsc) (`docker>=7.1.0,<8.0.0`)
 
@@ -36,4 +36,4 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://gvisor.dev/docs/
 - **오픈소스 저장소**: https://github.com/docker/docker-py
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — docker 파이썬 클라이언트 선언
-- **사용처**: [`src/factdiff/domain/ports/control_ports.py`](../../src/factdiff/domain/ports/control_ports.py) — SandboxExecutionPort 격리 실행 계약
+- **사용처**: [`src/basisbook/domain/ports/control_ports.py`](../../src/basisbook/domain/ports/control_ports.py) — SandboxExecutionPort 격리 실행 계약

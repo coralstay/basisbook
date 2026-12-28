@@ -23,9 +23,9 @@ from __future__ import annotations
 import unittest
 from decimal import Decimal
 
-from factdiff.domain.budget_optimizer.models import PriorityTier
-from factdiff.domain.budget_optimizer.optimizer import optimize_budget_allocation
-from factdiff.domain.hotel_operations import (
+from basisbook.domain.budget_optimizer.models import PriorityTier
+from basisbook.domain.budget_optimizer.optimizer import optimize_budget_allocation
+from basisbook.domain.hotel_operations import (
     CompanySizeTier,
     ComplianceSeverity,
     HotelPropertyProfile,

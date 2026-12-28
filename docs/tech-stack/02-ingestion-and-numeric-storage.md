@@ -30,7 +30,7 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://pint.readthedocs.io/
 - **오픈소스 저장소**: https://github.com/hgrecco/pint
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — pyyaml, pandas, pint 의존성 선언
-- **사용처**: [`src/factdiff/domain/ingestion/deterministic_parsers.py`](../../src/factdiff/domain/ingestion/deterministic_parsers.py) — CSV·TSV·JSON·JSONL·단순 YAML 순수 파서 및 좌표 보존
+- **사용처**: [`src/basisbook/domain/ingestion/deterministic_parsers.py`](../../src/basisbook/domain/ingestion/deterministic_parsers.py) — CSV·TSV·JSON·JSONL·단순 YAML 순수 파서 및 좌표 보존
 
 ## markdown-it-py (비정형 Markdown · TXT 파싱) (`>=3.0.0,<4.0.0`)
 
@@ -46,7 +46,7 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://www.psycopg.org/psycopg3/docs/
 - **오픈소스 저장소**: https://github.com/pgvector/pgvector
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — psycopg, pgvector, alembic 선언
-- **사용처**: [`src/factdiff/domain/ports/control_ports.py`](../../src/factdiff/domain/ports/control_ports.py) — NumericFactLedgerPort 계약
+- **사용처**: [`src/basisbook/domain/ports/control_ports.py`](../../src/basisbook/domain/ports/control_ports.py) — NumericFactLedgerPort 계약
 
 ## MinIO (S3 호환 오브젝트 저장소) (`>=7.2.0,<8.0.0`)
 
@@ -54,4 +54,4 @@ updated_date: '2026-12-28'
 - **공식 문서**: https://min.io/docs/minio/linux/developers/python/API.html
 - **오픈소스 저장소**: https://github.com/minio/minio-py
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — minio 파이썬 클라이언트 선언
-- **사용처**: [`src/factdiff/domain/ports/control_ports.py`](../../src/factdiff/domain/ports/control_ports.py) — ArtifactStorePort 불변 바이트 저장 계약
+- **사용처**: [`src/basisbook/domain/ports/control_ports.py`](../../src/basisbook/domain/ports/control_ports.py) — ArtifactStorePort 불변 바이트 저장 계약

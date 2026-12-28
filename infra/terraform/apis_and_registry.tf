@@ -15,7 +15,7 @@
 
 locals {
   common_labels = {
-    app        = "factdiff"
+    app        = "basisbook"
     managed_by = "terraform"
     tier       = var.capacity_tier
   }
@@ -43,8 +43,8 @@ resource "google_project_service" "required" {
 resource "google_artifact_registry_repository" "docker" {
   project       = var.project_id
   location      = var.region
-  repository_id = "factdiff"
-  description   = "factdiff immutable container image repository (SHA-256 digest deployments)"
+  repository_id = "basisbook"
+  description   = "basisbook immutable container image repository (SHA-256 digest deployments)"
   format        = "DOCKER"
   labels        = local.common_labels
 

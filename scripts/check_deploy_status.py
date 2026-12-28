@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # ---
 # title: scripts.check_deploy_status
-# description: '실제 GCP factdiff-coralstay 라이브 Cloud Run 상태·보안 헤더·고아 과금 자원 5종(GKE·고정 IP·포워딩 규칙·VPC 커넥터·Cloud SQL) 점검 CLI'
+# description: '실제 GCP basisbook-coralstay 라이브 Cloud Run 상태·보안 헤더·고아 과금 자원 5종(GKE·고정 IP·포워딩 규칙·VPC 커넥터·Cloud SQL) 점검 CLI'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
@@ -11,10 +11,10 @@
 # [왜] settlebook의 고아 과금 자원·라이브 프로브 감사 패턴을 이식해,
 #   Cloud Run min=0/cpu-throttling/Ready 상태, 공개 HTTPS 프로브(/, /health, /ready, /api/v1/capabilities),
 #   그리고 Terraform 밖 고아 과금 자원이 0건인지 단일 명령으로 검증한다.
-# [동작] 입력: --project factdiff-coralstay --region asia-northeast3 ->
+# [동작] 입력: --project basisbook-coralstay --region asia-northeast3 ->
 #   처리: 읽기 전용 gcloud JSON 조회 및 HTTPS 프로브 -> 순수 판정 함수 평가 ->
 #   출력: 마크다운 보고서 또는 JSON 및 종료 코드 0/1.
-# [확인] python3 -B -m unittest scripts/test_ops_and_rollback.py -v 및 라이브 factdiff-coralstay 실행.
+# [확인] python3 -B -m unittest scripts/test_ops_and_rollback.py -v 및 라이브 basisbook-coralstay 실행.
 # [한계] 라이브 조회에는 로컬 gcloud 또는 drift-ro WIF 읽기 권한이 필요하다.
 
 """Live Google Cloud serverless deployment status, security header, and orphan billing resource auditor."""
@@ -30,9 +30,9 @@ import urllib.request
 from collections.abc import Sequence
 from typing import Any
 
-DEFAULT_PROJECT_ID = "factdiff-coralstay"
+DEFAULT_PROJECT_ID = "basisbook-coralstay"
 DEFAULT_REGION = "asia-northeast3"
-EXPECTED_SERVICE_NAME = "factdiff-api"
+EXPECTED_SERVICE_NAME = "basisbook-api"
 CLOUD_RUN_GFE_RESERVED_EXACT_PATHS = frozenset({"/quitquitquit", "/abortabortabort"})
 LIVE_PROBE_PATHS: tuple[str, ...] = ("/", "/health", "/ready", "/api/v1/capabilities")
 
@@ -134,7 +134,7 @@ def _run_http_probes(base_url: str) -> list[dict[str, Any]]:
                 results.append({
                     "url": target_url,
                     "status_code": response.status,
-                    "revision": response.headers.get("X-Factdiff-Revision", ""),
+                    "revision": response.headers.get("X-Basisbook-Revision", ""),
                     "has_nosniff": response.headers.get("X-Content-Type-Options", "").lower() == "nosniff",
                 })
         except urllib.error.HTTPError as http_error:
@@ -148,7 +148,7 @@ def render_markdown_report(report: dict[str, Any]) -> str:
     """Render live deployment and orphan audit report in Markdown."""
     svc = report.get("service") or {}
     lines = [
-        f"### factdiff 라이브 배포 · 고아 과금 자원 감사 (`{report['overall_status']}`)",
+        f"### basisbook 라이브 배포 · 고아 과금 자원 감사 (`{report['overall_status']}`)",
         "",
         f"- **서비스**: `{svc.get('name', '-')}` · **URL**: {svc.get('url', '-')}",
         f"- **상태**: Ready=`{svc.get('ready')}`, revision=`{svc.get('latest_revision', '-')}`, min/max=`{svc.get('min_instances')}/{svc.get('max_instances')}`, cpu_throttling=`{svc.get('cpu_throttling')}`",
@@ -163,7 +163,7 @@ def render_markdown_report(report: dict[str, Any]) -> str:
 
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point for live GCP deployment and orphan resource checks."""
-    parser = argparse.ArgumentParser(description="Check factdiff live Cloud Run status and orphan billing resources.")
+    parser = argparse.ArgumentParser(description="Check basisbook live Cloud Run status and orphan billing resources.")
     parser.add_argument("--project", default=DEFAULT_PROJECT_ID)
     parser.add_argument("--region", default=DEFAULT_REGION)
     parser.add_argument("--capacity-tier", default="tier0")

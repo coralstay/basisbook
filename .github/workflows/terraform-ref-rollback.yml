@@ -27,12 +27,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: terraform-ref-rollback-factdiff
+  group: terraform-ref-rollback-basisbook
   cancel-in-progress: false
 
 env:
   GCP_REGION: asia-northeast3
-  TFSTATE_PREFIX: factdiff/prod
+  TFSTATE_PREFIX: basisbook/prod
 
 jobs:
   rollback-plan-safety:

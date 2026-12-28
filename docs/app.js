@@ -1,6 +1,6 @@
 // ---
 // title: docs.app
-// description: 'factdiff 정적 온보딩·학습 허브 순수 DOM 렌더러 · 계층/실험/AST 포트/기술스택 탐색기 · 안전 마크다운 모달 리더'
+// description: 'basisbook 정적 온보딩·학습 허브 순수 DOM 렌더러 · 계층/실험/AST 포트/기술스택 탐색기 · 안전 마크다운 모달 리더'
 // authors: [coralstay, ai-antigravity]
 // license: Apache-2.0
 // status: draft
@@ -9,7 +9,7 @@
 // ---
 // [왜] 원시 HTML 문자열 주입이나 동적 코드 평가 없이 순수 DOM 생성 API만으로
 //   12개 제어 계층, 반증 실험, 해부 학습 장 모달, AST 포트 계약, 기술 스택 탐색기를 안전하게 렌더링한다.
-// [동작] 입력: window.FACTDIFF_SHOWCASE_DATA (또는 로컬 ./data.json 폴백) ->
+// [동작] 입력: window.BASISBOOK_SHOWCASE_DATA (또는 로컬 ./data.json 폴백) ->
 //   처리: 허용 오리진 URL 검증, 순수 DOM 노드 조립, 필터·검색·페이지네이션, 안전 마크다운 모달 파서 바인딩 ->
 //   출력: docs/index.html 각 섹션과 doc-reader-dialog 모달 갱신.
 // [확인] node --check docs/app.js, python3 -B scripts/build_site.py --check --strict --json, scripts/test_showcase_site.py.
@@ -18,7 +18,7 @@
 (function () {
   "use strict";
 
-  const SAFE_GITHUB_PREFIX = "https://github.com/coralstay/factdiff/";
+  const SAFE_GITHUB_PREFIX = "https://github.com/coralstay/basisbook/";
   const TECH_PAGE_SIZE = 10;
 
   const uiState = {
@@ -67,8 +67,8 @@
         return false;
       }
       return (
-        parsedUrl.pathname === "/coralstay/factdiff" ||
-        parsedUrl.pathname.indexOf("/coralstay/factdiff/") === 0
+        parsedUrl.pathname === "/coralstay/basisbook" ||
+        parsedUrl.pathname.indexOf("/coralstay/basisbook/") === 0
       );
     } catch (_error) {
       return false;
@@ -779,8 +779,8 @@
     bindGlobalControls(dataset);
   }
 
-  if (window.FACTDIFF_SHOWCASE_DATA) {
-    bootApplication(window.FACTDIFF_SHOWCASE_DATA);
+  if (window.BASISBOOK_SHOWCASE_DATA) {
+    bootApplication(window.BASISBOOK_SHOWCASE_DATA);
   } else {
     fetch("./data.json")
       .then(function (response) { return response.json(); })

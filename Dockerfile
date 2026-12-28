@@ -10,7 +10,7 @@
 # [왜] Python 3.12 FastAPI 서버를 1초 미만 콜드 스타트, 비루트 사용자(UID 10001), 최소 OS 표면적,
 #   내장 HEALTHCHECK 및 Trivy CVE HIGH/CRITICAL 0건 상태로 Google Cloud Run v2에 배포한다.
 # [동작] Stage 1(builder)에서 가상환경에 런타임 패키지만 빌드하고 Stage 2(runtime)에서 패치된 slim 베이스에
-#   비루트 사용자와 가상환경만 복사해 python -m factdiff.api로 기동한다.
+#   비루트 사용자와 가상환경만 복사해 python -m basisbook.api로 기동한다.
 # [확인] docker build, trivy image --severity HIGH,CRITICAL --exit-code 1, checkov -d . --framework dockerfile.
 # [한계] 1단계 런타임 의존성만 포함하며 2~4단계 LangGraph/Temporal 워커는 별도 워커 이미지로 분리한다.
 
@@ -55,8 +55,8 @@ RUN apt-get update \
        /usr/local/lib/python3.12/site-packages/pkg_resources* \
        /usr/local/bin/pip* \
        /usr/local/bin/wheel* \
-    && groupadd --gid 10001 factdiff \
-    && useradd --uid 10001 --gid 10001 --home-dir /app --shell /usr/sbin/nologin --no-create-home factdiff
+    && groupadd --gid 10001 basisbook \
+    && useradd --uid 10001 --gid 10001 --home-dir /app --shell /usr/sbin/nologin --no-create-home basisbook
 
 WORKDIR /app
 
@@ -70,4 +70,4 @@ EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD ["python", "-c", "import os, urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\", \"8080\")}/health', timeout=3)"]
 
-ENTRYPOINT ["python", "-m", "factdiff.api"]
+ENTRYPOINT ["python", "-m", "basisbook.api"]

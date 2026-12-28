@@ -8,14 +8,14 @@
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'
 # ---
-# [왜] settlebook 수준의 배포·롤백·보안·비용 방어 게이트가 파이썬 버전(factdiff)에서도
+# [왜] settlebook 수준의 배포·롤백·보안·비용 방어 게이트가 파이썬 버전(basisbook)에서도
 #   회귀 없이 결정론적으로 동작하는지 오프라인 모의 실행으로 전부 검증한다.
 # [동작] 입력: 실 Terraform 디렉터리, 모의 plan JSON, 모의 SBOM/Git 태그/GCP 상태/브랜치 보호 페이로드 ->
 #   처리: 각 순수 판정 함수 호출 -> 출력: PASS/BLOCK 판정 단언.
 # [확인] PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_ops_and_rollback.py -v.
 # [한계] 실제 원격 GCP/GitHub API 호출은 라이브 배포 및 롤백 훈련 단계에서 별도 검증한다.
 
-"""Comprehensive offline unit tests for factdiff deployment, rollback, license, cost, and ops gates."""
+"""Comprehensive offline unit tests for basisbook deployment, rollback, license, cost, and ops gates."""
 
 from __future__ import annotations
 
@@ -77,16 +77,16 @@ class TestOpsAndRollbackGates(unittest.TestCase):
         self.assertEqual(compute_next_app_release_tag(["app-prod-20261228-1"], "20261228"), "app-prod-20261228-2")
 
     def test_app_release_annotation_roundtrip_requires_sha256_digest(self) -> None:
-        digest = "asia-northeast3-docker.pkg.dev/factdiff-coralstay/factdiff/factdiff-api@sha256:" + ("a" * 64)
+        digest = "asia-northeast3-docker.pkg.dev/basisbook-coralstay/basisbook/basisbook-api@sha256:" + ("a" * 64)
         annotation = format_app_release_annotation({
-            "service": "factdiff-api",
-            "revision": "factdiff-api-00001-abc",
+            "service": "basisbook-api",
+            "revision": "basisbook-api-00001-abc",
             "image_digest": digest,
         })
         parsed = parse_app_release_annotation(annotation)
-        self.assertEqual(parsed["revision"], "factdiff-api-00001-abc")
+        self.assertEqual(parsed["revision"], "basisbook-api-00001-abc")
         with self.assertRaises(ValueError):
-            format_app_release_annotation({"service": "factdiff-api", "image_digest": "factdiff-api:latest"})
+            format_app_release_annotation({"service": "basisbook-api", "image_digest": "basisbook-api:latest"})
 
     def test_terraform_plan_safety_blocks_protected_resource_delete(self) -> None:
         unsafe_plan = {
@@ -155,14 +155,14 @@ class TestOpsAndRollbackGates(unittest.TestCase):
         self.assertFalse(is_cloud_run_reserved_external_path("/health"))
 
         live_pass = evaluate_live_snapshot(
-            {"name": "factdiff-api", "ready": True, "min_instances": 0, "max_instances": 3, "cpu_throttling": True},
+            {"name": "basisbook-api", "ready": True, "min_instances": 0, "max_instances": 3, "cpu_throttling": True},
             {"gke_clusters": 0, "cloudsql_instances": 0},
             [{"url": "https://example.run.app/health", "status_code": 200}],
         )
         self.assertEqual(live_pass["overall_status"], "PASS")
 
         live_orphan_fail = evaluate_live_snapshot(
-            {"name": "factdiff-api", "ready": True, "min_instances": 0, "max_instances": 3, "cpu_throttling": True},
+            {"name": "basisbook-api", "ready": True, "min_instances": 0, "max_instances": 3, "cpu_throttling": True},
             {"gke_clusters": 1},
             [{"url": "https://example.run.app/health", "status_code": 200}],
         )

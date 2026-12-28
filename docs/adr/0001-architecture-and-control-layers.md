@@ -1,6 +1,6 @@
 ---
 title: ADR-0001 12계층 아키텍처 및 제어 경계 결정
-description: 'factdiff의 12개 제어·도메인 계층, Temporal-LangGraph 책임 분리, 결정적 수치 계산 분리, Google AI Ultra 공식 크레딧 연동 결정 기록'
+description: 'basisbook의 12개 제어·도메인 계층, Temporal-LangGraph 책임 분리, 결정적 수치 계산 분리, Google AI Ultra 공식 크레딧 연동 결정 기록'
 authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
@@ -12,7 +12,7 @@ updated_date: '2026-12-28'
 
 <!-- [왜] 근거 추적형 문서 연구·수치 비교 봇의 핵심 기술 선택과 경계 조건을 Why·How·Verify·Limit 프레임워크로 영구 기록한다. -->
 <!-- [동작] 12계층 기술 스택, Temporal과 LangGraph 분리 규칙, 수치 추출·계산·검증 3단계, Google AI Ultra 모델 계층화 정책을 명문화한다. -->
-<!-- [확인] src/factdiff/domain/ports/control_ports.py(14개 포트), tests/unit/test_domain_policies.py, make verify-all. -->
+<!-- [확인] src/basisbook/domain/ports/control_ports.py(14개 포트), tests/unit/test_domain_policies.py, make verify-all. -->
 <!-- [한계] 0단계 시점의 아키텍처 기준선이며 실측 지연·처리량 수치는 2~4단계 통합 벤치마크 후 갱신한다. -->
 
 ## 1. 왜 이 아키텍처가 필요한가 (Why · 문제와 배경)
@@ -27,8 +27,8 @@ updated_date: '2026-12-28'
 ## 2. 어떻게 동작하는가 (How · 핵심 경계와 입출력)
 
 ### 2.1 `Functional Core, Imperative Shell (함수형 코어, 명령형 셸)`
-- `src/factdiff/domain/`은 파이썬 표준 라이브러리만 사용한다(외부 의존성 `0`개).
-- 모든 외부 인프라(`FastAPI`, `Redis Streams`, `MinIO`, `PostgreSQL`/`pgvector`, `PyYAML`, `markdown-it-py`, `Docker`/`gVisor`, `LiteLLM`, `LangGraph`, `Temporal`, `OpenTelemetry`/`Langfuse`)는 `src/factdiff/domain/ports/control_ports.py`의 14개 `Protocol` 포트 뒤로 격리한다.
+- `src/basisbook/domain/`은 파이썬 표준 라이브러리만 사용한다(외부 의존성 `0`개).
+- 모든 외부 인프라(`FastAPI`, `Redis Streams`, `MinIO`, `PostgreSQL`/`pgvector`, `PyYAML`, `markdown-it-py`, `Docker`/`gVisor`, `LiteLLM`, `LangGraph`, `Temporal`, `OpenTelemetry`/`Langfuse`)는 `src/basisbook/domain/ports/control_ports.py`의 14개 `Protocol` 포트 뒤로 격리한다.
 
 ### 2.2 `Temporal`과 `LangGraph` 책임 분리
 - `Temporal` 워크플로우는 결정론을 유지하며 작업 수명 주기, 테넌트 동시성 큐, 장기 승인 시그널 대기, 취소 시그널, 전체 시간 상한만 담당한다.

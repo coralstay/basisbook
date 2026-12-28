@@ -30,7 +30,7 @@ SRC_DIR = REPOSITORY_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from factdiff.domain.hotel_operations import (  # noqa: E402
+from basisbook.domain.hotel_operations import (  # noqa: E402
     HotelPropertyProfile,
     HotelStarTier,
     LaundryOperatingMode,

@@ -19,13 +19,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: drift-check-factdiff
+  group: drift-check-basisbook
   cancel-in-progress: false
 
 env:
   GCP_REGION: asia-northeast3
   TF_DIR: infra/terraform
-  TFSTATE_PREFIX: factdiff/prod
+  TFSTATE_PREFIX: basisbook/prod
 
 jobs:
   drift-and-live-check:
@@ -146,11 +146,11 @@ jobs:
           RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           STATUS="recovered"
           SEVERITY="SEV-3"
-          TITLE="[RECOVERED] factdiff Infrastructure Drift and Live Guardrails Normal"
+          TITLE="[RECOVERED] basisbook Infrastructure Drift and Live Guardrails Normal"
           if [ "${JOB_RESULT}" != "success" ]; then
             STATUS="failed"
             if [ "${AUDIT_RC:-1}" != "0" ]; then SEVERITY="SEV-2"; fi
-            TITLE="[${SEVERITY}] factdiff Infrastructure Drift or Live Guardrail Failure"
+            TITLE="[${SEVERITY}] basisbook Infrastructure Drift or Live Guardrail Failure"
           fi
           python3 scripts/report_workflow_incident.py \
             --repo "${GITHUB_REPOSITORY}" \

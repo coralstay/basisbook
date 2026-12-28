@@ -40,16 +40,16 @@ updated_date: '2026-12-28'
 
 | ID | 우선순위 | EARS 유형 | 요구사항 명세 (`RFC 2119` 규범 동사 필수) | 상위 목표 | 검증 식별자 (`Verify`) |
 | :---: | :---: | :--- | :--- | :---: | :---: |
-| `FR-101` | `P0` | `Unwanted-Behavior` | 만약 구매·리모델링 요청이 `P0` 사유(`SAFETY_OR_LAW`, `ROOM_OUTAGE_PREVENTION`, `CONTRACTED_BOOKING`)를 선언했으나 증빙 요약(`mandatory_evidence_summary`)이 비어 있으면, `factdiff`는 해당 요청을 `P1`로 강등하고 `unverified_p0_demoted` 경고를 반드시 기록해야 한다. | `G-101` | `TEST-101` |
-| `FR-102` | `P0` | `Event-Driven` | 단일 구매 요청에 최소 필수 수량 옵션(`minimum_mandatory_option`)과 추가 여유·등급 업그레이드 옵션(`discretionary_options`)이 함께 제출될 때, `factdiff`는 최소 필수분만 `P0`로 선배정하고 추가 증분 비용과 증분 가치를 `P1` 배낭 후보로 반드시 분리해야 한다. | `G-101` | `TEST-102` |
-| `FR-103` | `P0` | `Unwanted-Behavior` | 만약 검증된 `P0` 필수 항목 총합이 가용 예산(`total_budget_krw`)을 초과하면, `factdiff`는 `is_mandatory_budget_deficit=True`, 정확한 부족 금액(`mandatory_deficit_krw`), `requires_human_approval=True`를 반드시 반환하고 `P1` 선택을 중단해야 한다. | `G-101` | `TEST-103` |
-| `FR-104` | `P0` | `Complex` | 검증된 `P0` 선배정 후 잔여 예산이 `0원` 이상인 상태에서 `P1`·`P2` 후보와 대체 옵션이 존재할 때, `factdiff`는 4축 가중 가치 점수(재무 기여·고객군 영향·성수기 임박도·공급 위험도)에서 불확실성 패널티를 차감한 총 가치를 최대화하는 다중 선택 배낭 최적 조합과 보류 항목별 사유를 반드시 반환해야 한다. | `G-102` | `TEST-104` |
-| `FR-105` | `P0` | `Event-Driven` | 호텔 리모델링 공종 레시피(`CompositeRateRecipe`: 자재·노무 품·경비·영업중 할증률)가 입력될 때, `factdiff`는 대한건설협회 시중노임단가와 자재 할증률을 적용해 단위당 일위대가(`UnitPriceCandidate`)를 `Decimal`로 산출하고 출처 메타데이터를 반드시 부착해야 한다. | `G-103` | `TEST-105` |
-| `FR-106` | `P0` | `Event-Driven` | 호텔 리모델링 공사 원가를 적산할 때, `factdiff`는 조달청 제비율 구조(간접노무비 · 건강보험 `3.595%` · 국민연금 `4.75%` · 노인장기요양 `건강보험의 13.14%` · 산업안전보건관리비 · 일반관리비 · 재료비 제외 이윤 · 부가가치세)를 분리 항목으로 반드시 계산해야 한다. | `G-103` | `TEST-106` |
-| `FR-107` | `P0` | `Unwanted-Behavior` | 만약 호텔 운영 프로필에 입력된 하우스키핑 또는 프런트 시급이 2026년 법정 최저임금(`10,320원`) 미만이면, `factdiff`는 가견적 산출을 즉시 거부하고 `ValueError`로 반드시 차단해야 한다. | `G-104` | `TEST-109` |
-| `FR-108` | `P0` | `Event-Driven` | 호텔 운영 프로필(성급·객실 수·점유율·3교대 프런트·세탁 방식)이 입력될 때, `factdiff`는 성급별 하우스키핑 생산성, 근로기준법 제56조 야간 `50%` 가산, 2026 사업주 4대보험 배수, `3~5 PAR` 부족분 `P0` 분리 및 `USALI 12판` `GOP`·`CPOR`·`FF&E` 적립금을 반드시 산출해야 한다. | `G-104` | `TEST-110` |
-| `FR-109` | `P0` | `Event-Driven` | 호텔 성급·안전·위생 준수 감사를 실행할 때, `factdiff`는 한국관광공사 2026 등급평가지표 필수 결격 조건(`PMS`·외국어 인력·식음료업장 수·연회 `50인`·`CCTV 30일`)과 질병관리청 2026 레지오넬라 수온 기준(`온수탱크 >=60℃`, `말단 >=50℃`, `냉수 <=20℃`) 위반을 `ComplianceGapAlert`로 반드시 반환해야 한다. | `G-104` | `TEST-112` |
-| `FR-110` | `P1` | `Event-Driven` | 호텔 월간 운영 가견적 결과를 예산 배낭 최적화로 연계할 때, `factdiff`는 `USALI` 계정별 원가 항목을 `P0` 필수와 `P1` 재량·적립 `BudgetRequestItem`으로 변환하고 공정거래위원회 고시 내용연수 기반 연차 교체 기준을 반드시 제공해야 한다. | `G-104` | `TEST-113` |
+| `FR-101` | `P0` | `Unwanted-Behavior` | 만약 구매·리모델링 요청이 `P0` 사유(`SAFETY_OR_LAW`, `ROOM_OUTAGE_PREVENTION`, `CONTRACTED_BOOKING`)를 선언했으나 증빙 요약(`mandatory_evidence_summary`)이 비어 있으면, `basisbook`는 해당 요청을 `P1`로 강등하고 `unverified_p0_demoted` 경고를 반드시 기록해야 한다. | `G-101` | `TEST-101` |
+| `FR-102` | `P0` | `Event-Driven` | 단일 구매 요청에 최소 필수 수량 옵션(`minimum_mandatory_option`)과 추가 여유·등급 업그레이드 옵션(`discretionary_options`)이 함께 제출될 때, `basisbook`는 최소 필수분만 `P0`로 선배정하고 추가 증분 비용과 증분 가치를 `P1` 배낭 후보로 반드시 분리해야 한다. | `G-101` | `TEST-102` |
+| `FR-103` | `P0` | `Unwanted-Behavior` | 만약 검증된 `P0` 필수 항목 총합이 가용 예산(`total_budget_krw`)을 초과하면, `basisbook`는 `is_mandatory_budget_deficit=True`, 정확한 부족 금액(`mandatory_deficit_krw`), `requires_human_approval=True`를 반드시 반환하고 `P1` 선택을 중단해야 한다. | `G-101` | `TEST-103` |
+| `FR-104` | `P0` | `Complex` | 검증된 `P0` 선배정 후 잔여 예산이 `0원` 이상인 상태에서 `P1`·`P2` 후보와 대체 옵션이 존재할 때, `basisbook`는 4축 가중 가치 점수(재무 기여·고객군 영향·성수기 임박도·공급 위험도)에서 불확실성 패널티를 차감한 총 가치를 최대화하는 다중 선택 배낭 최적 조합과 보류 항목별 사유를 반드시 반환해야 한다. | `G-102` | `TEST-104` |
+| `FR-105` | `P0` | `Event-Driven` | 호텔 리모델링 공종 레시피(`CompositeRateRecipe`: 자재·노무 품·경비·영업중 할증률)가 입력될 때, `basisbook`는 대한건설협회 시중노임단가와 자재 할증률을 적용해 단위당 일위대가(`UnitPriceCandidate`)를 `Decimal`로 산출하고 출처 메타데이터를 반드시 부착해야 한다. | `G-103` | `TEST-105` |
+| `FR-106` | `P0` | `Event-Driven` | 호텔 리모델링 공사 원가를 적산할 때, `basisbook`는 조달청 제비율 구조(간접노무비 · 건강보험 `3.595%` · 국민연금 `4.75%` · 노인장기요양 `건강보험의 13.14%` · 산업안전보건관리비 · 일반관리비 · 재료비 제외 이윤 · 부가가치세)를 분리 항목으로 반드시 계산해야 한다. | `G-103` | `TEST-106` |
+| `FR-107` | `P0` | `Unwanted-Behavior` | 만약 호텔 운영 프로필에 입력된 하우스키핑 또는 프런트 시급이 2026년 법정 최저임금(`10,320원`) 미만이면, `basisbook`는 가견적 산출을 즉시 거부하고 `ValueError`로 반드시 차단해야 한다. | `G-104` | `TEST-109` |
+| `FR-108` | `P0` | `Event-Driven` | 호텔 운영 프로필(성급·객실 수·점유율·3교대 프런트·세탁 방식)이 입력될 때, `basisbook`는 성급별 하우스키핑 생산성, 근로기준법 제56조 야간 `50%` 가산, 2026 사업주 4대보험 배수, `3~5 PAR` 부족분 `P0` 분리 및 `USALI 12판` `GOP`·`CPOR`·`FF&E` 적립금을 반드시 산출해야 한다. | `G-104` | `TEST-110` |
+| `FR-109` | `P0` | `Event-Driven` | 호텔 성급·안전·위생 준수 감사를 실행할 때, `basisbook`는 한국관광공사 2026 등급평가지표 필수 결격 조건(`PMS`·외국어 인력·식음료업장 수·연회 `50인`·`CCTV 30일`)과 질병관리청 2026 레지오넬라 수온 기준(`온수탱크 >=60℃`, `말단 >=50℃`, `냉수 <=20℃`) 위반을 `ComplianceGapAlert`로 반드시 반환해야 한다. | `G-104` | `TEST-112` |
+| `FR-110` | `P1` | `Event-Driven` | 호텔 월간 운영 가견적 결과를 예산 배낭 최적화로 연계할 때, `basisbook`는 `USALI` 계정별 원가 항목을 `P0` 필수와 `P1` 재량·적립 `BudgetRequestItem`으로 변환하고 공정거래위원회 고시 내용연수 기반 연차 교체 기준을 반드시 제공해야 한다. | `G-104` | `TEST-113` |
 
 ---
 
@@ -57,5 +57,5 @@ updated_date: '2026-12-28'
 
 | ID | 우선순위 | 품질 속성 (`ISO 25010`) | 정량 요구사항 명세 (수치 · 단위 필수) | 상위 목표 | 검증 식별자 (`Verify`) |
 | :---: | :---: | :--- | :--- | :---: | :---: |
-| `NFR-101` | `P0` | 이식성 · 순수성 | `src/factdiff/domain/budget_optimizer/`, `src/factdiff/domain/remodeling/`, `src/factdiff/domain/hotel_operations/` 모듈은 항상 외부 서드파티 패키지 `0개`, 파이썬 표준 라이브러리만으로 반드시 동작해야 한다. | `G-102` | `TEST-107` |
-| `NFR-102` | `P0` | 정확성 · 성능 | `20개` 구매·리모델링 요청(각 최대 `3개` 옵션)과 `50,000,000원` 예산을 최적화할 때, `factdiff`는 로컬 단일 코어 기준 `250ms` 이내에 결정론적 해시와 최적안을 반드시 반환해야 한다. | `G-102` | `TEST-108` |
+| `NFR-101` | `P0` | 이식성 · 순수성 | `src/basisbook/domain/budget_optimizer/`, `src/basisbook/domain/remodeling/`, `src/basisbook/domain/hotel_operations/` 모듈은 항상 외부 서드파티 패키지 `0개`, 파이썬 표준 라이브러리만으로 반드시 동작해야 한다. | `G-102` | `TEST-107` |
+| `NFR-102` | `P0` | 정확성 · 성능 | `20개` 구매·리모델링 요청(각 최대 `3개` 옵션)과 `50,000,000원` 예산을 최적화할 때, `basisbook`는 로컬 단일 코어 기준 `250ms` 이내에 결정론적 해시와 최적안을 반드시 반환해야 한다. | `G-102` | `TEST-108` |

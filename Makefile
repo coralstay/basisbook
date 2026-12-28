@@ -1,6 +1,6 @@
 # ---
 # title: Makefile
-# description: 'factdiff 원시 실측 캡처·docsync 동기화·온보딩 정적 허브·기술 스택·보안·린트 통합 진입점'
+# description: 'basisbook 원시 실측 캡처·docsync 동기화·온보딩 정적 허브·기술 스택·보안·린트 통합 진입점'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft

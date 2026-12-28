@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none';">
-  <title>factdiff — 호텔 운영·리모델링 가견적 및 예산 최적화 온보딩·로직 흐름 허브</title>
+  <title>basisbook — 호텔 운영·리모델링 가견적 및 예산 최적화 온보딩·로직 흐름 허브</title>
   <meta name="description" content="호텔 물품 구매·인력·경비와 호텔 리모델링(건축·실내건축) 가견적, 증빙 기반 P0/P1 분리, 다중 선택 배낭 예산 최적화의 전체 유즈케이스와 실제 파이썬 코드 로직 흐름을 동기화하는 온보딩 허브">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -15,8 +15,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">FD</span>
-        <span>coralstay / factdiff</span>
+        <span class="brand-mark" aria-hidden="true">BB</span>
+        <span>coralstay / basisbook</span>
       </a>
       <nav class="site-nav" aria-label="주요 섹션">
         <a href="#use-cases">유즈케이스 · 로직 흐름 <span id="nav-use-cases">17</span>개</a>
@@ -28,7 +28,7 @@
         <a href="#tech-stack">기술 스택 <span id="nav-tech">18</span>종</a>
       </nav>
       <div class="header-actions">
-        <a class="btn-primary-link" href="https://github.com/coralstay/factdiff" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn-primary-link" href="https://github.com/coralstay/basisbook" target="_blank" rel="noopener noreferrer">GitHub</a>
         <button type="button" id="theme-toggle" class="btn-ghost">라이트 모드</button>
       </div>
     </div>
@@ -67,7 +67,7 @@
           </div>
         </div>
 
-        <div class="kpi-grid" aria-label="factdiff 코드 동기화 핵심 지표">
+        <div class="kpi-grid" aria-label="basisbook 코드 동기화 핵심 지표">
           <div class="kpi-card">
             <span class="kpi-value" id="kpi-use-cases">17</span>
             <span class="kpi-label">상황별 유즈케이스 (코드 줄 번호 자동 추적)</span>
@@ -132,7 +132,7 @@
           <div class="intent-head">
             <span class="badge">자동 검증 현황</span>
             <strong>방금 실행한 테스트 · 린트 · 보안 스캔 결과 (`facts.v1.json` 자동 연동)</strong>
-            <a id="verify-doc-link" class="inline-link" href="https://github.com/coralstay/factdiff/blob/main/docs/docsync/VERIFICATION.md" target="_blank" rel="noopener noreferrer">VERIFICATION.md 원문</a>
+            <a id="verify-doc-link" class="inline-link" href="https://github.com/coralstay/basisbook/blob/main/docs/docsync/VERIFICATION.md" target="_blank" rel="noopener noreferrer">VERIFICATION.md 원문</a>
           </div>
           <div class="verify-pills">
             <span class="chip chip-pass">종합 판정: <span id="verify-status">PASS</span></span>
@@ -180,7 +180,7 @@
         <div class="toolbar">
           <div class="tab-group">
             <button type="button" id="open-books-modal" class="btn-primary-link">보유 도서 · 법령 · 국가건설기준 목록 읽기</button>
-            <a id="references-readme-link" class="btn-ghost" href="https://github.com/coralstay/factdiff/blob/main/references/README.md" target="_blank" rel="noopener noreferrer">references/README.md 원문</a>
+            <a id="references-readme-link" class="btn-ghost" href="https://github.com/coralstay/basisbook/blob/main/references/README.md" target="_blank" rel="noopener noreferrer">references/README.md 원문</a>
           </div>
         </div>
         <div class="table-wrap">
@@ -227,7 +227,7 @@
       <div class="container">
         <div class="section-head">
           <h2>코드에서 자동 추출한 포트 계약 (<span id="ports-total-count">14</span>개)</h2>
-          <p><code>src/factdiff/domain/ports/control_ports.py</code>를 파싱해 모든 인터페이스 이름과 메서드, 줄 링크를 자동 동기화한다.</p>
+          <p><code>src/basisbook/domain/ports/control_ports.py</code>를 파싱해 모든 인터페이스 이름과 메서드, 줄 링크를 자동 동기화한다.</p>
         </div>
         <div class="toolbar">
           <input id="ports-search" class="search-input" type="search" placeholder="포트 이름 · 메서드 · 계층 검색" aria-label="포트 계약 검색">
@@ -291,7 +291,7 @@
         <div id="doc-reader-meta" class="cmd-label"></div>
       </div>
       <div class="header-actions">
-        <a id="doc-reader-github" class="btn-ghost" href="https://github.com/coralstay/factdiff" target="_blank" rel="noopener noreferrer">원문 보기</a>
+        <a id="doc-reader-github" class="btn-ghost" href="https://github.com/coralstay/basisbook" target="_blank" rel="noopener noreferrer">원문 보기</a>
         <button type="button" id="doc-reader-close" class="btn-ghost">닫기</button>
       </div>
     </div>
@@ -305,7 +305,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <span>factdiff 온보딩 · 유즈케이스 로직 흐름 허브 · 코드 변경 시 <code>make sync-all</code> 및 GitHub Pages 워크플로로 자동 동기화 · Apache-2.0</span>
+      <span>basisbook 온보딩 · 유즈케이스 로직 흐름 허브 · 코드 변경 시 <code>make sync-all</code> 및 GitHub Pages 워크플로로 자동 동기화 · Apache-2.0</span>
     </div>
   </footer>
 

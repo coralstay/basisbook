@@ -24,19 +24,19 @@ import unittest
 from datetime import date
 from decimal import Decimal
 
-from factdiff.domain.estimation.engine import compute_preliminary_estimate
-from factdiff.domain.estimation.models import (
+from basisbook.domain.estimation.engine import compute_preliminary_estimate
+from basisbook.domain.estimation.models import (
     CostCategory,
     EstimateLineRequest,
     PricingPolicy,
     UnitPriceSelectionStrategy,
 )
-from factdiff.domain.ingestion.deterministic_parsers import (
+from basisbook.domain.ingestion.deterministic_parsers import (
     parse_markdown_or_text_lines,
     parse_unit_price_candidates_from_bytes,
 )
-from factdiff.domain.models import InputDataClass, SupportedDocumentFormat
-from factdiff.domain.policies.input_format_policy import (
+from basisbook.domain.models import InputDataClass, SupportedDocumentFormat
+from basisbook.domain.policies.input_format_policy import (
     UnsupportedDocumentFormatError,
     evaluate_document_format,
     validate_supported_document_format,

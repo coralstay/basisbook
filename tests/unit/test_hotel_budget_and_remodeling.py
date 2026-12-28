@@ -33,7 +33,7 @@ SRC_ROOT = REPOSITORY_ROOT / "src"
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
-from factdiff.domain.budget_optimizer.models import (  # noqa: E402
+from basisbook.domain.budget_optimizer.models import (  # noqa: E402
     BudgetDomainScope,
     BudgetRequestItem,
     ItemValueScores,
@@ -41,12 +41,12 @@ from factdiff.domain.budget_optimizer.models import (  # noqa: E402
     ProcurementOption,
     ValueScoreWeights,
 )
-from factdiff.domain.budget_optimizer.optimizer import (  # noqa: E402
+from basisbook.domain.budget_optimizer.optimizer import (  # noqa: E402
     compute_option_value_score,
     optimize_budget_allocation,
     render_budget_plan_markdown,
 )
-from factdiff.domain.remodeling.composite_unit_price import (  # noqa: E402
+from basisbook.domain.remodeling.composite_unit_price import (  # noqa: E402
     CompositeRateRecipe,
     ExpenseComponentInput,
     LaborComponentInput,
@@ -56,7 +56,7 @@ from factdiff.domain.remodeling.composite_unit_price import (  # noqa: E402
     compute_remodeling_estimate,
     remodeling_summary_to_procurement_option,
 )
-from factdiff.domain.remodeling.korea_public_rates import (  # noqa: E402
+from basisbook.domain.remodeling.korea_public_rates import (  # noqa: E402
     KOREA_CAK_2026_H2_LABOR_RATES,
     PpsConstructionOverheadPolicy,
 )

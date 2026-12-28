@@ -1,11 +1,11 @@
 "use strict";
-window.FACTDIFF_SHOWCASE_DATA = {
+window.BASISBOOK_SHOWCASE_DATA = {
   "schema_version": 1,
-  "project_name": "factdiff",
+  "project_name": "basisbook",
   "package_version": "0.1.0",
   "license": "Apache-2.0",
-  "repo_url": "https://github.com/coralstay/factdiff",
-  "pages_url": "https://coralstay.github.io/factdiff/",
+  "repo_url": "https://github.com/coralstay/basisbook",
+  "pages_url": "https://coralstay.github.io/basisbook/",
   "counts": {
     "domain_python_files": 31,
     "src_python_files": 37,
@@ -31,7 +31,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
     "gitleaks_findings": 0,
     "source_header_exit_code": 0,
     "tech_stack_exit_code": 0,
-    "verification_doc_url": "https://github.com/coralstay/factdiff/blob/main/docs/docsync/VERIFICATION.md"
+    "verification_doc_url": "https://github.com/coralstay/basisbook/blob/main/docs/docsync/VERIFICATION.md"
   },
   "use_case_categories": [
     {
@@ -69,31 +69,31 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "정책 유효성 확인",
           "plain_explanation": "세율·할증률·환율 정책에 음수나 비정상 값이 없는지 먼저 확인한다.",
-          "code_path": "src/factdiff/domain/estimation/engine.py",
+          "code_path": "src/basisbook/domain/estimation/engine.py",
           "symbol_name": "validate_pricing_policy",
           "line_number": 61,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/estimation/engine.py#L61"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L61"
         },
         {
           "step": 2,
           "label": "박스 해체 · 부가세 제거 · 환율 환산",
           "plain_explanation": "박스 수량으로 나누고, 부가세 포함 단가는 1.1로 나누어 별도 단가로 맞추며, 외화는 기준 환율을 곱해 원화 낱개 단가로 통일한다.",
-          "code_path": "src/factdiff/domain/estimation/engine.py",
+          "code_path": "src/basisbook/domain/estimation/engine.py",
           "symbol_name": "normalize_unit_price_candidate",
           "line_number": 79,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/estimation/engine.py#L79"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L79"
         },
         {
           "step": 3,
           "label": "단위·통화 기준 불일치 검사",
           "plain_explanation": "환산 규칙이 없거나 기준이 어긋나는 후보는 암묵적으로 계산하지 않고 불일치 사유 코드를 남긴다.",
-          "code_path": "src/factdiff/domain/policies/comparison_policy.py",
+          "code_path": "src/basisbook/domain/policies/comparison_policy.py",
           "symbol_name": "evaluate_comparison_compatibility",
           "line_number": 56,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/policies/comparison_policy.py#L56"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/comparison_policy.py#L56"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_estimation_engine.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_estimation_engine.py"
     },
     {
       "id": "UC-02",
@@ -112,31 +112,31 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "4종 전략에 따라 기준 단가 선택",
           "plain_explanation": "최저가, 양끝 극단값을 뺀 절사평균/중앙값, 가장 최근 실발주 단가, 또는 공식 기준 단가표 중 설정된 규칙으로 단가를 고른다.",
-          "code_path": "src/factdiff/domain/estimation/engine.py",
+          "code_path": "src/basisbook/domain/estimation/engine.py",
           "symbol_name": "_select_unit_price",
           "line_number": 154,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/estimation/engine.py#L154"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L154"
         },
         {
           "step": 2,
           "label": "기준안 · 비교안 가견적 각각 산출",
           "plain_explanation": "두 가지 가격 정책으로 전체 재료·노무·경비·부가가치세 총액을 독립적으로 계산한다.",
-          "code_path": "src/factdiff/domain/estimation/engine.py",
+          "code_path": "src/basisbook/domain/estimation/engine.py",
           "symbol_name": "compute_preliminary_estimate",
           "line_number": 361,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/estimation/engine.py#L361"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L361"
         },
         {
           "step": 3,
           "label": "항목별 차액 · 증감률 대조표 생성",
           "plain_explanation": "두 결과의 항목별 단가 차이, 소계 차액, 총액 증감률을 계산하고 마크다운 비교표로 출력한다.",
-          "code_path": "src/factdiff/domain/estimation/engine.py",
+          "code_path": "src/basisbook/domain/estimation/engine.py",
           "symbol_name": "compare_estimates",
           "line_number": 432,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/estimation/engine.py#L432"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L432"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_estimation_engine.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_estimation_engine.py"
     },
     {
       "id": "UC-03",
@@ -155,31 +155,31 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "손실률 · 최소 발주 수량 반영",
           "plain_explanation": "요청 수량에 손실률을 곱한 뒤 최소 발주 수량과 비교해 더 큰 값을 실제 발주 수량으로 확정한다.",
-          "code_path": "src/factdiff/domain/estimation/engine.py",
+          "code_path": "src/basisbook/domain/estimation/engine.py",
           "symbol_name": "_compute_effective_quantity",
           "line_number": 192,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/estimation/engine.py#L192"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L192"
         },
         {
           "step": 2,
           "label": "항목별 하한 · 기준 · 상한 소계 계산",
           "plain_explanation": "후보 단가 중 최솟값, 선택 단가, 최댓값에 적용 수량을 곱해 Decimal 원 단위로 반올림한다.",
-          "code_path": "src/factdiff/domain/estimation/engine.py",
+          "code_path": "src/basisbook/domain/estimation/engine.py",
           "symbol_name": "_estimate_single_line",
           "line_number": 201,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/estimation/engine.py#L201"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L201"
         },
         {
           "step": 3,
           "label": "간접비 · 이윤(재료비 제외) · 부가세 · 절사 합산",
           "plain_explanation": "직접원가에 간접노무비, 일반관리비, 이윤, 예비비, 부가가치세를 차례로 더한 뒤 천원 단위로 절사한다.",
-          "code_path": "src/factdiff/domain/estimation/engine.py",
+          "code_path": "src/basisbook/domain/estimation/engine.py",
           "symbol_name": "_compute_rollup_amounts",
           "line_number": 284,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/estimation/engine.py#L284"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L284"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_estimation_engine.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_estimation_engine.py"
     },
     {
       "id": "UC-04",
@@ -201,28 +201,28 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "code_path": "scripts/run_estimate_demo.py",
           "symbol_name": "build_sample_requests",
           "line_number": 60,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/scripts/run_estimate_demo.py#L60"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/scripts/run_estimate_demo.py#L60"
         },
         {
           "step": 2,
           "label": "원가 합계 및 계산 해시 봉인",
           "plain_explanation": "항목별 금액을 합산하고 입력·출력을 SHA-256 해시로 봉인해 같은 입력이면 항상 같은 결과가 나오게 보장한다.",
-          "code_path": "src/factdiff/domain/estimation/engine.py",
+          "code_path": "src/basisbook/domain/estimation/engine.py",
           "symbol_name": "compute_preliminary_estimate",
           "line_number": 361,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/estimation/engine.py#L361"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L361"
         },
         {
           "step": 3,
           "label": "원가표 · 출처 좌표 부록 문서 출력",
           "plain_explanation": "요약표, 항목별 상세표, 각 단가가 나온 원본 문서 페이지/시트/셀 부록을 마크다운으로 렌더링한다.",
-          "code_path": "src/factdiff/domain/estimation/formatter.py",
+          "code_path": "src/basisbook/domain/estimation/formatter.py",
           "symbol_name": "render_estimate_markdown",
           "line_number": 69,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/estimation/formatter.py#L69"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/formatter.py#L69"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_estimation_engine.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_estimation_engine.py"
     },
     {
       "id": "UC-05",
@@ -241,22 +241,22 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "P0 필수 사유와 증빙 유무 검사",
           "plain_explanation": "안전·법규, 객실 중단 방지, 확정 예약 이행 사유가 있더라도 증빙 설명이 비어 있으면 P0로 인정하지 않는다.",
-          "code_path": "src/factdiff/domain/budget_optimizer/optimizer.py",
+          "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
           "symbol_name": "_partition_requests",
           "line_number": 85,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/budget_optimizer/optimizer.py#L85"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py#L85"
         },
         {
           "step": 2,
           "label": "P1 경쟁 후보로 자동 이동 및 경고 기록",
           "plain_explanation": "강등된 요청은 버리지 않고 P1 배낭 최적화 후보로 넘기되, 승인 검토자가 바로 알아볼 수 있게 경고 사유를 남긴다.",
-          "code_path": "src/factdiff/domain/budget_optimizer/optimizer.py",
+          "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
           "symbol_name": "_collect_plan_approval_reasons",
           "line_number": 254,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/budget_optimizer/optimizer.py#L254"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py#L254"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
     },
     {
       "id": "UC-06",
@@ -275,22 +275,22 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "요청 1건을 최소 필수분과 여유분으로 분리",
           "plain_explanation": "minimum_mandatory_option은 P0 선배정 목록에, discretionary_options는 P1 경쟁 목록에 나누어 담는다.",
-          "code_path": "src/factdiff/domain/budget_optimizer/optimizer.py",
+          "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
           "symbol_name": "_partition_requests",
           "line_number": 85,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/budget_optimizer/optimizer.py#L85"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py#L85"
         },
         {
           "step": 2,
           "label": "선배정 후 잔여 예산 기준 보류 사유 계산",
           "plain_explanation": "필수 200장을 먼저 확보한 뒤 여유분이 잔여 예산을 넘으면 추가 필요 예산을 정확히 계산해 보류 표에 적는다.",
-          "code_path": "src/factdiff/domain/budget_optimizer/optimizer.py",
+          "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
           "symbol_name": "optimize_budget_allocation",
           "line_number": 271,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/budget_optimizer/optimizer.py#L271"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py#L271"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
     },
     {
       "id": "UC-07",
@@ -309,22 +309,22 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "검증된 P0 합계와 가용 예산 대조",
           "plain_explanation": "P0 필수 항목 금액 합계가 전체 가용 예산보다 크면 즉시 적자 분기로 진입한다.",
-          "code_path": "src/factdiff/domain/budget_optimizer/optimizer.py",
+          "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
           "symbol_name": "optimize_budget_allocation",
           "line_number": 271,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/budget_optimizer/optimizer.py#L271"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py#L271"
         },
         {
           "step": 2,
           "label": "P1 전체 보류 및 부족액·승인 사유 기록",
           "plain_explanation": "모든 P1 항목을 'mandatory_budget_deficit_blocked' 사유로 보류하고 부족액과 승인 필수 플래그를 반환한다.",
-          "code_path": "src/factdiff/domain/budget_optimizer/optimizer.py",
+          "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
           "symbol_name": "_collect_plan_approval_reasons",
           "line_number": 254,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/budget_optimizer/optimizer.py#L254"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py#L254"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
     },
     {
       "id": "UC-08",
@@ -343,31 +343,31 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "4축 객관 가치 점수 계산",
           "plain_explanation": "재무 기여(35%), 고객 만족(30%), 성수기 임박도(20%), 공급 위험(15%) 가중합에서 불확실성 패널티를 뺀다.",
-          "code_path": "src/factdiff/domain/budget_optimizer/optimizer.py",
+          "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
           "symbol_name": "compute_option_value_score",
           "line_number": 60,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/budget_optimizer/optimizer.py#L60"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py#L60"
         },
         {
           "step": 2,
           "label": "다중 선택 배낭 동적 계획법(MCKP DP) 실행",
           "plain_explanation": "각 요청마다 최대 1개 옵션을 골라 예산 이하에서 총 가치 점수가 정확히 최대가 되는 조합을 찾는다.",
-          "code_path": "src/factdiff/domain/budget_optimizer/optimizer.py",
+          "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
           "symbol_name": "_solve_multiple_choice_knapsack",
           "line_number": 189,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/budget_optimizer/optimizer.py#L189"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py#L189"
         },
         {
           "step": 3,
           "label": "승인용 배분안 · 보류 항목 보고서 생성",
           "plain_explanation": "P0 선배정 표, P1 최적 조합 표, 보류 항목과 추가 필요 예산을 한눈에 보는 마크다운 보고서로 정리한다.",
-          "code_path": "src/factdiff/domain/budget_optimizer/optimizer.py",
+          "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
           "symbol_name": "render_budget_plan_markdown",
           "line_number": 402,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/budget_optimizer/optimizer.py#L402"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py#L402"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
     },
     {
       "id": "UC-09",
@@ -386,22 +386,22 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "2026 하반기 공표 시중노임단가 조회",
           "plain_explanation": "직종 코드로 대한건설협회 2026년 9월 1일 시행 1일 8시간 기준 일당을 불러온다.",
-          "code_path": "src/factdiff/domain/remodeling/composite_unit_price.py",
+          "code_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
           "symbol_name": "compute_composite_unit_price",
           "line_number": 170,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/remodeling/composite_unit_price.py#L170"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/remodeling/composite_unit_price.py#L170"
         },
         {
           "step": 2,
           "label": "자재 할증 · 영업중 노무 할증 · 경비 합산",
           "plain_explanation": "1m2당 자재비(할증 반영), 노무비(투입 품 × 일당 × 영업중 할증), 공구손료·폐기물 반출비를 Decimal로 합산한다.",
-          "code_path": "src/factdiff/domain/remodeling/composite_unit_price.py",
+          "code_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
           "symbol_name": "compute_composite_unit_price",
           "line_number": 170,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/remodeling/composite_unit_price.py#L170"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/remodeling/composite_unit_price.py#L170"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
     },
     {
       "id": "UC-10",
@@ -420,19 +420,19 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "조달청 2026 제비율 및 재료비 제외 이윤 계산",
           "plain_explanation": "직접원가에 간접노무비, 4대 사회보험, 산업안전보건관리비, 일반관리비, 그리고 재료비를 제외한 이윤과 부가가치세를 차례로 적산한다.",
-          "code_path": "src/factdiff/domain/remodeling/composite_unit_price.py",
+          "code_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
           "symbol_name": "compute_remodeling_estimate",
           "line_number": 212,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/remodeling/composite_unit_price.py#L212"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/remodeling/composite_unit_price.py#L212"
         },
         {
           "step": 2,
           "label": "예산 배낭 최적화 옵션으로 변환",
           "plain_explanation": "산출된 리모델링 공사비(또는 휴업 기회비용 포함 총액)를 ProcurementOption으로 감싸 운영 구매 요청들과 한 예산에서 비교한다.",
-          "code_path": "src/factdiff/domain/remodeling/composite_unit_price.py",
+          "code_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
           "symbol_name": "remodeling_summary_to_procurement_option",
           "line_number": 327,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/remodeling/composite_unit_price.py#L327"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/remodeling/composite_unit_price.py#L327"
         },
         {
           "step": 3,
@@ -441,10 +441,10 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "code_path": "scripts/run_hotel_budget_demo.py",
           "symbol_name": "main",
           "line_number": 127,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/scripts/run_hotel_budget_demo.py#L127"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/scripts/run_hotel_budget_demo.py#L127"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
     },
     {
       "id": "UC-11",
@@ -463,31 +463,31 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "보고서 초안의 모든 수치와 원장·계산 1:1 대조",
           "plain_explanation": "초안에 등장한 모든 숫자가 numeric_facts 또는 calculation_records와 일치하지 않으면 VALUE_MISMATCH 또는 UNVERIFIED_MISSING_SOURCE로 차단한다.",
-          "code_path": "src/factdiff/domain/policies/claim_verification_policy.py",
+          "code_path": "src/basisbook/domain/policies/claim_verification_policy.py",
           "symbol_name": "verify_numeric_claims",
           "line_number": 143,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/policies/claim_verification_policy.py#L143"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/claim_verification_policy.py#L143"
         },
         {
           "step": 2,
           "label": "잠정치 대 확정치 상충 문서 자동 탐지",
           "plain_explanation": "같은 항목에 대해 서로 다른 숫자를 적은 문서가 공존하면 덮어쓰지 않고 상충 경고를 노출한다.",
-          "code_path": "src/factdiff/domain/policies/comparison_policy.py",
+          "code_path": "src/basisbook/domain/policies/comparison_policy.py",
           "symbol_name": "detect_conflicting_facts",
           "line_number": 112,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/policies/comparison_policy.py#L112"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/comparison_policy.py#L112"
         },
         {
           "step": 3,
           "label": "토큰·비용 회로 차단 및 테넌트 소유권 인가",
           "plain_explanation": "단계·토큰·비용·시간 상한을 넘거나 타 테넌트·무권한 사용자가 승인/취소를 시도하면 즉시 차단한다.",
-          "code_path": "src/factdiff/domain/policies/control_guard_policy.py",
+          "code_path": "src/basisbook/domain/policies/control_guard_policy.py",
           "symbol_name": "authorize_run_control_action",
           "line_number": 69,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/policies/control_guard_policy.py#L69"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/control_guard_policy.py#L69"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_domain_policies.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_domain_policies.py"
     },
     {
       "id": "UC-12",
@@ -506,22 +506,22 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "제휴 패키지 전용 경계(GUEST_PARTNER_PACKAGE) 분리",
           "plain_explanation": "내부 운영 원가와 섞이지 않도록 BudgetDomainScope.GUEST_PARTNER_PACKAGE와 target_guest_segment 필드로 경계를 먼저 확보했다.",
-          "code_path": "src/factdiff/domain/budget_optimizer/models.py",
+          "code_path": "src/basisbook/domain/budget_optimizer/models.py",
           "symbol_name": "BudgetDomainScope",
           "line_number": 41,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/budget_optimizer/models.py#L41"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/models.py#L41"
         },
         {
           "step": 2,
           "label": "공통 Decimal 가견적 코어 재사용 (2차 확장 지점)",
           "plain_explanation": "2차 구현 시 제휴 식당 식사권·액티비티 티켓·셔틀 단가를 동일한 compute_preliminary_estimate 엔진에 연결해 마진 시뮬레이션을 추가한다.",
-          "code_path": "src/factdiff/domain/estimation/engine.py",
+          "code_path": "src/basisbook/domain/estimation/engine.py",
           "symbol_name": "compute_preliminary_estimate",
           "line_number": 361,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/estimation/engine.py#L361"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py#L361"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_budget_and_remodeling.py"
     },
     {
       "id": "UC-13",
@@ -540,31 +540,31 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "2026 대한민국 4대보험·퇴직급여 사업주 노무비 배수 계산",
           "plain_explanation": "국민연금 4.75%·건강보험 3.595%·장기요양 0.4724%·고용보험·숙박업 산재 0.86%와 퇴직급여 충당금을 Decimal로 합산하고, 최저시급 10,320원 미만 입력은 즉시 차단한다.",
-          "code_path": "src/factdiff/domain/hotel_operations/engine.py",
+          "code_path": "src/basisbook/domain/hotel_operations/engine.py",
           "symbol_name": "calculate_employer_payroll_breakdown",
           "line_number": 87,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/hotel_operations/engine.py#L87"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py#L87"
         },
         {
           "step": 2,
           "label": "세탁 방식·점유율 기준 린넨 목표 PAR(3~5 PAR) 결정",
           "plain_explanation": "자가 세탁 3 PAR(고점유 4 PAR), 외주 24시간 4 PAR, 외주 48시간 5 PAR 기준을 적용해 부족분은 P0 필수, 자연 마모(면 150회·타월 120회)는 월간 교체분으로 계산한다.",
-          "code_path": "src/factdiff/domain/hotel_operations/engine.py",
+          "code_path": "src/basisbook/domain/hotel_operations/engine.py",
           "symbol_name": "determine_target_linen_par",
           "line_number": 136,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/hotel_operations/engine.py#L136"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py#L136"
         },
         {
           "step": 3,
           "label": "USALI 12판 월간 손익·STR KPI·FF&E 적립 통합 산출",
           "plain_explanation": "하우스키핑·프런트 3교대(야간 50% 가산)·어메니티·식음료·POM·EWW·A&G·IT·S&M·FF&E(4%)를 집계해 RevPAR·CPOR·GOP·GOPPAR와 벤치마크 이탈 경고를 반환한다.",
-          "code_path": "src/factdiff/domain/hotel_operations/engine.py",
+          "code_path": "src/basisbook/domain/hotel_operations/engine.py",
           "symbol_name": "estimate_hotel_monthly_operations",
           "line_number": 758,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/hotel_operations/engine.py#L758"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py#L758"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_hotel_operations_engine.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_operations_engine.py"
     },
     {
       "id": "UC-14",
@@ -583,31 +583,31 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "2026 관광호텔업 1~5성급 등급보류·레지오넬라 자동 감사",
           "plain_explanation": "한국관광공사 2026 개정 평가지표와 질병관리청 2026 레지오넬라 지침(온수탱크 >=60℃, 말단 >=50℃, 냉수 <=20℃)에 어긋나는 항목을 ComplianceGapAlert로 수집한다.",
-          "code_path": "src/factdiff/domain/hotel_operations/engine.py",
+          "code_path": "src/basisbook/domain/hotel_operations/engine.py",
           "symbol_name": "audit_star_rating_and_statutory_compliance",
           "line_number": 661,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/hotel_operations/engine.py#L661"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py#L661"
         },
         {
           "step": 2,
           "label": "공정거래위원회 고시 내용연수 기반 객실 가전 연차 교체비 산정",
           "plain_explanation": "TV·냉장고 9년, 에어컨·보일러 8년, 세탁기·청소기 7년, 비데 6년, 드라이어 3년 고시 내용연수로 연간 정액 교체 적립액을 계산한다.",
-          "code_path": "src/factdiff/domain/hotel_operations/engine.py",
+          "code_path": "src/basisbook/domain/hotel_operations/engine.py",
           "symbol_name": "calculate_ffe_annual_depreciation_krw",
           "line_number": 121,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/hotel_operations/engine.py#L121"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py#L121"
         },
         {
           "step": 3,
           "label": "USALI 운영 가견적 항목을 배낭 예산 최적화 입력으로 변환",
           "plain_explanation": "산출된 운영 원가 항목을 P0 필수와 P1 재량·적립 BudgetRequestItem으로 변환해 다중 선택 배낭 최적화 엔진에 바로 연결한다.",
-          "code_path": "src/factdiff/domain/hotel_operations/engine.py",
+          "code_path": "src/basisbook/domain/hotel_operations/engine.py",
           "symbol_name": "build_budget_requests_from_hotel_estimate",
           "line_number": 834,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/hotel_operations/engine.py#L834"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py#L834"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_hotel_operations_engine.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_operations_engine.py"
     },
     {
       "id": "UC-15",
@@ -626,31 +626,31 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "허용 7종 확장자 검사 및 PDF·XML·HTML 즉시 차단",
           "plain_explanation": "파일 확장자를 검사해 CSV·TSV·JSON·JSONL·YAML·Markdown·TXT 외의 PDF·XLSX·XML·HTML은 사유 코드와 함께 즉시 거부한다.",
-          "code_path": "src/factdiff/domain/policies/input_format_policy.py",
+          "code_path": "src/basisbook/domain/policies/input_format_policy.py",
           "symbol_name": "validate_supported_document_format",
           "line_number": 127,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/policies/input_format_policy.py#L127"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/input_format_policy.py#L127"
         },
         {
           "step": 2,
           "label": "원본 바이트 SHA-256 봉인 및 결정론적 단가 후보 추출",
           "plain_explanation": "허용된 CSV·TSV·JSON·JSONL·YAML·Markdown 표에서 Decimal 단가와 정확한 행·줄·JSON Pointer 좌표를 추출한다.",
-          "code_path": "src/factdiff/domain/ingestion/deterministic_parsers.py",
+          "code_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
           "symbol_name": "parse_unit_price_candidates_from_bytes",
           "line_number": 354,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ingestion/deterministic_parsers.py#L354"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ingestion/deterministic_parsers.py#L354"
         },
         {
           "step": 3,
           "label": "비정형 Markdown·TXT 줄 번호 색인 보존",
           "plain_explanation": "거래처 단가 메모나 지침 문서를 섹션 제목과 줄 번호 좌표(SourceLocation)로 색인해 인용 추적을 보장한다.",
-          "code_path": "src/factdiff/domain/ingestion/deterministic_parsers.py",
+          "code_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
           "symbol_name": "parse_markdown_or_text_lines",
           "line_number": 317,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ingestion/deterministic_parsers.py#L317"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ingestion/deterministic_parsers.py#L317"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_input_format_and_parsers.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_input_format_and_parsers.py"
     },
     {
       "id": "UC-16",
@@ -669,31 +669,31 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "36종 표준 분류 사전 매칭 및 OPEX/CAPEX 트랙 분리",
           "plain_explanation": "일상 운영 4대 영역(26종)과 실내건축·리모델링 10대 공종(10종)을 회계·단가·결재선 기준으로 완벽히 분리한다.",
-          "code_path": "src/factdiff/domain/expenditure_taxonomy/classifier.py",
+          "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
           "symbol_name": "classify_purchase_request",
           "line_number": 164,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/expenditure_taxonomy/classifier.py#L164"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py#L164"
         },
         {
           "step": 2,
           "label": "배치 트랙 분리·미증빙 P0 자동 강등 집계",
           "plain_explanation": "혼합 요청 목록을 OPEX와 CAPEX로 나누어 합계, 강등 건수, 외부 크롤링 선행 건수를 결정론적으로 집계한다.",
-          "code_path": "src/factdiff/domain/expenditure_taxonomy/classifier.py",
+          "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
           "symbol_name": "classify_and_split_requests",
           "line_number": 204,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/expenditure_taxonomy/classifier.py#L204"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py#L204"
         },
         {
           "step": 3,
           "label": "다중 선택 배낭 최적화기 직결 브리지 및 보고서 생성",
           "plain_explanation": "분류 완료 항목을 BudgetRequestItem으로 변환해 트랙별 예산 배낭 최적화와 마크다운 보고서로 바로 연결한다.",
-          "code_path": "src/factdiff/domain/expenditure_taxonomy/classifier.py",
+          "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
           "symbol_name": "classified_request_to_budget_item",
           "line_number": 230,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/expenditure_taxonomy/classifier.py#L230"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py#L230"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_expenditure_taxonomy.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_expenditure_taxonomy.py"
     },
     {
       "id": "UC-17",
@@ -703,7 +703,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "status": "구현·검증 완료",
       "actor": "컨시어지·조달 기획자 · 수집 경계 게이트",
       "title": "비정형 웹 가격 출처(주변 상점·액티비티 URL)를 격리 크롤링 경계로 분리 라우팅하기",
-      "situation": "주변 서핑 업체나 로컬 식당 메뉴판처럼 파일이 아니라 비정형 웹페이지 URL로 들어온 가격 조사 요청은 factdiff 계산 코어에서 직접 크롤링하지 않고, 격리된 외부 수집 서비스에서 7종 정제 아티팩트로 변환한 뒤 받아야 한다.",
+      "situation": "주변 서핑 업체나 로컬 식당 메뉴판처럼 파일이 아니라 비정형 웹페이지 URL로 들어온 가격 조사 요청은 basisbook 계산 코어에서 직접 크롤링하지 않고, 격리된 외부 수집 서비스에서 7종 정제 아티팩트로 변환한 뒤 받아야 한다.",
       "expected_outcome": "URL 또는 비정형 웹 플래그가 포함된 요청을 EXTERNAL_CRAWLER_NORMALIZATION_REQUIRED로 분류해 격리 크롤러 파이프라인(JSONL/Markdown + SHA-256) 경계로 라우팅하고 코어의 무네트워크 순수성을 지킨다.",
       "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_expenditure_taxonomy.py -v",
       "test_path": "tests/unit/test_expenditure_taxonomy.py",
@@ -712,22 +712,22 @@ window.FACTDIFF_SHOWCASE_DATA = {
           "step": 1,
           "label": "입력 출처 URL·비정형 여부 탐지 및 크롤러 경계 라우팅",
           "plain_explanation": "http/https URL 또는 비정형 웹 플래그가 있으면 외부 격리 크롤링 선행 경로로 분류한다.",
-          "code_path": "src/factdiff/domain/expenditure_taxonomy/classifier.py",
+          "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
           "symbol_name": "_resolve_intake_route",
           "line_number": 102,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/expenditure_taxonomy/classifier.py#L102"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py#L102"
         },
         {
           "step": 2,
-          "label": "정제된 7종 아티팩트만 factdiff 파서로 수용",
+          "label": "정제된 7종 아티팩트만 basisbook 파서로 수용",
           "plain_explanation": "외부 크롤러가 생성한 JSONL/YAML/Markdown + SHA-256 결과물만 7종 허용 게이트를 통과해 가견적에 투입된다.",
-          "code_path": "src/factdiff/domain/ingestion/deterministic_parsers.py",
+          "code_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
           "symbol_name": "parse_unit_price_candidates_from_bytes",
           "line_number": 354,
-          "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ingestion/deterministic_parsers.py#L354"
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ingestion/deterministic_parsers.py#L354"
         }
       ],
-      "test_github_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_expenditure_taxonomy.py"
+      "test_github_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_expenditure_taxonomy.py"
     }
   ],
   "references_summary": {
@@ -738,7 +738,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "USALI 12판 · STR 경영지표 및 호텔 운영 벤치마크 기준",
         "used_for": "USALI 12판 계정 분류, STR KPI(RevPAR·CPOR·GOPPAR), F&B 원가율, POMEC·FF&E 기준",
         "local_snapshot": "references/docs/hotel-operations/usali-12th-and-str-benchmarks.md",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/docs/hotel-operations/usali-12th-and-str-benchmarks.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/docs/hotel-operations/usali-12th-and-str-benchmarks.md"
       },
       {
         "category": "hotel-operations",
@@ -746,7 +746,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "2026 한국관광공사 관광호텔업 등급평가지표 · 질병관리청 레지오넬라 지침 · 공정위 내용연수",
         "used_for": "1~5성급 등급보류 필수 항목, 6대 법정 안전점검, 레지오넬라 수질·수온, FF&E 내용연수",
         "local_snapshot": "references/docs/hotel-operations/korea-2026-hotel-rating-and-safety.md",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/docs/hotel-operations/korea-2026-hotel-rating-and-safety.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/docs/hotel-operations/korea-2026-hotel-rating-and-safety.md"
       },
       {
         "category": "hotel-operations",
@@ -754,7 +754,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "2026 대한민국 최저임금·4대보험 요율 및 호텔 하우스키핑·린넨 PAR 기준",
         "used_for": "최저임금 10,320원, 야간·연장 50% 가산, 2026 4대보험(숙박 산재 0.86%), 하우스키핑 생산성·린넨 PAR",
         "local_snapshot": "references/docs/hotel-operations/korea-2026-payroll-and-housekeeping-standards.md",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/docs/hotel-operations/korea-2026-payroll-and-housekeeping-standards.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/docs/hotel-operations/korea-2026-payroll-and-housekeeping-standards.md"
       },
       {
         "category": "korea-public-rates",
@@ -762,7 +762,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "대한건설협회 — 2026년 하반기 적용 건설업 임금실태조사 (시중노임단가)",
         "used_for": "호텔 리모델링 내장공·타일공·도장공·방수공·보통인부 일당 산정",
         "local_snapshot": "references/docs/korea-public-rates/cak-2026-h2-labor-rates.md",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/docs/korea-public-rates/cak-2026-h2-labor-rates.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/docs/korea-public-rates/cak-2026-h2-labor-rates.md"
       },
       {
         "category": "korea-public-rates",
@@ -770,7 +770,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "조달청 — 2026년 시설공사(건축) 원가계산 제비율 적용기준",
         "used_for": "간접노무비·2026 사회보험료·산업안전보건관리비·일반관리비·재료비 제외 이윤",
         "local_snapshot": "references/docs/korea-public-rates/pps-2026-building-overhead.md",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/docs/korea-public-rates/pps-2026-building-overhead.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/docs/korea-public-rates/pps-2026-building-overhead.md"
       },
       {
         "category": "korea-public-rates",
@@ -778,7 +778,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "한국건설기술연구원(KICT) — 건설공사 표준품셈 (건축 · 유지관리부문)",
         "used_for": "석고보드·도장·타일·방수·철거 공종별 단위(m2/m3/t) 및 투입 품 기준",
         "local_snapshot": "",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/README.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/README.md"
       },
       {
         "category": "python-agent-stack",
@@ -786,7 +786,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "LangGraph — Stateful Graph Orchestration and Checkpointing",
         "used_for": "계층적 문서 탐색 그래프 및 사람 개입 승인(interrupt) 체크포인트",
         "local_snapshot": "",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/README.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/README.md"
       },
       {
         "category": "python-agent-stack",
@@ -794,7 +794,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "Temporal — Python SDK Durable Execution and Signals",
         "used_for": "장기 승인 대기·워커 장애 복구·실행 중 취소 시그널 제어 평면",
         "local_snapshot": "",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/README.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/README.md"
       },
       {
         "category": "python-agent-stack",
@@ -802,7 +802,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "Model Context Protocol — Tools and Server Specification",
         "used_for": "외부 단가·환율·저장소 도구 표준 연동",
         "local_snapshot": "",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/README.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/README.md"
       },
       {
         "category": "python-agent-stack",
@@ -810,7 +810,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "LiteLLM — Google Gemini Routing and Context Caching",
         "used_for": "Google AI Ultra 공식 크레딧 기반 Gemini 3계층 라우팅 및 캐싱",
         "local_snapshot": "",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/README.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/README.md"
       },
       {
         "category": "ingestion-and-storage",
@@ -818,7 +818,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "RFC 4180 CSV/TSV · JSON/JSONL · YAML 1.2 · CommonMark (PDF 제외 7종 입력 규격)",
         "used_for": "PDF 변환 오차 배제 및 정형 2종·반정형 3종·비정형 2종 결정론적 파싱과 원본 좌표 추출",
         "local_snapshot": "",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/README.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/README.md"
       },
       {
         "category": "ingestion-and-storage",
@@ -826,7 +826,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "PostgreSQL and pgvector — Hybrid Search and Decimal Ledger",
         "used_for": "수치 사실 원장(numeric_facts), 체크포인트, 하이브리드 검색",
         "local_snapshot": "",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/README.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/README.md"
       },
       {
         "category": "security-and-standards",
@@ -834,7 +834,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "OWASP ASVS — Application Security Verification Standard",
         "used_for": "정적 온보딩 페이지 엄격 CSP·싱크 차단 및 웹 보안 기준",
         "local_snapshot": "",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/README.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/README.md"
       },
       {
         "category": "security-and-standards",
@@ -842,7 +842,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "gVisor — User-space Kernel Container Sandbox",
         "used_for": "Decimal·pint·pandas 코드 격리 실행 샌드박스",
         "local_snapshot": "",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/README.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/README.md"
       },
       {
         "category": "security-and-standards",
@@ -850,14 +850,14 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "title": "ISO/IEC/IEEE 29148 and EARS Requirements Syntax",
         "used_for": "요구사항 모호어 차단 및 req-lint 검증 규격",
         "local_snapshot": "",
-        "snapshot_github_url": "https://github.com/coralstay/factdiff/blob/main/references/README.md"
+        "snapshot_github_url": "https://github.com/coralstay/basisbook/blob/main/references/README.md"
       }
     ],
     "oss_repo_count": 4,
     "books_doc_path": "references/books/curated-book-list.md",
-    "books_github_url": "https://github.com/coralstay/factdiff/blob/main/references/books/curated-book-list.md",
-    "books_markdown": "# 보유 도서 · 법령 · 국가건설기준 선별 목록 (`~/githubs/freeride`)\n\n<\!-- [왜] 프로젝트 설계와 가견적 규칙에 실제로 근거로 삼을 보유 도서·호텔 기준·국가건설기준(KCS)·법령을 한 표에 모아 추후 2단계 문서 파싱 정본으로 연결한다. -->\n<\!-- [동작] 5개 도메인 영역별로 보유 자료명, 적용 단계, factdiff 활용 지점, ~/githubs/freeride 기준 상대 경로를 유지한다. -->\n<\!-- [확인] python3 -B references/sync_references.py --check 및 make site-check (로컬 사용자 홈 절대 경로 미유출 검증). -->\n<\!-- [한계] 원본 PDF 파일 자체는 본 저장소에 복사하지 않고 ~/githubs/freeride 경로 참조만 보관한다. -->\n\n> 모든 경로는 `~/githubs/freeride/` 기준 상대 표기를 사용해 공개 저장소 및 GitHub Pages에서 로컬 계정 경로가 유출되지 않게 유지한다.\n\n## 1. 호텔 운영 · 시설관리 · 호텔회계 · 위생·등급 기준 (`business/`)\n\n| 우선순위 | 도서 · 기준명 | 활용 영역 | `factdiff` 적용 포인트 | 보유 경로 |\n| :---: | :--- | :--- | :--- | :--- |\n| 1순위 | **글로벌 호텔회계 USALI 및 STR 경영지표 레퍼런스** | 경계 A · 원가 분류 | 객실·식음·시설 부서별 원가 분류, `Cost Per Occupied Room (점유 객실당 변동비)` 기준 | `~/githubs/freeride/business/contents/글로벌-호텔회계-USALI-및-STR-경영지표-레퍼런스` |\n| 1순위 | **호텔 시설 관리론** · **최신 호텔 경영 관리론** | 경계 A · 운영 조달 | 예방 보전 주기, 객실·설비 교체 기준, 인력 투입 공수 산정 기준 | `~/githubs/freeride/business/contents/호텔-시설-관리론` |\n| 1순위 | **한국관광공사 관광호텔업 1~5성급 등급평가지표 (2026 개정)** | 경계 A · `P1` 가치 점수 | 등급 유지·상향에 직결되는 객실 비품·시설 개선 항목의 고객 경험 가중치 근거 | `~/githubs/freeride/business/contents/한국관광공사-관광호텔업-1-5성급-등급평가지표-2026개정` |\n| 1순위 | **질병관리청 대형숙박시설 레지오넬라증 관리지침 (2026)** | 경계 A · `P0` 안전 증빙 | 급수·냉각탑 소독·수질 점검을 `P0` 안전 필수로 판정하는 공식 근거 | `~/githubs/freeride/business/contents/질병관리청-대형숙박시설-레지오넬라증-관리지침-2026` |\n| 1순위 | **식품의약품안전처 식품접객업소 식품안전관리 매뉴얼** | 경계 A/C · 식음 위생 | 호텔 조식·제휴 식당 위생 필수 구매 및 점검 기준 | `~/githubs/freeride/business/contents/식품의약품안전처-식품접객업소-식품안전관리-매뉴얼` |\n| 2순위 | **재경관리사 원가관리** · **공정거래위원회 품목별 보증기간·내용연수** | 경계 A · 원가/교체 | 직접비·간접비 배부 원리, 가전·비품 내용연수 기반 교체 우선순위 산출 | `~/githubs/freeride/business/contents/재경관리사-원가관리` |\n\n## 2. 호텔 리모델링 · 실내건축 · 국가건설기준(KCS) · 가치공학 (`architecture/`)\n\n| 우선순위 | 도서 · 기준명 | 활용 영역 | `factdiff` 적용 포인트 | 보유 경로 |\n| :---: | :--- | :--- | :--- | :--- |\n| 1순위 | **실내 건축기사** · **건축기사 4주완성** | 경계 B · 실내건축 적산 | 마감 공종별 적산 절차, 수량 산출 규칙, 실내건축 재료·시공 기준 | `~/githubs/freeride/architecture/contents/실내-건축기사` |\n| 1순위 | **공정 · 생산성 · 사업비 관리 · 경제성 분석** | 경계 B · 사업비 관리 | 공종별 사업비 적산, 공기 지연·휴업 객실 기회비용 경제성 비교 | `~/githubs/freeride/architecture/contents/공정-생산성-사업비-관리-경제성-분석` |\n| 1순위 | **설계정보 관리 · 가치공학 (LCC)** | 경계 B · 대안 비교 | 초기 시공비 대 생애주기비용(`LCC`) 비교, 리모델링 표준/프리미엄 등급 대안 평가 | `~/githubs/freeride/architecture/contents/설계정보-관리-가치공학-LCC` |\n| 1순위 | **소방청 2026 화재안전기준집 (NFPC · NFTC)** | 경계 A/B · `P0` 법정 필수 | 숙박시설 소방·방염·비상유도등 법정 필수 공사 `P0` 자동 판정 근거 | `~/githubs/freeride/architecture/contents/소방청-2026-화재안전기준집-성능기준-NFPC-및-기술기준-NFTC` |\n| 1순위 | **국가건설기준 KCS 41 (방수·도장·타일·수장·천장·창호·해체)** | 경계 B · 공종 시방 | 객실·욕실 리모델링 7대 핵심 공종(`41-40/47/48/51/52/55/85`) 시공 규격 근거 | `~/githubs/freeride/architecture/contents/국가건설기준-KCS-41-51-00-수장공사` |\n| 2순위 | **계약 · 클레임 · 리스크 관리** · **품질 · 안전 · 환경 관리** | 경계 B · 승인 게이트 | 설계 변경·물가 변동 클레임 예방 및 리모델링 안전관리비 계상 근거 | `~/githubs/freeride/architecture/contents/계약-클레임-리스크-관리` |\n\n## 3. 대한민국 관계 법령 (`law/`)\n\n| 우선순위 | 법령명 | 활용 영역 | `factdiff` 적용 포인트 | 보유 경로 |\n| :---: | :--- | :--- | :--- | :--- |\n| 1순위 | **건축법 · 건설산업기본법 · 건축물관리법** | 리모델링 법규 | 대수선·용도변경·실내건축 공사 범위 및 안전 점검 기준 | `~/githubs/freeride/law/contents/건축법` |\n| 1순위 | **소방기본법 · 방염성능기준 · 공중위생관리법 · 전기안전관리법** | `P0` 안전 필수 | 객실 커튼·카펫 방염, 위생 점검, 전기 안전 필수 시정 항목 근거 | `~/githubs/freeride/law/contents/방염성능기준` |\n| 1순위 | **부가가치세법 · 산업안전보건법 · 폐기물관리법** | 원가·세금·폐기물 | 부가가치세 포함/별도 정규화, 산업안전보건관리비, 철거 폐기물 처리 의무 | `~/githubs/freeride/law/contents/부가가치세법` |\n| 1순위 | **근로기준법 · 최저임금법 · 4대 사회보험법 (건강·연금·장기요양·산재·고용)** | 노무·제비율 | 2026 조달청 제비율 사회보험료율 및 외주 인력 법정 기준 근거 | `~/githubs/freeride/law/contents/국민건강보험법` |\n\n## 4. 파이썬 · 인공지능 에이전트 · 정보검색 · 최적화 알고리즘 (`handcrafted-python/`)\n\n| 우선순위 | 도서명 | 활용 영역 | `factdiff` 적용 포인트 | 보유 경로 |\n| :---: | :--- | :--- | :--- | :--- |\n| 1순위 | **LLM을 활용한 실전 AI 애플리케이션 개발** | 계층 3~4 | 에이전트 오케스트레이션, 프롬프트 구조화, 평가 파이프라인 설계 | `~/githubs/freeride/handcrafted-python/contents/LLM을-활용한-실전-AI-애플리케이션-개발` |\n| 1순위 | **CPython 앤 AI 툴콜링 핸드크래프티드** | 계층 5 | 파이썬 도구 호출 계약, 스키마 검증, 실행 격리 원리 | `~/githubs/freeride/handcrafted-python/contents/CPython-앤-AI-툴콜링-핸드크래프티드` |\n| 1순위 | **An Introduction to Information Retrieval** | 계층 7 | `PostgreSQL` 전문 검색 + `pgvector` 하이브리드 검색 증강 생성 설계 | `~/githubs/freeride/handcrafted-python/contents/An-Introduction-to-Information-Retrieval` |\n| 1순위 | **쓰면서 익히는 알고리즘과 자료구조** | 예산 최적화 | 다중 선택 배낭 동적 계획법(`Multiple-Choice Knapsack`) 정확성 및 복잡도 검증 | `~/githubs/freeride/handcrafted-python/contents/쓰면서-익히는-알고리즘과-자료구조` |\n| 1순위 | **Fluent Python (`flunt-python`)** | 파이썬 코어 | `Protocol`, 불변 `dataclass(slots=True)`, `Decimal` 정밀 연산 관용구 | `~/githubs/freeride/handcrafted-python/contents/flunt-python` |\n| 2순위 | **추천 시스템 입문** · **A/B 테스트** | 2차 제휴 패키지 | 고객군별 주변 음식점·액티비티 제휴 추천 및 전환율 실험 설계 | `~/githubs/freeride/handcrafted-python/contents/추천-시스템-입문` |\n\n## 5. 데이터베이스 · 분산 아키텍처 · 보안 · 관찰 가능성 (`databases/`, `software-architecture/`, `cloud-devops/`)\n\n| 우선순위 | 도서명 | 활용 영역 | `factdiff` 적용 포인트 | 보유 경로 |\n| :---: | :--- | :--- | :--- | :--- |\n| 1순위 | **데이터 중심 애플리케이션 설계** | 계층 7·10 | 불변 원장, 멱등성, `Temporal` 내구성 실행, 이벤트 스트림 설계 | `~/githubs/freeride/software-architecture/contents/데이터-중심-어플리케이션-설계` |\n| 1순위 | **SQL 안티패턴** · **친절한 SQL 튜닝** | 계층 7 | `Decimal`/`NUMERIC` 금액 저장, 테넌트 인덱스, `pgvector` 조회 최적화 | `~/githubs/freeride/databases/contents/SQL-안티패턴` |\n| 1순위 | **Building Secure and Reliable Systems** | 계층 2·8 | 최소 권한, 테넌트 격리, 격리 실행 샌드박스 방어 심층화 | `~/githubs/freeride/cloud-devops/contents/Building-Secuire-And-Reliable-System` |\n| 1순위 | **실전 관찰 가능성 엔지니어링** | 계층 11 | `OpenTelemetry` 분산 추적 및 `run_id` 감사 로그 설계 | `~/githubs/freeride/cloud-devops/contents/데브옵스-엔지니어를-위한-실전-관찰-가능성-엔지니어링` |",
-    "references_readme_url": "https://github.com/coralstay/factdiff/blob/main/references/README.md"
+    "books_github_url": "https://github.com/coralstay/basisbook/blob/main/references/books/curated-book-list.md",
+    "books_markdown": "# 보유 도서 · 법령 · 국가건설기준 선별 목록 (`~/githubs/freeride`)\n\n<\!-- [왜] 프로젝트 설계와 가견적 규칙에 실제로 근거로 삼을 보유 도서·호텔 기준·국가건설기준(KCS)·법령을 한 표에 모아 추후 2단계 문서 파싱 정본으로 연결한다. -->\n<\!-- [동작] 5개 도메인 영역별로 보유 자료명, 적용 단계, basisbook 활용 지점, ~/githubs/freeride 기준 상대 경로를 유지한다. -->\n<\!-- [확인] python3 -B references/sync_references.py --check 및 make site-check (로컬 사용자 홈 절대 경로 미유출 검증). -->\n<\!-- [한계] 원본 PDF 파일 자체는 본 저장소에 복사하지 않고 ~/githubs/freeride 경로 참조만 보관한다. -->\n\n> 모든 경로는 `~/githubs/freeride/` 기준 상대 표기를 사용해 공개 저장소 및 GitHub Pages에서 로컬 계정 경로가 유출되지 않게 유지한다.\n\n## 1. 호텔 운영 · 시설관리 · 호텔회계 · 위생·등급 기준 (`business/`)\n\n| 우선순위 | 도서 · 기준명 | 활용 영역 | `basisbook` 적용 포인트 | 보유 경로 |\n| :---: | :--- | :--- | :--- | :--- |\n| 1순위 | **글로벌 호텔회계 USALI 및 STR 경영지표 레퍼런스** | 경계 A · 원가 분류 | 객실·식음·시설 부서별 원가 분류, `Cost Per Occupied Room (점유 객실당 변동비)` 기준 | `~/githubs/freeride/business/contents/글로벌-호텔회계-USALI-및-STR-경영지표-레퍼런스` |\n| 1순위 | **호텔 시설 관리론** · **최신 호텔 경영 관리론** | 경계 A · 운영 조달 | 예방 보전 주기, 객실·설비 교체 기준, 인력 투입 공수 산정 기준 | `~/githubs/freeride/business/contents/호텔-시설-관리론` |\n| 1순위 | **한국관광공사 관광호텔업 1~5성급 등급평가지표 (2026 개정)** | 경계 A · `P1` 가치 점수 | 등급 유지·상향에 직결되는 객실 비품·시설 개선 항목의 고객 경험 가중치 근거 | `~/githubs/freeride/business/contents/한국관광공사-관광호텔업-1-5성급-등급평가지표-2026개정` |\n| 1순위 | **질병관리청 대형숙박시설 레지오넬라증 관리지침 (2026)** | 경계 A · `P0` 안전 증빙 | 급수·냉각탑 소독·수질 점검을 `P0` 안전 필수로 판정하는 공식 근거 | `~/githubs/freeride/business/contents/질병관리청-대형숙박시설-레지오넬라증-관리지침-2026` |\n| 1순위 | **식품의약품안전처 식품접객업소 식품안전관리 매뉴얼** | 경계 A/C · 식음 위생 | 호텔 조식·제휴 식당 위생 필수 구매 및 점검 기준 | `~/githubs/freeride/business/contents/식품의약품안전처-식품접객업소-식품안전관리-매뉴얼` |\n| 2순위 | **재경관리사 원가관리** · **공정거래위원회 품목별 보증기간·내용연수** | 경계 A · 원가/교체 | 직접비·간접비 배부 원리, 가전·비품 내용연수 기반 교체 우선순위 산출 | `~/githubs/freeride/business/contents/재경관리사-원가관리` |\n\n## 2. 호텔 리모델링 · 실내건축 · 국가건설기준(KCS) · 가치공학 (`architecture/`)\n\n| 우선순위 | 도서 · 기준명 | 활용 영역 | `basisbook` 적용 포인트 | 보유 경로 |\n| :---: | :--- | :--- | :--- | :--- |\n| 1순위 | **실내 건축기사** · **건축기사 4주완성** | 경계 B · 실내건축 적산 | 마감 공종별 적산 절차, 수량 산출 규칙, 실내건축 재료·시공 기준 | `~/githubs/freeride/architecture/contents/실내-건축기사` |\n| 1순위 | **공정 · 생산성 · 사업비 관리 · 경제성 분석** | 경계 B · 사업비 관리 | 공종별 사업비 적산, 공기 지연·휴업 객실 기회비용 경제성 비교 | `~/githubs/freeride/architecture/contents/공정-생산성-사업비-관리-경제성-분석` |\n| 1순위 | **설계정보 관리 · 가치공학 (LCC)** | 경계 B · 대안 비교 | 초기 시공비 대 생애주기비용(`LCC`) 비교, 리모델링 표준/프리미엄 등급 대안 평가 | `~/githubs/freeride/architecture/contents/설계정보-관리-가치공학-LCC` |\n| 1순위 | **소방청 2026 화재안전기준집 (NFPC · NFTC)** | 경계 A/B · `P0` 법정 필수 | 숙박시설 소방·방염·비상유도등 법정 필수 공사 `P0` 자동 판정 근거 | `~/githubs/freeride/architecture/contents/소방청-2026-화재안전기준집-성능기준-NFPC-및-기술기준-NFTC` |\n| 1순위 | **국가건설기준 KCS 41 (방수·도장·타일·수장·천장·창호·해체)** | 경계 B · 공종 시방 | 객실·욕실 리모델링 7대 핵심 공종(`41-40/47/48/51/52/55/85`) 시공 규격 근거 | `~/githubs/freeride/architecture/contents/국가건설기준-KCS-41-51-00-수장공사` |\n| 2순위 | **계약 · 클레임 · 리스크 관리** · **품질 · 안전 · 환경 관리** | 경계 B · 승인 게이트 | 설계 변경·물가 변동 클레임 예방 및 리모델링 안전관리비 계상 근거 | `~/githubs/freeride/architecture/contents/계약-클레임-리스크-관리` |\n\n## 3. 대한민국 관계 법령 (`law/`)\n\n| 우선순위 | 법령명 | 활용 영역 | `basisbook` 적용 포인트 | 보유 경로 |\n| :---: | :--- | :--- | :--- | :--- |\n| 1순위 | **건축법 · 건설산업기본법 · 건축물관리법** | 리모델링 법규 | 대수선·용도변경·실내건축 공사 범위 및 안전 점검 기준 | `~/githubs/freeride/law/contents/건축법` |\n| 1순위 | **소방기본법 · 방염성능기준 · 공중위생관리법 · 전기안전관리법** | `P0` 안전 필수 | 객실 커튼·카펫 방염, 위생 점검, 전기 안전 필수 시정 항목 근거 | `~/githubs/freeride/law/contents/방염성능기준` |\n| 1순위 | **부가가치세법 · 산업안전보건법 · 폐기물관리법** | 원가·세금·폐기물 | 부가가치세 포함/별도 정규화, 산업안전보건관리비, 철거 폐기물 처리 의무 | `~/githubs/freeride/law/contents/부가가치세법` |\n| 1순위 | **근로기준법 · 최저임금법 · 4대 사회보험법 (건강·연금·장기요양·산재·고용)** | 노무·제비율 | 2026 조달청 제비율 사회보험료율 및 외주 인력 법정 기준 근거 | `~/githubs/freeride/law/contents/국민건강보험법` |\n\n## 4. 파이썬 · 인공지능 에이전트 · 정보검색 · 최적화 알고리즘 (`handcrafted-python/`)\n\n| 우선순위 | 도서명 | 활용 영역 | `basisbook` 적용 포인트 | 보유 경로 |\n| :---: | :--- | :--- | :--- | :--- |\n| 1순위 | **LLM을 활용한 실전 AI 애플리케이션 개발** | 계층 3~4 | 에이전트 오케스트레이션, 프롬프트 구조화, 평가 파이프라인 설계 | `~/githubs/freeride/handcrafted-python/contents/LLM을-활용한-실전-AI-애플리케이션-개발` |\n| 1순위 | **CPython 앤 AI 툴콜링 핸드크래프티드** | 계층 5 | 파이썬 도구 호출 계약, 스키마 검증, 실행 격리 원리 | `~/githubs/freeride/handcrafted-python/contents/CPython-앤-AI-툴콜링-핸드크래프티드` |\n| 1순위 | **An Introduction to Information Retrieval** | 계층 7 | `PostgreSQL` 전문 검색 + `pgvector` 하이브리드 검색 증강 생성 설계 | `~/githubs/freeride/handcrafted-python/contents/An-Introduction-to-Information-Retrieval` |\n| 1순위 | **쓰면서 익히는 알고리즘과 자료구조** | 예산 최적화 | 다중 선택 배낭 동적 계획법(`Multiple-Choice Knapsack`) 정확성 및 복잡도 검증 | `~/githubs/freeride/handcrafted-python/contents/쓰면서-익히는-알고리즘과-자료구조` |\n| 1순위 | **Fluent Python (`flunt-python`)** | 파이썬 코어 | `Protocol`, 불변 `dataclass(slots=True)`, `Decimal` 정밀 연산 관용구 | `~/githubs/freeride/handcrafted-python/contents/flunt-python` |\n| 2순위 | **추천 시스템 입문** · **A/B 테스트** | 2차 제휴 패키지 | 고객군별 주변 음식점·액티비티 제휴 추천 및 전환율 실험 설계 | `~/githubs/freeride/handcrafted-python/contents/추천-시스템-입문` |\n\n## 5. 데이터베이스 · 분산 아키텍처 · 보안 · 관찰 가능성 (`databases/`, `software-architecture/`, `cloud-devops/`)\n\n| 우선순위 | 도서명 | 활용 영역 | `basisbook` 적용 포인트 | 보유 경로 |\n| :---: | :--- | :--- | :--- | :--- |\n| 1순위 | **데이터 중심 애플리케이션 설계** | 계층 7·10 | 불변 원장, 멱등성, `Temporal` 내구성 실행, 이벤트 스트림 설계 | `~/githubs/freeride/software-architecture/contents/데이터-중심-어플리케이션-설계` |\n| 1순위 | **SQL 안티패턴** · **친절한 SQL 튜닝** | 계층 7 | `Decimal`/`NUMERIC` 금액 저장, 테넌트 인덱스, `pgvector` 조회 최적화 | `~/githubs/freeride/databases/contents/SQL-안티패턴` |\n| 1순위 | **Building Secure and Reliable Systems** | 계층 2·8 | 최소 권한, 테넌트 격리, 격리 실행 샌드박스 방어 심층화 | `~/githubs/freeride/cloud-devops/contents/Building-Secuire-And-Reliable-System` |\n| 1순위 | **실전 관찰 가능성 엔지니어링** | 계층 11 | `OpenTelemetry` 분산 추적 및 `run_id` 감사 로그 설계 | `~/githubs/freeride/cloud-devops/contents/데브옵스-엔지니어를-위한-실전-관찰-가능성-엔지니어링` |",
+    "references_readme_url": "https://github.com/coralstay/basisbook/blob/main/references/README.md"
   },
   "control_layers": [
     {
@@ -877,8 +877,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "ChannelGatewayPort",
         "EventBusPort"
       ],
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py"
     },
     {
       "id": "layer-02-guardrails-authz",
@@ -896,8 +896,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "ports": [
         "GuardrailPolicyPort"
       ],
-      "source_path": "src/factdiff/domain/policies/control_guard_policy.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/policies/control_guard_policy.py"
+      "source_path": "src/basisbook/domain/policies/control_guard_policy.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/control_guard_policy.py"
     },
     {
       "id": "layer-03-model-router",
@@ -914,8 +914,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "ports": [
         "ModelRouterPort"
       ],
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py"
     },
     {
       "id": "layer-04-orchestration",
@@ -932,8 +932,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "ports": [
         "GraphOrchestratorPort"
       ],
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py"
     },
     {
       "id": "layer-05-tool-protocol",
@@ -950,8 +950,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "ports": [
         "ToolRegistryPort"
       ],
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py"
     },
     {
       "id": "layer-06-ingestion-minio",
@@ -970,8 +970,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "ArtifactStorePort",
         "DocumentIngestionPort"
       ],
-      "source_path": "src/factdiff/domain/ingestion/deterministic_parsers.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ingestion/deterministic_parsers.py"
+      "source_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ingestion/deterministic_parsers.py"
     },
     {
       "id": "layer-07-numeric-ledger",
@@ -989,8 +989,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "ports": [
         "NumericFactLedgerPort"
       ],
-      "source_path": "src/factdiff/domain/policies/comparison_policy.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/policies/comparison_policy.py"
+      "source_path": "src/basisbook/domain/policies/comparison_policy.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/comparison_policy.py"
     },
     {
       "id": "layer-08-sandbox",
@@ -1010,7 +1010,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "SandboxExecutionPort"
       ],
       "source_path": "docs/anatomy/02_ingestion_ledger_and_sandbox.md",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/docs/anatomy/02_ingestion_ledger_and_sandbox.md"
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/anatomy/02_ingestion_ledger_and_sandbox.md"
     },
     {
       "id": "layer-09-claim-verifier",
@@ -1027,8 +1027,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "ports": [
         "ClaimVerificationPort"
       ],
-      "source_path": "src/factdiff/domain/policies/claim_verification_policy.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/policies/claim_verification_policy.py"
+      "source_path": "src/basisbook/domain/policies/claim_verification_policy.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/claim_verification_policy.py"
     },
     {
       "id": "layer-10-temporal",
@@ -1046,7 +1046,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "RunControlPlanePort"
       ],
       "source_path": "docs/anatomy/03_orchestration_temporal_channels_and_eval.md",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/docs/anatomy/03_orchestration_temporal_channels_and_eval.md"
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/anatomy/03_orchestration_temporal_channels_and_eval.md"
     },
     {
       "id": "layer-11-observability",
@@ -1063,8 +1063,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "ports": [
         "ObservabilityAuditPort"
       ],
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py"
     },
     {
       "id": "layer-12-eval-sync",
@@ -1084,7 +1084,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "EvaluationHarnessPort"
       ],
       "source_path": "scripts/build_site.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/scripts/build_site.py"
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/scripts/build_site.py"
     }
   ],
   "port_contracts": [
@@ -1096,8 +1096,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "publish_stream_event"
       ],
       "line_number": 38,
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py#L38"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L38"
     },
     {
       "name": "EventBusPort",
@@ -1108,8 +1108,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "subscribe_run_events"
       ],
       "line_number": 50,
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py#L50"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L50"
     },
     {
       "name": "GuardrailPolicyPort",
@@ -1120,8 +1120,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "inspect_tool_invocation"
       ],
       "line_number": 66,
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py#L66"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L66"
     },
     {
       "name": "ModelRouterPort",
@@ -1132,8 +1132,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "generate_completion"
       ],
       "line_number": 85,
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py#L85"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L85"
     },
     {
       "name": "GraphOrchestratorPort",
@@ -1143,8 +1143,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "execute_segment"
       ],
       "line_number": 106,
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py#L106"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L106"
     },
     {
       "name": "ToolRegistryPort",
@@ -1154,8 +1154,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "invoke_tool"
       ],
       "line_number": 118,
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py#L118"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L118"
     },
     {
       "name": "ArtifactStorePort",
@@ -1166,8 +1166,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "get_bytes"
       ],
       "line_number": 130,
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py#L130"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L130"
     },
     {
       "name": "DocumentIngestionPort",
@@ -1177,8 +1177,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "parse_document"
       ],
       "line_number": 147,
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py#L147"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L147"
     },
     {
       "name": "NumericFactLedgerPort",
@@ -1190,8 +1190,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "save_calculation_record"
       ],
       "line_number": 157,
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py#L157"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L157"
     },
     {
       "name": "SandboxExecutionPort",
@@ -1201,8 +1201,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "execute_isolated"
       ],
       "line_number": 178,
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py#L178"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L178"
     },
     {
       "name": "ClaimVerificationPort",
@@ -1212,8 +1212,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "verify_draft_claims"
       ],
       "line_number": 191,
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py#L191"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L191"
     },
     {
       "name": "RunControlPlanePort",
@@ -1225,8 +1225,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "cancel_agent_run"
       ],
       "line_number": 203,
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py#L203"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L203"
     },
     {
       "name": "ObservabilityAuditPort",
@@ -1236,8 +1236,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "record_audit_event"
       ],
       "line_number": 234,
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py#L234"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L234"
     },
     {
       "name": "EvaluationHarnessPort",
@@ -1247,8 +1247,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "run_golden_suite"
       ],
       "line_number": 247,
-      "source_path": "src/factdiff/domain/ports/control_ports.py",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py#L247"
+      "source_path": "src/basisbook/domain/ports/control_ports.py",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py#L247"
     }
   ],
   "experiments": [
@@ -1268,9 +1268,9 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "command": "make test-domain",
       "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_domain_policies.TestDomainPolicies.test_comparison_blocks_currency_period_and_basis_mismatch -v",
       "evidence_path": "tests/unit/test_domain_policies.py",
-      "evidence_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_domain_policies.py",
+      "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_domain_policies.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 29,
+      "captured_duration_millis": 32,
       "captured_output": "test_comparison_blocks_currency_period_and_basis_mismatch (tests.unit.test_domain_policies.TestDomainPolicies.test_comparison_blocks_currency_period_and_basis_mismatch) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -1288,8 +1288,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "metrics_badge": "환각 통과 0건 · 근거 연결 100%",
       "command": "make test-domain",
       "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_domain_policies.TestDomainPolicies.test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers -v",
-      "evidence_path": "src/factdiff/domain/policies/claim_verification_policy.py",
-      "evidence_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/policies/claim_verification_policy.py",
+      "evidence_path": "src/basisbook/domain/policies/claim_verification_policy.py",
+      "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/claim_verification_policy.py",
       "captured_status": "PASS",
       "captured_duration_millis": 0,
       "captured_output": "test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers (tests.unit.test_domain_policies.TestDomainPolicies.test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
@@ -1309,8 +1309,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "metrics_badge": "교차 테넌트 0건 · 예산 초과 즉시 차단",
       "command": "make test-domain",
       "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_domain_policies.TestDomainPolicies.test_budget_circuit_breaker_and_ownership_authorization -v",
-      "evidence_path": "src/factdiff/domain/policies/control_guard_policy.py",
-      "evidence_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/policies/control_guard_policy.py",
+      "evidence_path": "src/basisbook/domain/policies/control_guard_policy.py",
+      "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/control_guard_policy.py",
       "captured_status": "PASS",
       "captured_duration_millis": 0,
       "captured_output": "test_budget_circuit_breaker_and_ownership_authorization (tests.unit.test_domain_policies.TestDomainPolicies.test_budget_circuit_breaker_and_ownership_authorization) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
@@ -1321,7 +1321,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "architecture-gate",
       "category_label": "아키텍처 불변식",
       "title": "F4. 순수 도메인 코어 외부 라이브러리 의존성 0개 AST 경계 반증",
-      "summary": "src/factdiff/domain 하위 모든 파이썬 파일의 추상 구문 트리를 전수 검사해 표준 라이브러리 외 외부 프레임워크 import 유입을 즉시 차단하고 14개 포트 계약을 고정한다.",
+      "summary": "src/basisbook/domain 하위 모든 파이썬 파일의 추상 구문 트리를 전수 검사해 표준 라이브러리 외 외부 프레임워크 import 유입을 즉시 차단하고 14개 포트 계약을 고정한다.",
       "tools": [
         "Python AST",
         "Protocol",
@@ -1330,11 +1330,11 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "metrics_badge": "외부 import 0건 · 포트 14개 고정",
       "command": "make test-domain",
       "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules -v",
-      "evidence_path": "src/factdiff/domain/ports/control_ports.py",
-      "evidence_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ports/control_ports.py",
+      "evidence_path": "src/basisbook/domain/ports/control_ports.py",
+      "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 39,
-      "captured_output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.038s\n\nOK"
+      "captured_duration_millis": 58,
+      "captured_output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.058s\n\nOK"
     },
     {
       "id": "05-onboarding-ssot-security-gate",
@@ -1352,10 +1352,10 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "command": "make verify-all",
       "followup_command": "make tech-stack-check && make site-check",
       "evidence_path": "scripts/build_site.py",
-      "evidence_url": "https://github.com/coralstay/factdiff/blob/main/scripts/build_site.py",
+      "evidence_url": "https://github.com/coralstay/basisbook/blob/main/scripts/build_site.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 6,
-      "captured_output": "test_real_catalog_passes_validation_and_cli_check (scripts.test_tech_stack_docs.TestTechStackDocs.test_real_catalog_passes_validation_and_cli_check) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK"
+      "captured_duration_millis": 10,
+      "captured_output": "test_real_catalog_passes_validation_and_cli_check (scripts.test_tech_stack_docs.TestTechStackDocs.test_real_catalog_passes_validation_and_cli_check) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.007s\n\nOK"
     },
     {
       "id": "06-estimation-four-strategies",
@@ -1372,11 +1372,11 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "metrics_badge": "4종 기준 100% 일치 · 정규화 오차 0원",
       "command": "make estimate-demo",
       "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_estimation_engine.TestEstimationEngine.test_003_supports_all_four_unit_price_selection_strategies -v",
-      "evidence_path": "src/factdiff/domain/estimation/engine.py",
-      "evidence_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/estimation/engine.py",
+      "evidence_path": "src/basisbook/domain/estimation/engine.py",
+      "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 3,
-      "captured_output": "test_003_supports_all_four_unit_price_selection_strategies (tests.unit.test_estimation_engine.TestEstimationEngine.test_003_supports_all_four_unit_price_selection_strategies) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+      "captured_duration_millis": 5,
+      "captured_output": "test_003_supports_all_four_unit_price_selection_strategies (tests.unit.test_estimation_engine.TestEstimationEngine.test_003_supports_all_four_unit_price_selection_strategies) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
     },
     {
       "id": "07-estimation-decimal-rollup-approval",
@@ -1394,7 +1394,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "command": "make test-domain",
       "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_estimation_engine.TestEstimationEngine.test_007_triggers_human_approval_on_ungrounded_expired_or_threshold -v",
       "evidence_path": "tests/unit/test_estimation_engine.py",
-      "evidence_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_estimation_engine.py",
+      "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_estimation_engine.py",
       "captured_status": "PASS",
       "captured_duration_millis": 1,
       "captured_output": "test_007_triggers_human_approval_on_ungrounded_expired_or_threshold (tests.unit.test_estimation_engine.TestEstimationEngine.test_007_triggers_human_approval_on_ungrounded_expired_or_threshold) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
@@ -1414,11 +1414,11 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "metrics_badge": "전수 대조 100% 일치 · 20항목 < 250ms",
       "command": "make hotel-demo",
       "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options -v",
-      "evidence_path": "src/factdiff/domain/budget_optimizer/optimizer.py",
-      "evidence_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/budget_optimizer/optimizer.py",
+      "evidence_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
+      "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 3,
-      "captured_output": "test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+      "captured_duration_millis": 11,
+      "captured_output": "test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
     },
     {
       "id": "09-hotel-remodeling-2026-rates",
@@ -1435,11 +1435,11 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "metrics_badge": "사회보험·이윤 0원 오차 · 미검증 품셈 차단",
       "command": "make hotel-demo",
       "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead -v",
-      "evidence_path": "src/factdiff/domain/remodeling/composite_unit_price.py",
-      "evidence_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/remodeling/composite_unit_price.py",
+      "evidence_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
+      "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/remodeling/composite_unit_price.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 0,
-      "captured_output": "test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+      "captured_duration_millis": 3,
+      "captured_output": "test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
     },
     {
       "id": "10-hotel-ops-usali-payroll-par",
@@ -1456,10 +1456,10 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "metrics_badge": "최저임금 위반 차단 · 야간 50%·PAR 정확 산출",
       "command": "make hotel-ops-demo",
       "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_110_housekeeping_and_front_desk_night_shift_50pct_premium -v",
-      "evidence_path": "src/factdiff/domain/hotel_operations/engine.py",
-      "evidence_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/hotel_operations/engine.py",
+      "evidence_path": "src/basisbook/domain/hotel_operations/engine.py",
+      "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 2,
+      "captured_duration_millis": 4,
       "captured_output": "test_110_housekeeping_and_front_desk_night_shift_50pct_premium (tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_110_housekeeping_and_front_desk_night_shift_50pct_premium) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -1478,9 +1478,9 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_hotel_operations_engine.py -v",
       "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_112_star_rating_and_legionella_compliance_audit -v",
       "evidence_path": "tests/unit/test_hotel_operations_engine.py",
-      "evidence_url": "https://github.com/coralstay/factdiff/blob/main/tests/unit/test_hotel_operations_engine.py",
+      "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_operations_engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 0,
+      "captured_duration_millis": 1,
       "captured_output": "test_112_star_rating_and_legionella_compliance_audit (tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_112_star_rating_and_legionella_compliance_audit) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -1498,11 +1498,11 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "metrics_badge": "PDF/XML/HTML 100% 차단 · 7종 파일 파싱 PASS",
       "command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_input_format_and_parsers.py -v",
       "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_input_format_and_parsers.TestInputFormatAndParsers.test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance -v",
-      "evidence_path": "src/factdiff/domain/ingestion/deterministic_parsers.py",
-      "evidence_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/ingestion/deterministic_parsers.py",
+      "evidence_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
+      "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ingestion/deterministic_parsers.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 2,
-      "captured_output": "test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance (tests.unit.test_input_format_and_parsers.TestInputFormatAndParsers.test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+      "captured_duration_millis": 3,
+      "captured_output": "test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance (tests.unit.test_input_format_and_parsers.TestInputFormatAndParsers.test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
     },
     {
       "id": "13-expenditure-taxonomy-opex-capex-split",
@@ -1520,11 +1520,11 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "metrics_badge": "36종 표준 사전 · OPEX/CAPEX 100% 분리 · P0 강등 PASS",
       "command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_expenditure_taxonomy.py -v",
       "followup_command": "PYTHONPATH=src python3 -B -m unittest tests.unit.test_expenditure_taxonomy.TestExpenditureTaxonomy.test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex -v",
-      "evidence_path": "src/factdiff/domain/expenditure_taxonomy/classifier.py",
-      "evidence_url": "https://github.com/coralstay/factdiff/blob/main/src/factdiff/domain/expenditure_taxonomy/classifier.py",
+      "evidence_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
+      "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 2,
-      "captured_output": "test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex (tests.unit.test_expenditure_taxonomy.TestExpenditureTaxonomy.test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+      "captured_duration_millis": 5,
+      "captured_output": "test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex (tests.unit.test_expenditure_taxonomy.TestExpenditureTaxonomy.test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK"
     }
   ],
   "anatomy_chapters": [
@@ -1541,8 +1541,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "3. 자가 점검 문항 5선"
       ],
       "path": "docs/anatomy/01_core_numeric_policies_and_ports.md",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/docs/anatomy/01_core_numeric_policies_and_ports.md",
-      "markdown": "# 01. 순수 도메인 모델 · 수치 비교 정책 · 14개 포트 계약\n\n<\!-- [왜] 에이전트 오케스트레이션이나 데이터베이스 코드를 작성하기 전에, 절대 깨지면 안 되는 수치 정합성과 권한 경계를 외부 의존성 0개인 순수 파이썬으로 먼저 학습·고정한다. -->\n<\!-- [동작] models.py, comparison_policy.py, claim_verification_policy.py, control_guard_policy.py, control_ports.py의 줄 번호 역추적 표, 1줄 파괴 반증 실험, 자가 점검 문항 5선을 정리한다. -->\n<\!-- [확인] PYTHONPATH=src python3 -B -m unittest discover -s tests/unit -p \"test_*.py\" -v 및 make sync-all. -->\n<\!-- [한계] 마크다운 보고서에서 DraftNumericClaim을 추출하는 구문 파서는 2단계 어댑터에서 연결한다. -->\n\n> 외부 라이브러리 의존성 `0`개인 순수 코어에서 수치 비교 오류, 환각 숫자 통과, 예산 폭주, 타 테넌트 권한 침해를 밀리초 단위 테스트로 반증한다.\n\n## 1. 파일·줄 번호 역추적 지도\n\n| 모듈 | 핵심 심볼과 줄 위치 | 보호하는 불변식 |\n| :--- | :--- | :--- |\n| [`models.py`](../../src/factdiff/domain/models.py#L64-L120) | `SourceLocation` · `NumericFactRecord.normalized_base_decimal()` | 이진 부동소수점(`float`) 금지, 모든 수치 사실에 원본 `SHA-256` 해시·페이지·표 좌표 필수 부착 |\n| [`comparison_policy.py`](../../src/factdiff/domain/policies/comparison_policy.py#L51-L135) | `evaluate_comparison_compatibility` · `detect_conflicting_facts` | 단위·통화·기간 길이(5일 초과)·회계기준 불일치 차단 및 잠정치 대 확정치 충돌 탐지 |\n| [`claim_verification_policy.py`](../../src/factdiff/domain/policies/claim_verification_policy.py#L140-L175) | `verify_numeric_claims` | 보고서 초안의 모든 숫자가 원장(`fact_id`) 또는 샌드박스 계산(`calculation_id`)과 `Decimal` 정밀도로 일치해야만 `VERIFIED` 판정 |\n| [`control_guard_policy.py`](../../src/factdiff/domain/policies/control_guard_policy.py#L36-L96) | `evaluate_budget_circuit_breaker` · `authorize_run_control_action` | 단계·토큰·비용·시간 상한 차단 및 교차 테넌트·무권한 승인 시그널 차단 |\n| [`control_ports.py`](../../src/factdiff/domain/ports/control_ports.py#L33-L272) | `PORT_CONTRACTS` (14개 `Protocol`) | 12개 제어·문서 연구 계층이 외부 어댑터에 직접 의존하지 못하도록 포트 경계 고정 |\n\n## 2. 반증 기반 1줄 파괴 실험 (학습 실습)\n\n코드를 눈으로 읽는 대신 아래 1줄 파괴를 가설로 세우고 [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py)로 즉시 반증한다.\n\n- **실험 F1 (통화 혼동 차단 반증)**: [`comparison_policy.py`](../../src/factdiff/domain/policies/comparison_policy.py#L68-L77)의 `currency_mismatch` 분기를 제거한 뒤 `make test-domain`을 실행하면 `test_comparison_blocks_currency_period_and_basis_mismatch`가 실패한다.\n- **실험 F2 (환각 숫자 유입 차단 반증)**: [`claim_verification_policy.py`](../../src/factdiff/domain/policies/claim_verification_policy.py#L87-L94)에서 `referenced_fact_ids` 빈 값 검사를 제거하면 `test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers`가 실패한다.\n- **실험 F3 (교차 테넌트 승인 차단 반증)**: [`control_guard_policy.py`](../../src/factdiff/domain/policies/control_guard_policy.py#L73-L77)의 `actor_tenant_id != ownership_record.tenant_id` 검사를 제거하면 `test_budget_circuit_breaker_and_ownership_authorization`가 실패한다.\n- **실험 F4 (도메인 순수성 오염 반증)**: [`models.py`](../../src/factdiff/domain/models.py#L18)에 `import pydantic`을 한 줄 넣으면 `test_domain_core_imports_only_stdlib_and_domain_modules`의 추상 구문 트리 검사가 즉시 차단한다.\n\n## 3. 자가 점검 문항 5선\n\n1. `NumericFactRecord`가 `exact_decimal_value`와 `scale_multiplier`를 별도 필드로 유지하는 이유는 무엇인가? (힌트: 원문 표기 `\"1,200,000\"`(단위: 백만원)과 `\"1.5\"`(단위: 조원)를 원문 손실 없이 동일 기준 단위로 비교하기 위함)\n2. 두 문서의 기간 길이가 `365`일(연간)과 `90`일(분기)일 때 `evaluate_comparison_compatibility`는 어떤 사유 코드를 반환하는가? (`period_length_mismatch:365d!=90d`)\n3. 보고서 초안에 `referenced_calculation_id`가 존재하지만 `claimed_decimal_value`가 샌드박스 `output_metrics`와 `0.01` 어긋나면 어떤 `ClaimVerificationStatus`가 반환되는가? (`VALUE_MISMATCH`)\n4. 일반 분석가(`analyst`) 역할의 작업 소유자가 자신의 `run_id`를 **취소**할 때와 **고위험 도구를 승인**할 때 `authorize_run_control_action`의 판정은 어떻게 다른가? (취소는 허용, 승인은 `approver_role_required` 차단)\n5. `domain/` 패키지에서 `fastapi`나 `langgraph`를 직접 가져오지 않고 `control_ports.py`의 `Protocol`만 두면 온보딩·테스트 관점에서 어떤 이점이 생기는가? (외부 인프라 없이 `0.01`초 안에 모든 수치·권한 불변식을 반증하고 어댑터를 교체할 수 있음)\n\n- **이전 장**: [00. 전체 파일 의존성 역추적 해부도](00_full_dependency_blueprint.md) · **다음 장**: [02. 문서 파싱 · 불변 저장 · 수치 원장 · 격리 샌드박스](02_ingestion_ledger_and_sandbox.md)"
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/anatomy/01_core_numeric_policies_and_ports.md",
+      "markdown": "# 01. 순수 도메인 모델 · 수치 비교 정책 · 14개 포트 계약\n\n<\!-- [왜] 에이전트 오케스트레이션이나 데이터베이스 코드를 작성하기 전에, 절대 깨지면 안 되는 수치 정합성과 권한 경계를 외부 의존성 0개인 순수 파이썬으로 먼저 학습·고정한다. -->\n<\!-- [동작] models.py, comparison_policy.py, claim_verification_policy.py, control_guard_policy.py, control_ports.py의 줄 번호 역추적 표, 1줄 파괴 반증 실험, 자가 점검 문항 5선을 정리한다. -->\n<\!-- [확인] PYTHONPATH=src python3 -B -m unittest discover -s tests/unit -p \"test_*.py\" -v 및 make sync-all. -->\n<\!-- [한계] 마크다운 보고서에서 DraftNumericClaim을 추출하는 구문 파서는 2단계 어댑터에서 연결한다. -->\n\n> 외부 라이브러리 의존성 `0`개인 순수 코어에서 수치 비교 오류, 환각 숫자 통과, 예산 폭주, 타 테넌트 권한 침해를 밀리초 단위 테스트로 반증한다.\n\n## 1. 파일·줄 번호 역추적 지도\n\n| 모듈 | 핵심 심볼과 줄 위치 | 보호하는 불변식 |\n| :--- | :--- | :--- |\n| [`models.py`](../../src/basisbook/domain/models.py#L64-L120) | `SourceLocation` · `NumericFactRecord.normalized_base_decimal()` | 이진 부동소수점(`float`) 금지, 모든 수치 사실에 원본 `SHA-256` 해시·페이지·표 좌표 필수 부착 |\n| [`comparison_policy.py`](../../src/basisbook/domain/policies/comparison_policy.py#L51-L135) | `evaluate_comparison_compatibility` · `detect_conflicting_facts` | 단위·통화·기간 길이(5일 초과)·회계기준 불일치 차단 및 잠정치 대 확정치 충돌 탐지 |\n| [`claim_verification_policy.py`](../../src/basisbook/domain/policies/claim_verification_policy.py#L140-L175) | `verify_numeric_claims` | 보고서 초안의 모든 숫자가 원장(`fact_id`) 또는 샌드박스 계산(`calculation_id`)과 `Decimal` 정밀도로 일치해야만 `VERIFIED` 판정 |\n| [`control_guard_policy.py`](../../src/basisbook/domain/policies/control_guard_policy.py#L36-L96) | `evaluate_budget_circuit_breaker` · `authorize_run_control_action` | 단계·토큰·비용·시간 상한 차단 및 교차 테넌트·무권한 승인 시그널 차단 |\n| [`control_ports.py`](../../src/basisbook/domain/ports/control_ports.py#L33-L272) | `PORT_CONTRACTS` (14개 `Protocol`) | 12개 제어·문서 연구 계층이 외부 어댑터에 직접 의존하지 못하도록 포트 경계 고정 |\n\n## 2. 반증 기반 1줄 파괴 실험 (학습 실습)\n\n코드를 눈으로 읽는 대신 아래 1줄 파괴를 가설로 세우고 [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py)로 즉시 반증한다.\n\n- **실험 F1 (통화 혼동 차단 반증)**: [`comparison_policy.py`](../../src/basisbook/domain/policies/comparison_policy.py#L68-L77)의 `currency_mismatch` 분기를 제거한 뒤 `make test-domain`을 실행하면 `test_comparison_blocks_currency_period_and_basis_mismatch`가 실패한다.\n- **실험 F2 (환각 숫자 유입 차단 반증)**: [`claim_verification_policy.py`](../../src/basisbook/domain/policies/claim_verification_policy.py#L87-L94)에서 `referenced_fact_ids` 빈 값 검사를 제거하면 `test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers`가 실패한다.\n- **실험 F3 (교차 테넌트 승인 차단 반증)**: [`control_guard_policy.py`](../../src/basisbook/domain/policies/control_guard_policy.py#L73-L77)의 `actor_tenant_id != ownership_record.tenant_id` 검사를 제거하면 `test_budget_circuit_breaker_and_ownership_authorization`가 실패한다.\n- **실험 F4 (도메인 순수성 오염 반증)**: [`models.py`](../../src/basisbook/domain/models.py#L18)에 `import pydantic`을 한 줄 넣으면 `test_domain_core_imports_only_stdlib_and_domain_modules`의 추상 구문 트리 검사가 즉시 차단한다.\n\n## 3. 자가 점검 문항 5선\n\n1. `NumericFactRecord`가 `exact_decimal_value`와 `scale_multiplier`를 별도 필드로 유지하는 이유는 무엇인가? (힌트: 원문 표기 `\"1,200,000\"`(단위: 백만원)과 `\"1.5\"`(단위: 조원)를 원문 손실 없이 동일 기준 단위로 비교하기 위함)\n2. 두 문서의 기간 길이가 `365`일(연간)과 `90`일(분기)일 때 `evaluate_comparison_compatibility`는 어떤 사유 코드를 반환하는가? (`period_length_mismatch:365d!=90d`)\n3. 보고서 초안에 `referenced_calculation_id`가 존재하지만 `claimed_decimal_value`가 샌드박스 `output_metrics`와 `0.01` 어긋나면 어떤 `ClaimVerificationStatus`가 반환되는가? (`VALUE_MISMATCH`)\n4. 일반 분석가(`analyst`) 역할의 작업 소유자가 자신의 `run_id`를 **취소**할 때와 **고위험 도구를 승인**할 때 `authorize_run_control_action`의 판정은 어떻게 다른가? (취소는 허용, 승인은 `approver_role_required` 차단)\n5. `domain/` 패키지에서 `fastapi`나 `langgraph`를 직접 가져오지 않고 `control_ports.py`의 `Protocol`만 두면 온보딩·테스트 관점에서 어떤 이점이 생기는가? (외부 인프라 없이 `0.01`초 안에 모든 수치·권한 불변식을 반증하고 어댑터를 교체할 수 있음)\n\n- **이전 장**: [00. 전체 파일 의존성 역추적 해부도](00_full_dependency_blueprint.md) · **다음 장**: [02. 문서 파싱 · 불변 저장 · 수치 원장 · 격리 샌드박스](02_ingestion_ledger_and_sandbox.md)"
     },
     {
       "id": "02_ingestion_ledger_and_sandbox",
@@ -1557,8 +1557,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "3. 격리 실행·결정적 계산 샌드박스 (SandboxExecutionPort)"
       ],
       "path": "docs/anatomy/02_ingestion_ledger_and_sandbox.md",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/docs/anatomy/02_ingestion_ledger_and_sandbox.md",
-      "markdown": "# 02. 문서 파싱 · 불변 저장 · 수치 원장 · 격리 샌드박스\n\n<\!-- [왜] 수치 비교 봇의 정확도는 모델 프롬프트보다 앞단의 표·단위 파싱, 원장 정규화, 격리 파이썬 계산 경계에서 결정된다. -->\n<\!-- [동작] 계층 6~8의 포트 계약(ArtifactStorePort, DocumentIngestionPort, NumericFactLedgerPort, SandboxExecutionPort)과 2단계 구현 규칙을 정리한다. -->\n<\!-- [확인] src/factdiff/domain/ports/control_ports.py 포트 정의, docs/tech-stack/catalog.json 매핑, ADR-0001. -->\n<\!-- [한계] 본 장의 어댑터 구현체와 Docker Compose 실측 통합 테스트는 2단계에서 작성한다(현재 미구현). -->\n\n> `PDF`와 바이너리 오피스 변환 오차를 원천 배제하고, 파일로 직접 주어진 **정형 2종(`CSV`·`TSV`) · 반정형 3종(`JSON`·`JSONL`·`YAML`) · 비정형 2종(`Markdown`·`TXT`)**만 `SHA-256` 불변 스냅샷으로 보존해 결정론적으로 파싱한다.\n\n## 1. PDF 전면 제외 및 7종 파일 결정론적 파싱 전략 (`input_format_policy` · `DocumentIngestionPort`)\n\n| 입력 분류 | 허용 형식 (엄격 한정) | 채택 파서 | 보존 좌표 (`SourceLocation`) |\n| :--- | :--- | :--- | :--- |\n| **정형 표 (`2종`)** | `CSV` (`.csv`), `TSV` (`.tsv`) | Python 표준 `csv` · `pandas` | 파일 `SHA-256`, 행 번호(`row_label`, `line_number`), 열 이름(`column_label`) |\n| **반정형 (`3종 한정`)** | `JSON` (`.json`), `JSONL` (`.jsonl`/`.ndjson`), `YAML` (`.yaml`/`.yml`) | Python 표준 `json` · `PyYAML(safe_load)` | 파일 `SHA-256`, JSON Pointer(`/items/0`), 줄 번호(`line_number`) |\n| **비정형 평문 (`2종 한정`)** | `Markdown` (`.md`), `Plain Text` (`.txt`) | `markdown-it-py` · 순수 줄 색인기 | 파일 `SHA-256`, 섹션 제목 계층, 마크다운 표 행·열, 줄 번호(`line_number`) |\n| **명시적 차단 (`Fail-Closed`)** | `PDF` (`.pdf`), `.xlsx`/`.xls`/`.docx`/`.hwp`, `XML`, `HTML` | 앞단 정책(`input_format_policy.py`) 즉시 거부 | `UnsupportedDocumentFormatError` 반환 및 `CSV`/`TSV`/`JSON`/`YAML`/`MD`/`TXT` 변환 안내 |\n\n- 순수 표준 라이브러리 파서 구현: [`input_format_policy.py`](../../src/factdiff/domain/policies/input_format_policy.py) 및 [`deterministic_parsers.py`](../../src/factdiff/domain/ingestion/deterministic_parsers.py)에서 외부 라이브러리 `0`개로 즉시 동작한다.\n\n## 2. 불변 원본 저장소와 수치 사실 원장 (`ArtifactStorePort` · `NumericFactLedgerPort`)\n\n- **오브젝트 저장소 (`MinIO`)**: 원본 파일 바이트를 `SHA-256` 내용 주소 키로 저장해 동일 문서의 중복 적재를 막고, 추후 원본 인용 검증 시 바이트 단위 무결성을 보장한다.\n- **단일 데이터베이스 통합 (`PostgreSQL 16+` + `pgvector`)**:\n  - `document_snapshots`: 문서 해시, 버전 라벨, 발행일, 테넌트 소유권.\n  - `numeric_facts`: `exact_decimal_value`, `scale_multiplier`, `unit_name`, `currency_code`, `period_start_date`, `period_end_date`, `accounting_basis`, `source_location` JSON.\n  - `calculation_records`: 샌드박스 실행 파이썬 코드, 입력 `fact_id` 배열, 출력 지표, `code_sha256_hex`, `output_sha256_hex`.\n  - 모든 조회 쿼리는 `tenant_id` 조건을 필수로 강제해 교차 테넌트 검색을 차단한다.\n\n## 3. 격리 실행·결정적 계산 샌드박스 (`SandboxExecutionPort`)\n\n- `Large Language Model (대규모 언어 모델)`의 수치 암산을 금지하고, 합계·차이·증감률·비율·단위 환산·통계 검정은 `Docker` 일회성 컨테이너(리눅스 운영 시 `gVisor` `runsc` 런타임) 내부의 `Decimal`·`pint`·`pandas`·`scipy`로만 실행한다.\n- 필수 격리 조건: `--network none`, 읽기 전용 루트 파일시스템(`--read-only`), 비권한 사용자, 중앙처리장치·메모리·시간 상한(`timeout_seconds`, `memory_limit_megabytes`), 실행 종료 즉시 컨테이너 강제 삭제(잔여 `0`건).\n- 상세 포트 계약은 [`control_ports.py`](../../src/factdiff/domain/ports/control_ports.py)와 [ADR-0001](../adr/0001-architecture-and-control-layers.md)를 기준으로 구현한다.\n\n- **이전 장**: [01. 순수 도메인 모델 · 수치 비교 정책 · 14개 포트 계약](01_core_numeric_policies_and_ports.md) · **다음 장**: [03. 오케스트레이션 · Temporal 제어 평면 · 채널 · 평가](03_orchestration_temporal_channels_and_eval.md)"
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/anatomy/02_ingestion_ledger_and_sandbox.md",
+      "markdown": "# 02. 문서 파싱 · 불변 저장 · 수치 원장 · 격리 샌드박스\n\n<\!-- [왜] 수치 비교 봇의 정확도는 모델 프롬프트보다 앞단의 표·단위 파싱, 원장 정규화, 격리 파이썬 계산 경계에서 결정된다. -->\n<\!-- [동작] 계층 6~8의 포트 계약(ArtifactStorePort, DocumentIngestionPort, NumericFactLedgerPort, SandboxExecutionPort)과 2단계 구현 규칙을 정리한다. -->\n<\!-- [확인] src/basisbook/domain/ports/control_ports.py 포트 정의, docs/tech-stack/catalog.json 매핑, ADR-0001. -->\n<\!-- [한계] 본 장의 어댑터 구현체와 Docker Compose 실측 통합 테스트는 2단계에서 작성한다(현재 미구현). -->\n\n> `PDF`와 바이너리 오피스 변환 오차를 원천 배제하고, 파일로 직접 주어진 **정형 2종(`CSV`·`TSV`) · 반정형 3종(`JSON`·`JSONL`·`YAML`) · 비정형 2종(`Markdown`·`TXT`)**만 `SHA-256` 불변 스냅샷으로 보존해 결정론적으로 파싱한다.\n\n## 1. PDF 전면 제외 및 7종 파일 결정론적 파싱 전략 (`input_format_policy` · `DocumentIngestionPort`)\n\n| 입력 분류 | 허용 형식 (엄격 한정) | 채택 파서 | 보존 좌표 (`SourceLocation`) |\n| :--- | :--- | :--- | :--- |\n| **정형 표 (`2종`)** | `CSV` (`.csv`), `TSV` (`.tsv`) | Python 표준 `csv` · `pandas` | 파일 `SHA-256`, 행 번호(`row_label`, `line_number`), 열 이름(`column_label`) |\n| **반정형 (`3종 한정`)** | `JSON` (`.json`), `JSONL` (`.jsonl`/`.ndjson`), `YAML` (`.yaml`/`.yml`) | Python 표준 `json` · `PyYAML(safe_load)` | 파일 `SHA-256`, JSON Pointer(`/items/0`), 줄 번호(`line_number`) |\n| **비정형 평문 (`2종 한정`)** | `Markdown` (`.md`), `Plain Text` (`.txt`) | `markdown-it-py` · 순수 줄 색인기 | 파일 `SHA-256`, 섹션 제목 계층, 마크다운 표 행·열, 줄 번호(`line_number`) |\n| **명시적 차단 (`Fail-Closed`)** | `PDF` (`.pdf`), `.xlsx`/`.xls`/`.docx`/`.hwp`, `XML`, `HTML` | 앞단 정책(`input_format_policy.py`) 즉시 거부 | `UnsupportedDocumentFormatError` 반환 및 `CSV`/`TSV`/`JSON`/`YAML`/`MD`/`TXT` 변환 안내 |\n\n- 순수 표준 라이브러리 파서 구현: [`input_format_policy.py`](../../src/basisbook/domain/policies/input_format_policy.py) 및 [`deterministic_parsers.py`](../../src/basisbook/domain/ingestion/deterministic_parsers.py)에서 외부 라이브러리 `0`개로 즉시 동작한다.\n\n## 2. 불변 원본 저장소와 수치 사실 원장 (`ArtifactStorePort` · `NumericFactLedgerPort`)\n\n- **오브젝트 저장소 (`MinIO`)**: 원본 파일 바이트를 `SHA-256` 내용 주소 키로 저장해 동일 문서의 중복 적재를 막고, 추후 원본 인용 검증 시 바이트 단위 무결성을 보장한다.\n- **단일 데이터베이스 통합 (`PostgreSQL 16+` + `pgvector`)**:\n  - `document_snapshots`: 문서 해시, 버전 라벨, 발행일, 테넌트 소유권.\n  - `numeric_facts`: `exact_decimal_value`, `scale_multiplier`, `unit_name`, `currency_code`, `period_start_date`, `period_end_date`, `accounting_basis`, `source_location` JSON.\n  - `calculation_records`: 샌드박스 실행 파이썬 코드, 입력 `fact_id` 배열, 출력 지표, `code_sha256_hex`, `output_sha256_hex`.\n  - 모든 조회 쿼리는 `tenant_id` 조건을 필수로 강제해 교차 테넌트 검색을 차단한다.\n\n## 3. 격리 실행·결정적 계산 샌드박스 (`SandboxExecutionPort`)\n\n- `Large Language Model (대규모 언어 모델)`의 수치 암산을 금지하고, 합계·차이·증감률·비율·단위 환산·통계 검정은 `Docker` 일회성 컨테이너(리눅스 운영 시 `gVisor` `runsc` 런타임) 내부의 `Decimal`·`pint`·`pandas`·`scipy`로만 실행한다.\n- 필수 격리 조건: `--network none`, 읽기 전용 루트 파일시스템(`--read-only`), 비권한 사용자, 중앙처리장치·메모리·시간 상한(`timeout_seconds`, `memory_limit_megabytes`), 실행 종료 즉시 컨테이너 강제 삭제(잔여 `0`건).\n- 상세 포트 계약은 [`control_ports.py`](../../src/basisbook/domain/ports/control_ports.py)와 [ADR-0001](../adr/0001-architecture-and-control-layers.md)를 기준으로 구현한다.\n\n- **이전 장**: [01. 순수 도메인 모델 · 수치 비교 정책 · 14개 포트 계약](01_core_numeric_policies_and_ports.md) · **다음 장**: [03. 오케스트레이션 · Temporal 제어 평면 · 채널 · 평가](03_orchestration_temporal_channels_and_eval.md)"
     },
     {
       "id": "03_orchestration_temporal_channels_and_eval",
@@ -1573,8 +1573,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
         "3. 지금 당장 동작하는 코드 ↔ 온보딩 동기화 장치"
       ],
       "path": "docs/anatomy/03_orchestration_temporal_channels_and_eval.md",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/docs/anatomy/03_orchestration_temporal_channels_and_eval.md",
-      "markdown": "# 03. 오케스트레이션 · `Temporal` 제어 평면 · 채널 · 평가 · 온보딩 동기화\n\n<\!-- [왜] 장시간 다수 문서 연구 작업이 워커 재시작이나 승인 대기 중에도 유실되지 않고, 5개 채널로 실시간 스트리밍되며, 코드와 학습 문서가 항상 동기화되도록 제어 평면을 해부한다. -->\n<\!-- [동작] LangGraph 세그먼트 실행, Temporal 시그널 제어, Redis Streams 중계, Gemini 모델 계층화, 그리고 현재 동작 중인 온보딩 동기화 파이프라인을 정리한다. -->\n<\!-- [확인] scripts/build_site.py --check --strict --json, scripts/test_showcase_site.py, scripts/test_tech_stack_docs.py. -->\n<\!-- [한계] Temporal·LangGraph·Redis·5개 채널 실행 어댑터는 3~4단계에서 추가하며, 현재 동작 검증 대상은 온보딩·기술스택 동기화 엔진이다. -->\n\n> `Temporal`이 작업 수명 주기와 승인·취소를 소유하고, `LangGraph`가 체크포인트 기반 추론 세그먼트를 실행하며, `Redis Streams`가 5개 채널로 실시간 이벤트를 중계한다.\n\n## 1. 오케스트레이션과 내구성 제어 평면\n\n- **`Temporal` 워크플로우 (`RunControlPlanePort`)**: 작업 1건의 결정적 수명 주기, 장기 `Human-in-the-Loop (사람 개입 승인)` 대기, 실행 중 취소 시그널, 재시도 정책을 소유한다.\n- **`LangGraph` 액티비티 (`GraphOrchestratorPort`)**: 계층적 문서 탐색(목차·표 색인 -> 후보 표 조회 -> `numeric_facts` 조회 -> 샌드박스 계산 -> `ClaimVerificationPort` 검증 -> 보고서 합성)을 수행하고 노드마다 하트비트를 전송한다.\n- **실시간 중계 (`EventBusPort` · `Redis Streams`)**: 워커 프로세스가 발행한 진행 상태·토큰·승인 요청 이벤트를 `last_seen_event_id` 기반으로 `FastAPI` `Server-Sent Events (서버 전송 이벤트)`, `Typer` 명령줄 인터페이스, `Slack`·`Discord`·`Telegram` 어댑터에 무손실 전달한다.\n\n## 2. `LiteLLM` · `Gemini` 모델 계층화와 관측·평가\n\n- **Google AI Ultra 공식 크레딧 연동**: 월간 Google AI Studio / Google Cloud 프로모션 크레딧을 공식 인증 키에 연결해 `EXTRACTION_FAST`(경량 Flash) · `REASONING_HIGH`(상위 Pro) · `MULTIMODAL_VISION`(차트 한정) 3계층으로 호출하고, 반복 조회 문서 묶음에는 명시적 컨텍스트 캐싱을 적용한다.\n- **관측성 및 자동 평가**: `OpenTelemetry` + 자체 호스팅 `Langfuse` + `structlog`로 모든 모델·도구·계산·승인 단계를 단일 `run_id` 추적 트리로 묶고, `DeepEval` 골든 수치 비교 시나리오로 프롬프트·모델 변경 회귀를 차단한다.\n\n## 3. 지금 당장 동작하는 코드 ↔ 온보딩 동기화 장치\n\n`factdiff`는 첫 코드 작성 시점부터 실제 코드와 학습·온보딩 웹 페이지의 드리프트를 막는 3중 동기화 장치를 갖춘다.\n\n1. **소스 헤더 게이트**: [`.githooks/pre-commit`](../../.githooks/pre-commit)와 [`.source-header.json`](../../.source-header.json)이 모든 파일의 YAML 헤더와 `[왜] [동작] [확인] [한계]` 4절을 강제한다.\n2. **기술 스택 단일 정본**: [`catalog.json`](../tech-stack/catalog.json)을 [`generate_tech_stack_docs.py`](../../scripts/generate_tech_stack_docs.py)가 검증·렌더링해 [`pyproject.toml`](../../pyproject.toml)의 실제 의존성과 1:1 대조한다.\n3. **정적 온보딩 웹 동기화·보안 감사**: [`site_data.py`](../../scripts/site_data.py)와 [`build_site.py`](../../scripts/build_site.py)가 실저장소 파일 수·포트·기술스택·해부 장에서 `docs/data.json`과 `docs/data.js`를 파생하고, 엄격 `Content-Security-Policy`·위험 JavaScript/CSS/SVG 싱크·로컬 홈 경로 비유출·상대 링크 실존·정적 HTML 폴백 일치를 `--check --strict --json`으로 검증한다.\n\n- **이전 장**: [02. 문서 파싱 · 불변 저장 · 수치 원장 · 격리 샌드박스](02_ingestion_ledger_and_sandbox.md) · **처음으로**: [00. 전체 파일 의존성 역추적 해부도](00_full_dependency_blueprint.md)"
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/anatomy/03_orchestration_temporal_channels_and_eval.md",
+      "markdown": "# 03. 오케스트레이션 · `Temporal` 제어 평면 · 채널 · 평가 · 온보딩 동기화\n\n<\!-- [왜] 장시간 다수 문서 연구 작업이 워커 재시작이나 승인 대기 중에도 유실되지 않고, 5개 채널로 실시간 스트리밍되며, 코드와 학습 문서가 항상 동기화되도록 제어 평면을 해부한다. -->\n<\!-- [동작] LangGraph 세그먼트 실행, Temporal 시그널 제어, Redis Streams 중계, Gemini 모델 계층화, 그리고 현재 동작 중인 온보딩 동기화 파이프라인을 정리한다. -->\n<\!-- [확인] scripts/build_site.py --check --strict --json, scripts/test_showcase_site.py, scripts/test_tech_stack_docs.py. -->\n<\!-- [한계] Temporal·LangGraph·Redis·5개 채널 실행 어댑터는 3~4단계에서 추가하며, 현재 동작 검증 대상은 온보딩·기술스택 동기화 엔진이다. -->\n\n> `Temporal`이 작업 수명 주기와 승인·취소를 소유하고, `LangGraph`가 체크포인트 기반 추론 세그먼트를 실행하며, `Redis Streams`가 5개 채널로 실시간 이벤트를 중계한다.\n\n## 1. 오케스트레이션과 내구성 제어 평면\n\n- **`Temporal` 워크플로우 (`RunControlPlanePort`)**: 작업 1건의 결정적 수명 주기, 장기 `Human-in-the-Loop (사람 개입 승인)` 대기, 실행 중 취소 시그널, 재시도 정책을 소유한다.\n- **`LangGraph` 액티비티 (`GraphOrchestratorPort`)**: 계층적 문서 탐색(목차·표 색인 -> 후보 표 조회 -> `numeric_facts` 조회 -> 샌드박스 계산 -> `ClaimVerificationPort` 검증 -> 보고서 합성)을 수행하고 노드마다 하트비트를 전송한다.\n- **실시간 중계 (`EventBusPort` · `Redis Streams`)**: 워커 프로세스가 발행한 진행 상태·토큰·승인 요청 이벤트를 `last_seen_event_id` 기반으로 `FastAPI` `Server-Sent Events (서버 전송 이벤트)`, `Typer` 명령줄 인터페이스, `Slack`·`Discord`·`Telegram` 어댑터에 무손실 전달한다.\n\n## 2. `LiteLLM` · `Gemini` 모델 계층화와 관측·평가\n\n- **Google AI Ultra 공식 크레딧 연동**: 월간 Google AI Studio / Google Cloud 프로모션 크레딧을 공식 인증 키에 연결해 `EXTRACTION_FAST`(경량 Flash) · `REASONING_HIGH`(상위 Pro) · `MULTIMODAL_VISION`(차트 한정) 3계층으로 호출하고, 반복 조회 문서 묶음에는 명시적 컨텍스트 캐싱을 적용한다.\n- **관측성 및 자동 평가**: `OpenTelemetry` + 자체 호스팅 `Langfuse` + `structlog`로 모든 모델·도구·계산·승인 단계를 단일 `run_id` 추적 트리로 묶고, `DeepEval` 골든 수치 비교 시나리오로 프롬프트·모델 변경 회귀를 차단한다.\n\n## 3. 지금 당장 동작하는 코드 ↔ 온보딩 동기화 장치\n\n`basisbook`는 첫 코드 작성 시점부터 실제 코드와 학습·온보딩 웹 페이지의 드리프트를 막는 3중 동기화 장치를 갖춘다.\n\n1. **소스 헤더 게이트**: [`.githooks/pre-commit`](../../.githooks/pre-commit)와 [`.source-header.json`](../../.source-header.json)이 모든 파일의 YAML 헤더와 `[왜] [동작] [확인] [한계]` 4절을 강제한다.\n2. **기술 스택 단일 정본**: [`catalog.json`](../tech-stack/catalog.json)을 [`generate_tech_stack_docs.py`](../../scripts/generate_tech_stack_docs.py)가 검증·렌더링해 [`pyproject.toml`](../../pyproject.toml)의 실제 의존성과 1:1 대조한다.\n3. **정적 온보딩 웹 동기화·보안 감사**: [`site_data.py`](../../scripts/site_data.py)와 [`build_site.py`](../../scripts/build_site.py)가 실저장소 파일 수·포트·기술스택·해부 장에서 `docs/data.json`과 `docs/data.js`를 파생하고, 엄격 `Content-Security-Policy`·위험 JavaScript/CSS/SVG 싱크·로컬 홈 경로 비유출·상대 링크 실존·정적 HTML 폴백 일치를 `--check --strict --json`으로 검증한다.\n\n- **이전 장**: [02. 문서 파싱 · 불변 저장 · 수치 원장 · 격리 샌드박스](02_ingestion_ledger_and_sandbox.md) · **처음으로**: [00. 전체 파일 의존성 역추적 해부도](00_full_dependency_blueprint.md)"
     }
   ],
   "reference_pillars": [
@@ -1584,8 +1584,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "title": "OPEX 4대 영역 · CAPEX 실내건축 10대 공종 · P0/P1 자동 분류 · 크롤링 분리 경계",
       "summary": "호텔(USALI 12판)·사무/IT·주변 액티비티·금융상품(OPEX 26종)과 실내건축·리모델링(CAPEX 10대 공종) 분리, P0 증빙 판정, 외부 크롤러 분리 4종 Mermaid 다이어그램.",
       "path": "docs/use-cases/16-full-expenditure-taxonomy-and-crawl-boundary.md",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/docs/use-cases/16-full-expenditure-taxonomy-and-crawl-boundary.md",
-      "markdown": "# 전체 비용 지출 분류 체계 · P0/P1 자동 분류 · 크롤링 경계 유즈케이스\n\n<\!-- [왜] 일상 운영 지출(OPEX)과 실내건축·리모델링 공사(CAPEX)를 회계·결재·단가 차원에서 분리하고, 호텔·사무/IT·주변 액티비티·금융상품·실내건축 모든 상황에 대한 유즈케이스 다이어그램과 크롤링 분리 경계를 한눈에 이해하도록 정리한다. -->\n<\!-- [동작] 4개 Mermaid 유즈케이스·흐름 다이어그램, 36종 표준 분류 요약, P0/P1 판정 규칙, 비정형 크롤러 분리 아키텍처 근거(Why·How·Verify·Limit)를 src/factdiff/domain/expenditure_taxonomy/ 코드와 1:1 매핑한다. -->\n<\!-- [확인] PYTHONPATH=src python3 -B -m unittest tests/unit/test_expenditure_taxonomy.py -v 및 POST /api/v1/procurement/classify. -->\n<\!-- [한계] 비정형 웹 페이지 수집 자체는 외부 격리 크롤러 서비스(crawl-forge 설계 경계)가 수행하며 factdiff는 정제된 7종 파일 계약만 직접 수용한다. -->\n\n---\n\n## 1. 전체 상황 유즈케이스 다이어그램 (행위자 × 5대 도메인 × 17개 유즈케이스)\n\n```mermaid\nflowchart LR\n    subgraph Actors[\"요청 행위자 (Actors)\"]\n        A1[\"호텔 객실·식음료·시설팀\"]\n        A2[\"사무·경영지원·IT·FinOps팀\"]\n        A3[\"컨시어지·주변 제휴 기획자\"]\n        A4[\"재무·자금·보험 담당자\"]\n        A5[\"실내건축·리모델링·신축 PM\"]\n        A6[\"총지배인·경영진·감사\"]\n    end\n\n    subgraph TrackA[\"트랙 A: 일상 운영 구매·비용 지출 (OPEX · 26종)\"]\n        UC_HOTEL[\"호텔 운영 가견적 · USALI 12판<br/>UC-01~04, UC-13, UC-14\"]\n        UC_OFFICE[\"사무용품 · 전산장비 · 클라우드/SaaS · 보안<br/>UC-16 (OPEX IT/Office)\"]\n        UC_NEARBY[\"주변 식당 · 상점 · 해양/문화 액티비티 · 셔틀<br/>UC-12, UC-16 (Nearby)\"]\n        UC_FIN[\"화재/배상/사이버 보험 · 대출 · 리스 · PG/금융상품<br/>UC-16 (Finance/Treasury)\"]\n    end\n\n    subgraph TrackB[\"트랙 B: 리모델링·신축·실내건축공사 (CAPEX · 10대 공종)\"]\n        UC_CONST[\"철거·목공·방수타일·마감·창호·기계·전기·소방·가구·제비율<br/>UC-09, UC-10, UC-16 (CAPEX)\"]\n    end\n\n    subgraph CoreEngine[\"공통 결정론적 판단 코어 (factdiff)\"]\n        CLASSIFY[\"Python 자동 분류 · P0/P1 증빙 판정<br/>classify_purchase_request()\"]\n        CRAWL_GATE[\"입력 채널 라우팅<br/>7종 파일 직결 vs 외부 크롤러 위임 (UC-15, UC-17)\"]\n        KNAPSACK[\"OPEX/CAPEX 분리 다중선택 배낭 최적화<br/>UC-05~08\"]\n        GUARD[\"환각 수치·만료 견적·타 테넌트 차단<br/>UC-11\"]\n    end\n\n    A1 --> UC_HOTEL\n    A2 --> UC_OFFICE\n    A3 --> UC_NEARBY\n    A4 --> UC_FIN\n    A5 --> UC_CONST\n\n    UC_HOTEL --> CLASSIFY\n    UC_OFFICE --> CLASSIFY\n    UC_NEARBY --> CRAWL_GATE --> CLASSIFY\n    UC_FIN --> CLASSIFY\n    UC_CONST --> CLASSIFY\n\n    CLASSIFY --> KNAPSACK --> GUARD --> A6\n```\n\n---\n\n## 2. 트랙 A(일상 운영 OPEX) vs 트랙 B(실내건축 CAPEX) 36종 표준 분류 지도\n\n일상적인 운영 구매와 리모델링·신축 실내건축공사는 **회계 기준(당기비용 대 자본화)·단가 구조(개당/구독/요율 대 일위대가/제비율)·결재선(부서/재무 대 시설위원회/이사회)** 이 근본적으로 다르므로 두 트랙을 예산 통에서부터 분리한다.\n\n```mermaid\nflowchart TB\n    ROOT[\"모든 비용 지출 요청 (36종 표준 분류)\"]\n    ROOT --> TRACK_A[\"트랙 A: 일상 운영 구매·비용 지출 (OPEX · 26종)\"]\n    ROOT --> TRACK_B[\"트랙 B: 리모델링·신축·실내건축공사 (CAPEX · 10대 공종)\"]\n\n    TRACK_A --> D1[\"1. 호텔 일상 운영 (8종)<br/>USALI 12판 · 관광진흥법 · 질병관리청\"]\n    TRACK_A --> D2[\"2. 사무·전산·IT 기업 운영 (7종)<br/>K-IFRS 판관비 · ITAM · FinOps · ISMS-P\"]\n    TRACK_A --> D3[\"3. 주변 상권·액티비티·제휴 (5종)<br/>거리/반경 · 시즌 · 날씨 · 수수료\"]\n    TRACK_A --> D4[\"4. 금융상품·보험·리스·결제 (6종)<br/>K-IFRS 1109/1116 · 보험업법 · 여전법\"]\n\n    D1 --> D1_LIST[\"객실 린넨·어메니티 / 세탁·하우스키핑 / 식자재·음료 / 주방소모품<br/>시설수선·에너지·레지오넬라 / 프런트·야간·보안 / OTA·마케팅 / FF&E 보충\"]\n    D2 --> D2_LIST[\"사무용품·복사용지·탕비 / 복리후생·법정교육 / 노트북·모니터·전산장비<br/>클라우드·AI API 토큰 / SaaS·ERP·IDE 구독 / ISMS-P·도메인·SSL / 법무·세무 자문\"]\n    D3 --> D3_LIST[\"주변 제휴 식당·카페 바우처 / 해양·산악 야외 액티비티 / 문화·전시·스파<br/>공항 셔틀·렌터카 / 주변 편의점·상점 시장가 비교\"]\n    D4 --> D4_LIST[\"화재·재산종합·영업배상 보험 / 사이버·D&O·보증보험 / 대출이자·보증료<br/>장비·차량 리스·렌탈 / PG·카드·환전 수수료 / MMF·CMA·환헤지 운용보수\"]\n\n    TRACK_B --> C1[\"01 가설·보양·철거·폐기물 (KCS 41 10)\"]\n    TRACK_B --> C2[\"02 목공·경량철골·석고보드·천장·도어\"]\n    TRACK_B --> C3[\"03 방수·미장·포세린 타일·석재\"]\n    TRACK_B --> C4[\"04 친환경 도장·방염벽지·바닥 마감\"]\n    TRACK_B --> C5[\"05 금속·강화유리·샤워부스·창호·방화문\"]\n    TRACK_B --> C6[\"06 기계설비·배관·위생도기·냉난방(HVAC)\"]\n    TRACK_B --> C7[\"07 전기·분전반·LED·객실제어(RMS)·CCTV\"]\n    TRACK_B --> C8[\"08 소방·스프링클러·방염필증·설계·감리·인허가\"]\n    TRACK_B --> C9[\"09 제작가구·붙박이장·로비 카운터·사인물\"]\n    TRACK_B --> C10[\"10 간접노무·4대보험·안전관리비·일반관리비·이윤·예비비 (조달청 2026)\"]\n```\n\n---\n\n## 3. 구매 요청 당사자의 P0/P1 자동 분류·증빙 판정·결재선 흐름도\n\n당사자가 자유 텍스트 요청서와 희망 등급(`P0`/`P1`/`P2`)을 제출하면, 파이썬 결정론적 분류기(`src/factdiff/domain/expenditure_taxonomy/classifier.py`)가 트랙 분리·표준 코드 매핑·객관 증빙 판정·결재선 라우팅을 대규모 언어 모델 추측 없이 수행한다.\n\n```mermaid\nsequenceDiagram\n    actor Requester as 구매요청 당사자\n    participant API as FastAPI (/api/v1/procurement/classify)\n    participant Classifier as Python 분류·판정기 (classifier.py)\n    participant Optimizer as 배낭 최적화기 (optimizer.py)\n    participant Approver as 트랙별 결재선\n\n    Requester->>API: 요청 제목·설명·금액·희망 P0/P1·증빙·장소·출처 URL 제출\n    API->>Classifier: RawPurchaseRequest 전달\n    Classifier->>Classifier: 1. 36종 사전 매칭 -> OPEX vs CAPEX 분리\n    Classifier->>Classifier: 2. 출처 URL/비정형 여부 -> 외부 크롤러 선행 여부 판정\n    alt 당사자가 P0 요청 + 법정/안전/판매중단/계약 증빙(8자 이상) 존재\n        Classifier-->>Classifier: CONFIRMED_P0 확정\n    else 당사자가 P0 요청했으나 사유·증빙 누락\n        Classifier-->>Classifier: DOWNGRADED_UNVERIFIED_P0 (자동 P1 강등 + 필수 증빙 체크리스트 반환)\n    end\n    Classifier->>Classifier: 3. 트랙·도메인·금액별 결재선 지정 (부서/IT FinOps/재무/시설위/이사회)\n    Classifier->>Optimizer: OPEX 버킷 / CAPEX 버킷 별도 BudgetRequestItem 변환\n    Optimizer-->>Approver: P0 선배정 + P1 최대 가치 조합 + 미증빙 강등 목록 보고서 전달\n```\n\n---\n\n## 4. 비정형 웹 크롤링 분리 경계 아키텍처 (왜 `factdiff`에서 따로 떼는가)\n\n```mermaid\nflowchart LR\n    subgraph ExternalWeb[\"외부 비정형 웹 생태계 (신뢰 불가 영역)\"]\n        W1[\"주변 상점 메뉴판·액티비티 요금 페이지\"]\n        W2[\"온라인 몰 사무용품·전산장비 공개 단가\"]\n        W3[\"공공 고시·보험/금융 공시 웹페이지\"]\n    end\n\n    subgraph IsolatedCrawler[\"독립 수집 서비스 (crawl-forge 경계 · 별도 런타임)\"]\n        C1[\"RFC 9309 robots.txt · llms.txt · TDMRep 준수 게이트\"]\n        C2[\"27-CIDR SSRF 방어 · Playwright 격리 브라우저\"]\n        C3[\"정규화 변환기 -> JSONL / YAML / Markdown + SHA-256 + fetched_at\"]\n    end\n\n    subgraph DirectFiles[\"사용자 직접 제출 7종 파일\"]\n        F1[\"CSV · TSV · JSON · JSONL · YAML · Markdown · TXT\"]\n    end\n\n    subgraph FactdiffCore[\"factdiff 결정론적 계산·의사결정 코어 (아웃바운드 네트워크 0)\"]\n        FD1[\"7종 형식 허용 게이트 (PDF/HTML/XML 차단)\"]\n        FD2[\"OPEX/CAPEX 36종 자동 분류 · P0/P1 증빙 판정\"]\n        FD3[\"Decimal 가견적 · USALI 12판 · 일위대가 · 배낭 최적화\"]\n    end\n\n    W1 & W2 & W3 --> C1 --> C2 --> C3\n    C3 -- \"계약 아티팩트 (JSONL/Markdown + 출처 URL·해시)\" --> FD1\n    F1 --> FD1\n    FD1 --> FD2 --> FD3\n```\n\n### 분리 아키텍처 의사결정 근거 (`Why · How · Verify · Limit`)\n\n| 항목 | 내용 |\n| :--- | :--- |\n| **왜 분리하는가 (Why)** | 웹 크롤링은 외부 비신뢰 URL 접속, `Playwright`/Chromium 대용량 메모리(`1~2 GiB`), `SSRF` 방어, 프록시/재시도 큐, `robots.txt`/`llms.txt` 법적 준수 계층이 필요하다. 반면 `factdiff`는 **외부 네트워크 아웃바운드 0, `tier0` 초경량(`min=0`, 월 `$0~$10`), 결정론적 `Decimal` 계산**이 핵심이다. 둘을 한 컨테이너·한 서비스에 합치면 브라우저 취약점·메모리 폭주·과금 급증이 재무·가견적 코어에 직접 전파된다. |\n| **어떻게 연결하는가 (How)** | 독립 크롤러(`crawl-forge` 등 별도 서비스)가 비정형 웹을 수집·정제해 **`JSONL`/`YAML`/`Markdown` + `source_url`·`fetched_at`·`sha256` 출처 봉투**로 출력하면, `factdiff`는 기존 7종 파서로 그대로 검증·분류·가견적한다. `factdiff` 분류기(`classifier.py`)는 `http://`/`https://` 또는 `is_unstructured_web_source=True` 요청을 `EXTERNAL_CRAWLER_NORMALIZATION_REQUIRED`로 표시해 앞단 크롤러 경계로 안내한다. |\n| **무엇으로 확인하는가 (Verify)** | `tests/unit/test_expenditure_taxonomy.py`에서 URL 출처 요청이 `EXTERNAL_CRAWLER_NORMALIZATION_REQUIRED`로 분리 라우팅됨을 검증하고, `tests/unit/test_domain_policies.py` AST 검사로 `factdiff` 도메인 코어에 `httpx`/`playwright`/`requests` 등 네트워크 import가 `0`건임을 강제한다. |\n| **어디까지이고 한계는 무엇인가 (Limit)** | 두 서비스 간 계약 파일 스키마(`JSONL` 필수 필드) 버전을 함께 관리해야 하며, 실시간 동기 HTTP 응답 안에서 즉시 웹 크롤링을 끝내는 용도가 아니라 비동기 수집 -> 정규화 아티팩트 전달 구조로 운영한다. |"
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/use-cases/16-full-expenditure-taxonomy-and-crawl-boundary.md",
+      "markdown": "# 전체 비용 지출 분류 체계 · P0/P1 자동 분류 · 크롤링 경계 유즈케이스\n\n<\!-- [왜] 일상 운영 지출(OPEX)과 실내건축·리모델링 공사(CAPEX)를 회계·결재·단가 차원에서 분리하고, 호텔·사무/IT·주변 액티비티·금융상품·실내건축 모든 상황에 대한 유즈케이스 다이어그램과 크롤링 분리 경계를 한눈에 이해하도록 정리한다. -->\n<\!-- [동작] 4개 Mermaid 유즈케이스·흐름 다이어그램, 36종 표준 분류 요약, P0/P1 판정 규칙, 비정형 크롤러 분리 아키텍처 근거(Why·How·Verify·Limit)를 src/basisbook/domain/expenditure_taxonomy/ 코드와 1:1 매핑한다. -->\n<\!-- [확인] PYTHONPATH=src python3 -B -m unittest tests/unit/test_expenditure_taxonomy.py -v 및 POST /api/v1/procurement/classify. -->\n<\!-- [한계] 비정형 웹 페이지 수집 자체는 외부 격리 크롤러 서비스(crawl-forge 설계 경계)가 수행하며 basisbook는 정제된 7종 파일 계약만 직접 수용한다. -->\n\n---\n\n## 1. 전체 상황 유즈케이스 다이어그램 (행위자 × 5대 도메인 × 17개 유즈케이스)\n\n```mermaid\nflowchart LR\n    subgraph Actors[\"요청 행위자 (Actors)\"]\n        A1[\"호텔 객실·식음료·시설팀\"]\n        A2[\"사무·경영지원·IT·FinOps팀\"]\n        A3[\"컨시어지·주변 제휴 기획자\"]\n        A4[\"재무·자금·보험 담당자\"]\n        A5[\"실내건축·리모델링·신축 PM\"]\n        A6[\"총지배인·경영진·감사\"]\n    end\n\n    subgraph TrackA[\"트랙 A: 일상 운영 구매·비용 지출 (OPEX · 26종)\"]\n        UC_HOTEL[\"호텔 운영 가견적 · USALI 12판<br/>UC-01~04, UC-13, UC-14\"]\n        UC_OFFICE[\"사무용품 · 전산장비 · 클라우드/SaaS · 보안<br/>UC-16 (OPEX IT/Office)\"]\n        UC_NEARBY[\"주변 식당 · 상점 · 해양/문화 액티비티 · 셔틀<br/>UC-12, UC-16 (Nearby)\"]\n        UC_FIN[\"화재/배상/사이버 보험 · 대출 · 리스 · PG/금융상품<br/>UC-16 (Finance/Treasury)\"]\n    end\n\n    subgraph TrackB[\"트랙 B: 리모델링·신축·실내건축공사 (CAPEX · 10대 공종)\"]\n        UC_CONST[\"철거·목공·방수타일·마감·창호·기계·전기·소방·가구·제비율<br/>UC-09, UC-10, UC-16 (CAPEX)\"]\n    end\n\n    subgraph CoreEngine[\"공통 결정론적 판단 코어 (basisbook)\"]\n        CLASSIFY[\"Python 자동 분류 · P0/P1 증빙 판정<br/>classify_purchase_request()\"]\n        CRAWL_GATE[\"입력 채널 라우팅<br/>7종 파일 직결 vs 외부 크롤러 위임 (UC-15, UC-17)\"]\n        KNAPSACK[\"OPEX/CAPEX 분리 다중선택 배낭 최적화<br/>UC-05~08\"]\n        GUARD[\"환각 수치·만료 견적·타 테넌트 차단<br/>UC-11\"]\n    end\n\n    A1 --> UC_HOTEL\n    A2 --> UC_OFFICE\n    A3 --> UC_NEARBY\n    A4 --> UC_FIN\n    A5 --> UC_CONST\n\n    UC_HOTEL --> CLASSIFY\n    UC_OFFICE --> CLASSIFY\n    UC_NEARBY --> CRAWL_GATE --> CLASSIFY\n    UC_FIN --> CLASSIFY\n    UC_CONST --> CLASSIFY\n\n    CLASSIFY --> KNAPSACK --> GUARD --> A6\n```\n\n---\n\n## 2. 트랙 A(일상 운영 OPEX) vs 트랙 B(실내건축 CAPEX) 36종 표준 분류 지도\n\n일상적인 운영 구매와 리모델링·신축 실내건축공사는 **회계 기준(당기비용 대 자본화)·단가 구조(개당/구독/요율 대 일위대가/제비율)·결재선(부서/재무 대 시설위원회/이사회)** 이 근본적으로 다르므로 두 트랙을 예산 통에서부터 분리한다.\n\n```mermaid\nflowchart TB\n    ROOT[\"모든 비용 지출 요청 (36종 표준 분류)\"]\n    ROOT --> TRACK_A[\"트랙 A: 일상 운영 구매·비용 지출 (OPEX · 26종)\"]\n    ROOT --> TRACK_B[\"트랙 B: 리모델링·신축·실내건축공사 (CAPEX · 10대 공종)\"]\n\n    TRACK_A --> D1[\"1. 호텔 일상 운영 (8종)<br/>USALI 12판 · 관광진흥법 · 질병관리청\"]\n    TRACK_A --> D2[\"2. 사무·전산·IT 기업 운영 (7종)<br/>K-IFRS 판관비 · ITAM · FinOps · ISMS-P\"]\n    TRACK_A --> D3[\"3. 주변 상권·액티비티·제휴 (5종)<br/>거리/반경 · 시즌 · 날씨 · 수수료\"]\n    TRACK_A --> D4[\"4. 금융상품·보험·리스·결제 (6종)<br/>K-IFRS 1109/1116 · 보험업법 · 여전법\"]\n\n    D1 --> D1_LIST[\"객실 린넨·어메니티 / 세탁·하우스키핑 / 식자재·음료 / 주방소모품<br/>시설수선·에너지·레지오넬라 / 프런트·야간·보안 / OTA·마케팅 / FF&E 보충\"]\n    D2 --> D2_LIST[\"사무용품·복사용지·탕비 / 복리후생·법정교육 / 노트북·모니터·전산장비<br/>클라우드·AI API 토큰 / SaaS·ERP·IDE 구독 / ISMS-P·도메인·SSL / 법무·세무 자문\"]\n    D3 --> D3_LIST[\"주변 제휴 식당·카페 바우처 / 해양·산악 야외 액티비티 / 문화·전시·스파<br/>공항 셔틀·렌터카 / 주변 편의점·상점 시장가 비교\"]\n    D4 --> D4_LIST[\"화재·재산종합·영업배상 보험 / 사이버·D&O·보증보험 / 대출이자·보증료<br/>장비·차량 리스·렌탈 / PG·카드·환전 수수료 / MMF·CMA·환헤지 운용보수\"]\n\n    TRACK_B --> C1[\"01 가설·보양·철거·폐기물 (KCS 41 10)\"]\n    TRACK_B --> C2[\"02 목공·경량철골·석고보드·천장·도어\"]\n    TRACK_B --> C3[\"03 방수·미장·포세린 타일·석재\"]\n    TRACK_B --> C4[\"04 친환경 도장·방염벽지·바닥 마감\"]\n    TRACK_B --> C5[\"05 금속·강화유리·샤워부스·창호·방화문\"]\n    TRACK_B --> C6[\"06 기계설비·배관·위생도기·냉난방(HVAC)\"]\n    TRACK_B --> C7[\"07 전기·분전반·LED·객실제어(RMS)·CCTV\"]\n    TRACK_B --> C8[\"08 소방·스프링클러·방염필증·설계·감리·인허가\"]\n    TRACK_B --> C9[\"09 제작가구·붙박이장·로비 카운터·사인물\"]\n    TRACK_B --> C10[\"10 간접노무·4대보험·안전관리비·일반관리비·이윤·예비비 (조달청 2026)\"]\n```\n\n---\n\n## 3. 구매 요청 당사자의 P0/P1 자동 분류·증빙 판정·결재선 흐름도\n\n당사자가 자유 텍스트 요청서와 희망 등급(`P0`/`P1`/`P2`)을 제출하면, 파이썬 결정론적 분류기(`src/basisbook/domain/expenditure_taxonomy/classifier.py`)가 트랙 분리·표준 코드 매핑·객관 증빙 판정·결재선 라우팅을 대규모 언어 모델 추측 없이 수행한다.\n\n```mermaid\nsequenceDiagram\n    actor Requester as 구매요청 당사자\n    participant API as FastAPI (/api/v1/procurement/classify)\n    participant Classifier as Python 분류·판정기 (classifier.py)\n    participant Optimizer as 배낭 최적화기 (optimizer.py)\n    participant Approver as 트랙별 결재선\n\n    Requester->>API: 요청 제목·설명·금액·희망 P0/P1·증빙·장소·출처 URL 제출\n    API->>Classifier: RawPurchaseRequest 전달\n    Classifier->>Classifier: 1. 36종 사전 매칭 -> OPEX vs CAPEX 분리\n    Classifier->>Classifier: 2. 출처 URL/비정형 여부 -> 외부 크롤러 선행 여부 판정\n    alt 당사자가 P0 요청 + 법정/안전/판매중단/계약 증빙(8자 이상) 존재\n        Classifier-->>Classifier: CONFIRMED_P0 확정\n    else 당사자가 P0 요청했으나 사유·증빙 누락\n        Classifier-->>Classifier: DOWNGRADED_UNVERIFIED_P0 (자동 P1 강등 + 필수 증빙 체크리스트 반환)\n    end\n    Classifier->>Classifier: 3. 트랙·도메인·금액별 결재선 지정 (부서/IT FinOps/재무/시설위/이사회)\n    Classifier->>Optimizer: OPEX 버킷 / CAPEX 버킷 별도 BudgetRequestItem 변환\n    Optimizer-->>Approver: P0 선배정 + P1 최대 가치 조합 + 미증빙 강등 목록 보고서 전달\n```\n\n---\n\n## 4. 비정형 웹 크롤링 분리 경계 아키텍처 (왜 `basisbook`에서 따로 떼는가)\n\n```mermaid\nflowchart LR\n    subgraph ExternalWeb[\"외부 비정형 웹 생태계 (신뢰 불가 영역)\"]\n        W1[\"주변 상점 메뉴판·액티비티 요금 페이지\"]\n        W2[\"온라인 몰 사무용품·전산장비 공개 단가\"]\n        W3[\"공공 고시·보험/금융 공시 웹페이지\"]\n    end\n\n    subgraph IsolatedCrawler[\"독립 수집 서비스 (crawl-forge 경계 · 별도 런타임)\"]\n        C1[\"RFC 9309 robots.txt · llms.txt · TDMRep 준수 게이트\"]\n        C2[\"27-CIDR SSRF 방어 · Playwright 격리 브라우저\"]\n        C3[\"정규화 변환기 -> JSONL / YAML / Markdown + SHA-256 + fetched_at\"]\n    end\n\n    subgraph DirectFiles[\"사용자 직접 제출 7종 파일\"]\n        F1[\"CSV · TSV · JSON · JSONL · YAML · Markdown · TXT\"]\n    end\n\n    subgraph BasisbookCore[\"basisbook 결정론적 계산·의사결정 코어 (아웃바운드 네트워크 0)\"]\n        FD1[\"7종 형식 허용 게이트 (PDF/HTML/XML 차단)\"]\n        FD2[\"OPEX/CAPEX 36종 자동 분류 · P0/P1 증빙 판정\"]\n        FD3[\"Decimal 가견적 · USALI 12판 · 일위대가 · 배낭 최적화\"]\n    end\n\n    W1 & W2 & W3 --> C1 --> C2 --> C3\n    C3 -- \"계약 아티팩트 (JSONL/Markdown + 출처 URL·해시)\" --> FD1\n    F1 --> FD1\n    FD1 --> FD2 --> FD3\n```\n\n### 분리 아키텍처 의사결정 근거 (`Why · How · Verify · Limit`)\n\n| 항목 | 내용 |\n| :--- | :--- |\n| **왜 분리하는가 (Why)** | 웹 크롤링은 외부 비신뢰 URL 접속, `Playwright`/Chromium 대용량 메모리(`1~2 GiB`), `SSRF` 방어, 프록시/재시도 큐, `robots.txt`/`llms.txt` 법적 준수 계층이 필요하다. 반면 `basisbook`는 **외부 네트워크 아웃바운드 0, `tier0` 초경량(`min=0`, 월 `$0~$10`), 결정론적 `Decimal` 계산**이 핵심이다. 둘을 한 컨테이너·한 서비스에 합치면 브라우저 취약점·메모리 폭주·과금 급증이 재무·가견적 코어에 직접 전파된다. |\n| **어떻게 연결하는가 (How)** | 독립 크롤러(`crawl-forge` 등 별도 서비스)가 비정형 웹을 수집·정제해 **`JSONL`/`YAML`/`Markdown` + `source_url`·`fetched_at`·`sha256` 출처 봉투**로 출력하면, `basisbook`는 기존 7종 파서로 그대로 검증·분류·가견적한다. `basisbook` 분류기(`classifier.py`)는 `http://`/`https://` 또는 `is_unstructured_web_source=True` 요청을 `EXTERNAL_CRAWLER_NORMALIZATION_REQUIRED`로 표시해 앞단 크롤러 경계로 안내한다. |\n| **무엇으로 확인하는가 (Verify)** | `tests/unit/test_expenditure_taxonomy.py`에서 URL 출처 요청이 `EXTERNAL_CRAWLER_NORMALIZATION_REQUIRED`로 분리 라우팅됨을 검증하고, `tests/unit/test_domain_policies.py` AST 검사로 `basisbook` 도메인 코어에 `httpx`/`playwright`/`requests` 등 네트워크 import가 `0`건임을 강제한다. |\n| **어디까지이고 한계는 무엇인가 (Limit)** | 두 서비스 간 계약 파일 스키마(`JSONL` 필수 필드) 버전을 함께 관리해야 하며, 실시간 동기 HTTP 응답 안에서 즉시 웹 크롤링을 끝내는 용도가 아니라 비동기 수집 -> 정규화 아티팩트 전달 구조로 운영한다. |"
     },
     {
       "id": "hotel-remodeling-srs",
@@ -1593,8 +1593,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "title": "호텔 운영 조달·USALI·리모델링 예산 최적화 요구사항 명세 (FR-101~110)",
       "summary": "USALI 12판 월간 운영 가견적, 2026 등급·레지오넬라 P0 감사, 증빙 기반 P0/P1 분리, 배낭 최적화, 2026 공표 노임·제비율 요구사항.",
       "path": "docs/requirements/hotel-ops-and-remodeling-srs.md",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/docs/requirements/hotel-ops-and-remodeling-srs.md",
-      "markdown": "# 호텔 운영 조달 및 호텔 리모델링 가견적 · 예산 최적화 요구사항 명세서 (`SRS` · `EARS`)\n\n<\!-- [왜] 호텔 내부 운영(구매·인력·경비)과 호텔 리모델링(건축·실내건축 표준품셈 일위대가) 요청이 예산 상한 안에서 객관적 증빙과 수학적 최적화로 결정되도록 요구사항을 고정한다. -->\n<\!-- [동작] 상위 목표(G-101~G-103), 환경 가정(ASM-101~ASM-102), 기능 요구사항(FR-101~FR-106), 정량 품질 요구사항(NFR-101~NFR-102)과 검증 식별자(TEST-101~TEST-108)를 매핑한다. -->\n<\!-- [확인] ~/githubs/bin/req-lint check --strict docs/requirements/hotel-ops-and-remodeling-srs.md 및 make test-domain. -->\n<\!-- [한계] 고객군별 주변 음식점·액티비티 제휴 패키지(경계 C)와 표준품셈 정형(CSV/JSON/YAML) 단가표 일괄 적재 어댑터는 2차 단계에서 연결하며 PDF 변환은 제외한다. -->\n\n## 1. 시스템 목적 및 상위 목표 (`Goals`)\n\n| Goal ID | 상위 목표 (`Why`) | 성공 판정 기준 (`Falsification / Acceptance`) | 비범위 경계 (`Out-of-Scope`) |\n| :---: | :--- | :--- | :--- |\n| `G-101` | 주관적 `P0` 남발을 막고 객관적 증빙과 최소 필수 수량 분리로 운영 정지·안전 필수 구매를 예산에서 최우선 보호한다 | 증빙이 없는 `P0` 요청이 `100%` `P1`로 강등되고, 검증된 `P0` 누락이 `0`건이며 예산 적자 시 부족액을 정확히 산출한다 | 부서 간 정치적 우선순위 조정이나 최종 예산 증액 결재는 사람이 수행한다 |\n| `G-102` | 잔여 예산 안에서 4축 가치 점수(재무·고객·성수기·공급위험)와 대체 옵션을 다중 선택 배낭 최적화로 풀어 최적 구매·리모델링 조합을 제시한다 | 동적 계획법 결과가 소규모 전수 부분집합 탐색 최댓값과 `100%` 일치하고 잔여 예산 초과가 `0`원이다 | 비선형 장기 투자 포트폴리오 최적화는 범위 밖이다 |\n| `G-103` | 호텔 리모델링 건축·실내건축 공종에 대한건설협회 시중노임단가와 조달청 제비율 구조를 적용해 일위대가 가견적을 결정론적으로 산출한다 | 2026년 하반기 공표 노임단가 및 재료비 제외 이윤·사회보험료 산출 오차가 `0`원이고 모든 출처 기준일이 기록된다 | 신축 구조물 구조계산 및 인허가 도면 작성은 범위 밖이며 호텔 리모델링으로 한정한다 |\n| `G-104` | 호텔 성급(1~5성)·객실 수·점유율·세탁 방식과 보유 도서·2026 공표 운영기준(USALI 12판 · 관광호텔업 등급평가지표 · 2026 최저임금/4대보험 · 질병관리청 레지오넬라 지침)을 결합해 월간 운영 가견적과 법정 `P0` 결격 경보를 산출한다 | 2026 최저임금(`10,320`원)·4대보험·야간 50% 가산·린넨 `3~5 PAR`·등급보류 항목 탐지 및 USALI `GOP`/`CPOR` 산출 오차가 `0`원이다 | 실시간 PMS/POS 회계전표 자동 기장은 2차 어댑터 범위이며 도메인 코어는 순수 결정론적 계산만 수행한다 |\n\n---\n\n## 2. 도메인 지식 및 환경 가정 (`D` — `Domain Assumptions`)\n\n| ID | 우선순위 | 환경 가정 진술 (`World / Environment Fact`) | 가정 붕괴 시 감지 · 완화 수단 (`Verify`) |\n| :---: | :---: | :--- | :--- |\n| `ASM-101` | `P0` | 대한건설협회 시중노임단가(1일 8시간 기본급 기준)와 조달청 제비율은 공표 시점(상반기 1월 1일 · 하반기 9월 1일)마다 개정되므로 기준일을 명시해 적재한다 | `TEST-106` (노임단가 테이블의 공표 기관·적용일 메타데이터 누락 차단 확인) |\n| `ASM-102` | `P1` | 배낭 최적화의 예산 금액은 지정된 예산 버킷 단위(예: `10,000원` 단위 올림 정규화)를 적용해 다항 시간 내 정확해를 계산한다 | `TEST-104` (전수 부분집합 탐색 결과와 동적 계획법 최적해 일치 확인) |\n| `ASM-103` | `P0` | 2026년 대한민국 최저시급(`10,320원`), 4대보험 사업주 부담률(숙박·음식점업 산재 `0.86%` 포함), 한국관광공사 2026 등급평가지표, 질병관리청 2026 레지오넬라 지침은 기준일과 출처 스냅샷(`references/docs/hotel-operations/`)을 함께 버전 관리한다 | `TEST-109` · `TEST-112` (법정 요율·등급보류 감사 정합성 및 `references/sync_references.py --check`) |\n\n---\n\n## 3. 기능 요구사항 (`S` — `Functional Requirements`, `EARS` 구문)\n\n| ID | 우선순위 | EARS 유형 | 요구사항 명세 (`RFC 2119` 규범 동사 필수) | 상위 목표 | 검증 식별자 (`Verify`) |\n| :---: | :---: | :--- | :--- | :---: | :---: |\n| `FR-101` | `P0` | `Unwanted-Behavior` | 만약 구매·리모델링 요청이 `P0` 사유(`SAFETY_OR_LAW`, `ROOM_OUTAGE_PREVENTION`, `CONTRACTED_BOOKING`)를 선언했으나 증빙 요약(`mandatory_evidence_summary`)이 비어 있으면, `factdiff`는 해당 요청을 `P1`로 강등하고 `unverified_p0_demoted` 경고를 반드시 기록해야 한다. | `G-101` | `TEST-101` |\n| `FR-102` | `P0` | `Event-Driven` | 단일 구매 요청에 최소 필수 수량 옵션(`minimum_mandatory_option`)과 추가 여유·등급 업그레이드 옵션(`discretionary_options`)이 함께 제출될 때, `factdiff`는 최소 필수분만 `P0`로 선배정하고 추가 증분 비용과 증분 가치를 `P1` 배낭 후보로 반드시 분리해야 한다. | `G-101` | `TEST-102` |\n| `FR-103` | `P0` | `Unwanted-Behavior` | 만약 검증된 `P0` 필수 항목 총합이 가용 예산(`total_budget_krw`)을 초과하면, `factdiff`는 `is_mandatory_budget_deficit=True`, 정확한 부족 금액(`mandatory_deficit_krw`), `requires_human_approval=True`를 반드시 반환하고 `P1` 선택을 중단해야 한다. | `G-101` | `TEST-103` |\n| `FR-104` | `P0` | `Complex` | 검증된 `P0` 선배정 후 잔여 예산이 `0원` 이상인 상태에서 `P1`·`P2` 후보와 대체 옵션이 존재할 때, `factdiff`는 4축 가중 가치 점수(재무 기여·고객군 영향·성수기 임박도·공급 위험도)에서 불확실성 패널티를 차감한 총 가치를 최대화하는 다중 선택 배낭 최적 조합과 보류 항목별 사유를 반드시 반환해야 한다. | `G-102` | `TEST-104` |\n| `FR-105` | `P0` | `Event-Driven` | 호텔 리모델링 공종 레시피(`CompositeRateRecipe`: 자재·노무 품·경비·영업중 할증률)가 입력될 때, `factdiff`는 대한건설협회 시중노임단가와 자재 할증률을 적용해 단위당 일위대가(`UnitPriceCandidate`)를 `Decimal`로 산출하고 출처 메타데이터를 반드시 부착해야 한다. | `G-103` | `TEST-105` |\n| `FR-106` | `P0` | `Event-Driven` | 호텔 리모델링 공사 원가를 적산할 때, `factdiff`는 조달청 제비율 구조(간접노무비 · 건강보험 `3.595%` · 국민연금 `4.75%` · 노인장기요양 `건강보험의 13.14%` · 산업안전보건관리비 · 일반관리비 · 재료비 제외 이윤 · 부가가치세)를 분리 항목으로 반드시 계산해야 한다. | `G-103` | `TEST-106` |\n| `FR-107` | `P0` | `Unwanted-Behavior` | 만약 호텔 운영 프로필에 입력된 하우스키핑 또는 프런트 시급이 2026년 법정 최저임금(`10,320원`) 미만이면, `factdiff`는 가견적 산출을 즉시 거부하고 `ValueError`로 반드시 차단해야 한다. | `G-104` | `TEST-109` |\n| `FR-108` | `P0` | `Event-Driven` | 호텔 운영 프로필(성급·객실 수·점유율·3교대 프런트·세탁 방식)이 입력될 때, `factdiff`는 성급별 하우스키핑 생산성, 근로기준법 제56조 야간 `50%` 가산, 2026 사업주 4대보험 배수, `3~5 PAR` 부족분 `P0` 분리 및 `USALI 12판` `GOP`·`CPOR`·`FF&E` 적립금을 반드시 산출해야 한다. | `G-104` | `TEST-110` |\n| `FR-109` | `P0` | `Event-Driven` | 호텔 성급·안전·위생 준수 감사를 실행할 때, `factdiff`는 한국관광공사 2026 등급평가지표 필수 결격 조건(`PMS`·외국어 인력·식음료업장 수·연회 `50인`·`CCTV 30일`)과 질병관리청 2026 레지오넬라 수온 기준(`온수탱크 >=60℃`, `말단 >=50℃`, `냉수 <=20℃`) 위반을 `ComplianceGapAlert`로 반드시 반환해야 한다. | `G-104` | `TEST-112` |\n| `FR-110` | `P1` | `Event-Driven` | 호텔 월간 운영 가견적 결과를 예산 배낭 최적화로 연계할 때, `factdiff`는 `USALI` 계정별 원가 항목을 `P0` 필수와 `P1` 재량·적립 `BudgetRequestItem`으로 변환하고 공정거래위원회 고시 내용연수 기반 연차 교체 기준을 반드시 제공해야 한다. | `G-104` | `TEST-113` |\n\n---\n\n## 4. 정량 품질 요구사항 (`S` — `Quality / Non-Functional Requirements`)\n\n| ID | 우선순위 | 품질 속성 (`ISO 25010`) | 정량 요구사항 명세 (수치 · 단위 필수) | 상위 목표 | 검증 식별자 (`Verify`) |\n| :---: | :---: | :--- | :--- | :---: | :---: |\n| `NFR-101` | `P0` | 이식성 · 순수성 | `src/factdiff/domain/budget_optimizer/`, `src/factdiff/domain/remodeling/`, `src/factdiff/domain/hotel_operations/` 모듈은 항상 외부 서드파티 패키지 `0개`, 파이썬 표준 라이브러리만으로 반드시 동작해야 한다. | `G-102` | `TEST-107` |\n| `NFR-102` | `P0` | 정확성 · 성능 | `20개` 구매·리모델링 요청(각 최대 `3개` 옵션)과 `50,000,000원` 예산을 최적화할 때, `factdiff`는 로컬 단일 코어 기준 `250ms` 이내에 결정론적 해시와 최적안을 반드시 반환해야 한다. | `G-102` | `TEST-108` |"
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/requirements/hotel-ops-and-remodeling-srs.md",
+      "markdown": "# 호텔 운영 조달 및 호텔 리모델링 가견적 · 예산 최적화 요구사항 명세서 (`SRS` · `EARS`)\n\n<\!-- [왜] 호텔 내부 운영(구매·인력·경비)과 호텔 리모델링(건축·실내건축 표준품셈 일위대가) 요청이 예산 상한 안에서 객관적 증빙과 수학적 최적화로 결정되도록 요구사항을 고정한다. -->\n<\!-- [동작] 상위 목표(G-101~G-103), 환경 가정(ASM-101~ASM-102), 기능 요구사항(FR-101~FR-106), 정량 품질 요구사항(NFR-101~NFR-102)과 검증 식별자(TEST-101~TEST-108)를 매핑한다. -->\n<\!-- [확인] ~/githubs/bin/req-lint check --strict docs/requirements/hotel-ops-and-remodeling-srs.md 및 make test-domain. -->\n<\!-- [한계] 고객군별 주변 음식점·액티비티 제휴 패키지(경계 C)와 표준품셈 정형(CSV/JSON/YAML) 단가표 일괄 적재 어댑터는 2차 단계에서 연결하며 PDF 변환은 제외한다. -->\n\n## 1. 시스템 목적 및 상위 목표 (`Goals`)\n\n| Goal ID | 상위 목표 (`Why`) | 성공 판정 기준 (`Falsification / Acceptance`) | 비범위 경계 (`Out-of-Scope`) |\n| :---: | :--- | :--- | :--- |\n| `G-101` | 주관적 `P0` 남발을 막고 객관적 증빙과 최소 필수 수량 분리로 운영 정지·안전 필수 구매를 예산에서 최우선 보호한다 | 증빙이 없는 `P0` 요청이 `100%` `P1`로 강등되고, 검증된 `P0` 누락이 `0`건이며 예산 적자 시 부족액을 정확히 산출한다 | 부서 간 정치적 우선순위 조정이나 최종 예산 증액 결재는 사람이 수행한다 |\n| `G-102` | 잔여 예산 안에서 4축 가치 점수(재무·고객·성수기·공급위험)와 대체 옵션을 다중 선택 배낭 최적화로 풀어 최적 구매·리모델링 조합을 제시한다 | 동적 계획법 결과가 소규모 전수 부분집합 탐색 최댓값과 `100%` 일치하고 잔여 예산 초과가 `0`원이다 | 비선형 장기 투자 포트폴리오 최적화는 범위 밖이다 |\n| `G-103` | 호텔 리모델링 건축·실내건축 공종에 대한건설협회 시중노임단가와 조달청 제비율 구조를 적용해 일위대가 가견적을 결정론적으로 산출한다 | 2026년 하반기 공표 노임단가 및 재료비 제외 이윤·사회보험료 산출 오차가 `0`원이고 모든 출처 기준일이 기록된다 | 신축 구조물 구조계산 및 인허가 도면 작성은 범위 밖이며 호텔 리모델링으로 한정한다 |\n| `G-104` | 호텔 성급(1~5성)·객실 수·점유율·세탁 방식과 보유 도서·2026 공표 운영기준(USALI 12판 · 관광호텔업 등급평가지표 · 2026 최저임금/4대보험 · 질병관리청 레지오넬라 지침)을 결합해 월간 운영 가견적과 법정 `P0` 결격 경보를 산출한다 | 2026 최저임금(`10,320`원)·4대보험·야간 50% 가산·린넨 `3~5 PAR`·등급보류 항목 탐지 및 USALI `GOP`/`CPOR` 산출 오차가 `0`원이다 | 실시간 PMS/POS 회계전표 자동 기장은 2차 어댑터 범위이며 도메인 코어는 순수 결정론적 계산만 수행한다 |\n\n---\n\n## 2. 도메인 지식 및 환경 가정 (`D` — `Domain Assumptions`)\n\n| ID | 우선순위 | 환경 가정 진술 (`World / Environment Fact`) | 가정 붕괴 시 감지 · 완화 수단 (`Verify`) |\n| :---: | :---: | :--- | :--- |\n| `ASM-101` | `P0` | 대한건설협회 시중노임단가(1일 8시간 기본급 기준)와 조달청 제비율은 공표 시점(상반기 1월 1일 · 하반기 9월 1일)마다 개정되므로 기준일을 명시해 적재한다 | `TEST-106` (노임단가 테이블의 공표 기관·적용일 메타데이터 누락 차단 확인) |\n| `ASM-102` | `P1` | 배낭 최적화의 예산 금액은 지정된 예산 버킷 단위(예: `10,000원` 단위 올림 정규화)를 적용해 다항 시간 내 정확해를 계산한다 | `TEST-104` (전수 부분집합 탐색 결과와 동적 계획법 최적해 일치 확인) |\n| `ASM-103` | `P0` | 2026년 대한민국 최저시급(`10,320원`), 4대보험 사업주 부담률(숙박·음식점업 산재 `0.86%` 포함), 한국관광공사 2026 등급평가지표, 질병관리청 2026 레지오넬라 지침은 기준일과 출처 스냅샷(`references/docs/hotel-operations/`)을 함께 버전 관리한다 | `TEST-109` · `TEST-112` (법정 요율·등급보류 감사 정합성 및 `references/sync_references.py --check`) |\n\n---\n\n## 3. 기능 요구사항 (`S` — `Functional Requirements`, `EARS` 구문)\n\n| ID | 우선순위 | EARS 유형 | 요구사항 명세 (`RFC 2119` 규범 동사 필수) | 상위 목표 | 검증 식별자 (`Verify`) |\n| :---: | :---: | :--- | :--- | :---: | :---: |\n| `FR-101` | `P0` | `Unwanted-Behavior` | 만약 구매·리모델링 요청이 `P0` 사유(`SAFETY_OR_LAW`, `ROOM_OUTAGE_PREVENTION`, `CONTRACTED_BOOKING`)를 선언했으나 증빙 요약(`mandatory_evidence_summary`)이 비어 있으면, `basisbook`는 해당 요청을 `P1`로 강등하고 `unverified_p0_demoted` 경고를 반드시 기록해야 한다. | `G-101` | `TEST-101` |\n| `FR-102` | `P0` | `Event-Driven` | 단일 구매 요청에 최소 필수 수량 옵션(`minimum_mandatory_option`)과 추가 여유·등급 업그레이드 옵션(`discretionary_options`)이 함께 제출될 때, `basisbook`는 최소 필수분만 `P0`로 선배정하고 추가 증분 비용과 증분 가치를 `P1` 배낭 후보로 반드시 분리해야 한다. | `G-101` | `TEST-102` |\n| `FR-103` | `P0` | `Unwanted-Behavior` | 만약 검증된 `P0` 필수 항목 총합이 가용 예산(`total_budget_krw`)을 초과하면, `basisbook`는 `is_mandatory_budget_deficit=True`, 정확한 부족 금액(`mandatory_deficit_krw`), `requires_human_approval=True`를 반드시 반환하고 `P1` 선택을 중단해야 한다. | `G-101` | `TEST-103` |\n| `FR-104` | `P0` | `Complex` | 검증된 `P0` 선배정 후 잔여 예산이 `0원` 이상인 상태에서 `P1`·`P2` 후보와 대체 옵션이 존재할 때, `basisbook`는 4축 가중 가치 점수(재무 기여·고객군 영향·성수기 임박도·공급 위험도)에서 불확실성 패널티를 차감한 총 가치를 최대화하는 다중 선택 배낭 최적 조합과 보류 항목별 사유를 반드시 반환해야 한다. | `G-102` | `TEST-104` |\n| `FR-105` | `P0` | `Event-Driven` | 호텔 리모델링 공종 레시피(`CompositeRateRecipe`: 자재·노무 품·경비·영업중 할증률)가 입력될 때, `basisbook`는 대한건설협회 시중노임단가와 자재 할증률을 적용해 단위당 일위대가(`UnitPriceCandidate`)를 `Decimal`로 산출하고 출처 메타데이터를 반드시 부착해야 한다. | `G-103` | `TEST-105` |\n| `FR-106` | `P0` | `Event-Driven` | 호텔 리모델링 공사 원가를 적산할 때, `basisbook`는 조달청 제비율 구조(간접노무비 · 건강보험 `3.595%` · 국민연금 `4.75%` · 노인장기요양 `건강보험의 13.14%` · 산업안전보건관리비 · 일반관리비 · 재료비 제외 이윤 · 부가가치세)를 분리 항목으로 반드시 계산해야 한다. | `G-103` | `TEST-106` |\n| `FR-107` | `P0` | `Unwanted-Behavior` | 만약 호텔 운영 프로필에 입력된 하우스키핑 또는 프런트 시급이 2026년 법정 최저임금(`10,320원`) 미만이면, `basisbook`는 가견적 산출을 즉시 거부하고 `ValueError`로 반드시 차단해야 한다. | `G-104` | `TEST-109` |\n| `FR-108` | `P0` | `Event-Driven` | 호텔 운영 프로필(성급·객실 수·점유율·3교대 프런트·세탁 방식)이 입력될 때, `basisbook`는 성급별 하우스키핑 생산성, 근로기준법 제56조 야간 `50%` 가산, 2026 사업주 4대보험 배수, `3~5 PAR` 부족분 `P0` 분리 및 `USALI 12판` `GOP`·`CPOR`·`FF&E` 적립금을 반드시 산출해야 한다. | `G-104` | `TEST-110` |\n| `FR-109` | `P0` | `Event-Driven` | 호텔 성급·안전·위생 준수 감사를 실행할 때, `basisbook`는 한국관광공사 2026 등급평가지표 필수 결격 조건(`PMS`·외국어 인력·식음료업장 수·연회 `50인`·`CCTV 30일`)과 질병관리청 2026 레지오넬라 수온 기준(`온수탱크 >=60℃`, `말단 >=50℃`, `냉수 <=20℃`) 위반을 `ComplianceGapAlert`로 반드시 반환해야 한다. | `G-104` | `TEST-112` |\n| `FR-110` | `P1` | `Event-Driven` | 호텔 월간 운영 가견적 결과를 예산 배낭 최적화로 연계할 때, `basisbook`는 `USALI` 계정별 원가 항목을 `P0` 필수와 `P1` 재량·적립 `BudgetRequestItem`으로 변환하고 공정거래위원회 고시 내용연수 기반 연차 교체 기준을 반드시 제공해야 한다. | `G-104` | `TEST-113` |\n\n---\n\n## 4. 정량 품질 요구사항 (`S` — `Quality / Non-Functional Requirements`)\n\n| ID | 우선순위 | 품질 속성 (`ISO 25010`) | 정량 요구사항 명세 (수치 · 단위 필수) | 상위 목표 | 검증 식별자 (`Verify`) |\n| :---: | :---: | :--- | :--- | :---: | :---: |\n| `NFR-101` | `P0` | 이식성 · 순수성 | `src/basisbook/domain/budget_optimizer/`, `src/basisbook/domain/remodeling/`, `src/basisbook/domain/hotel_operations/` 모듈은 항상 외부 서드파티 패키지 `0개`, 파이썬 표준 라이브러리만으로 반드시 동작해야 한다. | `G-102` | `TEST-107` |\n| `NFR-102` | `P0` | 정확성 · 성능 | `20개` 구매·리모델링 요청(각 최대 `3개` 옵션)과 `50,000,000원` 예산을 최적화할 때, `basisbook`는 로컬 단일 코어 기준 `250ms` 이내에 결정론적 해시와 최적안을 반드시 반환해야 한다. | `G-102` | `TEST-108` |"
     },
     {
       "id": "estimation-srs",
@@ -1602,17 +1602,17 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "title": "가견적 엔진 유저 스토리(US-01~08) 및 EARS 요구사항 명세",
       "summary": "재료·노무·경비 가견적의 가격 결정 기준 5축, 8개 유저 스토리, ISO/IEC/IEEE 29148·EARS 검증 추적 표.",
       "path": "docs/requirements/preliminary-estimation-srs.md",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/docs/requirements/preliminary-estimation-srs.md",
-      "markdown": "# 가견적 엔진 유저 스토리 및 요구사항 명세서 (`SRS` · `EARS`)\n\n<\!-- [왜] 재료비·노무비·경비·물품 구매 가견적 엔진의 가격 결정 기준과 8개 유저 스토리를 검증 가능한 요구사항으로 고정해 구현·테스트·온보딩 문서 간 기준을 일치시킨다. -->\n<\!-- [동작] 상위 목표(G-001~G-003), 환경 가정(ASM-001~ASM-002), 유저 스토리(US-01~US-08), EARS 기능 요구사항(FR-001~FR-008), 정량 품질 요구사항(NFR-001~NFR-003)을 테스트 식별자와 1:1 매핑한다. -->\n<\!-- [확인] ~/githubs/bin/req-lint check --strict docs/requirements/preliminary-estimation-srs.md 및 make test-domain. -->\n<\!-- [한계] 1단계에서는 순수 Decimal 적산·비교 엔진, PDF 제외 7종 파일 파서, 마크다운/명령줄 출력을 구현하며 웹 화면과 인프라 어댑터는 2~3단계에서 연결한다. -->\n\n## 1. 시스템 목적 및 상위 목표 (`Goals`)\n\n| Goal ID | 상위 목표 (`Why`) | 성공 판정 기준 (`Falsification / Acceptance`) | 비범위 경계 (`Out-of-Scope`) |\n| :---: | :--- | :--- | :--- |\n| `G-001` | 재료비·노무비·경비 및 물품 구매 가견적을 대규모 언어 모델 암산 없이 `Decimal`로 0원 오차로 산출한다 | 동일 입력·동일 `PricingPolicy` 10회 반복 시 계산 결과 해시가 100% 일치하고 항목 합계 오차가 `0`원이다 | 법적 구속력이 있는 최종 계약 견적서·세무 신고서 발행은 범위 밖이다 |\n| `G-002` | 복수 거래처 견적·단가표·실거래가 간 단위·부가가치세·통화·유효기간 차이를 정규화하고 기준별 가견적을 비교한다 | 부가가치세 포함/별도·포장 단위·환율 정규화 및 4종 단가 채택 기준 비교 테스트가 100% 통과한다 | 비정형 설계 도면의 자동 물량 산출은 1단계 범위 밖이다 |\n| `G-003` | 가견적서의 모든 수치에 원본 문서 좌표와 계산 근거를 연결하고 근거 부족·임계 초과 시 사람 개입 승인을 강제한다 | 근거 없는 추정 항목이나 유효기간 만료 단가가 포함되면 자동 확정이 차단되고 `requires_human_approval=True`를 반환한다 | 외부 전자결재 시스템 자동 결재 연동은 1단계 범위 밖이다 |\n\n---\n\n## 2. 유저 스토리 목록 (`US-01` ~ `US-08`)\n\n| 스토리 ID | 역할 -> 행동 -> 목적 | 연결 요구사항 |\n| :---: | :--- | :---: |\n| `US-01` | 견적 담당자로서, `PDF`를 제외한 정형(`CSV`·`TSV`)·반정형 3종(`JSON`·`JSONL`·`YAML`)·비정형 2종(`Markdown`·`TXT`) 견적 파일과 기준표를 올려 품목·단위·단가·부가가치세 기준·유효기간을 원본 좌표와 함께 원장화한다. | `FR-001` |\n| `US-02` | 견적 담당자로서, 단위·부가가치세·통화·유효기간이 다른 단가 근거가 섞여 있을 때 정규화 규칙을 적용하거나 불일치 경고를 받는다. | `FR-002` |\n| `US-03` | 견적 담당자로서, 단가 채택 기준 4종(최저가·중앙값/절사평균·최근 실거래가·기준 단가표)과 손실률·제경비율·이윤율·절사 단위를 정책으로 선택한다. | `FR-003` |\n| `US-04` | 견적 담당자로서, 재료비·노무비·경비 내역을 입력해 `Decimal` 기반 확정 소계·총액과 하한/기준/상한 3구간 가견적을 산출한다. | `FR-004` |\n| `US-05` | 의사결정자로서, 두 가격 결정 기준 또는 거래처 조합의 가견적을 나란히 비교해 항목별 차액과 총액 증감률을 확인한다. | `FR-005` |\n| `US-06` | 검토자로서, 가견적 표의 모든 숫자에 대해 원본 문서 해시·페이지/시트·셀 좌표와 적용된 계산 수식을 역추적한다. | `FR-006` |\n| `US-07` | 승인권자로서, 단가 근거 부재·유효기간 경과·예산 상한 초과 가견적이 승인 대기 상태로 멈추고 승인 시 감사 기록이 남도록 통제한다. | `FR-007` |\n| `US-08` | 견적 담당자로서, 산출된 가견적서와 근거 부록을 마크다운·`CSV`·`JSON`으로 내보내고 명령줄·웹에서 동일 결과를 확인한다. | `FR-008` |\n\n---\n\n## 3. 도메인 지식 및 환경 가정 (`D` — `Domain Assumptions`)\n\n| ID | 우선순위 | 환경 가정 진술 (`World / Environment Fact`) | 가정 붕괴 시 감지 · 완화 수단 (`Verify`) |\n| :---: | :---: | :--- | :--- |\n| `ASM-001` | `P0` | 입력 수량·단가·요율은 `Decimal` 문자열 또는 정수 기반 10진 표현으로 전달되며 이진 부동소수점 반올림 오차를 포함하지 않는다 | `TEST-001` (비정상 음수 요율·0 이하 포장 수량 입력 시 정책 검증 예외 차단 확인) |\n| `ASM-002` | `P1` | 외화 단가를 기준 통화로 환산할 때는 기준일과 명시적 환율 비율이 `PricingPolicy.exchange_rates_to_target`에 제공된다 | `TEST-002` (환율 미제공 외화 후보 입력 시 자동 환산 거부 및 경고 반환 확인) |\n\n---\n\n## 4. 기능 요구사항 (`S` — `Functional Requirements`, `EARS` 구문)\n\n| ID | 우선순위 | EARS 유형 | 요구사항 명세 (`RFC 2119` 규범 동사 필수) | 상위 목표 | 검증 식별자 (`Verify`) |\n| :---: | :---: | :---: | :--- | :---: | :---: |\n| `FR-001` | `P0` | `Ubiquitous` | `factdiff` 가견적 엔진은 항상 모든 단가 후보(`UnitPriceCandidate`)에 출처 구분(`VENDOR_QUOTE`, `ACTUAL_ORDER`, `REFERENCE_RATE_TABLE`, `ESTIMATED_FALLBACK`)과 원본 위치(`SourceLocation`)를 반드시 유지해야 한다. | `G-003` | `TEST-001` |\n| `FR-002` | `P0` | `Event-Driven` | 단가 후보에 부가가치세 포함 단가 또는 포장 단위 수량(`package_quantity > 1`) 또는 외화 통화가 포함될 때, `factdiff`는 기준 단가 비교 전에 부가가치세 별도·기본 단위·기준 통화로 반드시 정규화해야 한다. | `G-002` | `TEST-002` |\n| `FR-003` | `P0` | `State-Driven` | 사용자가 4종 단가 채택 기준(`LOWEST_PRICE`, `MEDIAN_PRICE`/`TRIMMED_MEAN_PRICE`, `LATEST_ACTUAL_ORDER`, `REFERENCE_RATE_TABLE`) 중 하나를 선택한 상태에서 가견적을 산출하는 동안, `factdiff`는 해당 기준에 맞는 후보 단가를 결정론적으로 반드시 선택해야 한다. | `G-002` | `TEST-003` |\n| `FR-004` | `P0` | `Event-Driven` | 재료비·노무비·경비 항목 목록과 `PricingPolicy`가 입력될 때, `factdiff`는 손실률·최소 발주 수량 올림·간접노무비·일반관리비·이윤·예비비·부가가치세·지정 절사 단위를 `Decimal`로 계산하고 하한/기준/상한 총액을 반드시 반환해야 한다. | `G-001` | `TEST-004` |\n| `FR-005` | `P0` | `Event-Driven` | 두 개의 산출 결과(`EstimateSummaryResult`)를 비교할 때, `factdiff`는 항목별 차액·증감률과 총액 차액·총액 증감률을 계산해 비교 표 모델(`EstimateComparisonDiff`)을 반드시 반환해야 한다. | `G-002` | `TEST-005` |\n| `FR-006` | `P0` | `Ubiquitous` | `factdiff`는 항상 모든 확정 항목 결과(`EstimatedLineResult`)에 적용 수식 문자열과 선택된 원본 좌표 목록(`selected_source_locations`) 및 전체 계산 해시(`calculation_hash_sha256`)를 반드시 포함해야 한다. | `G-003` | `TEST-006` |\n| `FR-007` | `P0` | `Unwanted-Behavior` | 만약 단가 근거 누락, 추정 폴백 사용, 유효기간 경과 단가, 또는 승인 임계 금액 초과가 발생하면, `factdiff`는 `requires_human_approval=True`와 구체 사유 코드를 반드시 설정해야 한다. | `G-003` | `TEST-007` |\n| `FR-008` | `P1` | `Event-Driven` | 사용자가 가견적서 마크다운 내보내기를 요청할 때, `factdiff`는 원가 요약표·재료/노무/경비 상세표·출처 좌표 부록을 화면 산출값과 `100%` 일치하게 반드시 렌더링해야 한다. | `G-001` | `TEST-008` |\n| `FR-009` | `P0` | `Unwanted-Behavior` | 만약 입력 파일이 `PDF`(`.pdf`), 바이너리 오피스(`.xlsx`/`.xls`/`.docx`/`.hwp`), 또는 허용 범위 밖 반정형(`.xml`/`.html`)이면, `factdiff`는 파싱을 거부하고 `UnsupportedDocumentFormatError`로 반드시 차단해야 한다. | `G-001` | `TEST-011` |\n| `FR-010` | `P0` | `Event-Driven` | 허용된 7종 파일(`CSV`·`TSV`, 반정형 `JSON`·`JSONL`·`YAML`, 비정형 `Markdown`·`TXT`)이 바이트로 입력될 때, `factdiff`는 원본 `SHA-256`과 행·줄·JSON Pointer 좌표를 유지해 `Decimal` 단가 후보를 결정론적으로 반드시 파싱해야 한다. | `G-003` | `TEST-012` |\n\n---\n\n## 5. 정량 품질 요구사항 (`S` — `Quality / Non-Functional Requirements`)\n\n| ID | 우선순위 | 품질 속성 (`ISO 25010`) | 정량 요구사항 명세 (수치 · 단위 필수) | 상위 목표 | 검증 식별자 (`Verify`) |\n| :---: | :---: | :--- | :--- | :---: | :---: |\n| `NFR-001` | `P0` | 이식성 · 순수성 | `src/factdiff/domain/estimation/` 모듈은 항상 외부 서드파티 패키지 `0개`, 파이썬 표준 라이브러리만으로 반드시 동작해야 한다. | `G-001` | `TEST-009` |\n| `NFR-002` | `P0` | 정확성 · 결정론 | 동일한 내역과 `PricingPolicy`로 가견적을 `10회` 반복 산출하는 동안, `factdiff`는 `calculation_hash_sha256`과 총액을 `100%` 동일하게 반드시 출력해야 한다. | `G-001` | `TEST-010` |\n| `NFR-003` | `P1` | 성능 효율성 | `100개` 품목과 각 `3개` 단가 후보를 포함한 가견적을 산출할 때, `factdiff`는 로컬 단일 코어 기준 `200ms` 이내에 계산을 반드시 완료해야 한다. | `G-001` | `TEST-010` |"
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/requirements/preliminary-estimation-srs.md",
+      "markdown": "# 가견적 엔진 유저 스토리 및 요구사항 명세서 (`SRS` · `EARS`)\n\n<\!-- [왜] 재료비·노무비·경비·물품 구매 가견적 엔진의 가격 결정 기준과 8개 유저 스토리를 검증 가능한 요구사항으로 고정해 구현·테스트·온보딩 문서 간 기준을 일치시킨다. -->\n<\!-- [동작] 상위 목표(G-001~G-003), 환경 가정(ASM-001~ASM-002), 유저 스토리(US-01~US-08), EARS 기능 요구사항(FR-001~FR-008), 정량 품질 요구사항(NFR-001~NFR-003)을 테스트 식별자와 1:1 매핑한다. -->\n<\!-- [확인] ~/githubs/bin/req-lint check --strict docs/requirements/preliminary-estimation-srs.md 및 make test-domain. -->\n<\!-- [한계] 1단계에서는 순수 Decimal 적산·비교 엔진, PDF 제외 7종 파일 파서, 마크다운/명령줄 출력을 구현하며 웹 화면과 인프라 어댑터는 2~3단계에서 연결한다. -->\n\n## 1. 시스템 목적 및 상위 목표 (`Goals`)\n\n| Goal ID | 상위 목표 (`Why`) | 성공 판정 기준 (`Falsification / Acceptance`) | 비범위 경계 (`Out-of-Scope`) |\n| :---: | :--- | :--- | :--- |\n| `G-001` | 재료비·노무비·경비 및 물품 구매 가견적을 대규모 언어 모델 암산 없이 `Decimal`로 0원 오차로 산출한다 | 동일 입력·동일 `PricingPolicy` 10회 반복 시 계산 결과 해시가 100% 일치하고 항목 합계 오차가 `0`원이다 | 법적 구속력이 있는 최종 계약 견적서·세무 신고서 발행은 범위 밖이다 |\n| `G-002` | 복수 거래처 견적·단가표·실거래가 간 단위·부가가치세·통화·유효기간 차이를 정규화하고 기준별 가견적을 비교한다 | 부가가치세 포함/별도·포장 단위·환율 정규화 및 4종 단가 채택 기준 비교 테스트가 100% 통과한다 | 비정형 설계 도면의 자동 물량 산출은 1단계 범위 밖이다 |\n| `G-003` | 가견적서의 모든 수치에 원본 문서 좌표와 계산 근거를 연결하고 근거 부족·임계 초과 시 사람 개입 승인을 강제한다 | 근거 없는 추정 항목이나 유효기간 만료 단가가 포함되면 자동 확정이 차단되고 `requires_human_approval=True`를 반환한다 | 외부 전자결재 시스템 자동 결재 연동은 1단계 범위 밖이다 |\n\n---\n\n## 2. 유저 스토리 목록 (`US-01` ~ `US-08`)\n\n| 스토리 ID | 역할 -> 행동 -> 목적 | 연결 요구사항 |\n| :---: | :--- | :---: |\n| `US-01` | 견적 담당자로서, `PDF`를 제외한 정형(`CSV`·`TSV`)·반정형 3종(`JSON`·`JSONL`·`YAML`)·비정형 2종(`Markdown`·`TXT`) 견적 파일과 기준표를 올려 품목·단위·단가·부가가치세 기준·유효기간을 원본 좌표와 함께 원장화한다. | `FR-001` |\n| `US-02` | 견적 담당자로서, 단위·부가가치세·통화·유효기간이 다른 단가 근거가 섞여 있을 때 정규화 규칙을 적용하거나 불일치 경고를 받는다. | `FR-002` |\n| `US-03` | 견적 담당자로서, 단가 채택 기준 4종(최저가·중앙값/절사평균·최근 실거래가·기준 단가표)과 손실률·제경비율·이윤율·절사 단위를 정책으로 선택한다. | `FR-003` |\n| `US-04` | 견적 담당자로서, 재료비·노무비·경비 내역을 입력해 `Decimal` 기반 확정 소계·총액과 하한/기준/상한 3구간 가견적을 산출한다. | `FR-004` |\n| `US-05` | 의사결정자로서, 두 가격 결정 기준 또는 거래처 조합의 가견적을 나란히 비교해 항목별 차액과 총액 증감률을 확인한다. | `FR-005` |\n| `US-06` | 검토자로서, 가견적 표의 모든 숫자에 대해 원본 문서 해시·페이지/시트·셀 좌표와 적용된 계산 수식을 역추적한다. | `FR-006` |\n| `US-07` | 승인권자로서, 단가 근거 부재·유효기간 경과·예산 상한 초과 가견적이 승인 대기 상태로 멈추고 승인 시 감사 기록이 남도록 통제한다. | `FR-007` |\n| `US-08` | 견적 담당자로서, 산출된 가견적서와 근거 부록을 마크다운·`CSV`·`JSON`으로 내보내고 명령줄·웹에서 동일 결과를 확인한다. | `FR-008` |\n\n---\n\n## 3. 도메인 지식 및 환경 가정 (`D` — `Domain Assumptions`)\n\n| ID | 우선순위 | 환경 가정 진술 (`World / Environment Fact`) | 가정 붕괴 시 감지 · 완화 수단 (`Verify`) |\n| :---: | :---: | :--- | :--- |\n| `ASM-001` | `P0` | 입력 수량·단가·요율은 `Decimal` 문자열 또는 정수 기반 10진 표현으로 전달되며 이진 부동소수점 반올림 오차를 포함하지 않는다 | `TEST-001` (비정상 음수 요율·0 이하 포장 수량 입력 시 정책 검증 예외 차단 확인) |\n| `ASM-002` | `P1` | 외화 단가를 기준 통화로 환산할 때는 기준일과 명시적 환율 비율이 `PricingPolicy.exchange_rates_to_target`에 제공된다 | `TEST-002` (환율 미제공 외화 후보 입력 시 자동 환산 거부 및 경고 반환 확인) |\n\n---\n\n## 4. 기능 요구사항 (`S` — `Functional Requirements`, `EARS` 구문)\n\n| ID | 우선순위 | EARS 유형 | 요구사항 명세 (`RFC 2119` 규범 동사 필수) | 상위 목표 | 검증 식별자 (`Verify`) |\n| :---: | :---: | :---: | :--- | :---: | :---: |\n| `FR-001` | `P0` | `Ubiquitous` | `basisbook` 가견적 엔진은 항상 모든 단가 후보(`UnitPriceCandidate`)에 출처 구분(`VENDOR_QUOTE`, `ACTUAL_ORDER`, `REFERENCE_RATE_TABLE`, `ESTIMATED_FALLBACK`)과 원본 위치(`SourceLocation`)를 반드시 유지해야 한다. | `G-003` | `TEST-001` |\n| `FR-002` | `P0` | `Event-Driven` | 단가 후보에 부가가치세 포함 단가 또는 포장 단위 수량(`package_quantity > 1`) 또는 외화 통화가 포함될 때, `basisbook`는 기준 단가 비교 전에 부가가치세 별도·기본 단위·기준 통화로 반드시 정규화해야 한다. | `G-002` | `TEST-002` |\n| `FR-003` | `P0` | `State-Driven` | 사용자가 4종 단가 채택 기준(`LOWEST_PRICE`, `MEDIAN_PRICE`/`TRIMMED_MEAN_PRICE`, `LATEST_ACTUAL_ORDER`, `REFERENCE_RATE_TABLE`) 중 하나를 선택한 상태에서 가견적을 산출하는 동안, `basisbook`는 해당 기준에 맞는 후보 단가를 결정론적으로 반드시 선택해야 한다. | `G-002` | `TEST-003` |\n| `FR-004` | `P0` | `Event-Driven` | 재료비·노무비·경비 항목 목록과 `PricingPolicy`가 입력될 때, `basisbook`는 손실률·최소 발주 수량 올림·간접노무비·일반관리비·이윤·예비비·부가가치세·지정 절사 단위를 `Decimal`로 계산하고 하한/기준/상한 총액을 반드시 반환해야 한다. | `G-001` | `TEST-004` |\n| `FR-005` | `P0` | `Event-Driven` | 두 개의 산출 결과(`EstimateSummaryResult`)를 비교할 때, `basisbook`는 항목별 차액·증감률과 총액 차액·총액 증감률을 계산해 비교 표 모델(`EstimateComparisonDiff`)을 반드시 반환해야 한다. | `G-002` | `TEST-005` |\n| `FR-006` | `P0` | `Ubiquitous` | `basisbook`는 항상 모든 확정 항목 결과(`EstimatedLineResult`)에 적용 수식 문자열과 선택된 원본 좌표 목록(`selected_source_locations`) 및 전체 계산 해시(`calculation_hash_sha256`)를 반드시 포함해야 한다. | `G-003` | `TEST-006` |\n| `FR-007` | `P0` | `Unwanted-Behavior` | 만약 단가 근거 누락, 추정 폴백 사용, 유효기간 경과 단가, 또는 승인 임계 금액 초과가 발생하면, `basisbook`는 `requires_human_approval=True`와 구체 사유 코드를 반드시 설정해야 한다. | `G-003` | `TEST-007` |\n| `FR-008` | `P1` | `Event-Driven` | 사용자가 가견적서 마크다운 내보내기를 요청할 때, `basisbook`는 원가 요약표·재료/노무/경비 상세표·출처 좌표 부록을 화면 산출값과 `100%` 일치하게 반드시 렌더링해야 한다. | `G-001` | `TEST-008` |\n| `FR-009` | `P0` | `Unwanted-Behavior` | 만약 입력 파일이 `PDF`(`.pdf`), 바이너리 오피스(`.xlsx`/`.xls`/`.docx`/`.hwp`), 또는 허용 범위 밖 반정형(`.xml`/`.html`)이면, `basisbook`는 파싱을 거부하고 `UnsupportedDocumentFormatError`로 반드시 차단해야 한다. | `G-001` | `TEST-011` |\n| `FR-010` | `P0` | `Event-Driven` | 허용된 7종 파일(`CSV`·`TSV`, 반정형 `JSON`·`JSONL`·`YAML`, 비정형 `Markdown`·`TXT`)이 바이트로 입력될 때, `basisbook`는 원본 `SHA-256`과 행·줄·JSON Pointer 좌표를 유지해 `Decimal` 단가 후보를 결정론적으로 반드시 파싱해야 한다. | `G-003` | `TEST-012` |\n\n---\n\n## 5. 정량 품질 요구사항 (`S` — `Quality / Non-Functional Requirements`)\n\n| ID | 우선순위 | 품질 속성 (`ISO 25010`) | 정량 요구사항 명세 (수치 · 단위 필수) | 상위 목표 | 검증 식별자 (`Verify`) |\n| :---: | :---: | :--- | :--- | :---: | :---: |\n| `NFR-001` | `P0` | 이식성 · 순수성 | `src/basisbook/domain/estimation/` 모듈은 항상 외부 서드파티 패키지 `0개`, 파이썬 표준 라이브러리만으로 반드시 동작해야 한다. | `G-001` | `TEST-009` |\n| `NFR-002` | `P0` | 정확성 · 결정론 | 동일한 내역과 `PricingPolicy`로 가견적을 `10회` 반복 산출하는 동안, `basisbook`는 `calculation_hash_sha256`과 총액을 `100%` 동일하게 반드시 출력해야 한다. | `G-001` | `TEST-010` |\n| `NFR-003` | `P1` | 성능 효율성 | `100개` 품목과 각 `3개` 단가 후보를 포함한 가견적을 산출할 때, `basisbook`는 로컬 단일 코어 기준 `200ms` 이내에 계산을 반드시 완료해야 한다. | `G-001` | `TEST-010` |"
     },
     {
       "id": "adr-0001",
       "badge": "ADR-0001",
       "title": "12계층 아키텍처 · Temporal/LangGraph 경계 · 수치 비교 3단계",
-      "summary": "Why·How·Verify·Limit 프레임워크로 확정한 factdiff 핵심 설계 결정과 Google AI Ultra 공식 크레딧 활용 경계.",
+      "summary": "Why·How·Verify·Limit 프레임워크로 확정한 basisbook 핵심 설계 결정과 Google AI Ultra 공식 크레딧 활용 경계.",
       "path": "docs/adr/0001-architecture-and-control-layers.md",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/docs/adr/0001-architecture-and-control-layers.md",
-      "markdown": "# ADR-0001: 12계층 아키텍처 · `Temporal`-`LangGraph` 경계 · 수치 비교 3단계 분리\n\n<\!-- [왜] 근거 추적형 문서 연구·수치 비교 봇의 핵심 기술 선택과 경계 조건을 Why·How·Verify·Limit 프레임워크로 영구 기록한다. -->\n<\!-- [동작] 12계층 기술 스택, Temporal과 LangGraph 분리 규칙, 수치 추출·계산·검증 3단계, Google AI Ultra 모델 계층화 정책을 명문화한다. -->\n<\!-- [확인] src/factdiff/domain/ports/control_ports.py(14개 포트), tests/unit/test_domain_policies.py, make verify-all. -->\n<\!-- [한계] 0단계 시점의 아키텍처 기준선이며 실측 지연·처리량 수치는 2~4단계 통합 벤치마크 후 갱신한다. -->\n\n## 1. 왜 이 아키텍처가 필요한가 (Why · 문제와 배경)\n\n일반 에이전트 프레임워크만 연결해 문서 수치 비교 봇을 만들면 네 가지 구조적 결함이 반복된다.\n\n1. **표·단위 손실 및 변환 오차**: PDF·이진 오피스 문서 변환은 병합 셀·줄바꿈·문자 인식 오차를 만들고, 일반 텍스트 청킹은 표의 행·열 헤더와 단위 표기(\"(단위: 백만원)\")를 숫자와 분리한다.\n2. **모델 암산 환각**: `Large Language Model (대규모 언어 모델)`이 직접 합계·증감률·단위 환산을 계산하면 부동소수점·산술·근거 없는 숫자 생성 오류가 발생한다.\n3. **장기 대기·장애 복구 취약**: 사람 개입 승인 대기나 다수 문서 분석 도중 프로세스가 재시작되면 상태가 유실되거나 외부 도구가 중복 실행된다.\n4. **워커-게이트웨이 스트리밍 단절**: 백그라운드 워커와 웹·메신저 서버가 분리될 때 실시간 진행 이벤트와 재연결 재생 경로가 누락된다.\n\n## 2. 어떻게 동작하는가 (How · 핵심 경계와 입출력)\n\n### 2.1 `Functional Core, Imperative Shell (함수형 코어, 명령형 셸)`\n- `src/factdiff/domain/`은 파이썬 표준 라이브러리만 사용한다(외부 의존성 `0`개).\n- 모든 외부 인프라(`FastAPI`, `Redis Streams`, `MinIO`, `PostgreSQL`/`pgvector`, `PyYAML`, `markdown-it-py`, `Docker`/`gVisor`, `LiteLLM`, `LangGraph`, `Temporal`, `OpenTelemetry`/`Langfuse`)는 `src/factdiff/domain/ports/control_ports.py`의 14개 `Protocol` 포트 뒤로 격리한다.\n\n### 2.2 `Temporal`과 `LangGraph` 책임 분리\n- `Temporal` 워크플로우는 결정론을 유지하며 작업 수명 주기, 테넌트 동시성 큐, 장기 승인 시그널 대기, 취소 시그널, 전체 시간 상한만 담당한다.\n- `LangGraph`는 `Temporal` 액티비티 내부에서 `PostgreSQL` 체크포인터와 함께 실행되고 노드마다 하트비트를 전송한다. 승인 중단점(`interrupt()`)에 도달하면 액티비티를 즉시 종료해 워커를 반납하고, 승인 시그널 수신 후 체크포인트에서 재개한다.\n\n### 2.3 입력 형식 엄격 한정(PDF 전면 제외) 및 수치 추출·비교·검증 3단계 분리\n- **허용 입력 형식 3개 군 7종 엄격 한정 (`input_format_policy.py`)**:\n  - **정형 표 (`2종`)**: `CSV` (`.csv`), `TSV` (`.tsv`)\n  - **반정형 (`3종 한정`)**: `JSON` (`.json`), `JSONL`/`NDJSON` (`.jsonl`, `.ndjson`), `YAML` (`.yaml`, `.yml`) — `XML`·`HTML`·`TOML`·`INI` 제외\n  - **비정형 평문 (`2종 한정`)**: `Markdown` (`.md`), `Plain Text` (`.txt`)\n  - **명시적 차단 (`Fail-Closed`)**: `PDF` (`.pdf`), 바이너리 오피스(`.xlsx`/`.xls`/`.docx`/`.hwp`), `XML`/`HTML`은 변환 오차와 표 깨짐을 막기 위해 앞단 도메인 정책에서 즉시 거부(`UnsupportedDocumentFormatError`)한다.\n1. **구조화 추출**: 허용된 원본 파일을 `SHA-256`으로 `MinIO`에 불변 저장하고, 표준 `csv`/`json`·`PyYAML(safe_load)`·`markdown-it-py`로 행·줄·JSON Pointer 좌표를 보존해 `PostgreSQL` `numeric_facts` 원장에 `Decimal` 원형으로 기록한다.\n2. **비교 가능성 검사 및 격리 계산**: `comparison_policy.py`가 단위·통화·기간·회계기준 일치를 검사하고, 통과한 수치만 `Docker`/`gVisor` 격리 샌드박스의 `Decimal`·`pint`·`pandas` 코드로 계산해 코드·결과 해시를 `calculation_records`에 보존한다.\n3. **주장-근거 강제 검증**: `claim_verification_policy.py`가 보고서 초안의 모든 수치 주장을 `numeric_facts`와 `calculation_records`에 1:1 대조해 미근거·불일치 숫자를 차단한다.\n\n### 2.4 Google AI Ultra 크레딧 활용 경계\n- 소비자 웹 세션 스크래핑 대신 Google AI Ultra 구독의 월간 Google AI Studio / Google Cloud 크레딧을 공식 `Gemini` 인증 키에 연결해 `LiteLLM`으로 호출한다.\n- 경량 Flash 모델(분류·추출), 상위 Pro 모델(계획·상충 해석·보고서 합성), 멀티모달 모델(차트 이미지 한정) 3계층 라우팅과 명시적 컨텍스트 캐싱, `ExecutionBudgetLimit` 회로 차단기를 적용한다.\n\n## 3. 무엇으로 확인하는가 (Verify · 판정 기준)\n\n- `tests/unit/test_domain_policies.py`: 단위·통화·기간·회계기준 불일치 차단, 잠정치 대 확정치 상충 탐지, 환각 수치 차단, 예산 초과 차단, 타 테넌트 승인 차단, 도메인 코어 외부 `import` `0`건 AST 검증.\n- `make verify-all`: `source-header lint --strict .`, `ruff check`, `generate_tech_stack_docs.py --check`, `build_site.py --check --strict --json`, 전체 단위 테스트 통과.\n- 2~4단계 추가 게이트: 실제 `PostgreSQL`·`Redis Streams`·`MinIO`·`Temporal`·`Docker` 샌드박스 통합·보안 테스트 및 `DeepEval` 골든셋.\n\n## 4. 어디까지이고 대가·한계는 무엇인가 (Limit & Trade-off)\n\n- **의도적 제외**: `PDF`·바이너리 오피스 문서 변환(표·숫자 추출 오차로 `Decimal 0원 오차` 훼손), `XML`·`HTML` 웹 스크래핑, 실시간 양방향 음성·영상 스트리밍은 범위 밖이다.\n- **로컬 개발 경계**: macOS 로컬 개발 환경에서는 리눅스 커널 전용 `gVisor`(`runsc`) 대신 Docker 가상머신 경계와 `--network none`·읽기 전용 루트·비권한 사용자 제약으로 동작하며, `gVisor` 커널 격리는 리눅스 운영 호스트에서 검증한다.\n- **인프라 복잡도 대가**: 자체 호스팅 일관성을 위해 `PostgreSQL`, `Redis`, `MinIO`, `Temporal`, `Langfuse` 컨테이너를 `Docker Compose`로 함께 운영한다."
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/adr/0001-architecture-and-control-layers.md",
+      "markdown": "# ADR-0001: 12계층 아키텍처 · `Temporal`-`LangGraph` 경계 · 수치 비교 3단계 분리\n\n<\!-- [왜] 근거 추적형 문서 연구·수치 비교 봇의 핵심 기술 선택과 경계 조건을 Why·How·Verify·Limit 프레임워크로 영구 기록한다. -->\n<\!-- [동작] 12계층 기술 스택, Temporal과 LangGraph 분리 규칙, 수치 추출·계산·검증 3단계, Google AI Ultra 모델 계층화 정책을 명문화한다. -->\n<\!-- [확인] src/basisbook/domain/ports/control_ports.py(14개 포트), tests/unit/test_domain_policies.py, make verify-all. -->\n<\!-- [한계] 0단계 시점의 아키텍처 기준선이며 실측 지연·처리량 수치는 2~4단계 통합 벤치마크 후 갱신한다. -->\n\n## 1. 왜 이 아키텍처가 필요한가 (Why · 문제와 배경)\n\n일반 에이전트 프레임워크만 연결해 문서 수치 비교 봇을 만들면 네 가지 구조적 결함이 반복된다.\n\n1. **표·단위 손실 및 변환 오차**: PDF·이진 오피스 문서 변환은 병합 셀·줄바꿈·문자 인식 오차를 만들고, 일반 텍스트 청킹은 표의 행·열 헤더와 단위 표기(\"(단위: 백만원)\")를 숫자와 분리한다.\n2. **모델 암산 환각**: `Large Language Model (대규모 언어 모델)`이 직접 합계·증감률·단위 환산을 계산하면 부동소수점·산술·근거 없는 숫자 생성 오류가 발생한다.\n3. **장기 대기·장애 복구 취약**: 사람 개입 승인 대기나 다수 문서 분석 도중 프로세스가 재시작되면 상태가 유실되거나 외부 도구가 중복 실행된다.\n4. **워커-게이트웨이 스트리밍 단절**: 백그라운드 워커와 웹·메신저 서버가 분리될 때 실시간 진행 이벤트와 재연결 재생 경로가 누락된다.\n\n## 2. 어떻게 동작하는가 (How · 핵심 경계와 입출력)\n\n### 2.1 `Functional Core, Imperative Shell (함수형 코어, 명령형 셸)`\n- `src/basisbook/domain/`은 파이썬 표준 라이브러리만 사용한다(외부 의존성 `0`개).\n- 모든 외부 인프라(`FastAPI`, `Redis Streams`, `MinIO`, `PostgreSQL`/`pgvector`, `PyYAML`, `markdown-it-py`, `Docker`/`gVisor`, `LiteLLM`, `LangGraph`, `Temporal`, `OpenTelemetry`/`Langfuse`)는 `src/basisbook/domain/ports/control_ports.py`의 14개 `Protocol` 포트 뒤로 격리한다.\n\n### 2.2 `Temporal`과 `LangGraph` 책임 분리\n- `Temporal` 워크플로우는 결정론을 유지하며 작업 수명 주기, 테넌트 동시성 큐, 장기 승인 시그널 대기, 취소 시그널, 전체 시간 상한만 담당한다.\n- `LangGraph`는 `Temporal` 액티비티 내부에서 `PostgreSQL` 체크포인터와 함께 실행되고 노드마다 하트비트를 전송한다. 승인 중단점(`interrupt()`)에 도달하면 액티비티를 즉시 종료해 워커를 반납하고, 승인 시그널 수신 후 체크포인트에서 재개한다.\n\n### 2.3 입력 형식 엄격 한정(PDF 전면 제외) 및 수치 추출·비교·검증 3단계 분리\n- **허용 입력 형식 3개 군 7종 엄격 한정 (`input_format_policy.py`)**:\n  - **정형 표 (`2종`)**: `CSV` (`.csv`), `TSV` (`.tsv`)\n  - **반정형 (`3종 한정`)**: `JSON` (`.json`), `JSONL`/`NDJSON` (`.jsonl`, `.ndjson`), `YAML` (`.yaml`, `.yml`) — `XML`·`HTML`·`TOML`·`INI` 제외\n  - **비정형 평문 (`2종 한정`)**: `Markdown` (`.md`), `Plain Text` (`.txt`)\n  - **명시적 차단 (`Fail-Closed`)**: `PDF` (`.pdf`), 바이너리 오피스(`.xlsx`/`.xls`/`.docx`/`.hwp`), `XML`/`HTML`은 변환 오차와 표 깨짐을 막기 위해 앞단 도메인 정책에서 즉시 거부(`UnsupportedDocumentFormatError`)한다.\n1. **구조화 추출**: 허용된 원본 파일을 `SHA-256`으로 `MinIO`에 불변 저장하고, 표준 `csv`/`json`·`PyYAML(safe_load)`·`markdown-it-py`로 행·줄·JSON Pointer 좌표를 보존해 `PostgreSQL` `numeric_facts` 원장에 `Decimal` 원형으로 기록한다.\n2. **비교 가능성 검사 및 격리 계산**: `comparison_policy.py`가 단위·통화·기간·회계기준 일치를 검사하고, 통과한 수치만 `Docker`/`gVisor` 격리 샌드박스의 `Decimal`·`pint`·`pandas` 코드로 계산해 코드·결과 해시를 `calculation_records`에 보존한다.\n3. **주장-근거 강제 검증**: `claim_verification_policy.py`가 보고서 초안의 모든 수치 주장을 `numeric_facts`와 `calculation_records`에 1:1 대조해 미근거·불일치 숫자를 차단한다.\n\n### 2.4 Google AI Ultra 크레딧 활용 경계\n- 소비자 웹 세션 스크래핑 대신 Google AI Ultra 구독의 월간 Google AI Studio / Google Cloud 크레딧을 공식 `Gemini` 인증 키에 연결해 `LiteLLM`으로 호출한다.\n- 경량 Flash 모델(분류·추출), 상위 Pro 모델(계획·상충 해석·보고서 합성), 멀티모달 모델(차트 이미지 한정) 3계층 라우팅과 명시적 컨텍스트 캐싱, `ExecutionBudgetLimit` 회로 차단기를 적용한다.\n\n## 3. 무엇으로 확인하는가 (Verify · 판정 기준)\n\n- `tests/unit/test_domain_policies.py`: 단위·통화·기간·회계기준 불일치 차단, 잠정치 대 확정치 상충 탐지, 환각 수치 차단, 예산 초과 차단, 타 테넌트 승인 차단, 도메인 코어 외부 `import` `0`건 AST 검증.\n- `make verify-all`: `source-header lint --strict .`, `ruff check`, `generate_tech_stack_docs.py --check`, `build_site.py --check --strict --json`, 전체 단위 테스트 통과.\n- 2~4단계 추가 게이트: 실제 `PostgreSQL`·`Redis Streams`·`MinIO`·`Temporal`·`Docker` 샌드박스 통합·보안 테스트 및 `DeepEval` 골든셋.\n\n## 4. 어디까지이고 대가·한계는 무엇인가 (Limit & Trade-off)\n\n- **의도적 제외**: `PDF`·바이너리 오피스 문서 변환(표·숫자 추출 오차로 `Decimal 0원 오차` 훼손), `XML`·`HTML` 웹 스크래핑, 실시간 양방향 음성·영상 스트리밍은 범위 밖이다.\n- **로컬 개발 경계**: macOS 로컬 개발 환경에서는 리눅스 커널 전용 `gVisor`(`runsc`) 대신 Docker 가상머신 경계와 `--network none`·읽기 전용 루트·비권한 사용자 제약으로 동작하며, `gVisor` 커널 격리는 리눅스 운영 호스트에서 검증한다.\n- **인프라 복잡도 대가**: 자체 호스팅 일관성을 위해 `PostgreSQL`, `Redis`, `MinIO`, `Temporal`, `Langfuse` 컨테이너를 `Docker Compose`로 함께 운영한다."
     },
     {
       "id": "anatomy-blueprint",
@@ -1620,8 +1620,8 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "title": "00. 전체 파일 의존성 역추적 해부도 (3단계 학습 목표)",
       "summary": "외부 의존성 0개 순수 코어에서 파싱·원장·샌드박스·제어 평면으로 확장하는 읽기 순서와 파일 매핑.",
       "path": "docs/anatomy/00_full_dependency_blueprint.md",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/docs/anatomy/00_full_dependency_blueprint.md",
-      "markdown": "# 00. 전체 파일 의존성 역추적 해부도 (1차 목표 -> 2차 목표 -> 3차 목표)\n\n<\!-- [왜] 코드를 위에서 아래로 무작정 읽지 않고, 외부 의존성이 0개인 순수 수치 불변식에서 바깥 어댑터로 나아가는 단방향 읽기 순서를 제공해 학습과 프로그래밍을 동시에 진행한다. -->\n<\!-- [동작] 1차(순수 코어·포트) -> 2차(파싱·원장·샌드박스) -> 3차(오케스트레이션·제어 평면·채널·평가) 목표별 진입 파일과 검증 게이트를 표로 연결한다. -->\n<\!-- [확인] python3 -B scripts/build_site.py --check --strict --json (본 문서의 모든 상대 링크 실존 검증). -->\n<\!-- [한계] 0단계 시점에는 1차 목표 코어와 온보딩 동기화 장치 코드만 실존하며 2~3차 목표 어댑터 파일은 구현 시점에 링크를 추가한다. -->\n\n> `factdiff` 코드베이스는 바깥의 프레임워크·인프라 어댑터가 안쪽의 순수 도메인 불변식에 의존하는 단방향 구조다. 아래 3단계 순서로 읽고 1줄 파괴 반증 실험을 수행하며 학습한다.\n\n## 1. 3단계 학습 목표 총괄표\n\n| 목표 단계 | 담당 영역 | 진입 장 | 현재 상태 및 판정 게이트 |\n| :--- | :--- | :--- | :--- |\n| **1차 목표 · 순수 도메인 코어와 14개 포트** | 불변 모델(`Decimal`·좌표) · 비교 가능성 정책 · 주장 근거 검증기 · 예산/소유권 가드 · 14개 `Protocol` 포트 | [01장](01_core_numeric_policies_and_ports.md) | **구현 완료** · `make test-domain`, `make lint` |\n| **2차 목표 · 7종 파일 파싱 · 불변 저장 · 격리 계산** | PDF 제외 7종 파싱(`CSV`·`TSV` / `JSON`·`JSONL`·`YAML` / `Markdown`·`TXT`) · `MinIO` `SHA-256` · `PostgreSQL numeric_facts` · `Docker`/`gVisor` 샌드박스 | [02장](02_ingestion_ledger_and_sandbox.md) | **순수 파일 파서 구현 완료 / 인프라 어댑터 2단계 예정** · `make test-domain` |\n| **3차 목표 · 오케스트레이션 · 제어 평면 · 채널 · 동기화** | `LangGraph` · `Temporal` · `Redis Streams` · `LiteLLM`/`Gemini` · 5개 채널 · `OpenTelemetry`/`Langfuse` · `DeepEval` · 온보딩 동기화 엔진 | [03장](03_orchestration_temporal_channels_and_eval.md) | **온보딩 동기화 구현 완료 / 어댑터 3~4단계 예정** · `make site-check` |\n\n## 2. 현재 실존 파일 역추적 지도 (0단계)\n\n### 2-1. 순수 함수형 코어 (외부 의존성 `0`개)\n\n| 파일 | 역할 |\n| :--- | :--- |\n| [`models.py`](../../src/factdiff/domain/models.py) | `SourceLocation`, `DocumentSnapshot`, `NumericFactRecord`, `CalculationRecord`, `DraftNumericClaim`, `ExecutionBudgetLimit`, `RunOwnershipRecord` 불변 모델 |\n| [`comparison_policy.py`](../../src/factdiff/domain/policies/comparison_policy.py) | 통화·단위·기간 길이·회계기준 비교 가능성 판정 및 잠정치 대 확정치 상충 수치 탐지 |\n| [`claim_verification_policy.py`](../../src/factdiff/domain/policies/claim_verification_policy.py) | 보고서 초안의 수치 주장을 원장·계산 기록과 `Decimal` 정밀도로 1:1 대조하는 강제 검증기 |\n| [`control_guard_policy.py`](../../src/factdiff/domain/policies/control_guard_policy.py) | 단계·토큰·비용·시간 회로 차단기 및 테넌트·소유자·승인자 역할 인가 규칙 |\n| [`control_ports.py`](../../src/factdiff/domain/ports/control_ports.py) | 12개 제어·도메인 계층을 고정하는 14개 추상 `Protocol` 계약 정본 |\n| [`estimation/models.py`](../../src/factdiff/domain/estimation/models.py) · [`estimation/engine.py`](../../src/factdiff/domain/estimation/engine.py) · [`estimation/formatter.py`](../../src/factdiff/domain/estimation/formatter.py) | 재료·노무·경비 가견적 모델, 부가가치세·포장 단위·환율 정규화, 4종 단가 채택, `Decimal` 적산·3구간·시나리오 비교 및 마크다운 보고서 |\n| [`budget_optimizer/optimizer.py`](../../src/factdiff/domain/budget_optimizer/optimizer.py) · [`remodeling/composite_unit_price.py`](../../src/factdiff/domain/remodeling/composite_unit_price.py) · [`remodeling/korea_public_rates.py`](../../src/factdiff/domain/remodeling/korea_public_rates.py) | 증빙 기반 `P0`/`P1` 분리, 다중 선택 배낭 최적화, 대한건설협회 2026 하반기 시중노임·조달청 제비율 호텔 리모델링 일위대가 |\n| [`hotel_operations/standards_2026.py`](../../src/factdiff/domain/hotel_operations/standards_2026.py) · [`hotel_operations/engine.py`](../../src/factdiff/domain/hotel_operations/engine.py) | `USALI 12판` 월간 호텔 운영 가견적, 2026 최저임금·4대보험·야간 50% 가산, 린넨 `3~5 PAR`, 2026 등급보류·레지오넬라 감사 |\n| [`input_format_policy.py`](../../src/factdiff/domain/policies/input_format_policy.py) · [`deterministic_parsers.py`](../../src/factdiff/domain/ingestion/deterministic_parsers.py) | `PDF`·바이너리·`XML`/`HTML` 차단 및 `CSV`·`TSV`·`JSON`·`JSONL`·`YAML`·`Markdown`·`TXT` 7종 결정론적 파싱 |\n| [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) · [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) · [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) · [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) · [`test_input_format_and_parsers.py`](../../tests/unit/test_input_format_and_parsers.py) | 순수 정책, 가견적, 배낭 최적화, 리모델링, `USALI` 호텔 운영, 7종 파서·`PDF` 차단 및 외부 `import` `0`건 AST 테스트 |\n\n### 2-2. 학습·온보딩 동기화 및 정적 보안 감사 장치\n\n| 파일 | 역할 |\n| :--- | :--- |\n| [`showcase_catalog.py`](../../scripts/showcase_catalog.py) | 12개 제어 계층, 반증 실험 시나리오, 핵심 문서 기둥 정적 메타데이터 정본 |\n| [`site_data.py`](../../scripts/site_data.py) | 실저장소 파일·포트·기술스택·해부 장 파생 및 `OWASP ASVS` 정적 웹 보안 감사 순수 코어 |\n| [`build_site.py`](../../scripts/build_site.py) | `docs/data.json` · `docs/data.js` 원자적 생성 및 `--check --strict --json` CLI |\n| [`generate_tech_stack_docs.py`](../../scripts/generate_tech_stack_docs.py) | `docs/tech-stack/catalog.json` 정본 기반 마크다운 허브 생성 및 `pyproject.toml` 커버리지 검증기 |\n| [`docs/index.html`](../index.html) · [`docs/app.js`](../app.js) · [`docs/styles.css`](../styles.css) | 외부 CDN·빌드 도구 의존성 `0`개의 정적 온보딩·학습 허브 및 안전 마크다운 모달 리더 |\n\n- **다음 장**: [01. 순수 도메인 모델 · 수치 비교 정책 · 14개 포트 계약](01_core_numeric_policies_and_ports.md)"
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/anatomy/00_full_dependency_blueprint.md",
+      "markdown": "# 00. 전체 파일 의존성 역추적 해부도 (1차 목표 -> 2차 목표 -> 3차 목표)\n\n<\!-- [왜] 코드를 위에서 아래로 무작정 읽지 않고, 외부 의존성이 0개인 순수 수치 불변식에서 바깥 어댑터로 나아가는 단방향 읽기 순서를 제공해 학습과 프로그래밍을 동시에 진행한다. -->\n<\!-- [동작] 1차(순수 코어·포트) -> 2차(파싱·원장·샌드박스) -> 3차(오케스트레이션·제어 평면·채널·평가) 목표별 진입 파일과 검증 게이트를 표로 연결한다. -->\n<\!-- [확인] python3 -B scripts/build_site.py --check --strict --json (본 문서의 모든 상대 링크 실존 검증). -->\n<\!-- [한계] 0단계 시점에는 1차 목표 코어와 온보딩 동기화 장치 코드만 실존하며 2~3차 목표 어댑터 파일은 구현 시점에 링크를 추가한다. -->\n\n> `basisbook` 코드베이스는 바깥의 프레임워크·인프라 어댑터가 안쪽의 순수 도메인 불변식에 의존하는 단방향 구조다. 아래 3단계 순서로 읽고 1줄 파괴 반증 실험을 수행하며 학습한다.\n\n## 1. 3단계 학습 목표 총괄표\n\n| 목표 단계 | 담당 영역 | 진입 장 | 현재 상태 및 판정 게이트 |\n| :--- | :--- | :--- | :--- |\n| **1차 목표 · 순수 도메인 코어와 14개 포트** | 불변 모델(`Decimal`·좌표) · 비교 가능성 정책 · 주장 근거 검증기 · 예산/소유권 가드 · 14개 `Protocol` 포트 | [01장](01_core_numeric_policies_and_ports.md) | **구현 완료** · `make test-domain`, `make lint` |\n| **2차 목표 · 7종 파일 파싱 · 불변 저장 · 격리 계산** | PDF 제외 7종 파싱(`CSV`·`TSV` / `JSON`·`JSONL`·`YAML` / `Markdown`·`TXT`) · `MinIO` `SHA-256` · `PostgreSQL numeric_facts` · `Docker`/`gVisor` 샌드박스 | [02장](02_ingestion_ledger_and_sandbox.md) | **순수 파일 파서 구현 완료 / 인프라 어댑터 2단계 예정** · `make test-domain` |\n| **3차 목표 · 오케스트레이션 · 제어 평면 · 채널 · 동기화** | `LangGraph` · `Temporal` · `Redis Streams` · `LiteLLM`/`Gemini` · 5개 채널 · `OpenTelemetry`/`Langfuse` · `DeepEval` · 온보딩 동기화 엔진 | [03장](03_orchestration_temporal_channels_and_eval.md) | **온보딩 동기화 구현 완료 / 어댑터 3~4단계 예정** · `make site-check` |\n\n## 2. 현재 실존 파일 역추적 지도 (0단계)\n\n### 2-1. 순수 함수형 코어 (외부 의존성 `0`개)\n\n| 파일 | 역할 |\n| :--- | :--- |\n| [`models.py`](../../src/basisbook/domain/models.py) | `SourceLocation`, `DocumentSnapshot`, `NumericFactRecord`, `CalculationRecord`, `DraftNumericClaim`, `ExecutionBudgetLimit`, `RunOwnershipRecord` 불변 모델 |\n| [`comparison_policy.py`](../../src/basisbook/domain/policies/comparison_policy.py) | 통화·단위·기간 길이·회계기준 비교 가능성 판정 및 잠정치 대 확정치 상충 수치 탐지 |\n| [`claim_verification_policy.py`](../../src/basisbook/domain/policies/claim_verification_policy.py) | 보고서 초안의 수치 주장을 원장·계산 기록과 `Decimal` 정밀도로 1:1 대조하는 강제 검증기 |\n| [`control_guard_policy.py`](../../src/basisbook/domain/policies/control_guard_policy.py) | 단계·토큰·비용·시간 회로 차단기 및 테넌트·소유자·승인자 역할 인가 규칙 |\n| [`control_ports.py`](../../src/basisbook/domain/ports/control_ports.py) | 12개 제어·도메인 계층을 고정하는 14개 추상 `Protocol` 계약 정본 |\n| [`estimation/models.py`](../../src/basisbook/domain/estimation/models.py) · [`estimation/engine.py`](../../src/basisbook/domain/estimation/engine.py) · [`estimation/formatter.py`](../../src/basisbook/domain/estimation/formatter.py) | 재료·노무·경비 가견적 모델, 부가가치세·포장 단위·환율 정규화, 4종 단가 채택, `Decimal` 적산·3구간·시나리오 비교 및 마크다운 보고서 |\n| [`budget_optimizer/optimizer.py`](../../src/basisbook/domain/budget_optimizer/optimizer.py) · [`remodeling/composite_unit_price.py`](../../src/basisbook/domain/remodeling/composite_unit_price.py) · [`remodeling/korea_public_rates.py`](../../src/basisbook/domain/remodeling/korea_public_rates.py) | 증빙 기반 `P0`/`P1` 분리, 다중 선택 배낭 최적화, 대한건설협회 2026 하반기 시중노임·조달청 제비율 호텔 리모델링 일위대가 |\n| [`hotel_operations/standards_2026.py`](../../src/basisbook/domain/hotel_operations/standards_2026.py) · [`hotel_operations/engine.py`](../../src/basisbook/domain/hotel_operations/engine.py) | `USALI 12판` 월간 호텔 운영 가견적, 2026 최저임금·4대보험·야간 50% 가산, 린넨 `3~5 PAR`, 2026 등급보류·레지오넬라 감사 |\n| [`input_format_policy.py`](../../src/basisbook/domain/policies/input_format_policy.py) · [`deterministic_parsers.py`](../../src/basisbook/domain/ingestion/deterministic_parsers.py) | `PDF`·바이너리·`XML`/`HTML` 차단 및 `CSV`·`TSV`·`JSON`·`JSONL`·`YAML`·`Markdown`·`TXT` 7종 결정론적 파싱 |\n| [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) · [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) · [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) · [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) · [`test_input_format_and_parsers.py`](../../tests/unit/test_input_format_and_parsers.py) | 순수 정책, 가견적, 배낭 최적화, 리모델링, `USALI` 호텔 운영, 7종 파서·`PDF` 차단 및 외부 `import` `0`건 AST 테스트 |\n\n### 2-2. 학습·온보딩 동기화 및 정적 보안 감사 장치\n\n| 파일 | 역할 |\n| :--- | :--- |\n| [`showcase_catalog.py`](../../scripts/showcase_catalog.py) | 12개 제어 계층, 반증 실험 시나리오, 핵심 문서 기둥 정적 메타데이터 정본 |\n| [`site_data.py`](../../scripts/site_data.py) | 실저장소 파일·포트·기술스택·해부 장 파생 및 `OWASP ASVS` 정적 웹 보안 감사 순수 코어 |\n| [`build_site.py`](../../scripts/build_site.py) | `docs/data.json` · `docs/data.js` 원자적 생성 및 `--check --strict --json` CLI |\n| [`generate_tech_stack_docs.py`](../../scripts/generate_tech_stack_docs.py) | `docs/tech-stack/catalog.json` 정본 기반 마크다운 허브 생성 및 `pyproject.toml` 커버리지 검증기 |\n| [`docs/index.html`](../index.html) · [`docs/app.js`](../app.js) · [`docs/styles.css`](../styles.css) | 외부 CDN·빌드 도구 의존성 `0`개의 정적 온보딩·학습 허브 및 안전 마크다운 모달 리더 |\n\n- **다음 장**: [01. 순수 도메인 모델 · 수치 비교 정책 · 14개 포트 계약](01_core_numeric_policies_and_ports.md)"
     },
     {
       "id": "tech-stack-hub",
@@ -1629,15 +1629,15 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "title": "pyproject.toml 역방향 커버리지 기술 스택 허브",
       "summary": "5개 영역 기술 목록, 버전 범위, 공식 문서 및 실제 코드 사용처 1:1 추적.",
       "path": "docs/tech-stack/README.md",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/docs/tech-stack/README.md"
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/tech-stack/README.md"
     },
     {
       "id": "docs-index",
       "badge": "문서 색인",
-      "title": "factdiff 전체 문서 색인 (docs/README.md)",
+      "title": "basisbook 전체 문서 색인 (docs/README.md)",
       "summary": "아키텍처 결정 기록, 코드베이스 해부 장, 기술 스택 문서 단일 진입점.",
       "path": "docs/README.md",
-      "github_url": "https://github.com/coralstay/factdiff/blob/main/docs/README.md"
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/README.md"
     }
   ],
   "tech_domains": [
@@ -1677,7 +1677,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "런타임 · 언어",
       "role": "외부 의존성 0개 순수 도메인 코어(Decimal · dataclass · Protocol) 및 전체 에이전트 백엔드 런타임",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "langgraph",
@@ -1688,7 +1688,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "오케스트레이션",
       "role": "순환 상태 그래프, 계층적 문서 탐색 루프, PostgreSQL 체크포인트 기반 사람 개입 승인 중단·재개",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "langchain-core",
@@ -1699,7 +1699,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "메시지 · 도구 스키마",
       "role": "LangGraph 호환 메시지 및 도구 스키마 최소 어댑터 계층(레거시 체인 미사용)",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "litellm-gemini",
@@ -1710,7 +1710,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "모델 라우팅 · 예산",
       "role": "Google AI Ultra 월간 크레딧 기반 공식 Gemini 인증 키 연동, 3계층 모델 라우팅, 명시적 컨텍스트 캐싱, 폴백",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "model-context-protocol",
@@ -1721,7 +1721,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "도구 프로토콜",
       "role": "외부 데이터·환율·저장소 도구를 표준 스키마와 멱등성 키로 연결하는 도구 프로토콜",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "temporal",
@@ -1732,7 +1732,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "내구성 실행 제어 평면",
       "role": "장시간 다수 문서 분석, 워커 장애 복구, 장기 승인 시그널 대기, 실행 중 취소 전파",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "tabular-semistructured-and-numeric-libs",
@@ -1743,7 +1743,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "정형(CSV/TSV) · 반정형(JSON/JSONL/YAML) · 단위 계산",
       "role": "PDF·바이너리를 제외한 정형 2종(CSV·TSV)과 반정형 3종(JSON·JSONL·YAML safe_load)의 결정론적 파싱 및 격리 샌드박스 내부 수치 비교·차원/단위 정규화",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "markdown-and-plain-text-parser",
@@ -1754,7 +1754,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "비정형 텍스트 파싱",
       "role": "비정형 평문 텍스트 2종(Markdown·TXT)의 제목 계층, 마크다운 표, 줄 번호 좌표 보존 파싱",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "postgresql-pgvector-alembic",
@@ -1765,7 +1765,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "수치 원장 · 체크포인트 · 검색",
       "role": "LangGraph 체크포인트, 하이브리드 검색 증강 생성, numeric_facts 수치 원장, 계산 기록 및 감사 로그 단일 엔진 저장",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "minio-object-store",
@@ -1776,7 +1776,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "불변 원본 저장소",
       "role": "원본 CSV·TSV·JSON·JSONL·YAML·Markdown·TXT 파일 및 비교 산출물의 SHA-256 내용 주소 불변 저장 및 다중 워커 공유",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "fastapi-uvicorn-pydantic",
@@ -1787,7 +1787,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "웹 게이트웨이 · 스키마 검증",
       "role": "웹 채팅·서버 전송 이벤트 스트리밍, OpenAPI 3.1 계약 자동 생성, 게이트웨이 입출력 스키마 강제",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "typer-rich-cli",
@@ -1798,7 +1798,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "명령줄 인터페이스",
       "role": "대화형 연구 질의, 수치 비교표 렌더링, 승인 응답용 명령줄 인터페이스 접점",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "redis-streams",
@@ -1809,7 +1809,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "실시간 이벤트 버스",
       "role": "Temporal 워커와 웹·메신저 게이트웨이 간 실시간 진행·토큰·승인 이벤트 중계 및 재연결 재생",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "messenger-adapters",
@@ -1820,7 +1820,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "메신저 3종 · 외부 수집",
       "role": "Slack·Discord·Telegram 봇 어댑터(승인 버튼·파일 업로드) 및 사설망 차단 외부 HTTP 스냅샷 수집기",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "microsoft-presidio",
@@ -1831,7 +1831,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "개인식별정보 가드레일",
       "role": "모델 전송 전·출력 직전 개인식별정보 자동 탐지 및 마스킹 가드레일",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "docker-gvisor-sandbox",
@@ -1842,7 +1842,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "격리 실행 샌드박스",
       "role": "네트워크 차단·읽기 전용 루트·비권한 사용자·자원 상한 조건의 일회성 수치 계산 컨테이너 실행",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "opentelemetry-langfuse-structlog",
@@ -1853,7 +1853,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "관측성 · 감사 로그",
       "role": "전 계층 분산 추적, 단계별 토큰·크레딧 비용 집계, 승인·도구·계산 불변 감사 로그 기록",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     },
     {
       "id": "pytest-deepeval-ruff-pyright",
@@ -1864,7 +1864,7 @@ window.FACTDIFF_SHOWCASE_DATA = {
       "category": "평가 · 정적 품질 · 헤더 게이트",
       "role": "단위/통합/보안 테스트, 골든 수치 비교 회귀 평가, 정적 린트·타입·4절 헤더 검증",
       "primary_path": "pyproject.toml",
-      "primary_github_url": "https://github.com/coralstay/factdiff/blob/main/pyproject.toml"
+      "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     }
   ]
 };

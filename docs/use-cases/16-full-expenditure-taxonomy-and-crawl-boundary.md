@@ -11,9 +11,9 @@ updated_date: '2026-12-28'
 # 전체 비용 지출 분류 체계 · P0/P1 자동 분류 · 크롤링 경계 유즈케이스
 
 <!-- [왜] 일상 운영 지출(OPEX)과 실내건축·리모델링 공사(CAPEX)를 회계·결재·단가 차원에서 분리하고, 호텔·사무/IT·주변 액티비티·금융상품·실내건축 모든 상황에 대한 유즈케이스 다이어그램과 크롤링 분리 경계를 한눈에 이해하도록 정리한다. -->
-<!-- [동작] 4개 Mermaid 유즈케이스·흐름 다이어그램, 36종 표준 분류 요약, P0/P1 판정 규칙, 비정형 크롤러 분리 아키텍처 근거(Why·How·Verify·Limit)를 src/factdiff/domain/expenditure_taxonomy/ 코드와 1:1 매핑한다. -->
+<!-- [동작] 4개 Mermaid 유즈케이스·흐름 다이어그램, 36종 표준 분류 요약, P0/P1 판정 규칙, 비정형 크롤러 분리 아키텍처 근거(Why·How·Verify·Limit)를 src/basisbook/domain/expenditure_taxonomy/ 코드와 1:1 매핑한다. -->
 <!-- [확인] PYTHONPATH=src python3 -B -m unittest tests/unit/test_expenditure_taxonomy.py -v 및 POST /api/v1/procurement/classify. -->
-<!-- [한계] 비정형 웹 페이지 수집 자체는 외부 격리 크롤러 서비스(crawl-forge 설계 경계)가 수행하며 factdiff는 정제된 7종 파일 계약만 직접 수용한다. -->
+<!-- [한계] 비정형 웹 페이지 수집 자체는 외부 격리 크롤러 서비스(crawl-forge 설계 경계)가 수행하며 basisbook는 정제된 7종 파일 계약만 직접 수용한다. -->
 
 ---
 
@@ -41,7 +41,7 @@ flowchart LR
         UC_CONST["철거·목공·방수타일·마감·창호·기계·전기·소방·가구·제비율<br/>UC-09, UC-10, UC-16 (CAPEX)"]
     end
 
-    subgraph CoreEngine["공통 결정론적 판단 코어 (factdiff)"]
+    subgraph CoreEngine["공통 결정론적 판단 코어 (basisbook)"]
         CLASSIFY["Python 자동 분류 · P0/P1 증빙 판정<br/>classify_purchase_request()"]
         CRAWL_GATE["입력 채널 라우팅<br/>7종 파일 직결 vs 외부 크롤러 위임 (UC-15, UC-17)"]
         KNAPSACK["OPEX/CAPEX 분리 다중선택 배낭 최적화<br/>UC-05~08"]
@@ -101,7 +101,7 @@ flowchart TB
 
 ## 3. 구매 요청 당사자의 P0/P1 자동 분류·증빙 판정·결재선 흐름도
 
-당사자가 자유 텍스트 요청서와 희망 등급(`P0`/`P1`/`P2`)을 제출하면, 파이썬 결정론적 분류기(`src/factdiff/domain/expenditure_taxonomy/classifier.py`)가 트랙 분리·표준 코드 매핑·객관 증빙 판정·결재선 라우팅을 대규모 언어 모델 추측 없이 수행한다.
+당사자가 자유 텍스트 요청서와 희망 등급(`P0`/`P1`/`P2`)을 제출하면, 파이썬 결정론적 분류기(`src/basisbook/domain/expenditure_taxonomy/classifier.py`)가 트랙 분리·표준 코드 매핑·객관 증빙 판정·결재선 라우팅을 대규모 언어 모델 추측 없이 수행한다.
 
 ```mermaid
 sequenceDiagram
@@ -127,7 +127,7 @@ sequenceDiagram
 
 ---
 
-## 4. 비정형 웹 크롤링 분리 경계 아키텍처 (왜 `factdiff`에서 따로 떼는가)
+## 4. 비정형 웹 크롤링 분리 경계 아키텍처 (왜 `basisbook`에서 따로 떼는가)
 
 ```mermaid
 flowchart LR
@@ -147,7 +147,7 @@ flowchart LR
         F1["CSV · TSV · JSON · JSONL · YAML · Markdown · TXT"]
     end
 
-    subgraph FactdiffCore["factdiff 결정론적 계산·의사결정 코어 (아웃바운드 네트워크 0)"]
+    subgraph BasisbookCore["basisbook 결정론적 계산·의사결정 코어 (아웃바운드 네트워크 0)"]
         FD1["7종 형식 허용 게이트 (PDF/HTML/XML 차단)"]
         FD2["OPEX/CAPEX 36종 자동 분류 · P0/P1 증빙 판정"]
         FD3["Decimal 가견적 · USALI 12판 · 일위대가 · 배낭 최적화"]
@@ -163,7 +163,7 @@ flowchart LR
 
 | 항목 | 내용 |
 | :--- | :--- |
-| **왜 분리하는가 (Why)** | 웹 크롤링은 외부 비신뢰 URL 접속, `Playwright`/Chromium 대용량 메모리(`1~2 GiB`), `SSRF` 방어, 프록시/재시도 큐, `robots.txt`/`llms.txt` 법적 준수 계층이 필요하다. 반면 `factdiff`는 **외부 네트워크 아웃바운드 0, `tier0` 초경량(`min=0`, 월 `$0~$10`), 결정론적 `Decimal` 계산**이 핵심이다. 둘을 한 컨테이너·한 서비스에 합치면 브라우저 취약점·메모리 폭주·과금 급증이 재무·가견적 코어에 직접 전파된다. |
-| **어떻게 연결하는가 (How)** | 독립 크롤러(`crawl-forge` 등 별도 서비스)가 비정형 웹을 수집·정제해 **`JSONL`/`YAML`/`Markdown` + `source_url`·`fetched_at`·`sha256` 출처 봉투**로 출력하면, `factdiff`는 기존 7종 파서로 그대로 검증·분류·가견적한다. `factdiff` 분류기(`classifier.py`)는 `http://`/`https://` 또는 `is_unstructured_web_source=True` 요청을 `EXTERNAL_CRAWLER_NORMALIZATION_REQUIRED`로 표시해 앞단 크롤러 경계로 안내한다. |
-| **무엇으로 확인하는가 (Verify)** | `tests/unit/test_expenditure_taxonomy.py`에서 URL 출처 요청이 `EXTERNAL_CRAWLER_NORMALIZATION_REQUIRED`로 분리 라우팅됨을 검증하고, `tests/unit/test_domain_policies.py` AST 검사로 `factdiff` 도메인 코어에 `httpx`/`playwright`/`requests` 등 네트워크 import가 `0`건임을 강제한다. |
+| **왜 분리하는가 (Why)** | 웹 크롤링은 외부 비신뢰 URL 접속, `Playwright`/Chromium 대용량 메모리(`1~2 GiB`), `SSRF` 방어, 프록시/재시도 큐, `robots.txt`/`llms.txt` 법적 준수 계층이 필요하다. 반면 `basisbook`는 **외부 네트워크 아웃바운드 0, `tier0` 초경량(`min=0`, 월 `$0~$10`), 결정론적 `Decimal` 계산**이 핵심이다. 둘을 한 컨테이너·한 서비스에 합치면 브라우저 취약점·메모리 폭주·과금 급증이 재무·가견적 코어에 직접 전파된다. |
+| **어떻게 연결하는가 (How)** | 독립 크롤러(`crawl-forge` 등 별도 서비스)가 비정형 웹을 수집·정제해 **`JSONL`/`YAML`/`Markdown` + `source_url`·`fetched_at`·`sha256` 출처 봉투**로 출력하면, `basisbook`는 기존 7종 파서로 그대로 검증·분류·가견적한다. `basisbook` 분류기(`classifier.py`)는 `http://`/`https://` 또는 `is_unstructured_web_source=True` 요청을 `EXTERNAL_CRAWLER_NORMALIZATION_REQUIRED`로 표시해 앞단 크롤러 경계로 안내한다. |
+| **무엇으로 확인하는가 (Verify)** | `tests/unit/test_expenditure_taxonomy.py`에서 URL 출처 요청이 `EXTERNAL_CRAWLER_NORMALIZATION_REQUIRED`로 분리 라우팅됨을 검증하고, `tests/unit/test_domain_policies.py` AST 검사로 `basisbook` 도메인 코어에 `httpx`/`playwright`/`requests` 등 네트워크 import가 `0`건임을 강제한다. |
 | **어디까지이고 한계는 무엇인가 (Limit)** | 두 서비스 간 계약 파일 스키마(`JSONL` 필수 필드) 버전을 함께 관리해야 하며, 실시간 동기 HTTP 응답 안에서 즉시 웹 크롤링을 끝내는 용도가 아니라 비동기 수집 -> 정규화 아티팩트 전달 구조로 운영한다. |

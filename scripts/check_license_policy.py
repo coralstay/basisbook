@@ -215,7 +215,7 @@ def verify_root_license_file(root_license_path: Path, expected_license: str) -> 
 
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point for open-source license compliance gate."""
-    parser = argparse.ArgumentParser(description="factdiff SPDX license compliance gate.")
+    parser = argparse.ArgumentParser(description="basisbook SPDX license compliance gate.")
     parser.add_argument("--policy", default=str(DEFAULT_POLICY_PATH))
     parser.add_argument("--root-license", default=str(REPOSITORY_ROOT / "LICENSE"))
     parser.add_argument("--sbom", action="append", default=[])

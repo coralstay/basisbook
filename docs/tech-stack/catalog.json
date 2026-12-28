@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "repo": "factdiff",
+  "repo": "basisbook",
   "license": "Apache-2.0",
   "created_date": "2026-12-28",
   "updated_date": "2026-12-28",
-  "overview_title": "factdiff 기술 스택 · 공식 문서 · 코드 역추적 허브",
-  "overview_description": "factdiff의 12개 제어·문서 연구 계층 기술 스택을 pyproject.toml 매니페스트 및 실제 코드 경로와 1:1 역추적하는 단일 정본",
+  "overview_title": "basisbook 기술 스택 · 공식 문서 · 코드 역추적 허브",
+  "overview_description": "basisbook의 12개 제어·문서 연구 계층 기술 스택을 pyproject.toml 매니페스트 및 실제 코드 경로와 1:1 역추적하는 단일 정본",
   "manifest_coverage": {
     "pyproject_files": [
       "pyproject.toml"
@@ -63,7 +63,7 @@
           "note": "requires-python = '>=3.11' 및 pyright pythonVersion = '3.12' 선언"
         },
         {
-          "path": "src/factdiff/domain/models.py",
+          "path": "src/basisbook/domain/models.py",
           "note": "표준 라이브러리 전용 불변 도메인 값 객체 및 Decimal 기준 정규화"
         }
       ]
@@ -87,7 +87,7 @@
           "note": "langgraph 및 langgraph-checkpoint-postgres 의존성 선언"
         },
         {
-          "path": "src/factdiff/domain/ports/control_ports.py",
+          "path": "src/basisbook/domain/ports/control_ports.py",
           "note": "GraphOrchestratorPort 세그먼트 실행 계약"
         }
       ]
@@ -133,7 +133,7 @@
           "note": "litellm 모델 라우터 의존성 선언"
         },
         {
-          "path": "src/factdiff/domain/ports/control_ports.py",
+          "path": "src/basisbook/domain/ports/control_ports.py",
           "note": "ModelRouterPort 계층화 및 컨텍스트 캐싱 계약"
         }
       ]
@@ -156,7 +156,7 @@
           "note": "mcp 공식 파이썬 소프트웨어 개발 키트 선언"
         },
         {
-          "path": "src/factdiff/domain/ports/control_ports.py",
+          "path": "src/basisbook/domain/ports/control_ports.py",
           "note": "ToolRegistryPort 멱등 호출 계약"
         }
       ]
@@ -179,7 +179,7 @@
           "note": "temporalio 파이썬 소프트웨어 개발 키트 선언"
         },
         {
-          "path": "src/factdiff/domain/ports/control_ports.py",
+          "path": "src/basisbook/domain/ports/control_ports.py",
           "note": "RunControlPlanePort 소유권 인가 기반 제어 계약"
         }
       ]
@@ -204,7 +204,7 @@
           "note": "pyyaml, pandas, pint 의존성 선언"
         },
         {
-          "path": "src/factdiff/domain/ingestion/deterministic_parsers.py",
+          "path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
           "note": "CSV·TSV·JSON·JSONL·단순 YAML 순수 파서 및 좌표 보존"
         }
       ]
@@ -252,7 +252,7 @@
           "note": "psycopg, pgvector, alembic 선언"
         },
         {
-          "path": "src/factdiff/domain/ports/control_ports.py",
+          "path": "src/basisbook/domain/ports/control_ports.py",
           "note": "NumericFactLedgerPort 계약"
         }
       ]
@@ -275,7 +275,7 @@
           "note": "minio 파이썬 클라이언트 선언"
         },
         {
-          "path": "src/factdiff/domain/ports/control_ports.py",
+          "path": "src/basisbook/domain/ports/control_ports.py",
           "note": "ArtifactStorePort 불변 바이트 저장 계약"
         }
       ]
@@ -300,7 +300,7 @@
           "note": "fastapi, uvicorn, pydantic 선언"
         },
         {
-          "path": "src/factdiff/domain/ports/control_ports.py",
+          "path": "src/basisbook/domain/ports/control_ports.py",
           "note": "ChannelGatewayPort 계약"
         }
       ]
@@ -324,7 +324,7 @@
           "note": "typer 및 rich 의존성 선언"
         },
         {
-          "path": "src/factdiff/domain/models.py",
+          "path": "src/basisbook/domain/models.py",
           "note": "ChannelKind.COMMAND_LINE 채널 정의"
         }
       ]
@@ -347,7 +347,7 @@
           "note": "redis 비동기 클라이언트 선언"
         },
         {
-          "path": "src/factdiff/domain/ports/control_ports.py",
+          "path": "src/basisbook/domain/ports/control_ports.py",
           "note": "EventBusPort 발행·구독 계약"
         }
       ]
@@ -373,7 +373,7 @@
           "note": "메신저 3종 및 httpx 의존성 선언"
         },
         {
-          "path": "src/factdiff/domain/models.py",
+          "path": "src/basisbook/domain/models.py",
           "note": "ChannelKind.SLACK · DISCORD · TELEGRAM 정의"
         }
       ]
@@ -397,7 +397,7 @@
           "note": "presidio-analyzer 및 presidio-anonymizer 선언"
         },
         {
-          "path": "src/factdiff/domain/ports/control_ports.py",
+          "path": "src/basisbook/domain/ports/control_ports.py",
           "note": "GuardrailPolicyPort 계약"
         }
       ]
@@ -420,7 +420,7 @@
           "note": "docker 파이썬 클라이언트 선언"
         },
         {
-          "path": "src/factdiff/domain/ports/control_ports.py",
+          "path": "src/basisbook/domain/ports/control_ports.py",
           "note": "SandboxExecutionPort 격리 실행 계약"
         }
       ]
@@ -445,7 +445,7 @@
           "note": "opentelemetry-sdk, langfuse, structlog 선언"
         },
         {
-          "path": "src/factdiff/domain/ports/control_ports.py",
+          "path": "src/basisbook/domain/ports/control_ports.py",
           "note": "ObservabilityAuditPort 계약"
         }
       ]
