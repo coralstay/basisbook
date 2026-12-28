@@ -1,0 +1,120 @@
+# ---
+# title: .github/workflows/canary-watchdog
+# description: '카나리 활성 중 30분 주기로 오류율·p95·합성 프로브를 감시해 퇴행 시 즉시 자동 롤백하고 분리 잡으로 인시던트를 기록하는 워치독 워크플로'
+# authors: [coralstay, ai-antigravity]
+# license: Apache-2.0
+# status: draft
+# created_date: '2026-12-28'
+# updated_date: '2026-12-28'
+# ---
+
+name: Canary Watchdog (30m Auto-Rollback Guard)
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rollout-factdiff
+  cancel-in-progress: false
+
+env:
+  GCP_REGION: asia-northeast3
+
+jobs:
+  watchdog:
+    name: Observe Active Canary & Auto-Rollback on Regression
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      configured: ${{ steps.check_gcp.outputs.configured }}
+    env:
+      PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+    steps:
+      - name: Check whether GCP WIF secrets are configured
+        id: check_gcp
+        env:
+          WIF_PROVIDER: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          ROLLBACK_SA: ${{ secrets.GCP_ROLLBACK_SERVICE_ACCOUNT }}
+        run: |
+          if [ -n "${PROJECT_ID}" ] && [ -n "${WIF_PROVIDER}" ] && [ -n "${ROLLBACK_SA}" ]; then
+            echo "configured=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "configured=false" >> "${GITHUB_OUTPUT}"
+            echo "GCP WIF secrets not configured yet; skipping canary watchdog until GCP bootstrap."
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.check_gcp.outputs.configured == 'true'
+
+      - name: Checkout pinned progressive delivery engine
+        if: steps.check_gcp.outputs.configured == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: coralstay/canary-rollout-lab
+          ref: b73134a3b33b05c851a753819d54fab9f0aafac5
+          path: .rollout-engine
+
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        if: steps.check_gcp.outputs.configured == 'true'
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_ROLLBACK_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+        if: steps.check_gcp.outputs.configured == 'true'
+        with:
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+
+      - name: Observe active canary (no-op in 3s if idle)
+        if: steps.check_gcp.outputs.configured == 'true'
+        run: |
+          set -euo pipefail
+          PYTHONPATH=".rollout-engine" python3 .rollout-engine/engine/canary_rollout.py \
+            --manifest deploy/rollout.json \
+            --project "${PROJECT_ID}" \
+            --region "${GCP_REGION}" \
+            observe --tier api | tee watchdog-result.json
+
+  notify-incident:
+    name: Automated Canary Incident Notification
+    needs: watchdog
+    if: always() && github.ref == 'refs/heads/main' && needs.watchdog.result != 'skipped' && needs.watchdog.outputs.configured == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    env:
+      JOB_RESULT: ${{ needs.watchdog.result }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Record incident or recovery
+        run: |
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          STATUS="recovered"
+          TITLE="[RECOVERED] factdiff Canary Watchdog Normal"
+          if [ "${JOB_RESULT}" != "success" ]; then
+            STATUS="failed"
+            TITLE="[SEV-2] factdiff Canary Regression or Watchdog Failure"
+          fi
+          python3 scripts/report_workflow_incident.py \
+            --repo "${GITHUB_REPOSITORY}" \
+            --dedup-key "canary-watchdog-prod" \
+            --status "${STATUS}" \
+            --severity "SEV-2" \
+            --title "${TITLE}" \
+            --run-url "${RUN_URL}" \
+            --runbook-section "시나리오 1" \
+            --summary-text "watchdog_result=${JOB_RESULT}"

@@ -1,0 +1,47 @@
+# ---
+# title: .github/dependabot
+# description: 'pip·docker·terraform·github-actions 4개 생태계 주간 자동 보안·의존성 업데이트 설정'
+# authors: [coralstay, ai-antigravity]
+# license: Apache-2.0
+# status: draft
+# created_date: '2026-12-28'
+# updated_date: '2026-12-28'
+# ---
+
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "00:00"
+    groups:
+      python-deps:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "00:00"
+
+  - package-ecosystem: "terraform"
+    directory: "/infra/terraform"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "00:00"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "00:00"
+    groups:
+      actions:
+        patterns:
+          - "*"

@@ -1,0 +1,235 @@
+# ---
+# title: .github/workflows/deploy-cloudrun
+# description: '사람 수동 실행(workflow_dispatch) 시 CI·Trivy CVE·SBOM·SPDX 라이선스·SLSA v1.0 통과 후 Cloud Run factdiff-api를 dev 0% 프리뷰, prod 카나리 또는 prod 블루-그린으로 배포하는 워크플로'
+# authors: [coralstay, ai-antigravity]
+# license: Apache-2.0
+# status: draft
+# created_date: '2026-12-28'
+# updated_date: '2026-12-28'
+# ---
+# [왜] settlebook의 점진적 배포(카나리·블루그린)·불변 @sha256 다이제스트·SLSA 출처 증명·실패 시 자동 정리를
+#   factdiff-api Cloud Run v2 운영 배포에 그대로 적용한다.
+# [동작] ci.yml 통과 -> Docker 빌드 -> Trivy CVE/SBOM/라이선스 -> @sha256 푸시 -> SLSA 증명 ->
+#   dev(0% 프리뷰) / prod canary(1% 개방 + 15건 프로브) / prod blue-green(0% green 스테이징 + 15건 프로브).
+# [확인] ~/githubs/bin/actionlint 및 GitHub Actions 수동 실행.
+# [한계] 운영(prod) 배포는 GitHub Environment production의 사람 승인을 거쳐야만 실행된다.
+
+name: Deploy Serverless (Cloud Run dev/prod Canary & Blue-Green)
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_env:
+        description: "배포 대상 (dev: 외부 트래픽 0% 개발 프리뷰, prod: 운영 카나리 1단계 또는 블루-그린 green 0% 스테이징)"
+        required: true
+        default: "dev"
+        type: choice
+        options:
+          - dev
+          - prod
+      deploy_strategy:
+        description: "운영(prod) 배포 전략 (canary: 카나리 1% 개방, blue-green: 트래픽 0% green 태그 격리 스테이징)"
+        required: false
+        default: "blue-green"
+        type: choice
+        options:
+          - canary
+          - blue-green
+      canary_steps:
+        description: "카나리 비율 단계 배열(쉼표 구분, 예: 1,5,25,50)"
+        required: false
+        default: "1,5,25,50"
+        type: string
+      soak_seconds:
+        description: "카나리 1단계 개방 직후 집중 관찰 시간(초)"
+        required: false
+        default: "60"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rollout-factdiff
+  cancel-in-progress: false
+
+env:
+  GCP_REGION: asia-northeast3
+  ARTIFACT_REGISTRY_REPO: factdiff
+  API_SERVICE: factdiff-api
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy-cloudrun:
+    name: Build, CVE Gate, SBOM, SLSA & Cloud Run Release (${{ inputs.deploy_env || 'dev' }} / ${{ inputs.deploy_strategy || 'blue-green' }})
+    needs: ci
+    if: github.ref == 'refs/heads/main'
+    environment: ${{ inputs.deploy_env == 'prod' && 'production' || 'development' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    env:
+      DEPLOY_ENV: ${{ inputs.deploy_env || 'dev' }}
+      DEPLOY_STRATEGY: ${{ inputs.deploy_strategy || 'blue-green' }}
+      CANARY_STEPS: ${{ inputs.canary_steps || '1,5,25,50' }}
+      SOAK_SECONDS: ${{ inputs.soak_seconds || '60' }}
+      PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Checkout pinned progressive delivery engine (coralstay/canary-rollout-lab)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: coralstay/canary-rollout-lab
+          ref: b73134a3b33b05c851a753819d54fab9f0aafac5
+          path: .rollout-engine
+
+      - name: Authenticate to Google Cloud via Workload Identity Federation (Keyless OIDC)
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOYER_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+        with:
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker "${GCP_REGION}-docker.pkg.dev" --quiet
+
+      - name: Build immutable container image
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          REGISTRY="${GCP_REGION}-docker.pkg.dev/${PROJECT_ID}/${ARTIFACT_REGISTRY_REPO}"
+          API_IMAGE="${REGISTRY}/${API_SERVICE}:${IMAGE_TAG}"
+          docker build -t "${API_IMAGE}" .
+          echo "REGISTRY=${REGISTRY}" >> "$GITHUB_ENV"
+          echo "API_IMAGE=${API_IMAGE}" >> "$GITHUB_ENV"
+
+      - name: Pre-release CVE Gate (Trivy HIGH+CRITICAL)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.API_IMAGE }}
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Generate CycloneDX SBOM
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.API_IMAGE }}
+          format: cyclonedx
+          output: release-sbom-api.cdx.json
+
+      - name: Pre-release SPDX license compliance gate
+        run: |
+          python3 scripts/check_license_policy.py \
+            --root-license LICENSE \
+            --sbom release-sbom-api.cdx.json \
+            --json-out release-license-compliance.json \
+            --step-summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload CycloneDX SBOM & license report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-sbom-cyclonedx-cloudrun
+          path: |
+            release-sbom-api.cdx.json
+            release-license-compliance.json
+
+      - name: Push immutable container image and capture @sha256 digest (S14)
+        run: |
+          docker push "${API_IMAGE}"
+          API_DIGEST="$(docker inspect --format='{{index .RepoDigests 0}}' "${API_IMAGE}" | awk -F'@' '{print $2}')"
+          echo "API_DIGEST=${API_DIGEST}" >> "$GITHUB_ENV"
+          echo "API_IMAGE_DIGEST=${REGISTRY}/${API_SERVICE}@${API_DIGEST}" >> "$GITHUB_ENV"
+
+      - name: Attest SLSA v1.0 Build Provenance
+        if: env.API_DIGEST != ''
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with:
+          subject-name: ${{ env.REGISTRY }}/factdiff-api
+          subject-digest: ${{ env.API_DIGEST }}
+          push-to-registry: false
+
+      - name: Deploy dev 0% isolated preview tag (no production traffic)
+        if: env.DEPLOY_ENV == 'dev'
+        run: |
+          set -euo pipefail
+          if gcloud run services describe "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" --format=json --quiet \
+            | python3 -c 'import json,sys; t=(json.load(sys.stdin).get("status") or {}).get("traffic",[]) or []; sys.exit(0 if any(x.get("tag")=="dev" for x in t) else 1)'; then
+            gcloud run services update-traffic "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" --remove-tags=dev --quiet
+          fi
+          gcloud run deploy "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" \
+            --image="${API_IMAGE_DIGEST}" --platform=managed --no-traffic --tag=dev \
+            --update-env-vars="FACTDIFF_ENVIRONMENT=dev" --quiet
+          DEV_URL="$(gcloud run services describe "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" --format=json --quiet | python3 -c 'import json,sys; t=(json.load(sys.stdin).get("status") or {}).get("traffic",[]) or []; u=[x.get("url","") for x in t if x.get("tag")=="dev" and x.get("url")]; print(u[0] if u else "")')"
+          curl -fsS --max-time 30 "${DEV_URL}/health"
+          curl -fsS --max-time 30 "${DEV_URL}/api/v1/capabilities"
+          {
+            echo "### Cloud Run 개발 프리뷰(dev) 0% 배포 완료"
+            echo "- 프리뷰 URL: ${DEV_URL}"
+            echo "- 불변 이미지: \`${API_IMAGE_DIGEST}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Start production Canary Rollout (1% open + 15 synthetic probes)
+        if: env.DEPLOY_ENV == 'prod' && env.DEPLOY_STRATEGY == 'canary'
+        run: |
+          set -euo pipefail
+          if [[ ! "${CANARY_STEPS}" =~ ^[0-9]+(,[0-9]+)*$ ]] || [[ ! "${SOAK_SECONDS}" =~ ^[0-9]+$ ]]; then
+            echo "::error::Invalid canary_steps or soak_seconds"
+            exit 1
+          fi
+          PYTHONPATH=".rollout-engine" python3 .rollout-engine/engine/canary_rollout.py \
+            --manifest deploy/rollout.json \
+            --project "${PROJECT_ID}" \
+            --region "${GCP_REGION}" \
+            --steps "${CANARY_STEPS}" \
+            start --tier api --image "${API_IMAGE_DIGEST}" --soak-seconds "${SOAK_SECONDS}" \
+            --env "FACTDIFF_ENVIRONMENT=prod" | tee rollout-result.json
+          {
+            echo "### Cloud Run 카나리 1단계 개방 완료 (\`${CANARY_STEPS}\`)"
+            echo '```json'
+            cat rollout-result.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Stage production Blue-Green 0% green revision + 15 synthetic probes (S10/S14)
+        if: env.DEPLOY_ENV == 'prod' && env.DEPLOY_STRATEGY == 'blue-green'
+        run: |
+          set -euo pipefail
+          DESC="$(gcloud run services describe "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" --format=json --quiet)"
+          ACTIVE_CANARY="$(printf '%s' "${DESC}" | python3 -c 'import json,sys; t=(json.load(sys.stdin).get("status") or {}).get("traffic",[]) or []; p=[int(x.get("percent") or 0) for x in t if x.get("tag")=="canary"]; print(max(p) if p else 0)')"
+          if [ "${ACTIVE_CANARY}" -gt 0 ]; then
+            echo "::error::활성 카나리(${ACTIVE_CANARY}%)가 존재하므로 블루-그린 스테이징을 차단합니다(S10)."
+            exit 1
+          fi
+          if printf '%s' "${DESC}" | python3 -c 'import json,sys; t=(json.load(sys.stdin).get("status") or {}).get("traffic",[]) or []; sys.exit(0 if any(x.get("tag")=="green" for x in t) else 1)'; then
+            gcloud run services update-traffic "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" --remove-tags=green --quiet
+          fi
+          gcloud run deploy "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" \
+            --image="${API_IMAGE_DIGEST}" --platform=managed --no-traffic --tag=green \
+            --update-env-vars="FACTDIFF_ENVIRONMENT=prod" --quiet
+          GREEN_URL="$(gcloud run services describe "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" --format=json --quiet | python3 -c 'import json,sys; t=(json.load(sys.stdin).get("status") or {}).get("traffic",[]) or []; u=[x.get("url","") for x in t if x.get("tag")=="green" and x.get("url")]; print(u[0] if u else "")')"
+          for round in 1 2 3 4 5; do
+            for path in "/" "/health" "/api/v1/capabilities"; do
+              code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "${GREEN_URL}${path}")"
+              if [ "${code}" != "200" ]; then
+                gcloud run services update-traffic "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" --remove-tags=green --quiet || true
+                echo "::error::블루-그린 프로브 실패 (round ${round}/5, ${path} -> HTTP ${code})"
+                exit 1
+              fi
+            done
+          done
+          {
+            echo "### Cloud Run 블루-그린 0% \`green\` 스테이징 및 15/15 합성 프로브 통과"
+            echo "- green URL: ${GREEN_URL}"
+            echo "- 불변 이미지: \`${API_IMAGE_DIGEST}\`"
+            echo "- 전환 명령: \`gh workflow run rollout-control.yml --ref main -f action=cutover-green -f tier=api\`"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,140 @@
+# ---
+# title: .github/workflows/security
+# description: '비밀 유출(Gitleaks)·Checkov 하드 게이트·컨테이너 이미지 Trivy CVE(HIGH/CRITICAL)·SARIF·CycloneDX SBOM·SPDX 라이선스 감사 워크플로'
+# authors: [coralstay, ai-antigravity]
+# license: Apache-2.0
+# status: draft
+# created_date: '2026-12-28'
+# updated_date: '2026-12-28'
+# ---
+# [왜] settlebook 보안·공급망 게이트 수준을 파이썬 컨테이너에 그대로 적용해
+#   비밀 키 유출, Dockerfile/Workflow 취약 구성, 컨테이너 HIGH/CRITICAL CVE, 금지 라이선스 유입을 병합 전에 차단한다.
+# [동작] Gitleaks -> Checkov(dockerfile, github_actions) -> Docker 빌드 + 컨테이너 API 통합 테스트 ->
+#   Trivy CVE + SARIF + CycloneDX SBOM -> check_license_policy.py 실행.
+# [확인] ~/githubs/bin/actionlint 및 GitHub Actions PR/일간 스케줄 실행.
+# [한계] SARIF 보안 탭 업로드는 저장소가 공개(public)이거나 GHAS가 활성화된 환경에서 동작한다.
+
+name: Security & Supply Chain
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  security-supply-chain:
+    name: Secret Scan & Supply Chain Security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout full history for Gitleaks
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks full-history secret scan
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkov Hard Gate — Dockerfile & GitHub Actions
+        uses: bridgecrewio/checkov-action@172e92467db810283fc976574dcdd08a704bc432 # v12
+        with:
+          directory: .
+          framework: dockerfile,github_actions
+          skip_check: CKV_GHA_7
+          soft_fail: false
+
+      - name: Build factdiff-api container image and run in-container HTTP smoke tests
+        run: |
+          docker build -t factdiff-api:security-scan .
+          docker run --rm --entrypoint python factdiff-api:security-scan -c '
+          import json, subprocess, time, urllib.request
+          proc = subprocess.Popen(["python", "-m", "factdiff.api"])
+          try:
+              for _ in range(30):
+                  try:
+                      with urllib.request.urlopen("http://127.0.0.1:8080/health", timeout=2) as resp:
+                          assert resp.status == 200
+                          assert resp.headers.get("X-Content-Type-Options") == "nosniff"
+                          break
+                  except Exception:
+                      time.sleep(0.25)
+              else:
+                  raise RuntimeError("factdiff-api failed to become healthy")
+              for fname, expected in (("quote.pdf", False), ("quote.csv", True)):
+                  req = urllib.request.Request(
+                      "http://127.0.0.1:8080/api/v1/formats/validate",
+                      data=json.dumps({"filename": fname}).encode(),
+                      headers={"Content-Type": "application/json"},
+                      method="POST",
+                  )
+                  with urllib.request.urlopen(req, timeout=5) as resp:
+                      body = json.loads(resp.read().decode())
+                      assert body["is_allowed"] is expected, body
+              print("IN_CONTAINER_HTTP_SMOKE_PASS")
+          finally:
+              proc.terminate()
+              proc.wait(timeout=5)
+          '
+
+      - name: Trivy Container CVE Gate (HIGH/CRITICAL)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: factdiff-api:security-scan
+          format: table
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Trivy SARIF Report
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        if: always()
+        with:
+          image-ref: factdiff-api:security-scan
+          format: sarif
+          output: trivy-factdiff-api.sarif
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+
+      - name: Upload Trivy SARIF to GitHub Security
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        if: always() && hashFiles('trivy-factdiff-api.sarif') != ''
+        with:
+          sarif_file: trivy-factdiff-api.sarif
+          category: trivy-factdiff-api
+
+      - name: Generate CycloneDX SBOM
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: factdiff-api:security-scan
+          format: cyclonedx
+          output: sbom-factdiff-api.cdx.json
+
+      - name: Enforce SPDX open-source license compliance gate
+        run: |
+          python3 scripts/check_license_policy.py \
+            --root-license LICENSE \
+            --sbom sbom-factdiff-api.cdx.json \
+            --json-out license-compliance-report.json \
+            --step-summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload CycloneDX SBOM & license compliance report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: container-sbom-cyclonedx
+          path: |
+            sbom-factdiff-api.cdx.json
+            license-compliance-report.json

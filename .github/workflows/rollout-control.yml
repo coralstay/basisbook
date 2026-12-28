@@ -1,0 +1,257 @@
+# ---
+# title: .github/workflows/rollout-control
+# description: '빌드 없이 10~20초 내에 Cloud Run 상태 조회, 카나리 승격, 블루-그린 전환(production 승인), 비상 prev-stable 및 app-prod-* Git 태그 롤백(production-rollback 즉시 실행)을 수행하는 워크플로'
+# authors: [coralstay, ai-antigravity]
+# license: Apache-2.0
+# status: draft
+# created_date: '2026-12-28'
+# updated_date: '2026-12-28'
+# ---
+# [왜] 장애 발생 시 재빌드 없이 10~20초 내에 prev-stable 또는 서명된 app-prod-YYYYMMDD-N Git 태그 리비전으로
+#   즉시 트래픽을 복구하고, 정방향 승격·전환은 production 환경 사람 승인을 강제한다.
+# [동작] action=status(읽기 전용) | advance/promote/cutover-green(production 승인) |
+#   rollback/rollback-tag/abort-green(production-rollback 즉시 실행).
+# [확인] ~/githubs/bin/actionlint 및 GitHub Actions 수동 실행.
+# [한계] rollback-tag에 지정된 app-prod-* 태그는 원격 저장소에 푸시되어 있어야 한다.
+
+name: Rollout Control (Advance / Promote / Blue-Green / Tag Rollback)
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "실행 동작 (status: 조회, advance/promote/cutover-green: 승인 후 전환, rollback/rollback-tag/abort-green: 즉시 복구)"
+        required: true
+        default: "status"
+        type: choice
+        options:
+          - status
+          - advance
+          - promote
+          - cutover-green
+          - rollback
+          - rollback-tag
+          - abort-green
+      tier:
+        description: "대상 계층"
+        required: false
+        default: "api"
+        type: choice
+        options:
+          - api
+      canary_steps:
+        description: "카나리 비율 단계(예: 1,5,25,50)"
+        required: false
+        default: "1,5,25,50"
+        type: string
+      soak_seconds:
+        description: "관찰 시간(초)"
+        required: false
+        default: "60"
+        type: string
+      target_revision:
+        description: "rollback 시 수동 지정 리비전(비우면 prev-stable 자동 복구)"
+        required: false
+        default: ""
+        type: string
+      target_app_tag:
+        description: "rollback-tag 시 복구할 서명 앱 릴리스 태그 (예: app-prod-20261228-1)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rollout-factdiff
+  cancel-in-progress: false
+
+env:
+  GCP_REGION: asia-northeast3
+  API_SERVICE: factdiff-api
+
+jobs:
+  rollout-status:
+    name: Rollout Status (Read-Only)
+    if: github.ref == 'refs/heads/main' && inputs.action == 'status'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      CANARY_STEPS: ${{ inputs.canary_steps || '1,5,25,50' }}
+      PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Checkout pinned progressive delivery engine
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: coralstay/canary-rollout-lab
+          ref: b73134a3b33b05c851a753819d54fab9f0aafac5
+          path: .rollout-engine
+
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_DRIFT_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+        with:
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+
+      - name: Query Cloud Run status
+        run: |
+          set -euo pipefail
+          PYTHONPATH=".rollout-engine" python3 .rollout-engine/engine/canary_rollout.py \
+            --manifest deploy/rollout.json \
+            --project "${PROJECT_ID}" \
+            --region "${GCP_REGION}" \
+            --steps "${CANARY_STEPS}" \
+            status | tee control-result.json
+          {
+            echo "### factdiff Rollout Status"
+            echo '```json'
+            cat control-result.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  rollout-advance-promote:
+    name: Production Advance / Promote / Blue-Green Cutover (Human Approval Required)
+    if: github.ref == 'refs/heads/main' && (inputs.action == 'advance' || inputs.action == 'promote' || inputs.action == 'cutover-green')
+    environment: production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ROLLOUT_ACTION: ${{ inputs.action }}
+      CANARY_STEPS: ${{ inputs.canary_steps || '1,5,25,50' }}
+      SOAK_SECONDS: ${{ inputs.soak_seconds || '60' }}
+      PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Checkout pinned progressive delivery engine
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: coralstay/canary-rollout-lab
+          ref: b73134a3b33b05c851a753819d54fab9f0aafac5
+          path: .rollout-engine
+
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOYER_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+        with:
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+
+      - name: Execute approved advance, promote, or Blue-Green cutover
+        run: |
+          set -euo pipefail
+          if [ "${ROLLOUT_ACTION}" = "cutover-green" ]; then
+            DESC="$(gcloud run services describe "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" --format=json --quiet)"
+            GREEN_REV="$(printf '%s' "${DESC}" | python3 -c 'import json,sys; t=(json.load(sys.stdin).get("status") or {}).get("traffic",[]) or []; g=[x.get("revisionName","") for x in t if x.get("tag")=="green" and x.get("revisionName")]; print(g[0] if g else "")')"
+            BLUE_REV="$(printf '%s' "${DESC}" | python3 -c 'import json,sys; t=(json.load(sys.stdin).get("status") or {}).get("traffic",[]) or []; s=[x.get("revisionName","") for x in t if x.get("tag")=="stable" and x.get("revisionName")]; top=sorted([x for x in t if x.get("revisionName") and x.get("tag")!="green"], key=lambda x: int(x.get("percent") or 0), reverse=True); print(s[0] if s else (top[0]["revisionName"] if top else ""))')"
+            if [ -z "${GREEN_REV}" ]; then
+              echo "::error::스테이징된 green 태그가 없습니다."
+              exit 1
+            fi
+            TAGS="stable=${GREEN_REV}"
+            if [ -n "${BLUE_REV}" ] && [ "${BLUE_REV}" != "${GREEN_REV}" ]; then
+              TAGS="stable=${GREEN_REV},prev-stable=${BLUE_REV}"
+            fi
+            gcloud run services update-traffic "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" \
+              --to-revisions="${GREEN_REV}=100" --remove-tags=green --update-tags="${TAGS}" --quiet
+            PROD_URL="$(gcloud run services describe "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" --format='value(status.url)' --quiet)"
+            curl -fsS --max-time 30 "${PROD_URL}/health"
+            echo "### 블루-그린 전환 완료: \`${BLUE_REV:-none}\` (prev-stable) -> \`${GREEN_REV}\` (stable 100%)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          EXTRA_ARGS=()
+          if [ "${ROLLOUT_ACTION}" = "promote" ]; then
+            EXTRA_ARGS=(--promote)
+          fi
+          PYTHONPATH=".rollout-engine" python3 .rollout-engine/engine/canary_rollout.py \
+            --manifest deploy/rollout.json \
+            --project "${PROJECT_ID}" \
+            --region "${GCP_REGION}" \
+            --steps "${CANARY_STEPS}" \
+            advance --tier api "${EXTRA_ARGS[@]}" --soak-seconds "${SOAK_SECONDS}" | tee control-result.json
+
+  rollout-emergency-rollback:
+    name: Emergency Rollback (prev-stable / app-prod-* Tag / abort-green)
+    if: github.ref == 'refs/heads/main' && (inputs.action == 'rollback' || inputs.action == 'rollback-tag' || inputs.action == 'abort-green')
+    environment: production-rollback
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ROLLOUT_ACTION: ${{ inputs.action }}
+      TARGET_REVISION: ${{ inputs.target_revision || '' }}
+      TARGET_APP_TAG: ${{ inputs.target_app_tag || '' }}
+      PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Checkout pinned progressive delivery engine
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: coralstay/canary-rollout-lab
+          ref: b73134a3b33b05c851a753819d54fab9f0aafac5
+          path: .rollout-engine
+
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_ROLLBACK_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+        with:
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+
+      - name: Execute immediate rollback or abort-green
+        run: |
+          set -euo pipefail
+          if [ "${ROLLOUT_ACTION}" = "abort-green" ]; then
+            gcloud run services update-traffic "${API_SERVICE}" --project="${PROJECT_ID}" --region="${GCP_REGION}" --remove-tags=green --quiet || true
+            echo "### green 스테이징 폐기 완료 (stable=100% 유지)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "${ROLLOUT_ACTION}" = "rollback-tag" ]; then
+            if [ -z "${TARGET_APP_TAG}" ]; then
+              echo "::error::rollback-tag 실행 시 target_app_tag(예: app-prod-20261228-1)를 지정해야 합니다."
+              exit 1
+            fi
+            python3 scripts/app_tag_rollback.py rollback \
+              --tag "${TARGET_APP_TAG}" \
+              --confirm-tag "${TARGET_APP_TAG}" \
+              --execute | tee control-result.json
+            {
+              echo "### 서명 앱 태그 롤백 완료 (\`${TARGET_APP_TAG}\`)"
+              echo '```json'
+              cat control-result.json
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          PYTHONPATH=".rollout-engine" python3 .rollout-engine/engine/canary_rollout.py \
+            --manifest deploy/rollout.json \
+            --project "${PROJECT_ID}" \
+            --region "${GCP_REGION}" \
+            rollback --tier api --strict-prev-stable --target-revision "${TARGET_REVISION}" | tee control-result.json
+          {
+            echo "### 비상 prev-stable 롤백 완료"
+            echo '```json'
+            cat control-result.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

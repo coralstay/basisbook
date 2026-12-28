@@ -1,0 +1,91 @@
+# ---
+# title: .github/workflows/ci
+# description: 'PR·main 푸시·배포 전 호출 시 도메인 단위 테스트·ruff·docsync·온보딩 정본·레퍼런스·Terraform·비용 가드·라이선스·Trivy IaC를 일괄 검증하는 CI 워크플로'
+# authors: [coralstay, ai-antigravity]
+# license: Apache-2.0
+# status: draft
+# created_date: '2026-12-28'
+# updated_date: '2026-12-28'
+# ---
+# [왜] 코드·문서·인프라 변경이 main에 병합되거나 운영 배포되기 전에 순수 도메인·7종 파서·호텔 운영·
+#   온보딩 동기화·Terraform·$10 비용 가드·라이선스·IaC 보안 게이트를 결정론적으로 강제한다.
+# [동작] pull_request, push(main), workflow_call 트리거 -> 단일 필수 상태 검사 잡으로 전 게이트 실행.
+# [확인] ~/githubs/bin/actionlint 및 GitHub Actions PR 실행.
+# [한계] 컨테이너 이미지 CVE 스캔은 security.yml 및 deploy-cloudrun.yml에서 병행한다.
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  verify:
+    name: Verify domain, onboarding sync, IaC, and docs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Set up Terraform 1.16.0
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: "1.16.0"
+          terraform_wrapper: false
+
+      - name: Install ruff linter
+        run: python3 -m pip install --break-system-packages --no-cache-dir "ruff>=0.8.0,<1.0.0"
+
+      - name: Run ruff static lint (complexity <= 10)
+        run: ruff check src tests scripts references infra/terraform/check_cost_guardrails.py .githooks/pre-commit .githooks/pre-push
+
+      - name: Run domain, scripts, and references unit tests
+        run: |
+          PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests/unit -p "test_*.py" -v
+          PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s scripts -p "test_*.py" -v
+          PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s references -p "test_*.py" -v
+
+      - name: Verify tech-stack, references, license, and onboarding hub parity
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/generate_tech_stack_docs.py --check
+          PYTHONDONTWRITEBYTECODE=1 python3 -B references/sync_references.py --check
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_license_policy.py --root-license LICENSE
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/build_site.py --check --strict --json
+          node --check docs/app.js
+
+      - name: Verify docsync v2 manifest and badges
+        uses: coralstay/docsync/actions/check@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
+        with:
+          strict: "true"
+
+      - name: Verify Terraform format, validate, and offline $10 cost guardrails
+        run: |
+          terraform -chdir=infra/terraform fmt -check -recursive
+          terraform -chdir=infra/terraform init -backend=false -input=false
+          terraform -chdir=infra/terraform validate
+          PYTHONDONTWRITEBYTECODE=1 python3 -B infra/terraform/check_cost_guardrails.py
+
+      - name: Trivy IaC & Config Security Gate (HIGH/CRITICAL)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: config
+          scan-ref: .
+          skip-dirs: references,docs/reports
+          severity: CRITICAL,HIGH
+          exit-code: "1"

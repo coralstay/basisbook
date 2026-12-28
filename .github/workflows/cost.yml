@@ -1,0 +1,49 @@
+# ---
+# title: .github/workflows/cost
+# description: 'Terraform 정적 비용 가드레일($10 스케일-투-제로) 및 롤백·운영 테스트를 강제하는 비용 정책 워크플로'
+# authors: [coralstay, ai-antigravity]
+# license: Apache-2.0
+# status: draft
+# created_date: '2026-12-28'
+# updated_date: '2026-12-28'
+# ---
+# [왜] 인프라 변경 PR에서 유휴 과금·VPC 커넥터·GPU·노드풀·예산 해제가 병합되는 것을 오프라인 비용 가드레일로 즉시 차단한다.
+# [동작] check_cost_guardrails.py 및 scripts/test_ops_and_rollback.py 실행 후 Step Summary에 판정 기록.
+# [확인] ~/githubs/bin/actionlint 및 GitHub Actions PR 실행.
+# [한계] 동적 트래픽 비용은 GCP Billing Budget 및 check_deploy_status.py 고아 자원 감사와 병행한다.
+
+name: Cost Policy
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cost-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  cost-gate:
+    name: Terraform Cost Policy ($10 Serverless Gate)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Enforce offline Terraform $10 serverless cost guardrails
+        run: |
+          python3 -B infra/terraform/check_cost_guardrails.py | tee cost-gate.txt
+          PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_ops_and_rollback.py -v
+          {
+            echo "## Terraform Cost Guardrail Verdict"
+            echo '```text'
+            cat cost-gate.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
