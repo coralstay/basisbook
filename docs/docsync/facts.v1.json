@@ -1,0 +1,60 @@
+{
+  "license": "Apache-2.0",
+  "live_code": {},
+  "overall_status": "PASS",
+  "repository": "coralstay/factdiff",
+  "schema_version": 1,
+  "snapshots": [
+    {
+      "id": "gitleaks",
+      "kind": "security_findings.v1",
+      "metrics": {
+        "findings": 0
+      },
+      "status": "PASS",
+      "title": "비밀 키 유출 감사 (gitleaks)"
+    },
+    {
+      "id": "ruff_lint",
+      "kind": "policy_check.v1",
+      "metrics": {
+        "security_s_violations": 0,
+        "violations": 0
+      },
+      "status": "PASS",
+      "title": "파이썬 정적 린트 및 복잡도 검사 (ruff)"
+    },
+    {
+      "id": "source_header",
+      "kind": "policy_check.v1",
+      "metrics": {
+        "exit_code": 0
+      },
+      "status": "PASS",
+      "title": "소스·문서 4절 헤더 엄격 검사 (source-header)"
+    },
+    {
+      "id": "tech_stack_sync",
+      "kind": "policy_check.v1",
+      "metrics": {
+        "exit_code": 0
+      },
+      "status": "PASS",
+      "title": "기술 스택 정본 및 pyproject 역방향 커버리지 검사"
+    },
+    {
+      "id": "unit_tests",
+      "kind": "test_suite.v1",
+      "metrics": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 45,
+        "skipped": 0,
+        "suites": 3,
+        "tests": 45
+      },
+      "status": "PASS",
+      "title": "도메인 코어 및 동기화 스크립트 단위 테스트 (JUnit XML)"
+    }
+  ]
+}

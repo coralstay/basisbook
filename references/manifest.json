@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "project": "factdiff",
+  "description": "호텔 운영·호텔 리모델링 가견적 및 파이썬 12계층 에이전트 아키텍처 공식 문서·공표 기준·오픈소스 단일 정본",
+  "official_docs": [
+    {
+      "category": "hotel-operations",
+      "slug": "usali-12th-and-str-benchmarks",
+      "title": "USALI 12판 · STR 경영지표 및 호텔 운영 벤치마크 기준",
+      "url": "https://www.hftp.org/",
+      "local_snapshot": "references/docs/hotel-operations/usali-12th-and-str-benchmarks.md",
+      "used_for": "USALI 12판 계정 분류, STR KPI(RevPAR·CPOR·GOPPAR), F&B 원가율, POMEC·FF&E 기준"
+    },
+    {
+      "category": "hotel-operations",
+      "slug": "korea-2026-hotel-rating-and-safety",
+      "title": "2026 한국관광공사 관광호텔업 등급평가지표 · 질병관리청 레지오넬라 지침 · 공정위 내용연수",
+      "url": "https://www.hotelrating.or.kr/",
+      "local_snapshot": "references/docs/hotel-operations/korea-2026-hotel-rating-and-safety.md",
+      "used_for": "1~5성급 등급보류 필수 항목, 6대 법정 안전점검, 레지오넬라 수질·수온, FF&E 내용연수"
+    },
+    {
+      "category": "hotel-operations",
+      "slug": "korea-2026-payroll-and-housekeeping-standards",
+      "title": "2026 대한민국 최저임금·4대보험 요율 및 호텔 하우스키핑·린넨 PAR 기준",
+      "url": "https://www.moel.go.kr/",
+      "local_snapshot": "references/docs/hotel-operations/korea-2026-payroll-and-housekeeping-standards.md",
+      "used_for": "최저임금 10,320원, 야간·연장 50% 가산, 2026 4대보험(숙박 산재 0.86%), 하우스키핑 생산성·린넨 PAR"
+    },
+    {
+      "category": "korea-public-rates",
+      "slug": "cak-2026-h2-labor-rates",
+      "title": "대한건설협회 — 2026년 하반기 적용 건설업 임금실태조사 (시중노임단가)",
+      "url": "https://www.cak.or.kr/",
+      "local_snapshot": "references/docs/korea-public-rates/cak-2026-h2-labor-rates.md",
+      "used_for": "호텔 리모델링 내장공·타일공·도장공·방수공·보통인부 일당 산정"
+    },
+    {
+      "category": "korea-public-rates",
+      "slug": "pps-2026-building-overhead",
+      "title": "조달청 — 2026년 시설공사(건축) 원가계산 제비율 적용기준",
+      "url": "https://www.pps.go.kr/",
+      "local_snapshot": "references/docs/korea-public-rates/pps-2026-building-overhead.md",
+      "used_for": "간접노무비·2026 사회보험료·산업안전보건관리비·일반관리비·재료비 제외 이윤"
+    },
+    {
+      "category": "korea-public-rates",
+      "slug": "kict-standard-pumsem",
+      "title": "한국건설기술연구원(KICT) — 건설공사 표준품셈 (건축 · 유지관리부문)",
+      "url": "https://www.codil.or.kr/",
+      "local_snapshot": "",
+      "used_for": "석고보드·도장·타일·방수·철거 공종별 단위(m2/m3/t) 및 투입 품 기준"
+    },
+    {
+      "category": "python-agent-stack",
+      "slug": "langgraph-concepts",
+      "title": "LangGraph — Stateful Graph Orchestration and Checkpointing",
+      "url": "https://langchain-ai.github.io/langgraph/concepts/",
+      "local_snapshot": "",
+      "used_for": "계층적 문서 탐색 그래프 및 사람 개입 승인(interrupt) 체크포인트"
+    },
+    {
+      "category": "python-agent-stack",
+      "slug": "temporal-python-sdk",
+      "title": "Temporal — Python SDK Durable Execution and Signals",
+      "url": "https://docs.temporal.io/develop/python",
+      "local_snapshot": "",
+      "used_for": "장기 승인 대기·워커 장애 복구·실행 중 취소 시그널 제어 평면"
+    },
+    {
+      "category": "python-agent-stack",
+      "slug": "mcp-specification",
+      "title": "Model Context Protocol — Tools and Server Specification",
+      "url": "https://modelcontextprotocol.io/introduction",
+      "local_snapshot": "",
+      "used_for": "외부 단가·환율·저장소 도구 표준 연동"
+    },
+    {
+      "category": "python-agent-stack",
+      "slug": "litellm-gemini",
+      "title": "LiteLLM — Google Gemini Routing and Context Caching",
+      "url": "https://docs.litellm.ai/docs/providers/gemini",
+      "local_snapshot": "",
+      "used_for": "Google AI Ultra 공식 크레딧 기반 Gemini 3계층 라우팅 및 캐싱"
+    },
+    {
+      "category": "ingestion-and-storage",
+      "slug": "rfc4180-json-yaml-markdown-specs",
+      "title": "RFC 4180 CSV/TSV · JSON/JSONL · YAML 1.2 · CommonMark (PDF 제외 7종 입력 규격)",
+      "url": "https://datatracker.ietf.org/doc/html/rfc4180",
+      "local_snapshot": "",
+      "used_for": "PDF 변환 오차 배제 및 정형 2종·반정형 3종·비정형 2종 결정론적 파싱과 원본 좌표 추출"
+    },
+    {
+      "category": "ingestion-and-storage",
+      "slug": "postgresql-pgvector",
+      "title": "PostgreSQL and pgvector — Hybrid Search and Decimal Ledger",
+      "url": "https://github.com/pgvector/pgvector",
+      "local_snapshot": "",
+      "used_for": "수치 사실 원장(numeric_facts), 체크포인트, 하이브리드 검색"
+    },
+    {
+      "category": "security-and-standards",
+      "slug": "owasp-asvs",
+      "title": "OWASP ASVS — Application Security Verification Standard",
+      "url": "https://owasp.org/www-project-application-security-verification-standard/",
+      "local_snapshot": "",
+      "used_for": "정적 온보딩 페이지 엄격 CSP·싱크 차단 및 웹 보안 기준"
+    },
+    {
+      "category": "security-and-standards",
+      "slug": "gvisor-security",
+      "title": "gVisor — User-space Kernel Container Sandbox",
+      "url": "https://gvisor.dev/docs/",
+      "local_snapshot": "",
+      "used_for": "Decimal·pint·pandas 코드 격리 실행 샌드박스"
+    },
+    {
+      "category": "security-and-standards",
+      "slug": "iso-29148-ears",
+      "title": "ISO/IEC/IEEE 29148 and EARS Requirements Syntax",
+      "url": "https://alistairmavin.com/ears/",
+      "local_snapshot": "",
+      "used_for": "요구사항 모호어 차단 및 req-lint 검증 규격"
+    }
+  ],
+  "oss_repos": [
+    {
+      "name": "langgraph",
+      "url": "https://github.com/langchain-ai/langgraph.git",
+      "ref": "main",
+      "role": "상태 그래프 오케스트레이션"
+    },
+    {
+      "name": "sdk-python-temporal",
+      "url": "https://github.com/temporalio/sdk-python.git",
+      "ref": "main",
+      "role": "Temporal 파이썬 내구성 실행"
+    },
+    {
+      "name": "markdown-it-py",
+      "url": "https://github.com/executablebooks/markdown-it-py.git",
+      "ref": "master",
+      "role": "비정형 Markdown 제목·표·줄 좌표 파서"
+    },
+    {
+      "name": "python-sdk-mcp",
+      "url": "https://github.com/modelcontextprotocol/python-sdk.git",
+      "ref": "main",
+      "role": "Model Context Protocol 파이썬 구현"
+    }
+  ]
+}

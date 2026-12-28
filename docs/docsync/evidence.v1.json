@@ -1,0 +1,42 @@
+{
+  "entries": [
+    {
+      "id": "gitleaks",
+      "parser": "gitleaks_json",
+      "raw_path": "docs/reports/raw/gitleaks.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "source": "collected"
+    },
+    {
+      "id": "ruff_lint",
+      "parser": "ruff_json",
+      "raw_path": "docs/reports/raw/ruff.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "source": "collected"
+    },
+    {
+      "id": "source_header",
+      "parser": "exit_code_json",
+      "raw_path": "docs/reports/raw/source-header.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+      "source": "collected"
+    },
+    {
+      "id": "tech_stack_sync",
+      "parser": "exit_code_json",
+      "raw_path": "docs/reports/raw/tech-stack.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+      "source": "collected"
+    },
+    {
+      "id": "unit_tests",
+      "parser": "junit_file",
+      "raw_path": "docs/reports/raw/unit-tests.xml",
+      "sha256": "9f8f218e2eaba73a994aed60b9b1f87ab74fc5511c3c9ee11d0e6d324f696a0c",
+      "source": "collected"
+    }
+  ],
+  "facts_sha256": "34fc105a607f5711985f791a5cb58035d187235a306b81e90f5d8a2e4bddda0f",
+  "repository": "coralstay/factdiff",
+  "schema_version": 1
+}
