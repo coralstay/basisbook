@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # `basisbook` 지속적 통합·배포 파이프라인 및 브랜치 보호 운영 가이드
@@ -28,7 +28,7 @@ updated_date: '2026-12-28'
 
 | 워크플로 | 트리거 | 핵심 검증 · 동작 |
 | :--- | :--- | :--- |
-| [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | PR, `main` 푸시, `workflow_call` | `ruff`, 전체 단위 테스트(도메인·스크립트·레퍼런스), `tech-stack`/`references`/`license`/`site-check`, `docsync check --strict`, `Terraform fmt/validate`, `$10` 비용 가드, `Trivy` IaC 차단 |
+| [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | PR, `main` 푸시, `workflow_call` | `ruff`, 전체 단위 테스트(도메인·스크립트·레퍼런스), `check-tech-stack-docs`/`check-references-copyright`/`check-spdx-licenses`/`check-onboarding-site`, `docsync check --strict`, `Terraform fmt/validate`, `$10` 비용 가드, `Trivy` IaC 차단 |
 | [`.github/workflows/security.yml`](../../.github/workflows/security.yml) | PR, `main` 푸시, 매일 03:00 KST | 전체 이력 `Gitleaks`, `Checkov` 하드 게이트(`Dockerfile`·`Actions`), 컨테이너 빌드 + 실 HTTP 스모크, `Trivy CVE` (`HIGH/CRITICAL`) + `SARIF` + `CycloneDX SBOM` + `SPDX` 라이선스 게이트 |
 | [`.github/workflows/cost.yml`](../../.github/workflows/cost.yml) | PR, `main` 푸시 | 오프라인 Terraform `$10` 서버리스 비용 가드 + 롤백·운영 테스트 |
 | [`.github/workflows/pages.yml`](../../.github/workflows/pages.yml) | `main` 푸시, 수동 | 실측 증거 캡처 -> `build_site.py` -> `OWASP ASVS` 정적 보안 감사 -> GitHub Pages 자동 배포 |

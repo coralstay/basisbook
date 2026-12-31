@@ -12,7 +12,7 @@ updated_date: '2027-01-01'
 
 <!-- [왜] settlebook의 운영 단계 문서 분리 규약을 따라, 코드·테스트·정형명세와 1:1로 맞물려 함께 갱신해야 하는 핵심 명세와 액터·관점·수직 슬라이스 허브를 한곳에 모은다. -->
 <!-- [동작] 배포 전략, EARS 요구사항 3종, 정형명세(Alloy·TLA+·Z3), 수직 슬라이스 온보딩 허브(slices/README.md)로 바로 진입하는 표를 제공한다. -->
-<!-- [확인] make verify-all, scripts/verify_formal_specs.py, scripts/sync_use_cases.py --check. -->
+<!-- [확인] make verify-gates-and-tests, scripts/verify_formal_specs.py, scripts/sync_use_cases.py --check. -->
 <!-- [한계] 개별 아키텍처 의사결정 이력은 docs/adr/에, 코드 해부 교안은 docs/anatomy/에, 장애 런북은 docs/runbooks/에 유지한다. -->
 
 > 상위 문서 색인: [`docs/README.md`](../README.md) · 정형명세 허브: [`formal/README.md`](../../formal/README.md) · 아키텍처 결정 기록: [`docs/adr/0002-master-decisions-and-v3-architecture.md`](../adr/0002-master-decisions-and-v3-architecture.md)

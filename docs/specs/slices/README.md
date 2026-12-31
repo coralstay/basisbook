@@ -38,7 +38,7 @@ updated_date: '2027-01-01'
 | **상품 기획(MD) · 커머스 · 파트너 담당자** | 화장품·의류·리넨·음료·주류·케이크·반려동물(`CM-09`)·웰니스(`CM-10`)·굿즈·이용권과 8대 연계 장소의 원가·마진·우천 대체·규제 경계 확인 | [`B4`](#b4-전-품목-커머스cm-0110--반려동물--웰니스--연계-장소vn-0108--4속성-번들) -> [`R2`](#r2-역할-분리-3대-웹-워크스페이스-shop--ops--partner--audit) -> [`commerce-and-venue-srs.md`](../../requirements/commerce-and-venue-srs.md) -> [`CommerceAndVenueModel.als`](../../../formal/alloy/CommerceAndVenueModel.als) |
 | **재무 · 회계 · 보안 · 전문자격사 리뷰어** | `K-IFRS 1115` 본인 총액 대 대리인 순액, 개인정보 `HTTP 422` 비반사, 15개 법정 업역 면책 봉투, `SHA-256` 역검증 점검 | [`P1`](#p1-개인신용정보-http-422-차단--국외이전-통제--15개-업역-면책) -> [`B4`](#b4-전-품목-커머스cm-0110--반려동물--웰니스--연계-장소vn-0108--4속성-번들) -> [`R2`](#r2-역할-분리-3대-웹-워크스페이스-shop--ops--partner--audit) -> [`formal/README.md`](../../../formal/README.md) |
 | **운영 · SRE · 릴리스 담당자** | 무우회 CI, 저작권 4등급 위생, Tier 0 `$10` 비용 가드, 카나리·블루-그린 및 이중 서명 태그 롤백 파악 | [`O1`](#o1-ci-품질보안저작권-4등급코드-유즈케이스-양방향-게이트) -> [`O2`](#o2-tier-0-cloud-run-배포--이중-서명-태그-롤백--고아-자원-감사) -> [`ops-actor-use-case-diagrams.md`](../../runbooks/ops-actor-use-case-diagrams.md) |
-| **AI 코딩 에이전트 컨텍스트 라우터** | 문서 전체를 읽지 않고 대상 도메인 슬라이스·정형 불변식·정확한 검증 명령으로 직행 | [`slices/README.md`](README.md) -> 대상 슬라이스 -> `make verify-all` |
+| **AI 코딩 에이전트 컨텍스트 라우터** | 문서 전체를 읽지 않고 대상 도메인 슬라이스·정형 불변식·정확한 검증 명령으로 직행 | [`slices/README.md`](README.md) -> 대상 슬라이스 -> `make verify-gates-and-tests` |
 
 ## 3. 17대 액터(비즈니스 15 · 운영 2) 경계 지도
 

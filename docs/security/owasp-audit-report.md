@@ -5,14 +5,14 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # `basisbook` OWASP ASVS 보안 감사 및 공급망 방어 보고서
 
 <!-- [왜] API 계층, 도메인 입력 경계, 정적 온보딩 페이지, 컨테이너 이미지, 클라우드 인증, 오픈소스 공급망 전 계층의 보안 통제를 검증 근거와 함께 단일 감사 문서로 정리한다. -->
 <!-- [동작] 6개 보안 영역별 위협 모델, 구현 통제, 자동 검증 도구를 표로 매핑한다. -->
-<!-- [확인] make verify-all, make security, security.yml, tests/unit/test_api_security.py, tests/unit/test_input_format_and_parsers.py. -->
+<!-- [확인] make verify-gates-and-tests, make scan-secrets-gitleaks, security.yml, tests/unit/test_api_security.py, tests/unit/test_input_format_and_parsers.py. -->
 <!-- [한계] 1단계 API는 공개 시연·계산 엔드포인트이며 멀티테넌트 고객 데이터 저장 시 2단계에서 JWT 인증과 PostgreSQL 행 수준 보안(RLS)을 추가한다. -->
 
 ## 1. 계층별 보안 통제 및 자동 검증 매트릭스
