@@ -12,7 +12,7 @@ updated_date: '2027-01-01'
 
 <!-- [왜] 근거 추적형 문서 연구·수치 비교 봇의 핵심 기술 선택과 경계 조건을 Why·How·Verify·Limit 프레임워크로 영구 기록한다. -->
 <!-- [동작] 12계층 기술 스택, Temporal과 LangGraph 분리 규칙, 수치 추출·계산·검증 3단계, Tier 1+ 선택 확장 경계와 ADR-0002 부분 대체 범위를 명문화한다. -->
-<!-- [확인] src/basisbook/domain/ports/control_ports.py(14개 포트), tests/unit/test_domain_policies.py, make verify-all. -->
+<!-- [확인] src/basisbook/domain/ports/control_ports.py(14개 포트), tests/unit/test_domain_policies.py, make verify-gates-and-tests. -->
 <!-- [한계] 본 문서의 gVisor 동적 재무코드 실행과 Google AI Studio 국외 직접 전송 전제는 ADR-0002(D05·D30·O1=A)로 공식 대체되었으며, 영속 DB·Temporal·LangGraph·메신저 채널은 Tier 1+ 선택 확장 계층으로 분리 보관한다. -->
 
 > **부분 대체 안내 (`O1=A` 확정, 2027-01-01)**: 본 문서 중 **유효 유지 항목**은 `Functional Core, Imperative Shell (함수형 코어, 명령형 셸)`, 외부 의존성 `0`개 도메인 코어, `14`개 `Protocol` 포트 계약, `PDF` 제외 `7`종 파일 파싱 경계입니다. 반면 아래 두 항목은 [ADR-0002](0002-master-decisions-and-v3-architecture.md)로 공식 대체(`superseded`)되었고, `Temporal`·`LangGraph`·`PostgreSQL`/`MinIO`/`Redis`·메신저 3종은 `Tier 0` 무상태 코어와 분리된 **`Tier 1+` 선택 확장 계층**으로 격리합니다.
@@ -55,7 +55,7 @@ updated_date: '2027-01-01'
 ## 3. 무엇으로 확인하는가 (Verify · 판정 기준)
 
 - `tests/unit/test_domain_policies.py`: 단위·통화·기간·회계기준 불일치 차단, 잠정치 대 확정치 상충 탐지, 환각 수치 차단, 예산 초과 차단, 타 테넌트 승인 차단, 도메인 코어 외부 `import` `0`건 AST 검증.
-- `make verify-all`: `source-header lint --strict .`, `ruff check`, `generate_tech_stack_docs.py --check`, `build_site.py --check --strict --json`, 전체 단위 테스트 통과.
+- `make verify-gates-and-tests`: `source-header lint --strict .`, `ruff check`, `generate_tech_stack_docs.py --check`, `build_site.py --check --strict --json`, 전체 단위 테스트 통과.
 - 2~4단계 추가 게이트: 실제 `PostgreSQL`·`Redis Streams`·`MinIO`·`Temporal`·`Docker` 샌드박스 통합·보안 테스트 및 `DeepEval` 골든셋.
 
 ## 4. 어디까지이고 대가·한계는 무엇인가 (Limit & Trade-off)

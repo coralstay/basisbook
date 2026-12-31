@@ -12,7 +12,7 @@ updated_date: '2027-01-01'
 
 <!-- [왜] settlebook의 운영 단계 문서 4분할 규약을 따라 ① 코드·테스트와 동반 갱신되는 명세·정형검증·ADR·해부·런북·기술스택, ② 기계 실측·원시 증거, ③ 프로젝트 계약·운영 표준, ④ 외부 1차 원문(references/)을 명확히 분리한다. -->
 <!-- [동작] 4개 영역별 상대 링크 표와 역할 분류를 단일 진입점으로 유지한다. -->
-<!-- [확인] make site-check (상대 링크 실존·경로 비유출 검증), make lint, scripts/verify_formal_specs.py. -->
+<!-- [확인] make check-onboarding-site (상대 링크 실존·경로 비유출 검증), make lint-headers-code-srs, scripts/verify_formal_specs.py. -->
 <!-- [한계] 실제 클라우드 배포 운영 리포트는 최종 배포 단계 이후 추가한다. -->
 
 > 저장소 대문: [`README.md`](../README.md) · 수직 슬라이스 5분 진입 허브: [`docs/specs/slices/README.md`](specs/slices/README.md) · 정형명세 허브: [`formal/README.md`](../formal/README.md) · 정적 온보딩 웹 허브: [`docs/index.html`](index.html)
