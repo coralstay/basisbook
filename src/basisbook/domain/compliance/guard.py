@@ -121,6 +121,12 @@ DOMAIN_HANDOFF_CODES: dict[str, tuple[str, ...]] = {
         "LICENSED_REALTOR",
     ),
     "tax_accounting": ("CERTIFIED_TAX_ACCOUNTANT", "CERTIFIED_PUBLIC_ACCOUNTANT"),
+    "commerce": (
+        "CERTIFIED_TAX_ACCOUNTANT",
+        "CERTIFIED_PUBLIC_ACCOUNTANT",
+        "CERTIFIED_ADMINISTRATIVE_AGENT",
+        "ATTORNEY_AT_LAW",
+    ),
     "all": tuple(entry.profession_code for entry in STATUTORY_PROFESSION_REGISTRY),
 }
 

@@ -48,10 +48,10 @@
       "metrics": {
         "errors": 0,
         "failures": 0,
-        "passed": 64,
+        "passed": 69,
         "skipped": 0,
         "suites": 3,
-        "tests": 64
+        "tests": 69
       },
       "status": "PASS",
       "title": "도메인 코어 및 동기화 스크립트 단위 테스트 (JUnit XML)"

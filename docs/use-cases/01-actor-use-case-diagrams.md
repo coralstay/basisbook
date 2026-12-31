@@ -1,6 +1,6 @@
 ---
-title: basisbook 비즈니스 액터별 유즈케이스 Mermaid 다이어그램 (UC-01 ~ UC-55)
-description: '12대 비즈니스·감사·외부 전문자격사 액터(A01~A12)의 55개 비즈니스 유즈케이스를 catalog.json에서 자동 생성한 Mermaid 다이어그램 정본'
+title: basisbook 비즈니스 액터별 유즈케이스 Mermaid 다이어그램 (UC-01 ~ UC-61)
+description: '12대 비즈니스·감사·외부 전문자격사 액터(A01~A12)의 61개 비즈니스 유즈케이스를 catalog.json에서 자동 생성한 Mermaid 다이어그램 정본'
 authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
@@ -8,7 +8,7 @@ created_date: '2027-01-01'
 updated_date: '2027-01-01'
 ---
 
-# `basisbook` 비즈니스 액터별 유즈케이스 다이어그램 (`A01` ~ `A12` · `UC-01` ~ `UC-55`)
+# `basisbook` 비즈니스 액터별 유즈케이스 다이어그램 (`A01` ~ `A12` · `UC-01` ~ `UC-61`)
 
 <!-- [왜] 12대 비즈니스 액터(구매·총지배인·F&B/OTA·컨시어지·사무/IT·노무·시설·건축/인허가·자금/보험·자산/세무/회계·보안/감사·15개 전문자격사)가 사용하는 55개 유즈케이스를 한눈에 파악하고 코드와 동기화한다. -->
 <!-- [동작] scripts/sync_use_cases.py가 docs/use-cases/catalog.json에서 총괄 Mermaid 1장과 액터별 상세 Mermaid 12장(총 13장)을 결정론적으로 자동 생성한다. -->
@@ -16,7 +16,7 @@ updated_date: '2027-01-01'
 <!-- [한계] 내부 기준 데이터·플랫폼/SRE 운영 유즈케이스(A13~A14 · OPS-01~OPS-08)는 의도적으로 분리해 docs/runbooks/ops-actor-use-case-diagrams.md에서 별도 관리한다. -->
 
 > 비즈니스 정본: [`catalog.json`](catalog.json) · 요약 지도: [`README.md`](README.md) · 상세 명세서: [`00-complete-user-use-case-specification.md`](00-complete-user-use-case-specification.md) · 분리된 운영 다이어그램(`A13`~`A14`): [`ops-actor-use-case-diagrams.md`](../runbooks/ops-actor-use-case-diagrams.md)
-> 현황 요약: 비즈니스 액터 **`12`명** · 총 유즈케이스 **`55`건** (구현·검증 완료 `23`건 · 명세 확정 예정 `32`건) · 색상 범례: 초록(`구현 완료`) · 빨강(`P0 최우선 예정`) · 노랑(`2차/3차 예정`)
+> 현황 요약: 비즈니스 액터 **`15`명** · 총 유즈케이스 **`61`건** (구현·검증 완료 `30`건 · 명세 확정 예정 `31`건) · 색상 범례: 초록(`구현 완료`) · 빨강(`P0 최우선 예정`) · 노랑(`2차/3차 예정`)
 
 ---
 
@@ -24,7 +24,7 @@ updated_date: '2027-01-01'
 
 ```mermaid
 flowchart LR
-    ROOT["basisbook 비즈니스 영역 (12대 액터 · 55건)"]
+    ROOT["basisbook 비즈니스 영역 (15대 액터 · 61건)"]
     subgraph GRP_daily_operations["집단 1. 일상 운영 · 조달 · 매출"]
         ACT_A01["A01 호텔 구매 · 객실 · 자재 담당자<br/>총 9건"]
         SUM_A01["UC-01 ~ UC-31 (9건)<br/>구현 7 · 예정 2"]
@@ -36,7 +36,7 @@ flowchart LR
         SUM_A03["UC-35, UC-36<br/>구현 0 · 예정 2"]
         ACT_A03 --> SUM_A03
         ACT_A04["A04 컨시어지 · 제휴 상품 기획자<br/>총 3건"]
-        SUM_A04["UC-12, UC-17, UC-37<br/>구현 1 · 예정 2"]
+        SUM_A04["UC-12, UC-17, UC-37<br/>구현 2 · 예정 1"]
         ACT_A04 --> SUM_A04
         ACT_A05["A05 사무 · 경영지원 · IT · FinOps 담당자<br/>총 3건"]
         SUM_A05["UC-38, UC-39, UC-40<br/>구현 1 · 예정 2"]
@@ -73,6 +73,18 @@ flowchart LR
         ACT_A12 --> SUM_A12
     end
     ROOT --> GRP_governance_privacy_professionals
+    subgraph GRP_commerce_and_linked_venues["집단 5. 전 품목 커머스 · 연계 장소 · 일반 소비자"]
+        ACT_A15["A15 일반 소비자 · 워크인·온라인 구매 고객<br/>총 2건"]
+        SUM_A15["UC-56, UC-57<br/>구현 2 · 예정 0"]
+        ACT_A15 --> SUM_A15
+        ACT_A16["A16 전 품목 커머스 · 상품 기획(MD) · 소싱 담당자<br/>총 2건"]
+        SUM_A16["UC-58, UC-59<br/>구현 2 · 예정 0"]
+        ACT_A16 --> SUM_A16
+        ACT_A17["A17 연계 장소(VN-01~08) 파트너 · 입점 운영자<br/>총 2건"]
+        SUM_A17["UC-60, UC-61<br/>구현 2 · 예정 0"]
+        ACT_A17 --> SUM_A17
+    end
+    ROOT --> GRP_commerce_and_linked_venues
     classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
     classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
     classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
@@ -81,8 +93,8 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ROOT moduleNode;
-    class ACT_A01,ACT_A02,ACT_A03,ACT_A04,ACT_A05,ACT_A06,ACT_A07,ACT_A08,ACT_A09,ACT_A10,ACT_A11,ACT_A12 actorNode;
-    class SUM_A12 implemented;
+    class ACT_A01,ACT_A02,ACT_A03,ACT_A04,ACT_A05,ACT_A06,ACT_A07,ACT_A08,ACT_A09,ACT_A10,ACT_A11,ACT_A12,ACT_A15,ACT_A16,ACT_A17 actorNode;
+    class SUM_A12,SUM_A15,SUM_A16,SUM_A17 implemented;
     class SUM_A01,SUM_A02,SUM_A03,SUM_A04,SUM_A05,SUM_A06,SUM_A07,SUM_A08,SUM_A09,SUM_A10,SUM_A11 planned;
 ```
 
@@ -287,7 +299,7 @@ flowchart LR
 | `UC-35` | 식자재·음료 원가율(F&B Cost %)·연회 행사 가견적 및 면세농산물 의제매입 연계 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/fnb_banquet`<br>(기점: `src/basisbook/domain/hotel_operations`) | `POST /api/v1/hotel/fnb/estimate (예정)` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
 | `UC-36` | OTA 수수료·마케팅 채널 원가 및 순기여 객실수익(Net RevPAR) 비교 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/channel_revenue`<br>(기점: `src/basisbook/domain/hotel_operations`) | `POST /api/v1/hotel/channels/net-revpar (예정)` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
 
-### A04. 컨시어지 · 제휴 상품 기획자 (`3`건 · 구현 `1` / 예정 `2`)
+### A04. 컨시어지 · 제휴 상품 기획자 (`3`건 · 구현 `2` / 예정 `1`)
 
 - **소속 집단**: 집단 1. 일상 운영 · 조달 · 매출
 - **역할 요약**: 주변 식당·액티비티 제휴 패키지 원가·마진, 대체 공급자 비교, 비정형 웹 수집 경계 라우팅
@@ -295,13 +307,14 @@ flowchart LR
 ```mermaid
 flowchart LR
     ACT_A04["A04: 컨시어지 · 제휴 상품 기획자"]
-    ITEM_UC_12["UC-12: 고객군별(가족 · 커플 · 비즈니스 · 단체) 주변 음식점·액티비티 제휴 패키지 원가…<br/>[2차 예정]"]
-    MOD_A04_1["목표 모듈<br/>domain/partner_packages"]
-    EP_A04_1["POST /api/v1/partners/package-estimate (예정)"]
+    ITEM_UC_12["UC-12: 고객군별(일반 소비자·투숙·기업·특수) 상품·연계 장소 8대 기능군 번들 원가·마진·…<br/>[구현 완료]"]
+    MOD_A04_1["모듈<br/>domain/commerce"]
+    EP_A04_1["POST /api/v1/commerce/bundle/estimate"]
     ITEM_UC_17["UC-17: 비정형 웹 가격 출처(주변 상점·액티비티 URL)를 격리 크롤링 경계로 분리 라우팅하기<br/>[구현 완료]"]
     MOD_A04_2["모듈<br/>domain/expenditure_taxonomy"]
     EP_A04_2["POST /api/v1/procurement/classify"]
     ITEM_UC_37["UC-37: 주변 상점·액티비티 거리·시즌·날씨 조건별 대체 공급자 비교 및 수수료 정산<br/>[2차 예정]"]
+    MOD_A04_3["목표 모듈<br/>domain/partner_packages"]
     EP_A04_3["POST /api/v1/partners/supplier-compare (예정)"]
     ACT_A04 --> ITEM_UC_12
     ITEM_UC_12 --> MOD_A04_1
@@ -310,8 +323,8 @@ flowchart LR
     ITEM_UC_17 --> MOD_A04_2
     MOD_A04_2 --> EP_A04_2
     ACT_A04 --> ITEM_UC_37
-    ITEM_UC_37 --> MOD_A04_1
-    MOD_A04_1 --> EP_A04_3
+    ITEM_UC_37 --> MOD_A04_3
+    MOD_A04_3 --> EP_A04_3
     classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
     classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
     classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
@@ -320,15 +333,15 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A04 actorNode;
-    class ITEM_UC_17 implemented;
-    class ITEM_UC_12,ITEM_UC_37 planned;
-    class MOD_A04_1,MOD_A04_2 moduleNode;
+    class ITEM_UC_12,ITEM_UC_17 implemented;
+    class ITEM_UC_37 planned;
+    class MOD_A04_1,MOD_A04_2,MOD_A04_3 moduleNode;
     class EP_A04_1,EP_A04_2,EP_A04_3 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| `UC-12` | 고객군별(가족 · 커플 · 비즈니스 · 단체) 주변 음식점·액티비티 제휴 패키지 원가·마진 가견적 | 2차 예정 (경계 모델 확정) | 목표: `src/basisbook/domain/partner_packages`<br>(기점: `src/basisbook/domain/budget_optimizer`) | `POST /api/v1/partners/package-estimate (예정)` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |
+| `UC-12` | 고객군별(일반 소비자·투숙·기업·특수) 상품·연계 장소 8대 기능군 번들 원가·마진·K-IFRS 1115 가견적 | 구현·검증 완료 | `src/basisbook/domain/commerce` | `POST /api/v1/commerce/bundle/estimate` | [`test_commerce_and_venue_engine.py`](../../tests/unit/test_commerce_and_venue_engine.py) |
 | `UC-17` | 비정형 웹 가격 출처(주변 상점·액티비티 URL)를 격리 크롤링 경계로 분리 라우팅하기 | 구현·검증 완료 | `src/basisbook/domain/expenditure_taxonomy` | `POST /api/v1/procurement/classify` | [`test_expenditure_taxonomy.py`](../../tests/unit/test_expenditure_taxonomy.py) |
 | `UC-37` | 주변 상점·액티비티 거리·시즌·날씨 조건별 대체 공급자 비교 및 수수료 정산 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/partner_packages`<br>(기점: `src/basisbook/domain/expenditure_taxonomy`) | `POST /api/v1/partners/supplier-compare (예정)` | [`test_expenditure_taxonomy.py`](../../tests/unit/test_expenditure_taxonomy.py) |
 
@@ -747,3 +760,110 @@ flowchart LR
 | :---: | :--- | :---: | :--- | :--- | :--- |
 | `UC-28` | ComplianceGuardedArtifact 비우회 면책 봉투 · 금지명칭 차단 · 15개 국가 전문자격사 핸드오프 | 구현·검증 완료 | `src/basisbook/domain/compliance` | `POST /api/v1/estimates/from-file`<br>`POST /api/v1/hotel/operations/estimate`<br>`POST /api/v1/budget/optimize`<br>`POST /api/v1/procurement/classify` | [`test_privacy_and_compliance.py`](../../tests/unit/test_privacy_and_compliance.py) |
 | `UC-55` | 핸드오프 패키지의 모든 수치에 대해 원본 SHA-256·행/줄 좌표·수식·기준일 역검증 | 구현·검증 완료 | `src/basisbook/domain/policies` | `POST /api/v1/estimates/from-file` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
+
+### A15. 일반 소비자 · 워크인·온라인 구매 고객 (`2`건 · 구현 `2` / 예정 `0`)
+
+- **소속 집단**: 집단 5. 전 품목 커머스 · 연계 장소 · 일반 소비자
+- **역할 요약**: 숙박 여부와 무관하게 화장품·의류·리넨·음료·주류·케이크·굿즈·이용권(CM-01~08) 및 연계 장소 번들 견적·구매
+
+```mermaid
+flowchart LR
+    ACT_A15["A15: 일반 소비자 · 워크인·온라인 구매 고객"]
+    ITEM_UC_56["UC-56: 전 품목 상품 8대 카테고리(CM-01~08) 및 연계 장소 8대 기능군(VN-01~…<br/>[구현 완료]"]
+    MOD_A15_1["모듈<br/>domain/commerce"]
+    EP_A15_1["GET /api/v1/commerce/catalog"]
+    ITEM_UC_57["UC-57: 일반 소비자(워크인·온라인) 대상 화장품·의류·리넨·음료·케이크·굿즈 + 연계 장소…<br/>[구현 완료]"]
+    EP_A15_2["POST /api/v1/commerce/bundle/estimate"]
+    ACT_A15 --> ITEM_UC_56
+    ITEM_UC_56 --> MOD_A15_1
+    MOD_A15_1 --> EP_A15_1
+    ACT_A15 --> ITEM_UC_57
+    ITEM_UC_57 --> MOD_A15_1
+    MOD_A15_1 --> EP_A15_2
+    classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
+    classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
+    classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
+    classDef plannedP0 fill:#fce8e6,stroke:#d93025,color:#a50e0e;
+    classDef planned fill:#fef7e0,stroke:#f9ab00,color:#b06000;
+    classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
+    classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
+    class ACT_A15 actorNode;
+    class ITEM_UC_56,ITEM_UC_57 implemented;
+    class MOD_A15_1 moduleNode;
+    class EP_A15_1,EP_A15_2 routeNode;
+```
+
+| ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
+| :---: | :--- | :---: | :--- | :--- | :--- |
+| `UC-56` | 전 품목 상품 8대 카테고리(CM-01~08) 및 연계 장소 8대 기능군(VN-01~08) × 4속성 표준 사전 조회 | 구현·검증 완료 | `src/basisbook/domain/commerce` | `GET /api/v1/commerce/catalog` | [`test_commerce_and_venue_engine.py`](../../tests/unit/test_commerce_and_venue_engine.py) |
+| `UC-57` | 일반 소비자(워크인·온라인) 대상 화장품·의류·리넨·음료·케이크·굿즈 + 연계 장소 결합 번들 견적 | 구현·검증 완료 | `src/basisbook/domain/commerce` | `POST /api/v1/commerce/bundle/estimate` | [`test_commerce_and_venue_engine.py`](../../tests/unit/test_commerce_and_venue_engine.py) |
+
+### A16. 전 품목 커머스 · 상품 기획(MD) · 소싱 담당자 (`2`건 · 구현 `2` / 예정 `0`)
+
+- **소속 집단**: 집단 5. 전 품목 커머스 · 연계 장소 · 일반 소비자
+- **역할 요약**: OPEX 내부소비 대 고객판매 재고 분리, 8대 상품군 착지원가·권장 판매가·마진·주류/화장품/식품 규제 검증
+
+```mermaid
+flowchart LR
+    ACT_A16["A16: 전 품목 커머스 · 상품 기획(MD) · 소싱 담당자"]
+    ITEM_UC_58["UC-58: 동일 품목(샴푸·리넨·음료·케이크)의 내부 운영 소비(OPEX) 대 고객 판매(RET…<br/>[구현 완료]"]
+    MOD_A16_1["모듈<br/>domain/commerce"]
+    EP_A16_1["POST /api/v1/commerce/merchandise/estimate"]
+    ITEM_UC_59["UC-59: 주류(CM-05) 온라인 통신판매 금지(전통주 예외)·화장품 책임판매·제과 소비기한…<br/>[구현 완료]"]
+    ACT_A16 --> ITEM_UC_58
+    ITEM_UC_58 --> MOD_A16_1
+    MOD_A16_1 --> EP_A16_1
+    ACT_A16 --> ITEM_UC_59
+    ITEM_UC_59 --> MOD_A16_1
+    classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
+    classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
+    classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
+    classDef plannedP0 fill:#fce8e6,stroke:#d93025,color:#a50e0e;
+    classDef planned fill:#fef7e0,stroke:#f9ab00,color:#b06000;
+    classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
+    classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
+    class ACT_A16 actorNode;
+    class ITEM_UC_58,ITEM_UC_59 implemented;
+    class MOD_A16_1 moduleNode;
+    class EP_A16_1 routeNode;
+```
+
+| ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
+| :---: | :--- | :---: | :--- | :--- | :--- |
+| `UC-58` | 동일 품목(샴푸·리넨·음료·케이크)의 내부 운영 소비(OPEX) 대 고객 판매(RETAIL_MERCHANDISE) 트랙 분리 및 착지원가·마진 계산 | 구현·검증 완료 | `src/basisbook/domain/commerce` | `POST /api/v1/commerce/merchandise/estimate` | [`test_commerce_and_venue_engine.py`](../../tests/unit/test_commerce_and_venue_engine.py) |
+| `UC-59` | 주류(CM-05) 온라인 통신판매 금지(전통주 예외)·화장품 책임판매·제과 소비기한 및 이용권(CM-08) 선수금 부채 자동 판정 | 구현·검증 완료 | `src/basisbook/domain/commerce` | `POST /api/v1/commerce/merchandise/estimate` | [`test_commerce_and_venue_engine.py`](../../tests/unit/test_commerce_and_venue_engine.py) |
+
+### A17. 연계 장소(VN-01~08) 파트너 · 입점 운영자 (`2`건 · 구현 `2` / 예정 `0`)
+
+- **소속 집단**: 집단 5. 전 품목 커머스 · 연계 장소 · 일반 소비자
+- **역할 요약**: 8대 장소 기능군 × 4대 직교 속성(운영주체·K-IFRS 1115 정산·기상/우천 대체·고객군) 등록 및 번들 정산 검증
+
+```mermaid
+flowchart LR
+    ACT_A17["A17: 연계 장소(VN-01~08) 파트너 · 입점 운영자"]
+    ITEM_UC_60["UC-60: 연계 장소 4대 직교 속성(운영주체·K-IFRS 1115 정산·실외 우천 대체·고객군…<br/>[구현 완료]"]
+    MOD_A17_1["모듈<br/>domain/commerce"]
+    EP_A17_1["POST /api/v1/commerce/bundle/estimate"]
+    ITEM_UC_61["UC-61: 실외 기상 의존 장소(VN-02/07) 우천 실내 대체·환불 정책 강제 및 웰니스(V…<br/>[구현 완료]"]
+    ACT_A17 --> ITEM_UC_60
+    ITEM_UC_60 --> MOD_A17_1
+    MOD_A17_1 --> EP_A17_1
+    ACT_A17 --> ITEM_UC_61
+    ITEM_UC_61 --> MOD_A17_1
+    classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
+    classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
+    classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
+    classDef plannedP0 fill:#fce8e6,stroke:#d93025,color:#a50e0e;
+    classDef planned fill:#fef7e0,stroke:#f9ab00,color:#b06000;
+    classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
+    classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
+    class ACT_A17 actorNode;
+    class ITEM_UC_60,ITEM_UC_61 implemented;
+    class MOD_A17_1 moduleNode;
+    class EP_A17_1 routeNode;
+```
+
+| ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
+| :---: | :--- | :---: | :--- | :--- | :--- |
+| `UC-60` | 연계 장소 4대 직교 속성(운영주체·K-IFRS 1115 정산·실외 우천 대체·고객군) 4,096조합 불변식 검증 및 정산 산출 | 구현·검증 완료 | `src/basisbook/domain/commerce` | `POST /api/v1/commerce/bundle/estimate` | [`test_commerce_and_venue_engine.py`](../../tests/unit/test_commerce_and_venue_engine.py) |
+| `UC-61` | 실외 기상 의존 장소(VN-02/07) 우천 실내 대체·환불 정책 강제 및 웰니스(VN-03) 의료행위 경계 차단 | 구현·검증 완료 | `src/basisbook/domain/commerce` | `POST /api/v1/commerce/bundle/estimate` | [`test_commerce_and_venue_engine.py`](../../tests/unit/test_commerce_and_venue_engine.py) |
