@@ -21,6 +21,8 @@
     "docs/use-cases/code-sync.lock.json",
     "docs/reports/raw/**",
     "docs/badges/**",
+    "formal/alloy/**",
+    "formal/tla/**",
     "references/oss/**",
     "**/*.bak",
     "**/*.bak/**"

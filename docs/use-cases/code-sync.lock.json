@@ -1,11 +1,12 @@
 {
   "schema_version": 2,
-  "actor_count": 12,
-  "use_case_count": 55,
-  "implemented_use_case_count": 23,
-  "planned_use_case_count": 32,
+  "actor_count": 15,
+  "use_case_count": 61,
+  "implemented_use_case_count": 30,
+  "planned_use_case_count": 31,
   "covered_domain_modules": [
     "src/basisbook/domain/budget_optimizer",
+    "src/basisbook/domain/commerce",
     "src/basisbook/domain/compliance",
     "src/basisbook/domain/estimation",
     "src/basisbook/domain/expenditure_taxonomy",
@@ -14,8 +15,8 @@
     "src/basisbook/domain/policies",
     "src/basisbook/domain/remodeling"
   ],
-  "tracked_symbol_count": 56,
-  "tracked_route_count": 6,
+  "tracked_symbol_count": 60,
+  "tracked_route_count": 9,
   "symbols": {
     "scripts/run_estimate_demo.py::build_sample_requests": {
       "signature": "def build_sample_requests() -> tuple[EstimateLineRequest, ...]",
@@ -50,13 +51,6 @@
       "ast_sha256": "3a8585950d12f185bf35179479455c85c886819c1ba57acfcfb6c387fd652b25",
       "use_cases": [
         "UC-27"
-      ]
-    },
-    "src/basisbook/domain/budget_optimizer/models.py::BudgetDomainScope": {
-      "signature": "class BudgetDomainScope(StrEnum)",
-      "ast_sha256": "489fea97641919a34d49c1096527e656d9fe75031cd27ca7834c35ee3047a82e",
-      "use_cases": [
-        "UC-12"
       ]
     },
     "src/basisbook/domain/budget_optimizer/optimizer.py::_collect_plan_approval_reasons": {
@@ -105,6 +99,45 @@
       "ast_sha256": "ed7c9f72671e3b72980d1b454ca617fc5261d0ed11790424ed9420d6e11880c8",
       "use_cases": [
         "UC-08"
+      ]
+    },
+    "src/basisbook/domain/commerce/catalog.py::get_commerce_category_definition": {
+      "signature": "def get_commerce_category_definition(category: CommerceProductCategory) -> CommerceProductDefinition",
+      "ast_sha256": "982d1257a45cf99a91e00f51d5daa788dcd2bf11a00f57bcf6534f69df95928c",
+      "use_cases": [
+        "UC-56"
+      ]
+    },
+    "src/basisbook/domain/commerce/catalog.py::get_venue_category_definition": {
+      "signature": "def get_venue_category_definition(category: VenueCategory) -> VenueCategoryDefinition",
+      "ast_sha256": "6f9521a0bb6d937489929369fcf7671647aa6e4af0c936efcdbdc31368ac79a5",
+      "use_cases": [
+        "UC-56"
+      ]
+    },
+    "src/basisbook/domain/commerce/engine.py::evaluate_merchandise_quote": {
+      "signature": "def evaluate_merchandise_quote(quote_request: MerchandiseQuoteRequest) -> MerchandiseQuoteResult",
+      "ast_sha256": "d51744f9382a2650af25a366d2d9fcdf2ae70da28504caed22818e83655a8d06",
+      "use_cases": [
+        "UC-58",
+        "UC-59"
+      ]
+    },
+    "src/basisbook/domain/commerce/engine.py::evaluate_venue_bundle_estimate": {
+      "signature": "def evaluate_venue_bundle_estimate(bundle_request: VenueBundleEstimateRequest) -> VenueBundleEstimateResult",
+      "ast_sha256": "a9b83e4cfe11d003e156805460ec518a2885b77bb95e52ec83db6fbda74885ac",
+      "use_cases": [
+        "UC-12",
+        "UC-57",
+        "UC-60",
+        "UC-61"
+      ]
+    },
+    "src/basisbook/domain/commerce/engine.py::render_commerce_bundle_markdown": {
+      "signature": "def render_commerce_bundle_markdown(result: VenueBundleEstimateResult) -> str",
+      "ast_sha256": "c375f266b6f8d7a66adf0f316a439c4534288d8825b43d04cca9de3dc91d375c",
+      "use_cases": [
+        "UC-12"
       ]
     },
     "src/basisbook/domain/compliance/guard.py::detect_forbidden_statutory_titles": {
@@ -187,7 +220,6 @@
       "use_cases": [
         "UC-02",
         "UC-04",
-        "UC-12",
         "UC-22",
         "UC-25",
         "UC-29",
@@ -479,6 +511,14 @@
     }
   },
   "api_routes": {
+    "GET /api/v1/commerce/catalog": {
+      "handler": "get_commerce_catalog",
+      "signature": "def get_commerce_catalog() -> dict[str, Any]",
+      "ast_sha256": "1e2a86eb8f119fe99e5a51aa758566a74c7dfe0f6c8d27c2b769263874360fe0",
+      "use_cases": [
+        "UC-56"
+      ]
+    },
     "GET /api/v1/taxonomy/catalog": {
       "handler": "get_taxonomy_catalog",
       "signature": "def get_taxonomy_catalog() -> dict[str, Any]",
@@ -501,6 +541,26 @@
         "UC-28",
         "UC-32",
         "UC-53"
+      ]
+    },
+    "POST /api/v1/commerce/bundle/estimate": {
+      "handler": "post_commerce_bundle_estimate",
+      "signature": "def post_commerce_bundle_estimate(payload: VenueBundleEstimateApiRequest) -> dict[str, Any]",
+      "ast_sha256": "42a4db1d5df2b1a441139623b153d91eee7c5a04aeb510a3a6d1d1204dd04ec9",
+      "use_cases": [
+        "UC-12",
+        "UC-57",
+        "UC-60",
+        "UC-61"
+      ]
+    },
+    "POST /api/v1/commerce/merchandise/estimate": {
+      "handler": "post_commerce_merchandise_estimate",
+      "signature": "def post_commerce_merchandise_estimate(payload: MerchandiseQuoteApiRequest) -> dict[str, Any]",
+      "ast_sha256": "ac57ea116343a9f820311e214edcc2623d22bf097704e735fb771108cc59aae3",
+      "use_cases": [
+        "UC-58",
+        "UC-59"
       ]
     },
     "POST /api/v1/estimates/from-file": {

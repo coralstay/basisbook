@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tool": "basisbook-formal-verifier",
+  "verdict": "PASS",
+  "engines": {
+    "alloy": {
+      "tool": "alloy",
+      "spec": "formal/alloy/CommerceAndVenueModel.als",
+      "status": "PASS",
+      "passed": true,
+      "checks_passed": 7,
+      "checks_failed": [],
+      "runs_satisfied": 1,
+      "runs_unsatisfied": []
+    },
+    "tla_tlc": {
+      "tool": "tlc",
+      "spec": "formal/tla/CommerceApprovalAndSettlement.tla",
+      "status": "PASS",
+      "passed": true,
+      "returncode": 0,
+      "generated_states": 2913,
+      "distinct_states": 1600,
+      "error_excerpt": ""
+    },
+    "z3": {
+      "tool": "z3",
+      "status": "PASS",
+      "passed": true,
+      "properties_checked": 3,
+      "verdicts": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "stderr": ""
+    }
+  }
+}
