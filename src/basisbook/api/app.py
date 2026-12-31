@@ -42,8 +42,10 @@ from basisbook.api.schemas import (
     EstimateFromFileRequest,
     FormatValidationRequest,
     HotelOperationsEstimateRequest,
+    MerchandiseQuoteApiRequest,
     ProcurementClassifyBatchRequest,
     ProcurementOptionSchema,
+    VenueBundleEstimateApiRequest,
 )
 from basisbook.api.security import (
     MAX_REQUEST_BODY_BYTES,
@@ -57,6 +59,21 @@ from basisbook.domain.budget_optimizer.models import BudgetRequestItem, ItemValu
 from basisbook.domain.budget_optimizer.optimizer import (
     optimize_budget_allocation,
     render_budget_plan_markdown,
+)
+from basisbook.domain.commerce import (
+    COMMERCE_PRODUCT_CATALOG,
+    LINKED_VENUE_CATALOG,
+    MerchandiseQuoteRequest,
+    SettlementAccountingModel,
+    SpatialChannel,
+    TargetAudience,
+    VenueBundleEstimateRequest,
+    VenueBundleItemRequest,
+    VenueOwnership,
+    WeatherExposure,
+    evaluate_merchandise_quote,
+    evaluate_venue_bundle_estimate,
+    render_commerce_bundle_markdown,
 )
 from basisbook.domain.compliance import (
     ForbiddenStatutoryTitleError,
@@ -89,6 +106,8 @@ COMPUTE_COMPLIANCE_PATHS: frozenset[str] = frozenset({
     "/api/v1/hotel/operations/estimate",
     "/api/v1/budget/optimize",
     "/api/v1/procurement/classify",
+    "/api/v1/commerce/merchandise/estimate",
+    "/api/v1/commerce/bundle/estimate",
 })
 _logger = logging.getLogger("basisbook.api")
 logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -458,6 +477,56 @@ def _register_taxonomy_routes(application: FastAPI) -> None:
             raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
 
 
+def _register_commerce_routes(application: FastAPI) -> None:
+    @application.get("/api/v1/commerce/catalog")
+    def get_commerce_catalog() -> dict[str, Any]:
+        return {
+            "commerce_categories": [_serialize_json_safe(asdict(entry)) for entry in COMMERCE_PRODUCT_CATALOG],
+            "venue_categories": [_serialize_json_safe(asdict(entry)) for entry in LINKED_VENUE_CATALOG],
+            "orthogonal_attributes": {
+                "ownership": [item.value for item in VenueOwnership],
+                "settlement_model": [item.value for item in SettlementAccountingModel],
+                "spatial_channel": [item.value for item in SpatialChannel],
+                "weather_exposure": [item.value for item in WeatherExposure],
+                "audience": [item.value for item in TargetAudience],
+            },
+        }
+
+    @application.post("/api/v1/commerce/merchandise/estimate")
+    def post_commerce_merchandise_estimate(payload: MerchandiseQuoteApiRequest) -> dict[str, Any]:
+        try:
+            quote_request = MerchandiseQuoteRequest(**payload.model_dump())
+            result = evaluate_merchandise_quote(quote_request)
+            return _wrap_compute_response(
+                "commerce",
+                {"quote": _serialize_json_safe(asdict(result))},
+            )
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/commerce/bundle/estimate")
+    def post_commerce_bundle_estimate(payload: VenueBundleEstimateApiRequest) -> dict[str, Any]:
+        try:
+            bundle_request = VenueBundleEstimateRequest(
+                bundle_id=payload.bundle_id,
+                bundle_title=payload.bundle_title,
+                audience=payload.audience,
+                merchandise_items=tuple(MerchandiseQuoteRequest(**item.model_dump()) for item in payload.merchandise_items),
+                venue_items=tuple(VenueBundleItemRequest(**item.model_dump()) for item in payload.venue_items),
+                bundle_discount_percent=payload.bundle_discount_percent,
+            )
+            result = evaluate_venue_bundle_estimate(bundle_request)
+            return _wrap_compute_response(
+                "commerce",
+                {
+                    "bundle": _serialize_json_safe(asdict(result)),
+                    "markdown": render_commerce_bundle_markdown(result),
+                },
+            )
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+
 def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI:
     """Build and configure the hardened FastAPI application instance."""
     limiter = rate_limiter or BoundedTokenBucketLimiter()
@@ -478,6 +547,7 @@ def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI
     _register_system_routes(application)
     _register_domain_routes(application)
     _register_taxonomy_routes(application)
+    _register_commerce_routes(application)
     return application
 
 

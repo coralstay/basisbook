@@ -5,7 +5,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 외부 HTTP JSON 요청에서 알 수 없는 필드 주입(mass assignment)과 부동소수점 정밀도 손실을 막기 위해
 #   Pydantic 2 ConfigDict(extra="forbid") 및 길이·범위 제약으로 API 경계를 엄격히 검증한다.
@@ -26,6 +26,16 @@ from basisbook.domain.budget_optimizer.models import (
     BudgetDomainScope,
     MandatoryJustificationKind,
     PriorityTier,
+)
+from basisbook.domain.commerce.models import (
+    CommerceProductCategory,
+    CommerceTrack,
+    SettlementAccountingModel,
+    SpatialChannel,
+    TargetAudience,
+    VenueCategory,
+    VenueOwnership,
+    WeatherExposure,
 )
 from basisbook.domain.estimation.models import CostCategory, UnitPriceSelectionStrategy
 from basisbook.domain.hotel_operations.models import LaundryOperatingMode
@@ -168,3 +178,61 @@ class ProcurementClassifyBatchRequest(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
     requests: list[PurchaseClassificationItemSchema] = Field(..., min_length=1, max_length=100)
+
+
+class MerchandiseQuoteApiRequest(BaseModel):
+    """Omnichannel retail merchandise or internal OPEX quote schema (CM-01..CM-08)."""
+
+    model_config = ConfigDict(extra="forbid")
+    sku_code: str = Field(..., min_length=1, max_length=64)
+    item_name: str = Field(..., min_length=1, max_length=160)
+    track: CommerceTrack = CommerceTrack.RETAIL_MERCHANDISE
+    category: CommerceProductCategory
+    settlement_model: SettlementAccountingModel = SettlementAccountingModel.PRINCIPAL_RESALE
+    channel: SpatialChannel = SpatialChannel.WALKING_UNDER_1KM
+    audience: TargetAudience = TargetAudience.GENERAL_CONSUMER
+    quantity: Decimal = Field(..., gt=Decimal("0"))
+    base_unit_cost_krw: Decimal = Field(..., ge=Decimal("0"))
+    packaging_unit_cost_krw: Decimal = Field(default=Decimal("0"), ge=Decimal("0"))
+    wastage_rate_percent: Decimal | None = Field(default=None, ge=Decimal("0"), le=Decimal("90"))
+    return_loss_rate_percent: Decimal | None = Field(default=None, ge=Decimal("0"), le=Decimal("90"))
+    target_margin_percent: Decimal | None = Field(default=None, ge=Decimal("0"), lt=Decimal("100"))
+    retail_unit_price_krw: Decimal | None = Field(default=None, ge=Decimal("0"))
+    commission_rate_percent: Decimal = Field(default=Decimal("15"), ge=Decimal("0"), le=Decimal("100"))
+    vat_rate_percent: Decimal = Field(default=Decimal("10"), ge=Decimal("0"), le=Decimal("30"))
+    is_traditional_liquor: bool = False
+    has_cosmetics_responsible_seller: bool = True
+    shelf_life_days: int | None = Field(default=None, ge=0, le=3650)
+
+
+class VenueBundleItemApiSchema(BaseModel):
+    """Single linked venue item (VN-01..VN-08 x 4 orthogonal attributes)."""
+
+    model_config = ConfigDict(extra="forbid")
+    venue_id: str = Field(..., min_length=1, max_length=64)
+    venue_name: str = Field(..., min_length=1, max_length=160)
+    venue_category: VenueCategory
+    ownership: VenueOwnership = VenueOwnership.EXTERNAL_PARTNER
+    settlement_model: SettlementAccountingModel = SettlementAccountingModel.AGENT_COMMISSION
+    channel: SpatialChannel = SpatialChannel.VEHICLE_1_TO_15KM
+    weather_exposure: WeatherExposure = WeatherExposure.INDOOR_ALL_WEATHER
+    audience: TargetAudience = TargetAudience.GENERAL_CONSUMER
+    participant_or_slot_count: Decimal = Field(..., gt=Decimal("0"))
+    partner_unit_cost_krw: Decimal = Field(..., ge=Decimal("0"))
+    customer_unit_price_krw: Decimal = Field(..., ge=Decimal("0"))
+    commission_rate_percent: Decimal = Field(default=Decimal("15"), ge=Decimal("0"), le=Decimal("100"))
+    has_medical_procedure_claim: bool = False
+    indoor_fallback_venue_name: str = Field(default="", max_length=160)
+    has_weather_refund_policy: bool = False
+
+
+class VenueBundleEstimateApiRequest(BaseModel):
+    """Combined merchandise (CM-01..08) and linked-venue (VN-01..08) bundle estimate payload."""
+
+    model_config = ConfigDict(extra="forbid")
+    bundle_id: str = Field(default="BND-API-001", min_length=1, max_length=64)
+    bundle_title: str = Field(default="전 품목 상품·연계 장소 번들 가견적", min_length=1, max_length=160)
+    audience: TargetAudience = TargetAudience.GENERAL_CONSUMER
+    merchandise_items: list[MerchandiseQuoteApiRequest] = Field(default_factory=list, max_length=50)
+    venue_items: list[VenueBundleItemApiSchema] = Field(default_factory=list, max_length=50)
+    bundle_discount_percent: Decimal = Field(default=Decimal("0"), ge=Decimal("0"), lt=Decimal("100"))
