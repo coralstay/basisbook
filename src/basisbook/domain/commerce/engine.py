@@ -1,6 +1,6 @@
 # ---
 # title: basisbook.domain.commerce.engine
-# description: '전 품목 상품(CM-01~08) 및 연계 장소 번들(VN-01~08 × 4속성)의 Decimal 원가·마진·K-IFRS 1115·규제 판정 순수 엔진'
+# description: '전 품목 상품(CM-01~10, 반려동물·웰니스 포함) 및 연계 장소 번들(VN-01~08 × 4속성)의 Decimal 원가·마진·K-IFRS 1115·규제 판정 순수 엔진'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
@@ -84,23 +84,9 @@ def _resolve_merchandise_revenue_basis(
     return RevenueRecognitionBasis.NON_REVENUE_BENCHMARK
 
 
-def _collect_merchandise_compliance(
-    quote_request: MerchandiseQuoteRequest,
-) -> tuple[tuple[ComplianceBlockCode, ...], tuple[str, ...]]:
-    """Evaluate Fail-Closed compliance blocks and operational warnings for one merchandise SKU."""
-    blocks: list[ComplianceBlockCode] = []
+def _collect_merchandise_advisory_warnings(quote_request: MerchandiseQuoteRequest) -> tuple[str, ...]:
+    """Collect statutory registration and shelf-life warnings for retail categories."""
     warnings: list[str] = []
-
-    if quote_request.track == CommerceTrack.OPEX_INTERNAL:
-        blocks.append(ComplianceBlockCode.OPEX_NOT_CUSTOMER_SELLABLE)
-    if (
-        quote_request.track == CommerceTrack.RETAIL_MERCHANDISE
-        and quote_request.category == CommerceProductCategory.CM05_ALCOHOL_WINE
-        and quote_request.channel == SpatialChannel.ONLINE_DELIVERY
-        and not quote_request.is_traditional_liquor
-    ):
-        blocks.append(ComplianceBlockCode.ALCOHOL_ONLINE_BLOCKED)
-
     if (
         quote_request.category == CommerceProductCategory.CM01_BEAUTY_BATH
         and not quote_request.has_cosmetics_responsible_seller
@@ -111,8 +97,48 @@ def _collect_merchandise_compliance(
         and (quote_request.shelf_life_days is None or quote_request.shelf_life_days <= 0)
     ):
         warnings.append("케이크·베이커리·제과 품목은 소비기한(일) 및 콜드체인 배송 조건을 명시해야 합니다.")
+    if (
+        quote_request.category == CommerceProductCategory.CM09_PET_FOOD_CARE_GOODS
+        and not quote_request.has_pet_feed_registration
+    ):
+        warnings.append("사료관리법상 단미·보조사료 성분 등록 및 유통기한·원료 표시 확인이 필요합니다.")
+    if (
+        quote_request.category == CommerceProductCategory.CM10_WELLNESS_SUPPLEMENT_RECOVERY
+        and not quote_request.has_health_functional_food_notice
+    ):
+        warnings.append("건강기능식품에 관한 법률상 일반판매업 신고 및 표시·광고 사전심의 확인이 필요합니다.")
+    return tuple(warnings)
 
-    return tuple(blocks), tuple(warnings)
+
+def _collect_merchandise_compliance(
+    quote_request: MerchandiseQuoteRequest,
+) -> tuple[tuple[ComplianceBlockCode, ...], tuple[str, ...]]:
+    """Evaluate Fail-Closed compliance blocks (mirroring Alloy 9 assertions) and advisory warnings."""
+    blocks: list[ComplianceBlockCode] = []
+
+    if quote_request.track == CommerceTrack.OPEX_INTERNAL:
+        blocks.append(ComplianceBlockCode.OPEX_NOT_CUSTOMER_SELLABLE)
+    if (
+        quote_request.track == CommerceTrack.RETAIL_MERCHANDISE
+        and quote_request.category == CommerceProductCategory.CM05_ALCOHOL_WINE
+        and quote_request.channel == SpatialChannel.ONLINE_DELIVERY
+        and not quote_request.is_traditional_liquor
+    ):
+        blocks.append(ComplianceBlockCode.ALCOHOL_ONLINE_BLOCKED)
+    if (
+        quote_request.track == CommerceTrack.RETAIL_MERCHANDISE
+        and quote_request.category == CommerceProductCategory.CM09_PET_FOOD_CARE_GOODS
+        and quote_request.has_pet_medical_drug_claim
+    ):
+        blocks.append(ComplianceBlockCode.PET_MEDICAL_DRUG_BLOCKED)
+    if (
+        quote_request.track == CommerceTrack.RETAIL_MERCHANDISE
+        and quote_request.category == CommerceProductCategory.CM10_WELLNESS_SUPPLEMENT_RECOVERY
+        and quote_request.has_wellness_medical_claim
+    ):
+        blocks.append(ComplianceBlockCode.WELLNESS_MEDICAL_CLAIM_BLOCKED)
+
+    return tuple(blocks), _collect_merchandise_advisory_warnings(quote_request)
 
 
 def _compute_merchandise_pricing_and_revenue(

@@ -89,6 +89,7 @@ site: ## 정적 무의존 온보딩 허브 데이터(docs/data.json · docs/data
 
 site-check: ## 정적 온보딩 웹 보안(OWASP ASVS) · 경로 비유출 · 해부 링크 · 정본 동기화 엄격 검증
 	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/build_site.py --check --strict --json
+	@if command -v node >/dev/null 2>&1; then node --check docs/app.js src/basisbook/web/workspace.js; fi
 
 sync-all: tech-stack use-cases-sync capture docsync-sync site ## 코드 기준 기술 스택 · 유즈케이스 · 실측 캡처 · docsync · 온보딩 페이지 일괄 동기화
 

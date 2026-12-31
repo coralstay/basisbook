@@ -26,14 +26,14 @@ updated_date: '2027-01-01'
 | 문서 | 다루는 범위 |
 | :--- | :--- |
 | [코드 연동 명세 · 정형 검증 허브 (`specs/README.md`)](specs/README.md) | EARS 요구사항 3종, 수직 슬라이스 허브, Alloy·TLA+·Z3 정형검증, 배포 전략 통합 진입점 |
-| [액터 · 관점 · 수직 슬라이스 온보딩 허브 (`specs/slices/README.md`)](specs/slices/README.md) | 17대 액터(비즈니스 15 · 운영 2), 5대 독자 5분 진입 경로, 4대 관점 10개 수직 슬라이스, 역방향 커버리지 100% 지도 |
-| [정형명세 허브 — Alloy 6 · TLA+ TLC · Z3 (`formal/README.md`)](../formal/README.md) | 상품 8군 × 장소 8군 × 4속성 관계 불변식(`Alloy`), 승인·정산·우천 대체 상태 머신(`TLA+`), 회계·산술 보존식(`Z3`) |
-| [전 품목 커머스·연계 장소 EARS 요구사항 명세서](requirements/commerce-and-venue-srs.md) | `CM-01`~`08`, `VN-01`~`08` × 4속성, `K-IFRS 1115`, 주류·의료·우천 대체 Fail-Closed 규칙 (`FR-201`~`208`, `NFR-201`~`202`) |
+| [액터 · 관점 · 수직 슬라이스 온보딩 허브 (`specs/slices/README.md`)](specs/slices/README.md) | 17대 액터(비즈니스 15 · 운영 2), 5대 독자 5분 진입 경로, 4대 관점 11개 수직 슬라이스(`/shop`·`/ops`·`/partner`·`/audit` 포함), 역방향 커버리지 100% 지도 |
+| [정형명세 허브 — Alloy 6 · TLA+ TLC · Z3 (`formal/README.md`)](../formal/README.md) | 상품 10군(반려동물·웰니스 포함) × 장소 8군 × 4속성 관계 불변식 9건(`Alloy`), 승인·정산·우천 대체 상태 머신(`TLA+`), 회계·산술 보존식(`Z3`) |
+| [전 품목 커머스·반려동물·웰니스·연계 장소·역할 웹 UI EARS 요구사항 명세서](requirements/commerce-and-venue-srs.md) | `CM-01`~`10`, `VN-01`~`08` × 4속성, `K-IFRS 1115`, 주류·동물용 의약품·웰니스 질병치료·우천 대체 Fail-Closed 규칙, 역할 분리 워크스페이스 (`FR-201`~`212`, `NFR-201`~`202`) |
 | [가견적 엔진 유저 스토리(US-01~08) 및 EARS 요구사항 명세서](requirements/preliminary-estimation-srs.md) | 재료비·노무비·경비 가격 결정 기준 5축, 8개 유저 스토리, `FR-001`~`008`, `NFR-001`~`003` |
 | [호텔 운영 조달 및 호텔 리모델링 예산 최적화 EARS 요구사항 명세서](requirements/hotel-ops-and-remodeling-srs.md) | `USALI 12판`, 2026 등급·레지오넬라 감사, `P0`/`P1` 배낭 최적화, 2026 노임·제비율 (`FR-101`~`110`, `NFR-101`~`102`) |
-| [비즈니스 액터별 유즈케이스 Mermaid 다이어그램 (`A01`~`A12`, `A15`~`A17` · `UC-01`~`61`)](use-cases/01-actor-use-case-diagrams.md) | 5개 비즈니스 집단 · 15대 액터 · 61개 비즈니스 유즈케이스 총괄 1장 + 액터별 15장 `Mermaid` 자동 생성 정본 |
-| [비즈니스 이용자 유즈케이스 완전 명세서 (`UC-01`~`61`)](use-cases/00-complete-user-use-case-specification.md) | 15대 비즈니스 액터별 61개 유즈케이스의 사전조건·입력·정상흐름·예외차단·15개 전문자격사 매핑·코드/API 추적 정본 |
-| [비즈니스 액터·유즈케이스 요약 지도 (`UC-01`~`61`)](use-cases/README.md) | 15대 액터 · 61개 비즈니스 유즈케이스와 실제 파이썬 함수·줄 번호 AST 자동 추적 매핑 |
+| [비즈니스 액터별 유즈케이스 Mermaid 다이어그램 (`A01`~`A12`, `A15`~`A17` · `UC-01`~`69`)](use-cases/01-actor-use-case-diagrams.md) | 5개 비즈니스 집단 · 15대 액터 · 69개 비즈니스 유즈케이스 총괄 1장 + 액터별 15장 `Mermaid` 자동 생성 정본 |
+| [비즈니스 이용자 유즈케이스 완전 명세서 (`UC-01`~`69`)](use-cases/00-complete-user-use-case-specification.md) | 15대 비즈니스 액터별 69개 유즈케이스의 사전조건·입력·정상흐름·예외차단·15개 전문자격사 매핑·코드/API 추적 정본 |
+| [비즈니스 액터·유즈케이스 요약 지도 (`UC-01`~`69`)](use-cases/README.md) | 15대 액터 · 69개 비즈니스 유즈케이스와 실제 파이썬 함수·줄 번호 AST 자동 추적 매핑 |
 | [전체 지출 분류 체계(OPEX 4대 영역 · CAPEX 10대 공종) · 크롤링 경계 다이어그램](use-cases/16-full-expenditure-taxonomy-and-crawl-boundary.md) | 일상 운영 vs 실내건축 10대 공종 분리, P0/P1 자동 판정, 외부 크롤러 격리 경계 |
 
 ### 1-2. 아키텍처 결정 기록 (`adr/`)

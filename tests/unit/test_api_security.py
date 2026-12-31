@@ -22,10 +22,12 @@ import unittest
 
 from basisbook.api.security import (
     STRICT_API_SECURITY_HEADERS,
+    STRICT_UI_SECURITY_HEADERS,
     BoundedTokenBucketLimiter,
     RateLimitBucketSpec,
     classify_rate_limit_tier,
     extract_client_ip,
+    is_workspace_or_static_path,
     verify_api_bearer_token,
 )
 
@@ -89,6 +91,20 @@ class TestApiSecurityPrimitives(unittest.TestCase):
             verify_api_bearer_token("/api/v1/budget/optimize", None, None, "", require_auth=True)[0:2],
             (False, 503),
         )
+
+    def test_role_workspaces_and_static_assets_use_strict_zero_inline_csp(self) -> None:
+        for workspace_path in ("/shop", "/ops", "/partner", "/audit", "/static/workspace.js", "/static/styles.css"):
+            self.assertTrue(is_workspace_or_static_path(workspace_path), workspace_path)
+            self.assertEqual(verify_api_bearer_token(workspace_path, None, None, "secret-token")[0:2], (True, 200))
+        self.assertFalse(is_workspace_or_static_path("/api/v1/commerce/bundle/estimate"))
+        self.assertEqual(
+            verify_api_bearer_token("/api/v1/commerce/merchandise/estimate", None, None, "secret-token")[0:2],
+            (False, 401),
+        )
+        ui_csp = STRICT_UI_SECURITY_HEADERS["Content-Security-Policy"]
+        self.assertIn("script-src 'self'", ui_csp)
+        self.assertNotIn("unsafe-inline", ui_csp)
+        self.assertIn("frame-ancestors 'none'", ui_csp)
 
 
 if __name__ == "__main__":

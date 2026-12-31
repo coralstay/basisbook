@@ -181,7 +181,7 @@ class ProcurementClassifyBatchRequest(BaseModel):
 
 
 class MerchandiseQuoteApiRequest(BaseModel):
-    """Omnichannel retail merchandise or internal OPEX quote schema (CM-01..CM-08)."""
+    """Omnichannel retail merchandise or internal OPEX quote schema (CM-01..CM-10)."""
 
     model_config = ConfigDict(extra="forbid")
     sku_code: str = Field(..., min_length=1, max_length=64)
@@ -203,6 +203,10 @@ class MerchandiseQuoteApiRequest(BaseModel):
     is_traditional_liquor: bool = False
     has_cosmetics_responsible_seller: bool = True
     shelf_life_days: int | None = Field(default=None, ge=0, le=3650)
+    has_pet_medical_drug_claim: bool = False
+    has_pet_feed_registration: bool = True
+    has_wellness_medical_claim: bool = False
+    has_health_functional_food_notice: bool = True
 
 
 class VenueBundleItemApiSchema(BaseModel):
@@ -227,7 +231,7 @@ class VenueBundleItemApiSchema(BaseModel):
 
 
 class VenueBundleEstimateApiRequest(BaseModel):
-    """Combined merchandise (CM-01..08) and linked-venue (VN-01..08) bundle estimate payload."""
+    """Combined merchandise (CM-01..10) and linked-venue (VN-01..08) bundle estimate payload."""
 
     model_config = ConfigDict(extra="forbid")
     bundle_id: str = Field(default="BND-API-001", min_length=1, max_length=64)

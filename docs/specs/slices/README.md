@@ -10,9 +10,9 @@ updated_date: '2027-01-01'
 
 # 액터 · 관점 · 수직 슬라이스 온보딩 허브 (`docs/specs/slices/`)
 
-<!-- [왜] 비즈니스 15대 액터·운영 2대 액터와 상품 8군 × 연계 장소 8군 × 4속성 조합 시나리오를 산문 목록으로만 나열하면 탐색과 유지가 불가능하므로, settlebook의 수직 슬라이스 허브 구조를 따라 독자별 5분 진입 경로·관점별 슬라이스·정형 불변식·기계 검증 명령을 한 장에 집약한다. -->
-<!-- [동작] 5대 독자 진입 경로, 17대 액터 권한·경계 지도, 4대 관점 10개 수직 슬라이스, Alloy·TLA+·Z3 정형 불변식 대조표를 제공한다. -->
-<!-- [확인] scripts/sync_use_cases.py --check(도메인 9/9 · 라우트 9/9 100% 역방향 커버리지) 및 scripts/verify_formal_specs.py. -->
+<!-- [왜] 비즈니스 15대 액터·운영 2대 액터와 상품 10군(반려동물 CM-09·웰니스 CM-10 포함) × 연계 장소 8군 × 4속성 조합 시나리오, 역할 분리 3대 웹 워크스페이스(/shop·/ops·/partner·/audit)를 산문 목록으로만 나열하면 탐색과 유지가 불가능하므로, settlebook의 수직 슬라이스 허브 구조를 따라 독자별 5분 진입 경로·관점별 슬라이스·정형 불변식·기계 검증 명령을 한 장에 집약한다. -->
+<!-- [동작] 5대 독자 진입 경로, 17대 액터 권한·경계 지도, 4대 관점 11개 수직 슬라이스, Alloy·TLA+·Z3 정형 불변식 대조표를 제공한다. -->
+<!-- [확인] scripts/sync_use_cases.py --check(도메인 9/9 · 라우트 13/13 100% 역방향 커버리지) 및 scripts/verify_formal_specs.py. -->
 <!-- [한계] 2·3차 명세 확정 도메인(노무·시설·인허가·가치평가·세무·K-IFRS)은 순차 PR에서 구현 완료로 승격되며 슬라이스 표에 자동 반영된다. -->
 
 > 상위 명세 허브: [`docs/specs/README.md`](../README.md) · 비즈니스 유즈케이스 정본: [`docs/use-cases/catalog.json`](../../use-cases/catalog.json) · 비즈니스 액터 다이어그램: [`01-actor-use-case-diagrams.md`](../../use-cases/01-actor-use-case-diagrams.md) · 운영 액터 다이어그램: [`ops-actor-use-case-diagrams.md`](../../runbooks/ops-actor-use-case-diagrams.md) · 정형명세 허브: [`formal/README.md`](../../../formal/README.md)
@@ -22,10 +22,10 @@ updated_date: '2027-01-01'
 | 검증 대상 자산 | 실측 총량 | 매핑·통과율 | 기계 검증 명령 |
 | :--- | :---: | :---: | :--- |
 | 순수 도메인 패키지 (`src/basisbook/domain/*`) | `9`개 | `100%` (`9/9`) | `python3 -B scripts/sync_use_cases.py --check` |
-| FastAPI 비즈니스 엔드포인트 (`src/basisbook/api/app.py`) | `9`개 | `100%` (`9/9`) | `python3 -B scripts/sync_use_cases.py --check` |
-| 비즈니스 액터 · 유즈케이스 (`A01`~`A12`, `A15`~`A17`) | `15`명 · `61`건 | `100%` | `python3 -B scripts/sync_use_cases.py --check` |
+| FastAPI 비즈니스 엔드포인트 · 역할 워크스페이스 (`src/basisbook/api/app.py`) | `13`개 (`API 9` · `UI 4`) | `100%` (`13/13`) | `python3 -B scripts/sync_use_cases.py --check` |
+| 비즈니스 액터 · 유즈케이스 (`A01`~`A12`, `A15`~`A17`) | `15`명 · `69`건 | `100%` | `python3 -B scripts/sync_use_cases.py --check` |
 | 운영 액터 · 유즈케이스 (`A13`~`A14`) | `2`명 · `8`건 | `100%` | `python3 -B scripts/sync_use_cases.py --check` |
-| `Alloy 6` 관계·규제 주장 · 충족성 증인 | 주장 `7`건 · 증인 `1`건 | 반례 `0`건 | `python3 -B scripts/verify_formal_specs.py` |
+| `Alloy 6` 관계·규제 주장 · 충족성 증인 | 주장 `9`건 · 증인 `1`건 | 반례 `0`건 | `python3 -B scripts/verify_formal_specs.py` |
 | `TLA+ TLC` 승인·정산·우천 대체 상태 머신 | 고유 상태 `1,600`건 · 불변식 `6`건 | 위반·데드락 `0`건 | `python3 -B scripts/verify_formal_specs.py` |
 | `Z3 SMT` 회계·로스·부가가치세 산술 보존식 | `3`건 | 반례 `0`건 (`unsat`) | `python3 -B scripts/verify_formal_specs.py` |
 | 파이썬 연계 장소 직교 조합 전수 반증 매트릭스 | `4,096`조합 | 위반 `0`건 | `PYTHONPATH=src python3 -B -m unittest tests/unit/test_commerce_and_venue_engine.py -v` |
@@ -34,9 +34,9 @@ updated_date: '2027-01-01'
 
 | 독자 역할 | 목표 | 권장 진입 순서 |
 | :--- | :--- | :--- |
-| **신규 백엔드·도메인 개발자** | 순수 stdlib 코어 경계, 7종 파서, 가견적·배낭·호텔 운영·전 품목 커머스/장소 엔진까지 5분 내 진입 | [`B1`](#b1-7종-결정론적-파일-파싱--가견적--실적-차이) -> [`B2`](#b2-전사-36종-지출-분류--p0p1-다중-선택-배낭) -> [`B4`](#b4-전-품목-커머스cm-0108--연계-장소vn-0108--4속성-번들) -> [`R1`](#r1-fastapi-방어-미들웨어--개인정보-차단--면책-봉투) |
-| **상품 기획(MD) · 커머스 · 파트너 담당자** | 화장품·의류·리넨·음료·주류·케이크·굿즈·이용권과 8대 연계 장소의 원가·마진·우천 대체·규제 경계 확인 | [`B4`](#b4-전-품목-커머스cm-0108--연계-장소vn-0108--4속성-번들) -> [`commerce-and-venue-srs.md`](../../requirements/commerce-and-venue-srs.md) -> [`CommerceAndVenueModel.als`](../../../formal/alloy/CommerceAndVenueModel.als) |
-| **재무 · 회계 · 보안 · 전문자격사 리뷰어** | `K-IFRS 1115` 본인 총액 대 대리인 순액, 개인정보 `HTTP 422` 비반사, 15개 법정 업역 면책 봉투, `SHA-256` 역검증 점검 | [`P1`](#p1-개인신용정보-http-422-차단--국외이전-통제--15개-업역-면책) -> [`B4`](#b4-전-품목-커머스cm-0108--연계-장소vn-0108--4속성-번들) -> [`formal/README.md`](../../../formal/README.md) |
+| **신규 백엔드·도메인 개발자** | 순수 stdlib 코어 경계, 7종 파서, 가견적·배낭·호텔 운영·전 품목 커머스/장소 엔진·역할 웹 UI까지 5분 내 진입 | [`B1`](#b1-7종-결정론적-파일-파싱--가견적--실적-차이) -> [`B2`](#b2-전사-36종-지출-분류--p0p1-다중-선택-배낭) -> [`B4`](#b4-전-품목-커머스cm-0110--반려동물--웰니스--연계-장소vn-0108--4속성-번들) -> [`R1`](#r1-fastapi-방어-미들웨어--개인정보-차단--면책-봉투) -> [`R2`](#r2-역할-분리-3대-웹-워크스페이스-shop--ops--partner--audit) |
+| **상품 기획(MD) · 커머스 · 파트너 담당자** | 화장품·의류·리넨·음료·주류·케이크·반려동물(`CM-09`)·웰니스(`CM-10`)·굿즈·이용권과 8대 연계 장소의 원가·마진·우천 대체·규제 경계 확인 | [`B4`](#b4-전-품목-커머스cm-0110--반려동물--웰니스--연계-장소vn-0108--4속성-번들) -> [`R2`](#r2-역할-분리-3대-웹-워크스페이스-shop--ops--partner--audit) -> [`commerce-and-venue-srs.md`](../../requirements/commerce-and-venue-srs.md) -> [`CommerceAndVenueModel.als`](../../../formal/alloy/CommerceAndVenueModel.als) |
+| **재무 · 회계 · 보안 · 전문자격사 리뷰어** | `K-IFRS 1115` 본인 총액 대 대리인 순액, 개인정보 `HTTP 422` 비반사, 15개 법정 업역 면책 봉투, `SHA-256` 역검증 점검 | [`P1`](#p1-개인신용정보-http-422-차단--국외이전-통제--15개-업역-면책) -> [`B4`](#b4-전-품목-커머스cm-0110--반려동물--웰니스--연계-장소vn-0108--4속성-번들) -> [`R2`](#r2-역할-분리-3대-웹-워크스페이스-shop--ops--partner--audit) -> [`formal/README.md`](../../../formal/README.md) |
 | **운영 · SRE · 릴리스 담당자** | 무우회 CI, 저작권 4등급 위생, Tier 0 `$10` 비용 가드, 카나리·블루-그린 및 이중 서명 태그 롤백 파악 | [`O1`](#o1-ci-품질보안저작권-4등급코드-유즈케이스-양방향-게이트) -> [`O2`](#o2-tier-0-cloud-run-배포--이중-서명-태그-롤백--고아-자원-감사) -> [`ops-actor-use-case-diagrams.md`](../../runbooks/ops-actor-use-case-diagrams.md) |
 | **AI 코딩 에이전트 컨텍스트 라우터** | 문서 전체를 읽지 않고 대상 도메인 슬라이스·정형 불변식·정확한 검증 명령으로 직행 | [`slices/README.md`](README.md) -> 대상 슬라이스 -> `make verify-all` |
 
@@ -48,10 +48,10 @@ updated_date: '2027-01-01'
 | 집단 2. 현장 인력 · 시설 · 건축 | `A06`~`A08` | 인사·노무, 시설관리(FM)·안전, 신축·리모델링·실내건축 | `B2`, `B3`, `B5` |
 | 집단 3. 자금 · 투자 · 세무 · 회계 | `A09`~`A10` | 자금·보험·리스·결제, 소유주·자산운용·재무·세무·회계 | `B4`, `B5`, `P1` |
 | 집단 4. 보안 · 감사 · 전문자격사 | `A11`~`A12` | 보안·개인정보·내부 감사자, 외부 15개 국가 전문자격사 | `R1`, `P1`, `P2` |
-| **집단 5. 전 품목 커머스 · 연계 장소 · 일반 소비자** | **`A15`~`A17`** | **일반 소비자(워크인·온라인), 전 품목 MD·소싱 담당자, 연계 장소(`VN-01`~`08`) 파트너 운영자** | **`B4`, `R1`, `P1`** |
+| **집단 5. 전 품목 커머스 · 반려동물 · 웰니스 · 연계 장소 · 일반 소비자** | **`A15`~`A17`** | **일반 소비자(워크인·온라인·반려인·웰니스), 전 품목 MD·소싱 담당자, 연계 장소(`VN-01`~`08`) 파트너 운영자** | **`B4`, `R1`, `R2`, `P1`** |
 | 운영 집단 1~2. 데이터 · 플랫폼 SRE | `A13`~`A14` | 기준 데이터 팩·외곽 전처리 운영자, 플랫폼·SRE·릴리스 운영자 | `O1`, `O2`, `P2` |
 
-## 4. 4대 관점 · 10개 수직 슬라이스 지도
+## 4. 4대 관점 · 11개 수직 슬라이스 지도
 
 ### 관점 1. 비즈니스 도메인 슬라이스 (`B1` ~ `B5`)
 
@@ -70,20 +70,25 @@ updated_date: '2027-01-01'
 - **핵심 코드**: [`src/basisbook/domain/hotel_operations/`](../../../src/basisbook/domain/hotel_operations), [`src/basisbook/domain/remodeling/`](../../../src/basisbook/domain/remodeling)
 - **API**: `POST /api/v1/hotel/operations/estimate`
 
-#### `B4`. 전 품목 커머스(`CM-01`~`08`) · 연계 장소(`VN-01`~`08` × 4속성) 번들
-- **유즈케이스**: `UC-12`, `UC-56`~`UC-61` (화장품·의류·리넨·음료·주류·케이크·굿즈·이용권 + 8대 연계 장소 + 일반 소비자 B2C)
+#### `B4`. 전 품목 커머스(`CM-01`~`10` · 반려동물 · 웰니스) · 연계 장소(`VN-01`~`08` × 4속성) 번들
+- **유즈케이스**: `UC-12`, `UC-56`~`UC-65` (화장품·의류·리넨·음료·주류·케이크·굿즈·이용권·반려동물 `CM-09`·웰니스 `CM-10` + 8대 연계 장소 + 일반 소비자 B2C)
 - **핵심 코드**: [`src/basisbook/domain/commerce/`](../../../src/basisbook/domain/commerce)
 - **API**: `GET /api/v1/commerce/catalog`, `POST /api/v1/commerce/merchandise/estimate`, `POST /api/v1/commerce/bundle/estimate`
-- **정형 불변식**: `Alloy:CommerceAndVenueModel` (7대 주장 반례 0건), `TLA+:CommerceApprovalAndSettlement` (`1,600` 상태 위반 0건), `Z3:AgentConservation/LandedCost/VatRoundTrip` (`3/3 unsat`)
+- **정형 불변식**: `Alloy:CommerceAndVenueModel` (9대 주장 반례 0건 + 1건 충족성 증인), `TLA+:CommerceApprovalAndSettlement` (`1,600` 상태 위반 0건), `Z3:AgentConservation/LandedCost/VatRoundTrip` (`3/3 unsat`)
 
 #### `B5`. 2·3차 확장 도메인 (노무·시설 LCC·인허가·조례·가치평가·5대 세목·K-IFRS)
 - **유즈케이스**: `UC-18`~`UC-26`, `UC-41`~`UC-52` (명세 확정, 순차 플러그인 PR 예정)
 
-### 관점 2. 런타임 · API 방어 경계 슬라이스 (`R1`)
+### 관점 2. 런타임 · API 방어 경계 · 역할 웹 워크스페이스 슬라이스 (`R1` ~ `R2`)
 
 #### `R1`. FastAPI 방어 미들웨어 · 개인정보 차단 · 면책 봉투
 - **핵심 코드**: [`src/basisbook/api/app.py`](../../../src/basisbook/api/app.py), [`src/basisbook/api/security.py`](../../../src/basisbook/api/security.py), [`src/basisbook/api/privacy_guard.py`](../../../src/basisbook/api/privacy_guard.py), [`src/basisbook/domain/compliance/`](../../../src/basisbook/domain/compliance)
 - **불변식**: 2 MiB 본문 상한 -> 3등급 속도 제한 -> 상수 시간 `Bearer`/`X-API-Key` 인증 -> `HTTP 422` 개인·신용정보 비반사 차단 -> `HTTP 428` 사전 고지 게이트 -> `ComplianceGuardedArtifact` 비우회 포장
+
+#### `R2`. 역할 분리 3대 웹 워크스페이스 (`/shop` · `/ops` · `/partner` · `/audit`)
+- **유즈케이스**: `UC-66` (`A15` `/shop` + `?segment=pet|wellness|goods|dining|outdoor`), `UC-67` (`A16` `/ops`), `UC-68` (`A17` `/partner`), `UC-69` (`A12` `/audit`)
+- **핵심 코드**: [`src/basisbook/web/`](../../../src/basisbook/web), [`src/basisbook/api/app.py`](../../../src/basisbook/api/app.py), [`src/basisbook/api/security.py`](../../../src/basisbook/api/security.py)
+- **불변식**: 빌드 도구 없는 정적 HTML/CSS/JS 서빙, 무인라인 스크립트 OWASP `Content-Security-Policy` (`script-src 'self'`), 무-`innerHTML` 순수 DOM 조립, 고객 워크스페이스에서 내부 `OPEX`/원가 비노출, 계산 API 인증 분리 유지
 
 ### 관점 3. 운영 · CI/CD 슬라이스 (`O1` ~ `O2`)
 

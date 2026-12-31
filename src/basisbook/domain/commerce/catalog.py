@@ -1,6 +1,6 @@
 # ---
 # title: basisbook.domain.commerce.catalog
-# description: '전 품목 판매 상품 8대 카테고리(CM-01~08) 및 연계 가능 장소 8대 기능군(VN-01~08) 표준 분류 사전'
+# description: '전 품목 판매 상품 10대 카테고리(CM-01~10, 반려동물·웰니스 포함) 및 연계 가능 장소 8대 기능군(VN-01~08) 표준 분류 사전'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
@@ -89,11 +89,11 @@ COMMERCE_PRODUCT_CATALOG: tuple[CommerceProductDefinition, ...] = (
         default_vat_rate_percent=Decimal("10.0"),
     ),
     CommerceProductDefinition(
-        category=CommerceProductCategory.CM07_LIFESTYLE_PET_KIDS,
-        korean_label="생활 · 편의 · 반려동물 · 키즈",
-        example_items=("트래블 키트", "반려동물 간식·용품", "유아·어린이 용품", "시즌·기념품"),
-        regulatory_references=("어린이제품 안전 특별법(KC 안전확인)", "사료관리법(반려동물 간식)"),
-        default_wastage_rate_percent=Decimal("2.5"),
+        category=CommerceProductCategory.CM07_LIFESTYLE_KIDS_TRAVEL,
+        korean_label="생활 · 편의 · 키즈 · 트래블",
+        example_items=("트래블 키트", "유아·어린이 용품", "시즌·기념품", "우산·보조배터리·생활잡화"),
+        regulatory_references=("어린이제품 안전 특별법(KC 안전확인)", "전기용품 및 생활용품 안전관리법"),
+        default_wastage_rate_percent=Decimal("2.0"),
         default_return_loss_rate_percent=Decimal("2.0"),
         default_target_margin_percent=Decimal("42.0"),
         default_vat_rate_percent=Decimal("10.0"),
@@ -107,6 +107,32 @@ COMMERCE_PRODUCT_CATALOG: tuple[CommerceProductDefinition, ...] = (
         default_return_loss_rate_percent=Decimal("1.0"),
         default_target_margin_percent=Decimal("30.0"),
         default_vat_rate_percent=Decimal("0.0"),
+    ),
+    CommerceProductDefinition(
+        category=CommerceProductCategory.CM09_PET_FOOD_CARE_GOODS,
+        korean_label="반려동물 · 펫 푸드 · 케어 · 용품",
+        example_items=("펫 사료·수제 간식·영양제", "펫 샴푸·바쓰·미스트", "펫 의류·하네스·유모차·쿠션", "펫 트래블 키트"),
+        regulatory_references=(
+            "사료관리법(단미·보조사료 성분 등록·유통기한 표시)",
+            "동물용 의약품 등 취급규칙 경계(동물용 의약품·치료 효능 표방 차단)",
+        ),
+        default_wastage_rate_percent=Decimal("4.0"),
+        default_return_loss_rate_percent=Decimal("2.5"),
+        default_target_margin_percent=Decimal("48.0"),
+        default_vat_rate_percent=Decimal("10.0"),
+    ),
+    CommerceProductDefinition(
+        category=CommerceProductCategory.CM10_WELLNESS_SUPPLEMENT_RECOVERY,
+        korean_label="웰니스 · 건강기능식품 · 아로마 · 리커버리",
+        example_items=("건강기능식품·이너뷰티·허브티", "아로마 오일·수면·명상 키트", "요가매트·폼롤러·비의료 리커버리 용품"),
+        regulatory_references=(
+            "건강기능식품에 관한 법률(건강기능식품 일반판매업 신고·표시광고 심의)",
+            "약사법·의료기기법 경계(질병 치료 효능 표방·미허가 의료기기 차단)",
+        ),
+        default_wastage_rate_percent=Decimal("2.5"),
+        default_return_loss_rate_percent=Decimal("2.0"),
+        default_target_margin_percent=Decimal("54.0"),
+        default_vat_rate_percent=Decimal("10.0"),
     ),
 )
 

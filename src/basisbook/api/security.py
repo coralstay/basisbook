@@ -37,6 +37,13 @@ PUBLIC_UNAUTHENTICATED_PATHS: frozenset[str] = frozenset({
     "/docs",
     "/openapi.json",
 })
+PUBLIC_WORKSPACE_PATHS: frozenset[str] = frozenset({
+    "/shop",
+    "/ops",
+    "/partner",
+    "/audit",
+})
+PUBLIC_STATIC_PREFIX = "/static/"
 
 STRICT_API_SECURITY_HEADERS: dict[str, str] = {
     "X-Content-Type-Options": "nosniff",
@@ -46,6 +53,13 @@ STRICT_API_SECURITY_HEADERS: dict[str, str] = {
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
     "Cache-Control": "no-store, private",
+}
+STRICT_UI_SECURITY_HEADERS: dict[str, str] = {
+    **STRICT_API_SECURITY_HEADERS,
+    "Content-Security-Policy": (
+        "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
+        "connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    ),
 }
 
 
@@ -106,6 +120,12 @@ def extract_client_ip(
     return "unknown"
 
 
+def is_workspace_or_static_path(request_path: str) -> bool:
+    """Return True when the path serves a role-separated workspace shell or static asset."""
+    normalized_path = request_path.rstrip("/") or "/"
+    return normalized_path in PUBLIC_WORKSPACE_PATHS or request_path.startswith(PUBLIC_STATIC_PREFIX)
+
+
 def verify_api_bearer_token(
     request_path: str,
     authorization_header: str | None,
@@ -114,10 +134,12 @@ def verify_api_bearer_token(
     *,
     require_auth: bool = False,
 ) -> tuple[bool, int, str]:
-    """Verify constant-time Bearer/API Key auth for compute routes while keeping 4 public probes open."""
+    """Verify constant-time Bearer/API Key auth for compute routes while keeping probes and UI shells open."""
     normalized_path = request_path.rstrip("/") or "/"
     if normalized_path in PUBLIC_UNAUTHENTICATED_PATHS:
         return True, 200, "PUBLIC_PROBE_ALLOWED"
+    if is_workspace_or_static_path(request_path):
+        return True, 200, "PUBLIC_WORKSPACE_ALLOWED"
 
     expected_token = (configured_token or "").strip()
     if not expected_token:

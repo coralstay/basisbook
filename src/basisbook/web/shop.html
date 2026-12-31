@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>basisbook 고객 스토어 · 번들 워크스페이스 (/shop)</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-workspace="shop">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/shop">
+        <span class="brand-badge" aria-hidden="true">BB</span>
+        <span>basisbook 역할별 로컬 워크스페이스</span>
+      </a>
+      <nav class="workspace-nav" aria-label="역할별 워크스페이스 전환">
+        <a href="/shop" class="is-active">고객 스토어 · 번들 (/shop)</a>
+        <a href="/ops">사내 운영 · 재무 · MD (/ops)</a>
+        <a href="/partner">연계 장소 파트너 (/partner)</a>
+        <a href="/audit">법규 · 15개 자격사 감사 (/audit)</a>
+        <a href="/docs">OpenAPI (/docs)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner">
+      <p class="hero-eyebrow">Workspace 1 · 일반 소비자(워크인 · 온라인) · 투숙객 · 기업 고객</p>
+      <h1>전 품목 상품(CM-01~10) · 반려동물 · 웰니스 · 연계 장소(VN-01~08) 스토어 및 번들 견적</h1>
+      <p>화장품·의류·리넨·음료·전통주·케이크·반려동물(CM-09)·웰니스(CM-10)·이용권과 8대 연계 장소를 고객 관점에서 탐색하고 결정론적 번들 결제액과 우천 대체 보장을 즉시 확인합니다.</p>
+      <div class="role-boundary-note">
+        권한 경계: 고객용 워크스페이스에서는 내부 원가·운영비용(OPEX)·마진율을 숨기고 최종 결제액·할인·우천 대체·규제 차단 여부와 참고 면책 고지만 표시합니다.
+      </div>
+    </section>
+
+    <div class="pill-bar" id="shop-segment-bar" role="tablist" aria-label="고객 세그먼트 프리셋">
+      <button type="button" class="pill-btn is-active" data-segment="all">전체 보기</button>
+      <button type="button" class="pill-btn" data-segment="pet">반려동물 (CM-09 · VN-08)</button>
+      <button type="button" class="pill-btn" data-segment="wellness">웰니스 · 리커버리 (CM-10 · VN-03)</button>
+      <button type="button" class="pill-btn" data-segment="goods">뷰티 · 의류 · 리넨 · 굿즈</button>
+      <button type="button" class="pill-btn" data-segment="dining">식음 · 케이크 · 주류</button>
+      <button type="button" class="pill-btn" data-segment="outdoor">아웃도어 · 연계 장소</button>
+    </div>
+
+    <div class="workspace-grid">
+      <div>
+        <section class="card">
+          <h2>원클릭 고객 시나리오 번들 프리셋</h2>
+          <p class="card-subtitle">세그먼트 프리셋을 누르거나 아래 시나리오 카드를 클릭하면 실제 <code>POST /api/v1/commerce/bundle/estimate</code> 엔진이 즉시 계산합니다.</p>
+          <div class="preset-grid" id="shop-preset-grid"></div>
+        </section>
+
+        <section class="card">
+          <h2>직접 번들 견적 시뮬레이션</h2>
+          <p class="card-subtitle">상품 1종과 선택형 연계 장소 1종을 조합해 최종 결제액·규제 차단·우천 대체를 직접 실험합니다.</p>
+          <form id="shop-bundle-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="shop-audience">고객군 (TargetAudience)</label>
+                <select id="shop-audience">
+                  <option value="general_consumer">일반 소비자 (비투숙 · 워크인 · 온라인)</option>
+                  <option value="guest_bundle">호텔 투숙객 번들</option>
+                  <option value="corporate_mice">기업 · 단체 · MICE</option>
+                  <option value="special_segment">특화 세그먼트 (반려동물 · 웰니스 · VIP)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="shop-category">상품 카테고리 (CM-01~10)</label>
+                <select id="shop-category">
+                  <option value="CM-09">CM-09 반려동물 · 펫 푸드 · 케어 · 용품</option>
+                  <option value="CM-10">CM-10 웰니스 · 건강기능식품 · 아로마 · 리커버리</option>
+                  <option value="CM-01">CM-01 뷰티 · 화장품 · 바쓰 · 향수</option>
+                  <option value="CM-02">CM-02 의류 · 패션 · 잡화</option>
+                  <option value="CM-03">CM-03 리넨 · 홈패브릭 · 리빙 · 굿즈</option>
+                  <option value="CM-04">CM-04 음료 · 카페 · 비알코올</option>
+                  <option value="CM-05">CM-05 주류 · 와인 · 전통주</option>
+                  <option value="CM-06">CM-06 케이크 · 베이커리 · 제과 · 식품</option>
+                  <option value="CM-07">CM-07 생활 · 편의 · 키즈 · 트래블</option>
+                  <option value="CM-08">CM-08 이용권 · 기프트카드 · 멤버십 · 구독</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="shop-item-name">상품명</label>
+                <input id="shop-item-name" type="text" value="저알러지 연어 펫 트릿 + 펫 케어 키트">
+              </div>
+              <div class="form-field">
+                <label for="shop-channel">판매 채널 (SpatialChannel)</label>
+                <select id="shop-channel">
+                  <option value="walking_under_1km">도보 1km 이내 매장 · 픽업</option>
+                  <option value="vehicle_1_to_15km">차량 1~15km 제휴 픽업</option>
+                  <option value="regional_over_15km">광역 15km 이상 지역 거점</option>
+                  <option value="online_delivery">온라인 통신판매 · 택배 배송</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="shop-quantity">상품 수량</label>
+                <input id="shop-quantity" type="number" min="1" step="1" value="2">
+              </div>
+              <div class="form-field">
+                <label for="shop-unit-price">상품 판매 단가 (원)</label>
+                <input id="shop-unit-price" type="number" min="0" step="1000" value="32000">
+              </div>
+              <div class="form-field">
+                <label for="shop-venue-category">연계 장소 (VN-01~08)</label>
+                <select id="shop-venue-category">
+                  <option value="VN-08">VN-08 생활 편의 · 케어 · 반려동물</option>
+                  <option value="VN-03">VN-03 웰니스 · 스파 · 뷰티 · 리커버리</option>
+                  <option value="VN-02">VN-02 아웃도어 · 해양 · 산악 · 스포츠</option>
+                  <option value="VN-01">VN-01 식음 · 미식 · 나이트라이프</option>
+                  <option value="VN-04">VN-04 문화 · 예술 · 엔터테인먼트 · 키즈</option>
+                  <option value="VN-05">VN-05 리테일 · 편집숍 · 팝업 · 양조장</option>
+                  <option value="VN-06">VN-06 공간 대여 · 워케이션 · 이벤트</option>
+                  <option value="VN-07">VN-07 모빌리티 · 투어 · 이동</option>
+                  <option value="NONE">연계 장소 미포함 (상품 단독)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="shop-venue-name">연계 장소명</label>
+                <input id="shop-venue-name" type="text" value="제휴 반려견 아웃도어 놀이터">
+              </div>
+              <div class="form-field">
+                <label for="shop-venue-weather">기상 의존성</label>
+                <select id="shop-venue-weather">
+                  <option value="outdoor_weather_dependent">실외 · 기상 의존 (우천 대체 필요)</option>
+                  <option value="indoor_all_weather">실내 · 전천후</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="shop-venue-fallback">우천 실내 대체 장소명</label>
+                <input id="shop-venue-fallback" type="text" value="실내 펫 라운지 · 펫 카페">
+              </div>
+              <div class="form-field">
+                <label for="shop-venue-price">연계 장소 1인/슬롯 판매가 (원)</label>
+                <input id="shop-venue-price" type="number" min="0" step="1000" value="35000">
+              </div>
+              <div class="form-field">
+                <label for="shop-discount">번들 할인율 (%)</label>
+                <input id="shop-discount" type="number" min="0" max="50" step="1" value="10">
+              </div>
+            </div>
+            <div class="checkbox-row">
+              <label class="checkbox-label">
+                <input id="shop-traditional-liquor" type="checkbox">
+                <span>전통주 인증 (CM-05 온라인 허용)</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="shop-pet-drug" type="checkbox">
+                <span>동물용 의약품 표방 (CM-09 차단 테스트)</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="shop-wellness-medical" type="checkbox">
+                <span>질병 치료·미허가 의료기기 표방 (CM-10 차단 테스트)</span>
+              </label>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">번들 가견적 계산</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>실시간 상품 · 연계 장소 표준 카탈로그 (GET /api/v1/commerce/catalog)</h2>
+          <p class="card-subtitle">백엔드 단일 정본에서 불러온 10대 상품군과 8대 연계 장소군을 세그먼트 기준으로 필터링해 표시합니다.</p>
+          <div class="catalog-grid" id="shop-catalog-grid"></div>
+        </section>
+      </div>
+
+      <aside class="card" aria-live="polite">
+        <h2>고객 번들 견적 결과 · 규제 판정</h2>
+        <p class="card-subtitle">파이썬 <code>Decimal</code> 엔진 산출값과 <code>ComplianceGuardedArtifact</code> 면책 봉투를 표시합니다.</p>
+        <div id="shop-result-panel">프리셋을 선택하거나 번들 가견적 계산 버튼을 누르세요.</div>
+      </aside>
+    </div>
+
+    <footer class="footer-note">
+      <span>basisbook 로컬 워크스페이스 · Zero-Inline-Script OWASP CSP 적용</span>
+      <span>정형 검증 근거: Alloy 6 (9/9 + 1/1) · TLA+ TLC (1,600 상태) · Z3 SMT (3/3)</span>
+    </footer>
+  </main>
+
+  <script src="/static/workspace.js" defer></script>
+</body>
+</html>

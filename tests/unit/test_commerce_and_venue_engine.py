@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # ---
 # title: tests.unit.test_commerce_and_venue_engine
-# description: '전 품목 상품 8군(CM-01~08) 및 연계 장소 8군(VN-01~08) × 4속성(4,096조합) Alloy·Z3 불변식 전수 반증 단위 테스트'
+# description: '전 품목 상품 10군(CM-01~10, 반려동물·웰니스 포함) 및 연계 장소 8군(VN-01~08) × 4속성(4,096조합) Alloy·Z3 불변식 전수 반증 단위 테스트'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
@@ -55,8 +55,8 @@ from basisbook.domain.commerce import (  # noqa: E402
 class TestCommerceAndVenueEngine(unittest.TestCase):
     """Verify all Alloy, TLA+, and Z3 commerce & linked-venue invariants in Python."""
 
-    def test_catalog_registers_all_8_commerce_and_8_venue_categories(self) -> None:
-        self.assertEqual(len(COMMERCE_PRODUCT_CATALOG), 8)
+    def test_catalog_registers_all_10_commerce_and_8_venue_categories(self) -> None:
+        self.assertEqual(len(COMMERCE_PRODUCT_CATALOG), 10)
         self.assertEqual(len(LINKED_VENUE_CATALOG), 8)
         self.assertEqual({item.category for item in COMMERCE_PRODUCT_CATALOG}, set(CommerceProductCategory))
         self.assertEqual({item.category for item in LINKED_VENUE_CATALOG}, set(VenueCategory))
@@ -287,6 +287,125 @@ class TestCommerceAndVenueEngine(unittest.TestCase):
         markdown = render_commerce_bundle_markdown(valid_bundle)
         self.assertIn("판매 가능 (PASS)", markdown)
         self.assertIn("K-IFRS 1115", markdown)
+
+    def test_pet_cm09_and_wellness_cm10_medical_blocks_and_valid_customer_bundles(self) -> None:
+        blocked_pet_drug = evaluate_merchandise_quote(
+            MerchandiseQuoteRequest(
+                sku_code="PET-DRUG-1",
+                item_name="반려견 피부질환 치료 연고",
+                track=CommerceTrack.RETAIL_MERCHANDISE,
+                category=CommerceProductCategory.CM09_PET_FOOD_CARE_GOODS,
+                settlement_model=SettlementAccountingModel.PRINCIPAL_RESALE,
+                channel=SpatialChannel.ONLINE_DELIVERY,
+                audience=TargetAudience.SPECIAL_SEGMENT,
+                quantity=Decimal("1"),
+                base_unit_cost_krw=Decimal("15000"),
+                has_pet_medical_drug_claim=True,
+            )
+        )
+        self.assertFalse(blocked_pet_drug.is_sellable)
+        self.assertIn(ComplianceBlockCode.PET_MEDICAL_DRUG_BLOCKED, blocked_pet_drug.compliance_blocks)
+
+        blocked_wellness_med = evaluate_merchandise_quote(
+            MerchandiseQuoteRequest(
+                sku_code="WELL-MED-1",
+                item_name="관절염 치료 전기자극기",
+                track=CommerceTrack.RETAIL_MERCHANDISE,
+                category=CommerceProductCategory.CM10_WELLNESS_SUPPLEMENT_RECOVERY,
+                settlement_model=SettlementAccountingModel.PRINCIPAL_RESALE,
+                channel=SpatialChannel.ONLINE_DELIVERY,
+                audience=TargetAudience.GENERAL_CONSUMER,
+                quantity=Decimal("1"),
+                base_unit_cost_krw=Decimal("40000"),
+                has_wellness_medical_claim=True,
+            )
+        )
+        self.assertFalse(blocked_wellness_med.is_sellable)
+        self.assertIn(ComplianceBlockCode.WELLNESS_MEDICAL_CLAIM_BLOCKED, blocked_wellness_med.compliance_blocks)
+
+        pet_bundle = evaluate_venue_bundle_estimate(
+            VenueBundleEstimateRequest(
+                bundle_id="BND-PET-001",
+                bundle_title="반려동물 수제간식·펫샴푸 + 펫 데이케어·동반카페 번들",
+                audience=TargetAudience.SPECIAL_SEGMENT,
+                merchandise_items=(
+                    MerchandiseQuoteRequest(
+                        sku_code="PET-SNACK-01",
+                        item_name="유기농 반려견 수제 간식·저자극 펫 샴푸 세트",
+                        track=CommerceTrack.RETAIL_MERCHANDISE,
+                        category=CommerceProductCategory.CM09_PET_FOOD_CARE_GOODS,
+                        settlement_model=SettlementAccountingModel.PRINCIPAL_RESALE,
+                        channel=SpatialChannel.ONLINE_DELIVERY,
+                        audience=TargetAudience.SPECIAL_SEGMENT,
+                        quantity=Decimal("1"),
+                        base_unit_cost_krw=Decimal("18000"),
+                        packaging_unit_cost_krw=Decimal("1500"),
+                        retail_unit_price_krw=Decimal("42000"),
+                        has_pet_feed_registration=False,
+                    ),
+                ),
+                venue_items=(
+                    VenueBundleItemRequest(
+                        venue_id="PET-CARE-01",
+                        venue_name="제휴 반려동물 유치원·동반 카페(VN-08)",
+                        venue_category=VenueCategory.VN08_CONVENIENCE_CARE_PET,
+                        ownership=VenueOwnership.EXTERNAL_PARTNER,
+                        settlement_model=SettlementAccountingModel.AGENT_COMMISSION,
+                        channel=SpatialChannel.WALKING_UNDER_1KM,
+                        weather_exposure=WeatherExposure.INDOOR_ALL_WEATHER,
+                        audience=TargetAudience.SPECIAL_SEGMENT,
+                        participant_or_slot_count=Decimal("1"),
+                        partner_unit_cost_krw=Decimal("35000"),
+                        customer_unit_price_krw=Decimal("50000"),
+                        commission_rate_percent=Decimal("20"),
+                    ),
+                ),
+            )
+        )
+        self.assertTrue(pet_bundle.is_sellable)
+        self.assertTrue(any("사료관리법" in warning for warning in pet_bundle.all_advisory_warnings))
+
+        wellness_bundle = evaluate_venue_bundle_estimate(
+            VenueBundleEstimateRequest(
+                bundle_id="BND-WELL-001",
+                bundle_title="웰니스 아로마 수면키트·허브티 + 실내 스파·요가 리커버리 번들",
+                audience=TargetAudience.GENERAL_CONSUMER,
+                merchandise_items=(
+                    MerchandiseQuoteRequest(
+                        sku_code="WELL-KIT-01",
+                        item_name="아로마 수면·명상 키트 및 이너뷰티 허브티",
+                        track=CommerceTrack.RETAIL_MERCHANDISE,
+                        category=CommerceProductCategory.CM10_WELLNESS_SUPPLEMENT_RECOVERY,
+                        settlement_model=SettlementAccountingModel.PRINCIPAL_RESALE,
+                        channel=SpatialChannel.WALKING_UNDER_1KM,
+                        audience=TargetAudience.GENERAL_CONSUMER,
+                        quantity=Decimal("1"),
+                        base_unit_cost_krw=Decimal("24000"),
+                        packaging_unit_cost_krw=Decimal("2000"),
+                        retail_unit_price_krw=Decimal("62000"),
+                        has_health_functional_food_notice=False,
+                    ),
+                ),
+                venue_items=(
+                    VenueBundleItemRequest(
+                        venue_id="WELL-SPA-01",
+                        venue_name="실내 아로마 스파·요가 90분 세션(VN-03)",
+                        venue_category=VenueCategory.VN03_WELLNESS_SPA_BEAUTY,
+                        ownership=VenueOwnership.TENANT,
+                        settlement_model=SettlementAccountingModel.AGENT_COMMISSION,
+                        channel=SpatialChannel.WALKING_UNDER_1KM,
+                        weather_exposure=WeatherExposure.INDOOR_ALL_WEATHER,
+                        audience=TargetAudience.GENERAL_CONSUMER,
+                        participant_or_slot_count=Decimal("1"),
+                        partner_unit_cost_krw=Decimal("70000"),
+                        customer_unit_price_krw=Decimal("100000"),
+                        commission_rate_percent=Decimal("25"),
+                    ),
+                ),
+            )
+        )
+        self.assertTrue(wellness_bundle.is_sellable)
+        self.assertTrue(any("건강기능식품" in warning for warning in wellness_bundle.all_advisory_warnings))
 
 
 if __name__ == "__main__":

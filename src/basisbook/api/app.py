@@ -28,10 +28,12 @@ import time
 import uuid
 from dataclasses import asdict
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request, Response
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from basisbook.api.privacy_guard import (
     build_privacy_block_response,
@@ -50,9 +52,11 @@ from basisbook.api.schemas import (
 from basisbook.api.security import (
     MAX_REQUEST_BODY_BYTES,
     STRICT_API_SECURITY_HEADERS,
+    STRICT_UI_SECURITY_HEADERS,
     BoundedTokenBucketLimiter,
     classify_rate_limit_tier,
     extract_client_ip,
+    is_workspace_or_static_path,
     verify_api_bearer_token,
 )
 from basisbook.domain.budget_optimizer.models import BudgetRequestItem, ItemValueScores, ProcurementOption
@@ -101,6 +105,7 @@ from basisbook.domain.policies.input_format_policy import (
 
 APP_VERSION = "0.1.0"
 DEFAULT_DATA_EFFECTIVE_DATE = "2026-09-01"
+WEB_ASSETS_DIR = Path(__file__).resolve().parent.parent / "web"
 COMPUTE_COMPLIANCE_PATHS: frozenset[str] = frozenset({
     "/api/v1/estimates/from-file",
     "/api/v1/hotel/operations/estimate",
@@ -165,7 +170,10 @@ def _build_domain_budget_items(payload: BudgetOptimizeRequest) -> tuple[BudgetRe
 
 
 def _apply_security_headers(response: Response, request_path: str, k_revision: str, request_id: str, remaining: int) -> None:
-    for header_name, header_value in STRICT_API_SECURITY_HEADERS.items():
+    security_headers = (
+        STRICT_UI_SECURITY_HEADERS if is_workspace_or_static_path(request_path) else STRICT_API_SECURITY_HEADERS
+    )
+    for header_name, header_value in security_headers.items():
         if request_path == "/docs" and header_name == "Content-Security-Policy":
             continue
         response.headers[header_name] = header_value
@@ -328,6 +336,12 @@ def _register_system_routes(application: FastAPI) -> None:
             "k_revision": os.environ.get("K_REVISION", "local-dev"),
             "pdf_supported": False,
             "allowed_extensions": sorted(ALLOWED_EXTENSION_REGISTRY.keys()),
+            "workspaces": {
+                "shop": "/shop",
+                "ops": "/ops",
+                "partner": "/partner",
+                "audit": "/audit",
+            },
             "onboarding_hub_url": "https://coralstay.github.io/basisbook/",
         }
 
@@ -527,6 +541,34 @@ def _register_commerce_routes(application: FastAPI) -> None:
             raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
 
 
+def _serve_workspace_html(filename: str) -> FileResponse:
+    target_path = WEB_ASSETS_DIR / filename
+    if not target_path.is_file():
+        raise HTTPException(status_code=404, detail="Workspace page not found")
+    return FileResponse(target_path, media_type="text/html; charset=utf-8")
+
+
+def _register_workspace_routes(application: FastAPI) -> None:
+    if WEB_ASSETS_DIR.is_dir():
+        application.mount("/static", StaticFiles(directory=str(WEB_ASSETS_DIR)), name="static")
+
+    @application.get("/shop")
+    def get_customer_shop_workspace() -> FileResponse:
+        return _serve_workspace_html("shop.html")
+
+    @application.get("/ops")
+    def get_internal_ops_workspace() -> FileResponse:
+        return _serve_workspace_html("ops.html")
+
+    @application.get("/partner")
+    def get_linked_venue_partner_workspace() -> FileResponse:
+        return _serve_workspace_html("partner.html")
+
+    @application.get("/audit")
+    def get_compliance_audit_workspace() -> FileResponse:
+        return _serve_workspace_html("audit.html")
+
+
 def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI:
     """Build and configure the hardened FastAPI application instance."""
     limiter = rate_limiter or BoundedTokenBucketLimiter()
@@ -545,6 +587,7 @@ def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI
     )
     _register_defense_middleware(application, limiter)
     _register_system_routes(application)
+    _register_workspace_routes(application)
     _register_domain_routes(application)
     _register_taxonomy_routes(application)
     _register_commerce_routes(application)
