@@ -6,7 +6,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] settlebook의 Cloud Run prev-stable 롤백을 한 단계 더 확장해, 운영자가 임의의 과거 정상 릴리스
 #   서명 태그(app-prod-YYYYMMDD-N)를 지정하면 재빌드 없이 해당 태그에 봉인된 Cloud Run 리비전 또는
@@ -29,6 +29,8 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
@@ -37,12 +39,27 @@ REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 APP_TAG_PATTERN = re.compile(r"^app-prod-(20\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])-([1-9]\d*)$")
 DIGEST_IMAGE_PATTERN = re.compile(r"^[^@\s]+@sha256:[0-9a-f]{64}$")
 META_MARKER_PREFIX = "BASISBOOK_APP_RELEASE_META:"
+STALE_ROLLOUT_TAGS: tuple[str, ...] = ("canary", "green")
 
 DEFAULT_PROJECT_ID = "basisbook-coralstay"
 DEFAULT_REGION = "asia-northeast3"
 DEFAULT_SERVICE = "basisbook-api"
 
 CommandRunner = Callable[[Sequence[str], Path], subprocess.CompletedProcess[str]]
+HealthProber = Callable[[str], dict[str, Any]]
+
+
+def _default_health_prober(service_url: str) -> dict[str, Any]:
+    target_url = f"{service_url.rstrip('/')}/health"
+    request = urllib.request.Request(target_url, method="GET")
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            has_nosniff = response.headers.get("X-Content-Type-Options", "").lower() == "nosniff"
+            return {"url": target_url, "status_code": response.status, "has_nosniff": has_nosniff}
+    except urllib.error.HTTPError as http_error:
+        return {"url": target_url, "status_code": http_error.code, "has_nosniff": False}
+    except OSError:
+        return {"url": target_url, "status_code": 0, "has_nosniff": False}
 
 
 def _default_runner(command: Sequence[str], working_directory: Path) -> subprocess.CompletedProcess[str]:
@@ -190,13 +207,52 @@ def resolve_app_release_tag(
     repository_root: Path,
     target_tag: str,
     runner: CommandRunner = _default_runner,
+    *,
+    verify_signature: bool = True,
 ) -> dict[str, Any]:
-    """Read and validate metadata from an existing app-prod-YYYYMMDD-N annotated Git tag."""
+    """Read, verify cryptographic Git signature, and parse metadata from an app-prod-YYYYMMDD-N tag."""
     validated_tag = validate_app_release_tag(target_tag)
+    if verify_signature:
+        sig_proc = runner(["git", "tag", "-v", validated_tag], repository_root)
+        if sig_proc.returncode != 0:
+            raise RuntimeError(f"Signed tag verification failed for {validated_tag}: {sig_proc.stderr.strip()}")
     msg_proc = runner(["git", "tag", "-l", "--format=%(contents)", validated_tag], repository_root)
     if msg_proc.returncode != 0 or not msg_proc.stdout.strip():
         raise RuntimeError(f"App release tag not found or empty: {validated_tag}")
     return parse_app_release_annotation(msg_proc.stdout)
+
+
+def _extract_stale_tags_and_url(service_json: dict[str, Any]) -> tuple[list[str], str]:
+    status = service_json.get("status") or {}
+    existing_tags = {str(item.get("tag")) for item in (status.get("traffic") or []) if item.get("tag")}
+    stale_to_remove = [tag for tag in STALE_ROLLOUT_TAGS if tag in existing_tags]
+    return stale_to_remove, str(status.get("url") or "")
+
+
+def _build_rollback_traffic_command(
+    *,
+    service: str,
+    project_id: str,
+    region: str,
+    target_revision: str,
+    current_stable: str,
+    stale_tags: Sequence[str],
+) -> list[str]:
+    tags_spec = (
+        f"stable={target_revision},prev-stable={current_stable}"
+        if current_stable and current_stable != target_revision
+        else f"stable={target_revision}"
+    )
+    command = [
+        "gcloud", "run", "services", "update-traffic", service,
+        f"--project={project_id}", f"--region={region}",
+        f"--to-revisions={target_revision}=100",
+        f"--update-tags={tags_spec}",
+    ]
+    if stale_tags:
+        command.append(f"--remove-tags={','.join(stale_tags)}")
+    command.append("--quiet")
+    return command
 
 
 def run_app_tag_rollback(
@@ -205,14 +261,16 @@ def run_app_tag_rollback(
     target_tag: str,
     confirm_tag: str,
     execute: bool = False,
+    verify_signature: bool = True,
     runner: CommandRunner = _default_runner,
+    health_prober: HealthProber = _default_health_prober,
 ) -> dict[str, Any]:
-    """Shift Cloud Run traffic back to the exact revision (or @sha256 digest) pinned in app-prod-* tag."""
+    """Shift Cloud Run traffic back to the verified signed app-prod-* tag, remove canary/green tags, and probe health."""
     validated_tag = validate_app_release_tag(target_tag)
     if execute and confirm_tag.strip() != validated_tag:
         raise ValueError(f"--execute requires --confirm-tag matching --tag exactly ({validated_tag!r})")
 
-    meta = resolve_app_release_tag(repository_root, validated_tag, runner=runner)
+    meta = resolve_app_release_tag(repository_root, validated_tag, runner=runner, verify_signature=verify_signature)
     project_id = str(meta["project_id"])
     region = str(meta["region"])
     service = str(meta["service"])
@@ -224,30 +282,33 @@ def run_app_tag_rollback(
     )
     if desc_proc.returncode != 0:
         raise RuntimeError(f"gcloud run services describe failed: {desc_proc.stderr.strip()}")
-    current_stable, _ = _extract_stable_revision_and_image(json.loads(desc_proc.stdout))
+    service_json = json.loads(desc_proc.stdout)
+    current_stable, _ = _extract_stable_revision_and_image(service_json)
+    stale_tags, service_url = _extract_stale_tags_and_url(service_json)
 
     rev_check = runner(
         ["gcloud", "run", "revisions", "describe", target_revision, f"--project={project_id}", f"--region={region}", "--format=value(spec.containers[0].image)", "--quiet"],
         repository_root,
     )
     revision_exists = rev_check.returncode == 0 and rev_check.stdout.strip() == str(meta["image_digest"])
-
-    tags_spec = f"stable={target_revision},prev-stable={current_stable}" if current_stable and current_stable != target_revision else f"stable={target_revision}"
-    traffic_cmd = [
-        "gcloud", "run", "services", "update-traffic", service,
-        f"--project={project_id}", f"--region={region}",
-        f"--to-revisions={target_revision}=100",
-        f"--update-tags={tags_spec}",
-        "--quiet",
-    ]
+    traffic_cmd = _build_rollback_traffic_command(
+        service=service,
+        project_id=project_id,
+        region=region,
+        target_revision=target_revision,
+        current_stable=current_stable,
+        stale_tags=stale_tags,
+    )
     if not execute:
         return {
             "mode": "rollback",
             "status": "DRY_RUN",
             "target_tag": validated_tag,
+            "signature_verified": verify_signature,
             "current_stable": current_stable,
             "target_revision": target_revision,
             "target_image_digest": meta["image_digest"],
+            "removed_stale_tags": stale_tags,
             "revision_exists_with_matching_digest": revision_exists,
             "planned_command": " ".join(traffic_cmd),
         }
@@ -261,13 +322,20 @@ def run_app_tag_rollback(
     if shift_proc.returncode != 0:
         raise RuntimeError(f"gcloud run services update-traffic failed: {shift_proc.stderr.strip()}")
 
+    post_probe = health_prober(service_url) if service_url else {"status_code": 0, "has_nosniff": False}
+    if service_url and (post_probe.get("status_code") != 200 or post_probe.get("has_nosniff") is not True):
+        raise RuntimeError(f"Post-rollback health probe failed: {post_probe}")
+
     return {
         "mode": "rollback",
         "status": "ROLLED_BACK",
         "target_tag": validated_tag,
+        "signature_verified": verify_signature,
         "previous_stable": current_stable,
         "active_stable": target_revision,
         "active_image_digest": meta["image_digest"],
+        "removed_stale_tags": stale_tags,
+        "post_rollback_probe": post_probe,
     }
 
 

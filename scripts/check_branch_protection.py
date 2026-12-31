@@ -6,7 +6,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] settlebook 브랜치 보호 감시 패턴과 무우회 정책(bypass_actors=[])을 적용해
 #   main 브랜치의 서명 커밋·직선 이력·필수 CI 검사·production 환경 사람 승인 게이트가 풀리지 않았는지 감시한다.
@@ -82,6 +82,78 @@ def evaluate_branch_protection(
     }
 
 
+def _extract_ruleset_checks_and_types(
+    active_rulesets: Sequence[dict[str, Any]],
+) -> tuple[set[str], set[str], bool, list[str]]:
+    rule_types: set[str] = set()
+    actual_checks: set[str] = set()
+    strict_policy = False
+    bypass_failures: list[str] = []
+    for ruleset in active_rulesets:
+        bypass_actors = ruleset.get("bypass_actors") or []
+        if bypass_actors:
+            bypass_failures.append(
+                f"Ruleset '{ruleset.get('name', 'unnamed')}' allows {len(bypass_actors)} bypass_actors (must be 0)"
+            )
+        for rule in ruleset.get("rules") or []:
+            if not isinstance(rule, dict):
+                continue
+            rule_type = str(rule.get("type", ""))
+            rule_types.add(rule_type)
+            if rule_type == "required_status_checks":
+                params = rule.get("parameters") or {}
+                if bool(params.get("strict_required_status_checks_policy")):
+                    strict_policy = True
+                for check in params.get("required_status_checks") or []:
+                    if isinstance(check, dict) and check.get("context"):
+                        actual_checks.add(str(check["context"]))
+    return rule_types, actual_checks, strict_policy, bypass_failures
+
+
+def evaluate_repository_rulesets(
+    rulesets: Sequence[dict[str, Any]],
+    *,
+    expected_checks: tuple[str, ...] = EXPECTED_REQUIRED_CHECKS,
+) -> dict[str, Any]:
+    """Evaluate GitHub Repository Rulesets against strict zero-bypass main branch standards."""
+    active_branch_rulesets = [
+        rs for rs in rulesets if isinstance(rs, dict) and rs.get("target") == "branch" and rs.get("enforcement") == "active"
+    ]
+    if not active_branch_rulesets:
+        return {
+            "overall_status": "FAIL",
+            "mode": "rulesets",
+            "expected_checks_count": len(expected_checks),
+            "actual_checks_count": 0,
+            "missing_checks": list(expected_checks),
+            "failures": ["No active branch Repository Rulesets found"],
+        }
+
+    rule_types, actual_checks, strict_policy, failures = _extract_ruleset_checks_and_types(active_branch_rulesets)
+    if not strict_policy:
+        failures.append("ruleset required_status_checks lacks strict_required_status_checks_policy=true")
+    missing = [name for name in expected_checks if name not in actual_checks]
+    if missing:
+        failures.append(f"Missing required status checks in rulesets ({len(missing)}): {', '.join(missing)}")
+    for required_rule, message in (
+        ("required_signatures", "ruleset lacks required_signatures rule"),
+        ("required_linear_history", "ruleset lacks required_linear_history rule"),
+        ("non_fast_forward", "ruleset lacks non_fast_forward (block force push) rule"),
+        ("deletion", "ruleset lacks deletion protection rule"),
+    ):
+        if required_rule not in rule_types:
+            failures.append(message)
+
+    return {
+        "overall_status": "FAIL" if failures else "PASS",
+        "mode": "rulesets",
+        "expected_checks_count": len(expected_checks),
+        "actual_checks_count": len(actual_checks),
+        "missing_checks": missing,
+        "failures": failures,
+    }
+
+
 def evaluate_production_environment(env_data: dict[str, Any]) -> dict[str, Any]:
     """Evaluate GitHub production environment for required human reviewers and branch restriction."""
     failures: list[str] = []
@@ -115,19 +187,35 @@ def _resolve_gh_binary() -> str:
     return shutil.which("gh") or "gh"
 
 
-def _gh_api_json(endpoint: str) -> dict[str, Any]:
+def _gh_api_any(endpoint: str) -> Any:
     proc = subprocess.run([_resolve_gh_binary(), "api", endpoint], capture_output=True, text=True, check=False, timeout=30)
     if proc.returncode != 0:
         raise RuntimeError(f"gh api {endpoint} failed: {proc.stderr.strip()}")
-    parsed = json.loads(proc.stdout)
+    return json.loads(proc.stdout)
+
+
+def _gh_api_json(endpoint: str) -> dict[str, Any]:
+    parsed = _gh_api_any(endpoint)
     if not isinstance(parsed, dict):
         raise RuntimeError(f"Expected JSON object from {endpoint}")
     return parsed
 
 
+def _load_branch_governance_report(repo: str, branch: str) -> dict[str, Any]:
+    raw_rulesets = _gh_api_any(f"repos/{repo}/rulesets")
+    active_branch_summaries = [
+        item for item in (raw_rulesets if isinstance(raw_rulesets, list) else [])
+        if isinstance(item, dict) and item.get("target") == "branch" and item.get("enforcement") == "active"
+    ]
+    if active_branch_summaries:
+        detailed_rulesets = [_gh_api_json(f"repos/{repo}/rulesets/{item['id']}") for item in active_branch_summaries]
+        return evaluate_repository_rulesets(detailed_rulesets)
+    return evaluate_branch_protection(_gh_api_json(f"repos/{repo}/branches/{branch}/protection"))
+
+
 def main(argv: Sequence[str] | None = None) -> int:
-    """CLI entry point for live GitHub branch protection and production environment checks."""
-    parser = argparse.ArgumentParser(description="Check GitHub branch protection and production approval gates.")
+    """CLI entry point for live GitHub branch protection / rulesets and production environment checks."""
+    parser = argparse.ArgumentParser(description="Check GitHub branch protection/rulesets and production approval gates.")
     parser.add_argument("--repo", default=DEFAULT_REPO)
     parser.add_argument("--branch", default=DEFAULT_BRANCH)
     parser.add_argument("--prod-env", default=DEFAULT_PROD_ENV)
@@ -135,7 +223,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parsed = parser.parse_args(argv)
 
     try:
-        branch_report = evaluate_branch_protection(_gh_api_json(f"repos/{parsed.repo}/branches/{parsed.branch}/protection"))
+        branch_report = _load_branch_governance_report(parsed.repo, parsed.branch)
         env_report = evaluate_production_environment(_gh_api_json(f"repos/{parsed.repo}/environments/{parsed.prod_env}"))
     except RuntimeError as error:
         print(f"[BRANCH PROTECTION ERROR] {error}", file=sys.stderr)

@@ -6,7 +6,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] settlebook의 고아 과금 자원·라이브 프로브 감사 패턴을 이식해,
 #   Cloud Run min=0/cpu-throttling/Ready 상태, 공개 HTTPS 프로브(/, /health, /ready, /api/v1/capabilities),
@@ -67,23 +67,23 @@ def _collect_service_failures(cloud_run_service: dict[str, Any] | None, capacity
 
 def evaluate_live_snapshot(
     cloud_run_service: dict[str, Any] | None,
-    orphan_counts: dict[str, int],
+    orphan_counts: dict[str, int | None],
     probe_results: list[dict[str, Any]],
     *,
     capacity_tier: str = "tier0",
 ) -> dict[str, Any]:
-    """Purely evaluate Cloud Run configuration, orphan billing counts, and live HTTP probes."""
+    """Purely evaluate Cloud Run configuration, fail-closed orphan counts, and live HTTP+security probes."""
     failures = _collect_service_failures(cloud_run_service, capacity_tier)
-    failures.extend(
-        f"Orphan billable resource detected: {resource_kind}={count}"
-        for resource_kind, count in sorted(orphan_counts.items())
-        if count > 0
-    )
-    failures.extend(
-        f"Probe failed: {probe.get('url')} -> HTTP {probe.get('status_code')}"
-        for probe in probe_results
-        if probe.get("status_code") != 200
-    )
+    for resource_kind, count in sorted(orphan_counts.items()):
+        if count is None:
+            failures.append(f"Orphan billable resource audit query failed (permission/API error): {resource_kind}")
+        elif count > 0:
+            failures.append(f"Orphan billable resource detected: {resource_kind}={count}")
+    for probe in probe_results:
+        if probe.get("status_code") != 200:
+            failures.append(f"Probe failed: {probe.get('url')} -> HTTP {probe.get('status_code')}")
+        elif probe.get("has_nosniff") is not True:
+            failures.append(f"Probe missing X-Content-Type-Options: nosniff header: {probe.get('url')}")
 
     return {
         "overall_status": "FAIL" if failures else "PASS",
@@ -161,6 +161,13 @@ def render_markdown_report(report: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _count_gcloud_resources(args: Sequence[str]) -> int | None:
+    items = _gcloud_json(args)
+    if items is None or not isinstance(items, list):
+        return None
+    return len(items)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point for live GCP deployment and orphan resource checks."""
     parser = argparse.ArgumentParser(description="Check basisbook live Cloud Run status and orphan billing resources.")
@@ -173,12 +180,12 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     raw_service = _gcloud_json(["run", "services", "describe", EXPECTED_SERVICE_NAME, f"--project={parsed.project}", f"--region={parsed.region}"])
     service_summary = _extract_service_summary(raw_service)
-    orphan_counts = {
-        "gke_clusters": len(_gcloud_json(["container", "clusters", "list", f"--project={parsed.project}"]) or []),
-        "static_addresses": len(_gcloud_json(["compute", "addresses", "list", f"--project={parsed.project}"]) or []),
-        "forwarding_rules": len(_gcloud_json(["compute", "forwarding-rules", "list", f"--project={parsed.project}"]) or []),
-        "vpc_connectors": len(_gcloud_json(["compute", "networks", "vpc-access", "connectors", "list", f"--project={parsed.project}", f"--region={parsed.region}"]) or []),
-        "cloudsql_instances": len(_gcloud_json(["sql", "instances", "list", f"--project={parsed.project}"]) or []),
+    orphan_counts: dict[str, int | None] = {
+        "gke_clusters": _count_gcloud_resources(["container", "clusters", "list", f"--project={parsed.project}"]),
+        "static_addresses": _count_gcloud_resources(["compute", "addresses", "list", f"--project={parsed.project}"]),
+        "forwarding_rules": _count_gcloud_resources(["compute", "forwarding-rules", "list", f"--project={parsed.project}"]),
+        "vpc_connectors": _count_gcloud_resources(["compute", "networks", "vpc-access", "connectors", "list", f"--project={parsed.project}", f"--region={parsed.region}"]),
+        "cloudsql_instances": _count_gcloud_resources(["sql", "instances", "list", f"--project={parsed.project}"]),
     }
     base_url = parsed.public_url or (service_summary.get("url", "") if service_summary else "")
     probes = _run_http_probes(base_url)
