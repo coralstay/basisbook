@@ -5,7 +5,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 코드·문서·인프라 변경이 main에 병합되거나 운영 배포되기 전에 순수 도메인·7종 파서·호텔 운영·
 #   온보딩 동기화·Terraform·$10 비용 가드·라이선스·IaC 보안 게이트를 결정론적으로 강제한다.
@@ -37,6 +37,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
 
       - name: Set up Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0

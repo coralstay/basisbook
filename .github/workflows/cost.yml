@@ -5,7 +5,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 인프라 변경 PR에서 유휴 과금·VPC 커넥터·GPU·노드풀·예산 해제가 병합되는 것을 오프라인 비용 가드레일로 즉시 차단한다.
 # [동작] check_cost_guardrails.py 및 scripts/test_ops_and_rollback.py 실행 후 Step Summary에 판정 기록.
@@ -36,6 +36,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
 
       - name: Enforce offline Terraform $10 serverless cost guardrails
         run: |
