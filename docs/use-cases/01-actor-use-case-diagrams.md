@@ -16,7 +16,7 @@ updated_date: '2027-01-01'
 <!-- [한계] 내부 기준 데이터·플랫폼/SRE 운영 유즈케이스(A13~A14 · OPS-01~OPS-08)는 의도적으로 분리해 docs/runbooks/ops-actor-use-case-diagrams.md에서 별도 관리한다. -->
 
 > 비즈니스 정본: [`catalog.json`](catalog.json) · 요약 지도: [`README.md`](README.md) · 상세 명세서: [`00-complete-user-use-case-specification.md`](00-complete-user-use-case-specification.md) · 분리된 운영 다이어그램(`A13`~`A14`): [`ops-actor-use-case-diagrams.md`](../runbooks/ops-actor-use-case-diagrams.md)
-> 현황 요약: 비즈니스 액터 **`12`명** · 총 유즈케이스 **`55`건** (구현·검증 완료 `20`건 · 명세 확정 예정 `35`건) · 색상 범례: 초록(`구현 완료`) · 빨강(`P0 최우선 예정`) · 노랑(`2차/3차 예정`)
+> 현황 요약: 비즈니스 액터 **`12`명** · 총 유즈케이스 **`55`건** (구현·검증 완료 `23`건 · 명세 확정 예정 `32`건) · 색상 범례: 초록(`구현 완료`) · 빨강(`P0 최우선 예정`) · 노랑(`2차/3차 예정`)
 
 ---
 
@@ -66,10 +66,10 @@ flowchart LR
     ROOT --> GRP_treasury_valuation_tax_accounting
     subgraph GRP_governance_privacy_professionals["집단 4. 보안 · 감사 · 외부 전문자격사"]
         ACT_A11["A11 보안 · 개인정보 보호 책임자 · 내부 감사자<br/>총 4건"]
-        SUM_A11["UC-11, UC-27, UC-53, UC-54<br/>구현 1 · 예정 3"]
+        SUM_A11["UC-11, UC-27, UC-53, UC-54<br/>구현 3 · 예정 1"]
         ACT_A11 --> SUM_A11
         ACT_A12["A12 외부 협업 15개 국가 전문자격사<br/>총 2건"]
-        SUM_A12["UC-28, UC-55<br/>구현 1 · 예정 1"]
+        SUM_A12["UC-28, UC-55<br/>구현 2 · 예정 0"]
         ACT_A12 --> SUM_A12
     end
     ROOT --> GRP_governance_privacy_professionals
@@ -82,8 +82,8 @@ flowchart LR
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ROOT moduleNode;
     class ACT_A01,ACT_A02,ACT_A03,ACT_A04,ACT_A05,ACT_A06,ACT_A07,ACT_A08,ACT_A09,ACT_A10,ACT_A11,ACT_A12 actorNode;
-    class SUM_A11,SUM_A12 plannedP0;
-    class SUM_A01,SUM_A02,SUM_A03,SUM_A04,SUM_A05,SUM_A06,SUM_A07,SUM_A08,SUM_A09,SUM_A10 planned;
+    class SUM_A12 implemented;
+    class SUM_A01,SUM_A02,SUM_A03,SUM_A04,SUM_A05,SUM_A06,SUM_A07,SUM_A08,SUM_A09,SUM_A10,SUM_A11 planned;
 ```
 
 ---
@@ -644,7 +644,7 @@ flowchart LR
 | `UC-51` | 대도시 6분기 취득세·리츠/PFV 2년 추징·스프링클러·창업감면·사치성 중과 특례 분기 | 명세 확정 (3차 구현 예정) | 목표: `src/basisbook/domain/tax_accounting_kr`<br>(기점: `src/basisbook/domain/ports`) | `POST /api/v1/tax/acquisition-tax-branches (예정)` | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |
 | `UC-52` | 기존 호텔 인수·전환 종합 실사(Due Diligence: 건축·설비·노무·세무·가치평가 통합) | 명세 확정 (3차 구현 예정) | 목표: `src/basisbook/domain/acquisition_dd`<br>(기점: `src/basisbook/domain/hotel_operations`) | `POST /api/v1/acquisition/due-diligence (예정)` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
 
-### A11. 보안 · 개인정보 보호 책임자 · 내부 감사자 (`4`건 · 구현 `1` / 예정 `3`)
+### A11. 보안 · 개인정보 보호 책임자 · 내부 감사자 (`4`건 · 구현 `3` / 예정 `1`)
 
 - **소속 집단**: 집단 4. 보안 · 감사 · 외부 전문자격사
 - **역할 요약**: 환각·만료·타테넌트 차단, 개인·신용정보 HTTP 422 차단·국외이전 통제, 사전고지 HTTP 428·증적 해시 감사
@@ -655,27 +655,35 @@ flowchart LR
     ITEM_UC_11["UC-11: 환각 수치 · 만료 견적 · 예산 폭주 · 타 테넌트 무단 승인 차단하기<br/>[구현 완료]"]
     MOD_A11_1["모듈<br/>domain/policies"]
     EP_A11_1["도메인 · CLI 전용"]
-    ITEM_UC_27["UC-27: 개인정보 보호법·신용정보법 입구 HTTP 422 차단, 원문 비반사 및 국외이전(제2…<br/>[P0 우선 예정]"]
-    MOD_A11_2["목표 모듈<br/>api/privacy_guard.py"]
-    EP_A11_2["POST /api/v1/* (ingress privacy guard) (예정)"]
-    ITEM_UC_53["UC-53: 이용자 사전 고지 확인(HTTP 428) 및 인공지능 기본법 제31조 표시·고영향 A…<br/>[P0 우선 예정]"]
-    MOD_A11_3["목표 모듈<br/>domain/compliance"]
-    EP_A11_3["POST /api/v1/* (HTTP 428 consent & AI disclos…"]
+    ITEM_UC_27["UC-27: 개인정보 보호법·신용정보법 입구 HTTP 422 차단, 원문 비반사 및 국외이전(제2…<br/>[구현 완료]"]
+    MOD_A11_2["모듈<br/>api/privacy_guard.py"]
+    EP_A11_2["POST /api/v1/estimates/from-file"]
+    EP_A11_3["POST /api/v1/hotel/operations/estimate"]
+    EP_A11_4["POST /api/v1/budget/optimize"]
+    EP_A11_5["POST /api/v1/procurement/classify"]
+    ITEM_UC_53["UC-53: 이용자 사전 고지 확인(HTTP 428) 및 인공지능 기본법 제31조 표시·고영향 A…<br/>[구현 완료]"]
+    MOD_A11_3["모듈<br/>domain/compliance"]
     ITEM_UC_54["UC-54: GCS Bucket Lock(3~5년) 비식별 검토·승인 증적 해시 원장 조회 및 감…<br/>[2차 예정]"]
     MOD_A11_4["목표 모듈<br/>domain/audit_ledger"]
-    EP_A11_4["GET /api/v1/audit/evidence-hashes (예정)"]
+    EP_A11_6["GET /api/v1/audit/evidence-hashes (예정)"]
     ACT_A11 --> ITEM_UC_11
     ITEM_UC_11 --> MOD_A11_1
     MOD_A11_1 --> EP_A11_1
     ACT_A11 --> ITEM_UC_27
     ITEM_UC_27 --> MOD_A11_2
     MOD_A11_2 --> EP_A11_2
+    MOD_A11_2 --> EP_A11_3
+    MOD_A11_2 --> EP_A11_4
+    MOD_A11_2 --> EP_A11_5
     ACT_A11 --> ITEM_UC_53
     ITEM_UC_53 --> MOD_A11_3
+    MOD_A11_3 --> EP_A11_2
     MOD_A11_3 --> EP_A11_3
+    MOD_A11_3 --> EP_A11_4
+    MOD_A11_3 --> EP_A11_5
     ACT_A11 --> ITEM_UC_54
     ITEM_UC_54 --> MOD_A11_4
-    MOD_A11_4 --> EP_A11_4
+    MOD_A11_4 --> EP_A11_6
     classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
     classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
     classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
@@ -684,21 +692,20 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A11 actorNode;
-    class ITEM_UC_11 implemented;
-    class ITEM_UC_27,ITEM_UC_53 plannedP0;
+    class ITEM_UC_11,ITEM_UC_27,ITEM_UC_53 implemented;
     class ITEM_UC_54 planned;
     class MOD_A11_1,MOD_A11_2,MOD_A11_3,MOD_A11_4 moduleNode;
-    class EP_A11_1,EP_A11_2,EP_A11_3,EP_A11_4 routeNode;
+    class EP_A11_1,EP_A11_2,EP_A11_3,EP_A11_4,EP_A11_5,EP_A11_6 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
 | :---: | :--- | :---: | :--- | :--- | :--- |
 | `UC-11` | 환각 수치 · 만료 견적 · 예산 폭주 · 타 테넌트 무단 승인 차단하기 | 구현·검증 완료 | `src/basisbook/domain/policies` | `도메인 · CLI 전용` | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |
-| `UC-27` | 개인정보 보호법·신용정보법 입구 HTTP 422 차단, 원문 비반사 및 국외이전(제28조의8) 게이트 | 명세 확정 (P0 최우선 구현 예정) | 목표: `src/basisbook/api/privacy_guard.py`<br>(기점: `src/basisbook/api`) | `POST /api/v1/* (ingress privacy guard) (예정)` | [`test_api_security.py`](../../tests/unit/test_api_security.py) |
-| `UC-53` | 이용자 사전 고지 확인(HTTP 428) 및 인공지능 기본법 제31조 표시·고영향 AI 차단 통제 | 명세 확정 (P0 최우선 구현 예정) | 목표: `src/basisbook/domain/compliance`<br>(기점: `src/basisbook/domain/policies`) | `POST /api/v1/* (HTTP 428 consent & AI disclosure) (예정)` | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |
+| `UC-27` | 개인정보 보호법·신용정보법 입구 HTTP 422 차단, 원문 비반사 및 국외이전(제28조의8) 게이트 | 구현·검증 완료 | `src/basisbook/api/privacy_guard.py` | `POST /api/v1/estimates/from-file`<br>`POST /api/v1/hotel/operations/estimate`<br>`POST /api/v1/budget/optimize`<br>`POST /api/v1/procurement/classify` | [`test_privacy_and_compliance.py`](../../tests/unit/test_privacy_and_compliance.py) |
+| `UC-53` | 이용자 사전 고지 확인(HTTP 428) 및 인공지능 기본법 제31조 표시·고영향 AI 차단 통제 | 구현·검증 완료 | `src/basisbook/domain/compliance` | `POST /api/v1/estimates/from-file`<br>`POST /api/v1/hotel/operations/estimate`<br>`POST /api/v1/budget/optimize`<br>`POST /api/v1/procurement/classify` | [`test_privacy_and_compliance.py`](../../tests/unit/test_privacy_and_compliance.py) |
 | `UC-54` | GCS Bucket Lock(3~5년) 비식별 검토·승인 증적 해시 원장 조회 및 감사 추적 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/audit_ledger`<br>(기점: `src/basisbook/domain/ports`) | `GET /api/v1/audit/evidence-hashes (예정)` | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |
 
-### A12. 외부 협업 15개 국가 전문자격사 (`2`건 · 구현 `1` / 예정 `1`)
+### A12. 외부 협업 15개 국가 전문자격사 (`2`건 · 구현 `2` / 예정 `0`)
 
 - **소속 집단**: 집단 4. 보안 · 감사 · 외부 전문자격사
 - **역할 요약**: ComplianceGuardedArtifact 면책 봉투·15개 업역 핸드오프 수령 및 원본 SHA-256·좌표·수식 역검증
@@ -706,18 +713,23 @@ flowchart LR
 ```mermaid
 flowchart LR
     ACT_A12["A12: 외부 협업 15개 국가 전문자격사"]
-    ITEM_UC_28["UC-28: ComplianceGuardedArtifact 비우회 면책 봉투 · 금지명칭 차단 ·…<br/>[P0 우선 예정]"]
-    MOD_A12_1["목표 모듈<br/>domain/compliance"]
-    EP_A12_1["POST /api/v1/* (ComplianceGuardedArtifact) (예…"]
+    ITEM_UC_28["UC-28: ComplianceGuardedArtifact 비우회 면책 봉투 · 금지명칭 차단 ·…<br/>[구현 완료]"]
+    MOD_A12_1["모듈<br/>domain/compliance"]
+    EP_A12_1["POST /api/v1/estimates/from-file"]
+    EP_A12_2["POST /api/v1/hotel/operations/estimate"]
+    EP_A12_3["POST /api/v1/budget/optimize"]
+    EP_A12_4["POST /api/v1/procurement/classify"]
     ITEM_UC_55["UC-55: 핸드오프 패키지의 모든 수치에 대해 원본 SHA-256·행/줄 좌표·수식·기준일 역검증<br/>[구현 완료]"]
     MOD_A12_2["모듈<br/>domain/policies"]
-    EP_A12_2["POST /api/v1/estimates/from-file"]
     ACT_A12 --> ITEM_UC_28
     ITEM_UC_28 --> MOD_A12_1
     MOD_A12_1 --> EP_A12_1
+    MOD_A12_1 --> EP_A12_2
+    MOD_A12_1 --> EP_A12_3
+    MOD_A12_1 --> EP_A12_4
     ACT_A12 --> ITEM_UC_55
     ITEM_UC_55 --> MOD_A12_2
-    MOD_A12_2 --> EP_A12_2
+    MOD_A12_2 --> EP_A12_1
     classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
     classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
     classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
@@ -726,13 +738,12 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A12 actorNode;
-    class ITEM_UC_55 implemented;
-    class ITEM_UC_28 plannedP0;
+    class ITEM_UC_28,ITEM_UC_55 implemented;
     class MOD_A12_1,MOD_A12_2 moduleNode;
-    class EP_A12_1,EP_A12_2 routeNode;
+    class EP_A12_1,EP_A12_2,EP_A12_3,EP_A12_4 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| `UC-28` | ComplianceGuardedArtifact 비우회 면책 봉투 · 금지명칭 차단 · 15개 국가 전문자격사 핸드오프 | 명세 확정 (P0 최우선 구현 예정) | 목표: `src/basisbook/domain/compliance`<br>(기점: `src/basisbook/domain/policies`) | `POST /api/v1/* (ComplianceGuardedArtifact) (예정)` | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |
+| `UC-28` | ComplianceGuardedArtifact 비우회 면책 봉투 · 금지명칭 차단 · 15개 국가 전문자격사 핸드오프 | 구현·검증 완료 | `src/basisbook/domain/compliance` | `POST /api/v1/estimates/from-file`<br>`POST /api/v1/hotel/operations/estimate`<br>`POST /api/v1/budget/optimize`<br>`POST /api/v1/procurement/classify` | [`test_privacy_and_compliance.py`](../../tests/unit/test_privacy_and_compliance.py) |
 | `UC-55` | 핸드오프 패키지의 모든 수치에 대해 원본 SHA-256·행/줄 좌표·수식·기준일 역검증 | 구현·검증 완료 | `src/basisbook/domain/policies` | `POST /api/v1/estimates/from-file` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |

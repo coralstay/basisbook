@@ -1161,43 +1161,46 @@
       "actor_id": "A11",
       "category": "safety-and-partners",
       "category_label": "보안 · 개인정보 · 제휴 · 자격사",
-      "status": "명세 확정 (P0 최우선 구현 예정)",
+      "status": "구현·검증 완료",
       "actor": "보안 · 개인정보 보호 책임자 · 전 API 이용자",
       "title": "개인정보 보호법·신용정보법 입구 HTTP 422 차단, 원문 비반사 및 국외이전(제28조의8) 게이트",
       "situation": "급여·노무·금융 파일 업로드 중 주민등록번호(동의 있어도 금지), 외국인등록번호, 여권번호, 야간작업 특수건강진단 결과(민감정보), 개인신용정보가 유입되거나 해외 LLM·추적 서버로 국외이전되면 중대 법령 위반이 발생한다.",
       "expected_outcome": "파싱·로그·저장 전 순수 표준 라이브러리 입구 차단기(api/privacy_guard.py)가 HTTP 422로 즉시 거부하고 예외·로그 원문 반사를 금지하며, 해외 LLM 전송은 BASISBOOK_ALLOW_OVERSEAS_LLM=false 및 익명 증명 토큰으로 차단한다.",
-      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_api_security.py -v",
-      "test_path": "tests/unit/test_api_security.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_privacy_and_compliance.py -v",
+      "test_path": "tests/unit/test_privacy_and_compliance.py",
       "logic_flow": [
         {
           "step": 1,
-          "label": "API 입구 보안·속도제한·인증 계층 확장 지점",
-          "plain_explanation": "기존 API 보안 계층 앞단에 순수 표준 라이브러리 개인정보·민감정보·개인신용정보 HTTP 422 Fail-Closed 차단기와 JWT/IAM 인증을 결합한다(P0 구현).",
-          "code_path": "src/basisbook/api/security.py",
-          "symbol_name": "classify_rate_limit_tier"
+          "label": "원시 HTTP 본문 입구 개인·신용·민감정보 스캔",
+          "plain_explanation": "파싱·로깅 이전 단계에서 주민번호·외국인번호·여권·운전면허·카드번호·특수건강진단 결과·개인신용정보를 결정론적으로 스캔한다.",
+          "code_path": "src/basisbook/api/privacy_guard.py",
+          "symbol_name": "scan_raw_bytes_for_prohibited_data"
         },
         {
           "step": 2,
-          "label": "보안 가드레일 포트 계약",
-          "plain_explanation": "GuardrailPolicyPort를 통해 익명 집계 전용 스키마와 불변 원장 개인정보 적재 금지를 강제한다.",
-          "code_path": "src/basisbook/domain/ports/control_ports.py",
-          "symbol_name": "GuardrailPolicyPort"
+          "label": "원문 비반사 HTTP 422 차단 응답 생성",
+          "plain_explanation": "위반 탐지 시 입력 원문은 한 글자도 반사하지 않고 위반 범주·경로·법령 근거 코드만 반환한다.",
+          "code_path": "src/basisbook/api/privacy_guard.py",
+          "symbol_name": "build_privacy_block_response"
         },
         {
           "step": 3,
-          "label": "모델 라우터 국외이전(개인정보 보호법 제28조의8) 차단 경계",
-          "plain_explanation": "ModelRouterPort에서 국내 리전(Vertex AI asia-northeast3) 우선 및 해외 엔드포인트 익명 증명 토큰 없이는 Fail-Closed 차단한다.",
-          "code_path": "src/basisbook/domain/ports/control_ports.py",
-          "symbol_name": "ModelRouterPort"
+          "label": "국외이전(개인정보 보호법 제28조의8) Fail-Closed 게이트",
+          "plain_explanation": "BASISBOOK_ALLOW_OVERSEAS_LLM=false 기본값으로 해외 전송을 차단하고 국내 리전 우선·익명 증명 토큰·2차 재스캔을 강제한다.",
+          "code_path": "src/basisbook/api/privacy_guard.py",
+          "symbol_name": "evaluate_overseas_transfer_gate"
         }
       ],
-      "implementation_state": "PLANNED",
-      "primary_module": "src/basisbook/api",
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/api/privacy_guard.py",
       "target_module": "src/basisbook/api/privacy_guard.py",
-      "api_routes": [],
-      "target_api_routes": [
-        "POST /api/v1/* (ingress privacy guard)"
-      ]
+      "api_routes": [
+        "POST /api/v1/estimates/from-file",
+        "POST /api/v1/hotel/operations/estimate",
+        "POST /api/v1/budget/optimize",
+        "POST /api/v1/procurement/classify"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-28",
@@ -1205,36 +1208,46 @@
       "actor_id": "A12",
       "category": "safety-and-partners",
       "category_label": "보안 · 개인정보 · 제휴 · 자격사",
-      "status": "명세 확정 (P0 최우선 구현 예정)",
+      "status": "구현·검증 완료",
       "actor": "감사 담당자 · 경영진 · 15개 국가 전문자격사 협업자",
       "title": "ComplianceGuardedArtifact 비우회 면책 봉투 · 금지명칭 차단 · 15개 국가 전문자격사 핸드오프",
       "situation": "참고용 시뮬레이션 결과가 법정 감정평가서·세무조정계산서·회계감사보고서·노무진단서·설계도서로 오인되거나, 약관법 제7조 무효 포괄면책·인공지능 기본법 제31조 미표시·고영향 AI(채용/대출심사) 위반이 발생하면 안 된다.",
       "expected_outcome": "모든 응답·마크다운·웹 UI에 비우회 면책 봉투(약관법 제7조·표시광고법 제10조·AI 기본법 제31조)와 15개 법정 업역 핸드오프 패키지를 주입하고, 금지 명칭 발견 시 Fail-Closed 차단 및 사전 고지 증적을 GCS Bucket Lock에 3~5년 보관한다.",
-      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_domain_policies.py -v",
-      "test_path": "tests/unit/test_domain_policies.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_privacy_and_compliance.py -v",
+      "test_path": "tests/unit/test_privacy_and_compliance.py",
       "logic_flow": [
         {
           "step": 1,
-          "label": "출력 검증기 -> ComplianceGuardedArtifact 비우회 봉투 확장",
-          "plain_explanation": "기존 수치·근거 주장 검증기에 금지 명칭 린터, 표준 면책 메타데이터, AI 기본법 제31조 표시, 15개 법정 업역 매핑을 결합한다(P0 구현).",
-          "code_path": "src/basisbook/domain/policies/claim_verification_policy.py",
-          "symbol_name": "verify_numeric_claims"
+          "label": "법정 금지명칭 Fail-Closed 탐지",
+          "plain_explanation": "감정평가서·세무조정계산서·회계감사보고서·법률의견서 등 금지 명칭이 출력에 포함되면 직렬화 직전 즉시 차단한다.",
+          "code_path": "src/basisbook/domain/compliance/guard.py",
+          "symbol_name": "detect_forbidden_statutory_titles"
         },
         {
           "step": 2,
-          "label": "사전 고지 확인 및 권한 제어 게이트",
-          "plain_explanation": "이용자 사전 고지 확인(notice_acknowledged)과 테넌트 인가 검증을 거쳐 비식별 증적 해시만 Cloud Logging Sink -> GCS Bucket Lock으로 보존한다.",
-          "code_path": "src/basisbook/domain/policies/control_guard_policy.py",
-          "symbol_name": "authorize_run_control_action"
+          "label": "15개 국가 전문자격사·법정 등록업종 매핑",
+          "plain_explanation": "유상 알선 금지 원칙 아래 도메인별 협업 대상 국가 전문자격사 및 법정 등록업종 목록을 자동 매핑한다.",
+          "code_path": "src/basisbook/domain/compliance/guard.py",
+          "symbol_name": "resolve_handoff_professions"
+        },
+        {
+          "step": 3,
+          "label": "ComplianceGuardedArtifact 비우회 면책 봉투 포장",
+          "plain_explanation": "약관법 제7조 고의·중과실 유보, 표시광고법 제10조 산술 한정, AI 기본법 제31조 표시와 비식별 SHA-256 해시를 모든 계산 응답에 강제 부착한다.",
+          "code_path": "src/basisbook/domain/compliance/guard.py",
+          "symbol_name": "wrap_compliance_guarded_artifact"
         }
       ],
-      "implementation_state": "PLANNED",
-      "primary_module": "src/basisbook/domain/policies",
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/compliance",
       "target_module": "src/basisbook/domain/compliance",
-      "api_routes": [],
-      "target_api_routes": [
-        "POST /api/v1/* (ComplianceGuardedArtifact)"
-      ]
+      "api_routes": [
+        "POST /api/v1/estimates/from-file",
+        "POST /api/v1/hotel/operations/estimate",
+        "POST /api/v1/budget/optimize",
+        "POST /api/v1/procurement/classify"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-29",
@@ -2139,36 +2152,39 @@
       "actor_id": "A11",
       "category": "safety-and-partners",
       "category_label": "보안 · 개인정보 · 제휴 · 자격사",
-      "status": "명세 확정 (P0 최우선 구현 예정)",
+      "status": "구현·검증 완료",
       "actor": "보안 · 개인정보 보호 책임자 · 내부 감사자",
       "title": "이용자 사전 고지 확인(HTTP 428) 및 인공지능 기본법 제31조 표시·고영향 AI 차단 통제",
       "situation": "면책·참고용 한계에 동의하지 않은 요청이나 인공지능 생성 요약 표시 누락, 개인 채용·인사평가·개인 대출 심사 같은 고영향 AI 용도 오남용을 시스템 레벨에서 원천 차단해야 한다.",
       "expected_outcome": "사전 고지 미확인 요청을 HTTP 428로 거부하고, AI 요약 출력에는 제31조 표시를 강제하며 고영향 AI 요청은 Fail-Closed 차단한다.",
-      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_domain_policies.py -v",
-      "test_path": "tests/unit/test_domain_policies.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_privacy_and_compliance.py -v",
+      "test_path": "tests/unit/test_privacy_and_compliance.py",
       "logic_flow": [
         {
           "step": 1,
-          "label": "사전 고지 확인 및 실행 제어 게이트 기점",
-          "plain_explanation": "기존 권한 제어 정책에 notice_version·notice_acknowledged(HTTP 428) 확인과 고영향 AI 차단을 추가한다(P0 compliance 구현).",
-          "code_path": "src/basisbook/domain/policies/control_guard_policy.py",
-          "symbol_name": "authorize_run_control_action"
+          "label": "사전 고지 확인 및 버전 일치 검증(HTTP 428)",
+          "plain_explanation": "참고용 시뮬레이션 사전 고지 미확인 또는 구 버전 제출 시 HTTP 428 Precondition Required로 차단한다.",
+          "code_path": "src/basisbook/domain/compliance/guard.py",
+          "symbol_name": "verify_notice_acknowledgment"
         },
         {
           "step": 2,
-          "label": "가드레일 정책 포트 계약",
-          "plain_explanation": "GuardrailPolicyPort 계약에 인공지능 기본법 제31조 표시 및 고영향 AI 차단 규칙을 강제한다.",
-          "code_path": "src/basisbook/domain/ports/control_ports.py",
-          "symbol_name": "GuardrailPolicyPort"
+          "label": "인공지능 기본법 고영향 AI 용도 차단",
+          "plain_explanation": "개인 채용·인사평가·해고 판정·개인 대출 심사 같은 고영향 AI 용도를 Fail-Closed 예외로 차단한다.",
+          "code_path": "src/basisbook/domain/compliance/guard.py",
+          "symbol_name": "validate_non_high_impact_ai_usage"
         }
       ],
-      "implementation_state": "PLANNED",
-      "primary_module": "src/basisbook/domain/policies",
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/compliance",
       "target_module": "src/basisbook/domain/compliance",
-      "api_routes": [],
-      "target_api_routes": [
-        "POST /api/v1/* (HTTP 428 consent & AI disclosure)"
-      ]
+      "api_routes": [
+        "POST /api/v1/estimates/from-file",
+        "POST /api/v1/hotel/operations/estimate",
+        "POST /api/v1/budget/optimize",
+        "POST /api/v1/procurement/classify"
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-54",

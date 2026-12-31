@@ -2,10 +2,11 @@
   "schema_version": 2,
   "actor_count": 12,
   "use_case_count": 55,
-  "implemented_use_case_count": 20,
-  "planned_use_case_count": 35,
+  "implemented_use_case_count": 23,
+  "planned_use_case_count": 32,
   "covered_domain_modules": [
     "src/basisbook/domain/budget_optimizer",
+    "src/basisbook/domain/compliance",
     "src/basisbook/domain/estimation",
     "src/basisbook/domain/expenditure_taxonomy",
     "src/basisbook/domain/hotel_operations",
@@ -13,7 +14,7 @@
     "src/basisbook/domain/policies",
     "src/basisbook/domain/remodeling"
   ],
-  "tracked_symbol_count": 51,
+  "tracked_symbol_count": 56,
   "tracked_route_count": 6,
   "symbols": {
     "scripts/run_estimate_demo.py::build_sample_requests": {
@@ -30,9 +31,23 @@
         "UC-10"
       ]
     },
-    "src/basisbook/api/security.py::classify_rate_limit_tier": {
-      "signature": "def classify_rate_limit_tier(method: str, path: str) -> str",
-      "ast_sha256": "f766c80f6cf48ee6b051d1b1be329b95a6f43a7c52acace7223c0e393c6f4f9b",
+    "src/basisbook/api/privacy_guard.py::build_privacy_block_response": {
+      "signature": "def build_privacy_block_response(report: PrivacyScanReport) -> dict[str, Any]",
+      "ast_sha256": "e2811cf9aacfefd087b57a1834512d5ebd90ae5d110cdae05deb6760cb6c49b3",
+      "use_cases": [
+        "UC-27"
+      ]
+    },
+    "src/basisbook/api/privacy_guard.py::evaluate_overseas_transfer_gate": {
+      "signature": "def evaluate_overseas_transfer_gate(payload: Any, destination_region: str, *, clearance_token: PrivacyClearanceToken | None=None, allow_overseas_override: bool | None=None) -> OverseasTransferDecision",
+      "ast_sha256": "c47cc9a3b82c5f4c1ea6b713f70f63b449cc070d21d0f7f18a4ad8bc22195bd4",
+      "use_cases": [
+        "UC-27"
+      ]
+    },
+    "src/basisbook/api/privacy_guard.py::scan_raw_bytes_for_prohibited_data": {
+      "signature": "def scan_raw_bytes_for_prohibited_data(raw_bytes: bytes) -> PrivacyScanReport",
+      "ast_sha256": "3a8585950d12f185bf35179479455c85c886819c1ba57acfcfb6c387fd652b25",
       "use_cases": [
         "UC-27"
       ]
@@ -62,7 +77,7 @@
     },
     "src/basisbook/domain/budget_optimizer/optimizer.py::_solve_multiple_choice_knapsack": {
       "signature": "def _solve_multiple_choice_knapsack(remaining_budget_krw: Decimal, discretionary_groups: Sequence[tuple[BudgetRequestItem, tuple[tuple[ProcurementOption, Decimal], ...]]], bucket_krw: Decimal) -> dict[str, tuple[ProcurementOption, Decimal]]",
-      "ast_sha256": "f72f43b30fa24fd420f09446517a3e207bf6e7d6f94da8aadaeb84074f668f1e",
+      "ast_sha256": "ecbf6941d32f7164c459a246c7db012adb21d574bba450b824c704c36121604e",
       "use_cases": [
         "UC-08"
       ]
@@ -90,6 +105,41 @@
       "ast_sha256": "ed7c9f72671e3b72980d1b454ca617fc5261d0ed11790424ed9420d6e11880c8",
       "use_cases": [
         "UC-08"
+      ]
+    },
+    "src/basisbook/domain/compliance/guard.py::detect_forbidden_statutory_titles": {
+      "signature": "def detect_forbidden_statutory_titles(content: Any) -> tuple[str, ...]",
+      "ast_sha256": "69b6010612e6806c86f875d4cb988ee0d569ff52b596d0e6dd9c1761e2af81d2",
+      "use_cases": [
+        "UC-28"
+      ]
+    },
+    "src/basisbook/domain/compliance/guard.py::resolve_handoff_professions": {
+      "signature": "def resolve_handoff_professions(domain_key: str) -> tuple[StatutoryProfessionEntry, ...]",
+      "ast_sha256": "e049dd5ee132725a70bbc4b28e4e0a0c0ec8b62b4ca2b0cc42cf4bcc17478773",
+      "use_cases": [
+        "UC-28"
+      ]
+    },
+    "src/basisbook/domain/compliance/guard.py::validate_non_high_impact_ai_usage": {
+      "signature": "def validate_non_high_impact_ai_usage(requested_use_case: str='', *, free_text_context: str='') -> None",
+      "ast_sha256": "c5110e11cb1ebb46af1a16647394f60e9c4b506dfba4e54ffafa3449d84efdbc",
+      "use_cases": [
+        "UC-53"
+      ]
+    },
+    "src/basisbook/domain/compliance/guard.py::verify_notice_acknowledgment": {
+      "signature": "def verify_notice_acknowledgment(*, notice_acknowledged: bool, notice_version: str='', required_version: str=CURRENT_NOTICE_VERSION) -> NoticeAcknowledgmentDecision",
+      "ast_sha256": "5d246f5fac3fed258e1cdc44269f4df1e06bff7f48102e900a505bd86d9f96dc",
+      "use_cases": [
+        "UC-53"
+      ]
+    },
+    "src/basisbook/domain/compliance/guard.py::wrap_compliance_guarded_artifact": {
+      "signature": "def wrap_compliance_guarded_artifact(*, domain_key: str, payload: Mapping[str, Any], data_effective_date: str, uses_ai_summary: bool=False, notice_version: str=CURRENT_NOTICE_VERSION) -> ComplianceGuardedArtifact",
+      "ast_sha256": "01b3b4c712ae120d2d729ce7a65a3c02bdcc44e2e3f35717a85c21c937730a7a",
+      "use_cases": [
+        "UC-28"
       ]
     },
     "src/basisbook/domain/estimation/engine.py::_compute_effective_quantity": {
@@ -331,7 +381,6 @@
       "ast_sha256": "9ab3354d2a4e8ed5c6437c561fdb551aa3ec7166434ebe300c840ef82d605145",
       "use_cases": [
         "UC-11",
-        "UC-28",
         "UC-54",
         "UC-55"
       ]
@@ -360,9 +409,7 @@
       "ast_sha256": "451ad6e2b04381b9e174faf6d371d9ec808be96e4e8dd9da00c4c9977ed73d31",
       "use_cases": [
         "UC-11",
-        "UC-28",
-        "UC-32",
-        "UC-53"
+        "UC-32"
       ]
     },
     "src/basisbook/domain/policies/input_format_policy.py::validate_supported_document_format": {
@@ -370,21 +417,6 @@
       "ast_sha256": "1ad7d9efc5c19040fbff49025c7d9920eee252b5115a49c10d7630cdb0bbce40",
       "use_cases": [
         "UC-15"
-      ]
-    },
-    "src/basisbook/domain/ports/control_ports.py::GuardrailPolicyPort": {
-      "signature": "class GuardrailPolicyPort(Protocol)",
-      "ast_sha256": "50331564115c3dd29425f24b8f8cff0503e04bf972d4cc8f328cc4a5c7a7d132",
-      "use_cases": [
-        "UC-27",
-        "UC-53"
-      ]
-    },
-    "src/basisbook/domain/ports/control_ports.py::ModelRouterPort": {
-      "signature": "class ModelRouterPort(Protocol)",
-      "ast_sha256": "6ef2a663cafe8879895e97bc96d7b958942fe4ae298e21a70ed65753173a9291",
-      "use_cases": [
-        "UC-27"
       ]
     },
     "src/basisbook/domain/ports/control_ports.py::NumericFactLedgerPort": {
@@ -459,27 +491,33 @@
     "POST /api/v1/budget/optimize": {
       "handler": "post_budget_optimize",
       "signature": "def post_budget_optimize(payload: BudgetOptimizeRequest) -> dict[str, Any]",
-      "ast_sha256": "e25868e1b1e4cae4278c22c639ece6bee34efe8f12e2026c8e638144272b7b19",
+      "ast_sha256": "8795f61f87de34d69276eca995e598b85beae35683be364f9e699acf9f3065cc",
       "use_cases": [
         "UC-05",
         "UC-06",
         "UC-07",
         "UC-08",
-        "UC-32"
+        "UC-27",
+        "UC-28",
+        "UC-32",
+        "UC-53"
       ]
     },
     "POST /api/v1/estimates/from-file": {
       "handler": "post_estimate_from_file",
       "signature": "def post_estimate_from_file(payload: EstimateFromFileRequest) -> dict[str, Any]",
-      "ast_sha256": "8e02db712e6e7b363beced1bf4fbcfd74cf6780cf9525b23a0c28b9ea651edb7",
+      "ast_sha256": "41c31a308fd7bd7dcf9f005ee2277d988d8a2c71219613bb16eab0cbb62cb964",
       "use_cases": [
         "UC-01",
         "UC-02",
         "UC-03",
         "UC-04",
         "UC-15",
+        "UC-27",
+        "UC-28",
         "UC-29",
         "UC-32",
+        "UC-53",
         "UC-55"
       ]
     },
@@ -494,20 +532,26 @@
     "POST /api/v1/hotel/operations/estimate": {
       "handler": "post_hotel_operations_estimate",
       "signature": "def post_hotel_operations_estimate(payload: HotelOperationsEstimateRequest) -> dict[str, Any]",
-      "ast_sha256": "0dd50824b53686fc48aa9e1ce6e9d271d92537461302de004d622e772be76d71",
+      "ast_sha256": "7b0cf81af53743c1879e5fd4a739d5fb5e4da7938502df1724404318c43d733f",
       "use_cases": [
         "UC-13",
-        "UC-14"
+        "UC-14",
+        "UC-27",
+        "UC-28",
+        "UC-53"
       ]
     },
     "POST /api/v1/procurement/classify": {
       "handler": "post_classify_procurement",
       "signature": "def post_classify_procurement(payload: ProcurementClassifyBatchRequest) -> dict[str, Any]",
-      "ast_sha256": "cfcdb8d7d3c4a2544dbabb1422b43843402cc2edb8806757fa3c95717b1fe4cf",
+      "ast_sha256": "9fd2a15c10fe5282537376c0b100da9bb34c99e850452998b27c3dc0585b8ea1",
       "use_cases": [
         "UC-16",
         "UC-17",
-        "UC-39"
+        "UC-27",
+        "UC-28",
+        "UC-39",
+        "UC-53"
       ]
     }
   },
