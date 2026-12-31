@@ -290,7 +290,7 @@
         ".github/workflows/pages.yml"
       ],
       "test_path": "scripts/test_sync_use_cases.py",
-      "verify_command": "make verify-all",
+      "verify_command": "make verify-gates-and-tests",
       "logic_flow": [
         {
           "step": 1,

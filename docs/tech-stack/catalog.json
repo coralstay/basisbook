@@ -473,7 +473,7 @@
         },
         {
           "path": "Makefile",
-          "note": "make lint · make test · make verify-all 게이트"
+          "note": "make lint-headers-code-srs · make test-unit-all · make verify-gates-and-tests 게이트"
         }
       ]
     }

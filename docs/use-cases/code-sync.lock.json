@@ -765,7 +765,7 @@
       },
       "scripts/sync_use_cases.py::sync_or_check_use_cases": {
         "signature": "def sync_or_check_use_cases(repository_root: Path, *, write: bool) -> dict[str, Any]",
-        "ast_sha256": "7a4970bfb45f63d3816080a66482252373827f9f212e91008e7e0621c8fdcbbc",
+        "ast_sha256": "73e054d8678fbbfc8e6b54b44ab134e5fbc4b114fa3655bd6b9dee138cd4ce03",
         "use_cases": [
           "OPS-08"
         ]
