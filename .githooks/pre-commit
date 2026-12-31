@@ -14,7 +14,7 @@
 #   병합 중이면 lint --staged --strict만, 일반 커밋이면 fix --staged 후 lint --staged --strict를 실행 ->
 #   출력: 통과 시 종료 코드 0, 도구 부재 또는 위반 시 종료 코드 1(fail-closed).
 # [확인] python3 -m py_compile .githooks/pre-commit, ~/githubs/bin/source-header lint --strict .githooks/pre-commit.
-# [한계] git config core.hooksPath .githooks(make hooks)를 실행해야 활성화되며 --no-verify 우회는 CI에서 차단해야 한다.
+# [한계] git config core.hooksPath .githooks(make install-git-hooks)를 실행해야 활성화되며 --no-verify 우회는 CI에서 차단해야 한다.
 
 """Git pre-commit hook enforcing source-header strict lint in fail-closed mode."""
 
