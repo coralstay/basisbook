@@ -6,7 +6,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] pyproject.toml에 새 의존성을 추가하거나 코드 경로가 바뀔 때 기술 스택 문서가 뒤처지는 드리프트를
 #   기계적 역방향 커버리지와 1:1 생성물 대조(--check)로 즉시 차단한다.
@@ -209,7 +209,7 @@ def render_tech_stack_documents(catalog: Mapping[str, Any]) -> dict[str, str]:
         "",
         "<!-- [왜] 프로젝트 전체 기술 스택과 공식 문서·실제 코드 사용처를 catalog.json 단일 정본에서 자동 생성해 드리프트를 차단한다. -->",
         "<!-- [동작] scripts/generate_tech_stack_docs.py가 docs/tech-stack/catalog.json을 파싱해 영역별 요약 표를 렌더링한다. -->",
-        "<!-- [확인] python3 -B scripts/generate_tech_stack_docs.py --check 및 make verify-all. -->",
+        "<!-- [확인] python3 -B scripts/generate_tech_stack_docs.py --check 및 make verify-gates-and-tests. -->",
         "<!-- [한계] 본 문서는 자동 생성 산출물이므로 직접 수정하지 않고 docs/tech-stack/catalog.json을 갱신한다. -->",
         "",
         f"> 단일 정본: [`catalog.json`](catalog.json) · 총 영역 `{len(domains)}`개 · 총 기술 `{len(technologies)}`항목",
