@@ -269,10 +269,10 @@ class TestSyncUseCases(unittest.TestCase):
         result = sync_or_check_use_cases(REPOSITORY_ROOT, write=False)
         self.assertEqual(result["verdict"], "PASS", result["findings"])
         self.assertEqual(result["summary"]["actor_count"], 15)
-        self.assertEqual(result["summary"]["use_case_count"], 61)
+        self.assertEqual(result["summary"]["use_case_count"], 69)
         self.assertEqual(result["summary"]["ops_actor_count"], 2)
         self.assertEqual(result["summary"]["ops_use_case_count"], 8)
-        self.assertGreaterEqual(result["summary"]["tracked_route_count"], 9)
+        self.assertGreaterEqual(result["summary"]["tracked_route_count"], 13)
 
         business_md = (REPOSITORY_ROOT / "docs" / "use-cases" / "01-actor-use-case-diagrams.md").read_text(
             encoding="utf-8"
@@ -282,7 +282,7 @@ class TestSyncUseCases(unittest.TestCase):
         )
         self.assertEqual(business_md.count("```mermaid"), 16)
         self.assertEqual(ops_md.count("```mermaid"), 3)
-        for index in range(1, 62):
+        for index in range(1, 70):
             self.assertIn(f"UC-{index:02d}", business_md)
         for index in range(1, 9):
             self.assertIn(f"OPS-{index:02d}", ops_md)
