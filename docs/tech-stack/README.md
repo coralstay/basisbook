@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # basisbook 기술 스택 · 공식 문서 · 코드 역추적 허브
@@ -19,7 +19,7 @@ updated_date: '2026-12-28'
 
 | 영역 | 기술 수 | 핵심 범위 |
 | :--- | :---: | :--- |
-| [01. 오케스트레이션 · 모델 라우팅 · 제어 평면](01-orchestration-and-models.md) | `6` | Python 3.12, LangGraph, langchain-core, LiteLLM(Google Gemini), Model Context Protocol, Temporal 기반 상태 전이·모델 계층화·내구성 실행 계층 |
+| [01. 오케스트레이션 · 모델 라우팅 · 제어 평면](01-orchestration-and-models.md) | `6` | Python 3.14, LangGraph, langchain-core, LiteLLM(Google Gemini), Model Context Protocol, Temporal 기반 상태 전이·모델 계층화·내구성 실행 계층 |
 | [02. 문서 파싱 · 불변 저장 · 수치 원장](02-ingestion-and-numeric-storage.md) | `4` | 정형(CSV·TSV), 반정형 3종(JSON·JSONL·YAML), 비정형 2종(Markdown·TXT) 결정론적 파싱(PDF 제외), PyYAML·pandas·pint·markdown-it-py, PostgreSQL 16+ · pgvector · Alembic, MinIO 불변 저장 |
 | [03. 채널 게이트웨이 · 실시간 이벤트 버스](03-channels-and-realtime-bus.md) | `4` | FastAPI, uvicorn, Pydantic 2, Typer, Rich, Redis Streams, Slack · Discord · Telegram 어댑터 및 httpx 외부 수집기 |
 | [04. 보안 가드레일 · 격리 실행 샌드박스](04-security-and-sandbox.md) | `2` | Microsoft Presidio 개인식별정보 마스킹과 Docker · gVisor 기반 격리 결정적 수치 계산 런타임 |

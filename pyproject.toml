@@ -1,11 +1,11 @@
 # ---
 # title: pyproject.toml
-# description: 'basisbook 파이썬 3.12 패키지 메타데이터, 12계층 의존성 선언, ruff·pyright·pytest 품질 게이트 설정'
+# description: 'basisbook 파이썬 3.14 패키지 메타데이터, 12계층 의존성 선언, ruff·pyright·pytest 품질 게이트 설정'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 
 [build-system]
@@ -18,7 +18,7 @@ version = "0.1.0"
 description = "Evidence-tracked document research and deterministic numerical comparison agent bot"
 readme = "README.md"
 license = { text = "Apache-2.0" }
-requires-python = ">=3.11"
+requires-python = ">=3.14,<3.15"
 dependencies = [
     "pydantic>=2.10.0,<3.0.0",
     "fastapi>=0.115.0,<1.0.0",
@@ -74,7 +74,7 @@ packages = ["src/basisbook"]
 
 [tool.ruff]
 line-length = 110
-target-version = "py311"
+target-version = "py314"
 src = ["src", "tests", "scripts"]
 
 [tool.ruff.lint]
@@ -85,7 +85,7 @@ ignore = ["E501"]
 max-complexity = 10
 
 [tool.pyright]
-pythonVersion = "3.12"
+pythonVersion = "3.14"
 typeCheckingMode = "standard"
 include = ["src", "tests", "scripts"]
 
