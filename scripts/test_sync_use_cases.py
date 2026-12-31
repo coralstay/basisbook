@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # ---
 # title: scripts.test_sync_use_cases
-# description: '코드-유즈케이스 양방향 커버리지·정규화 AST 지문 드리프트·상태 모순·삼각 문서 동기화 단위 테스트'
+# description: '코드-유즈케이스 양방향 커버리지·정규화 지문 드리프트·액터 정합성·비즈니스/운영 Mermaid 다이어그램 동기화 단위 테스트'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 코드 변경 시 유즈케이스 명세가 뒤처지거나 유즈케이스 없는 신규 모듈·API가 유입되는 드리프트를
 #   scripts/sync_use_cases.py가 반증 가능한 방식으로 차단하는지 단위 테스트로 검증한다.
@@ -164,6 +164,103 @@ class TestSyncUseCases(unittest.TestCase):
             self.assertIn("UNMAPPED_API_ROUTE", codes)
             self.assertIn("PLANNED_TARGET_ALREADY_EXISTS", codes)
 
+    def test_actor_bindings_and_mermaid_diagrams_and_ops_drift_are_blocked(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            repo_root = Path(tmp_dir)
+            _write_sample_repo(repo_root)
+            (repo_root / "docs" / "runbooks").mkdir(parents=True, exist_ok=True)
+            (repo_root / "scripts").mkdir(parents=True, exist_ok=True)
+            (repo_root / "scripts" / "ops_tool.py").write_text(
+                "def run_ops_check() -> bool:\n    return True\n", encoding="utf-8"
+            )
+            catalog_path = repo_root / "docs" / "use-cases" / "catalog.json"
+            catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+            catalog["actors"] = [
+                {
+                    "id": "A01",
+                    "group_id": "g1",
+                    "group_label": "집단 1",
+                    "label": "담당자",
+                    "role_summary": "샘플 역할",
+                }
+            ]
+            catalog["use_cases"][0]["actor_id"] = "A01"
+            catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+            ops_catalog = {
+                "schema_version": 1,
+                "actors": [
+                    {
+                        "id": "A14",
+                        "group_id": "ops",
+                        "group_label": "운영 집단",
+                        "label": "운영자",
+                        "role_summary": "배포 운영",
+                    }
+                ],
+                "use_cases": [
+                    {
+                        "id": "OPS-01",
+                        "order": 1,
+                        "actor_id": "A14",
+                        "actor": "운영자",
+                        "status": "구현·검증 완료",
+                        "implementation_state": "IMPLEMENTED",
+                        "title": "운영 점검",
+                        "primary_module": "scripts/ops_tool.py",
+                        "target_module": "scripts/ops_tool.py",
+                        "workflows": [],
+                        "test_path": "tests/unit/test_sample.py",
+                        "logic_flow": [
+                            {
+                                "step": 1,
+                                "label": "점검",
+                                "plain_explanation": "운영 점검",
+                                "code_path": "scripts/ops_tool.py",
+                                "symbol_name": "run_ops_check",
+                            }
+                        ],
+                    }
+                ],
+            }
+            (repo_root / "docs" / "runbooks" / "ops-use-cases.json").write_text(
+                json.dumps(ops_catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
+
+            self.assertEqual(sync_or_check_use_cases(repo_root, write=True)["verdict"], "PASS")
+            self.assertTrue((repo_root / "docs" / "use-cases" / "01-actor-use-case-diagrams.md").is_file())
+            self.assertTrue((repo_root / "docs" / "runbooks" / "ops-actor-use-case-diagrams.md").is_file())
+
+            # Tamper both Mermaid files and change ops script behavior
+            (repo_root / "docs" / "use-cases" / "01-actor-use-case-diagrams.md").write_text(
+                "stale", encoding="utf-8"
+            )
+            (repo_root / "docs" / "runbooks" / "ops-actor-use-case-diagrams.md").write_text(
+                "stale", encoding="utf-8"
+            )
+            (repo_root / "scripts" / "ops_tool.py").write_text(
+                "def run_ops_check() -> bool:\n    return False\n", encoding="utf-8"
+            )
+            drift_result = sync_or_check_use_cases(repo_root, write=False)
+            drift_codes = {finding["code"] for finding in drift_result["findings"]}
+            self.assertIn("ACTOR_DIAGRAM_DRIFT", drift_codes)
+            self.assertIn("OPS_DIAGRAM_DRIFT", drift_codes)
+            self.assertIn("OPS_CODE_BEHAVIOR_DRIFT", drift_codes)
+
+            # Invalid actor_id and orphan actor check
+            catalog["actors"].append({
+                "id": "A99",
+                "group_id": "g1",
+                "group_label": "집단 1",
+                "label": "미사용 액터",
+                "role_summary": "없음",
+            })
+            catalog["use_cases"][0]["actor_id"] = "A404"
+            _, actor_findings = build_code_sync_lock(repo_root, catalog)
+            actor_codes = {finding["code"] for finding in actor_findings}
+            self.assertIn("INVALID_ACTOR_ID", actor_codes)
+            self.assertIn("ORPHAN_ACTOR", actor_codes)
+
     def test_real_repository_passes_strict_bidirectional_use_case_sync(self) -> None:
         fingerprint = extract_symbol_fingerprint(
             REPOSITORY_ROOT, "src/basisbook/domain/estimation/engine.py", "compute_preliminary_estimate"
@@ -171,9 +268,27 @@ class TestSyncUseCases(unittest.TestCase):
         self.assertIsNotNone(fingerprint)
         result = sync_or_check_use_cases(REPOSITORY_ROOT, write=False)
         self.assertEqual(result["verdict"], "PASS", result["findings"])
-        self.assertEqual(result["summary"]["use_case_count"], 28)
+        self.assertEqual(result["summary"]["actor_count"], 12)
+        self.assertEqual(result["summary"]["use_case_count"], 55)
+        self.assertEqual(result["summary"]["ops_actor_count"], 2)
+        self.assertEqual(result["summary"]["ops_use_case_count"], 8)
         self.assertGreaterEqual(result["summary"]["tracked_route_count"], 6)
-        self.assertEqual(compare_code_sync_lock({"symbols": {}, "api_routes": {}}, {"symbols": {}, "api_routes": {}}), [])
+
+        business_md = (REPOSITORY_ROOT / "docs" / "use-cases" / "01-actor-use-case-diagrams.md").read_text(
+            encoding="utf-8"
+        )
+        ops_md = (REPOSITORY_ROOT / "docs" / "runbooks" / "ops-actor-use-case-diagrams.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertEqual(business_md.count("```mermaid"), 13)
+        self.assertEqual(ops_md.count("```mermaid"), 3)
+        for index in range(1, 56):
+            self.assertIn(f"UC-{index:02d}", business_md)
+        for index in range(1, 9):
+            self.assertIn(f"OPS-{index:02d}", ops_md)
+        self.assertEqual(
+            compare_code_sync_lock({"symbols": {}, "api_routes": {}}, {"symbols": {}, "api_routes": {}}), []
+        )
 
 
 if __name__ == "__main__":
