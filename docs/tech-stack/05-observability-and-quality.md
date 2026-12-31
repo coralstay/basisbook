@@ -36,4 +36,4 @@ updated_date: '2027-01-01'
 - **공식 문서**: https://docs.confident-ai.com/
 - **오픈소스 저장소**: https://github.com/confident-ai/deepeval
 - **사용처**: [`pyproject.toml`](../../pyproject.toml) — dev 선택 의존성 및 ruff/pyright/pytest 설정
-- **사용처**: [`Makefile`](../../Makefile) — make lint · make test · make verify-all 게이트
+- **사용처**: [`Makefile`](../../Makefile) — make lint-headers-code-srs · make test-unit-all · make verify-gates-and-tests 게이트

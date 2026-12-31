@@ -12,7 +12,7 @@ updated_date: '2027-01-01'
 
 <!-- [왜] 호텔·사무/IT·시설·노무·건축/인허가·자금/보험·가치평가/세무/회계·감사/전문자격사 12대 비즈니스 액터의 55개 유즈케이스를 실제 코드 및 목표 모듈과 1:1로 추적한다. -->
 <!-- [동작] docs/use-cases/catalog.json(55건)을 정본으로 삼아 액터·영역·구현 상태·코드 심볼·API 경로·테스트를 자동 동기화한다. -->
-<!-- [확인] make use-cases-check && make site-check (모든 code_path·symbol_name·actor_id·Mermaid 다이어그램 정합성 검증). -->
+<!-- [확인] make check-use-cases-and-ast && make check-onboarding-site (모든 code_path·symbol_name·actor_id·Mermaid 다이어그램 정합성 검증). -->
 <!-- [한계] 내부 기준 데이터·플랫폼/SRE 운영 유즈케이스(A13~A14 · OPS-01~OPS-08)는 docs/runbooks/ops-actor-use-case-diagrams.md로 분리 관리한다. -->
 
 > 액터별 Mermaid 다이어그램(13장): [`01-actor-use-case-diagrams.md`](01-actor-use-case-diagrams.md) · 상세 명세서: [`00-complete-user-use-case-specification.md`](00-complete-user-use-case-specification.md) · 정본 데이터: [`catalog.json`](catalog.json) · 지문 잠금: [`code-sync.lock.json`](code-sync.lock.json) · 분리된 운영 다이어그램(`A13`~`A14`): [`ops-actor-use-case-diagrams.md`](../runbooks/ops-actor-use-case-diagrams.md) · 확정 의사결정: [`ADR-0002`](../adr/0002-master-decisions-and-v3-architecture.md) · 대화형 탐색기: [`docs/index.html#use-cases`](../index.html)

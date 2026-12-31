@@ -12,7 +12,7 @@ updated_date: '2027-01-01'
 
 <!-- [왜] 서비스 이용자(비즈니스) 유즈케이스와 내부 데이터 팩·배포·롤백·비용·거버넌스 운영 유즈케이스를 물리 분리해 책임 경계와 운영 절차를 명확히 한다. -->
 <!-- [동작] scripts/sync_use_cases.py가 docs/runbooks/ops-use-cases.json에서 운영 총괄 Mermaid 1장과 운영 액터별 상세 Mermaid 2장(총 3장) 및 코드 추적 표를 자동 생성한다. -->
-<!-- [확인] make use-cases-check (ops-use-cases.json과 본 문서·스크립트 AST 지문 불일치 0건 검증). -->
+<!-- [확인] make check-use-cases-and-ast (ops-use-cases.json과 본 문서·스크립트 AST 지문 불일치 0건 검증). -->
 <!-- [한계] 비즈니스 이용자 유즈케이스(A01~A12 · UC-01~UC-55)는 docs/use-cases/01-actor-use-case-diagrams.md에서 별도 관리한다. -->
 
 > 운영 정본: [`ops-use-cases.json`](ops-use-cases.json) · 배포 전략: [`DEPLOYMENT_STRATEGY.md`](../DEPLOYMENT_STRATEGY.md) · SRE 기준: [`SRE_OPERATIONS_STANDARD.md`](../SRE_OPERATIONS_STANDARD.md) · 분리된 비즈니스 다이어그램(`A01`~`A12`): [`01-actor-use-case-diagrams.md`](../use-cases/01-actor-use-case-diagrams.md)
