@@ -5,14 +5,14 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # 보유 도서 · 법령 · 국가건설기준 선별 목록 (`~/githubs/freeride`)
 
 <!-- [왜] 프로젝트 설계와 가견적 규칙에 실제로 근거로 삼을 보유 도서·호텔 기준·국가건설기준(KCS)·법령을 한 표에 모아 추후 2단계 문서 파싱 정본으로 연결한다. -->
 <!-- [동작] 5개 도메인 영역별로 보유 자료명, 적용 단계, basisbook 활용 지점, ~/githubs/freeride 기준 상대 경로를 유지한다. -->
-<!-- [확인] python3 -B references/sync_references.py --check 및 make site-check (로컬 사용자 홈 절대 경로 미유출 검증). -->
+<!-- [확인] python3 -B references/sync_references.py --check 및 make check-onboarding-site (로컬 사용자 홈 절대 경로 미유출 검증). -->
 <!-- [한계] 원본 PDF 파일 자체는 본 저장소에 복사하지 않고 ~/githubs/freeride 경로 참조만 보관한다. -->
 
 > 모든 경로는 `~/githubs/freeride/` 기준 상대 표기를 사용해 공개 저장소 및 GitHub Pages에서 로컬 계정 경로가 유출되지 않게 유지한다.
