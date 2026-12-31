@@ -5,7 +5,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 장기 JSON 서비스 계정 키를 전면 배제하고, 배포(deployer)·비상 롤백/워치독(rollback)·읽기 전용 드리프트 감사(drift-ro)
 #   3개 계정의 권한과 GitHub OIDC 주체 조건을 물리적으로 분리해 최소 권한 원칙을 강제한다.
@@ -132,6 +132,9 @@ resource "google_project_iam_member" "ci_drift_readonly_roles" {
     "roles/iam.securityReviewer",
     "roles/iam.workloadIdentityPoolViewer",
     "roles/compute.viewer",
+    "roles/container.viewer",
+    "roles/vpcaccess.viewer",
+    "roles/cloudsql.viewer",
     "roles/serviceusage.serviceUsageConsumer",
   ])
   project = var.project_id
