@@ -5,7 +5,7 @@
 // license: Apache-2.0
 // status: draft
 // created_date: '2026-12-28'
-// updated_date: '2026-12-28'
+// updated_date: '2027-01-01'
 // ---
 // [왜] 원시 HTML 문자열 주입이나 동적 코드 평가 없이 순수 DOM 생성 API만으로
 //   12개 제어 계층, 반증 실험, 해부 학습 장 모달, AST 포트 계약, 기술 스택 탐색기를 안전하게 렌더링한다.
@@ -354,7 +354,8 @@
       .forEach(function (useCase) {
         const card = createElement("article", "card");
         const head = createElement("div", "card-head");
-        head.appendChild(createElement("span", "badge", useCase.id + " · " + useCase.actor));
+        const actorPrefix = useCase.actor_id ? "[" + String(useCase.actor_id) + "] " : "";
+        head.appendChild(createElement("span", "badge", useCase.id + " · " + actorPrefix + useCase.actor));
         const statusClass = String(useCase.status || "").indexOf("완료") !== -1 ? "chip chip-pass" : "chip chip-warn";
         head.appendChild(createElement("span", statusClass, useCase.status));
         card.appendChild(head);
