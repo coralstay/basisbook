@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>basisbook 사내 운영 · 재무 · MD 워크스페이스 (/ops)</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-workspace="ops">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/shop">
+        <span class="brand-badge" aria-hidden="true">BB</span>
+        <span>basisbook 역할별 로컬 워크스페이스</span>
+      </a>
+      <nav class="workspace-nav" aria-label="역할별 워크스페이스 전환">
+        <a href="/shop">고객 스토어 · 번들 (/shop)</a>
+        <a href="/ops" class="is-active">사내 운영 · 재무 · MD (/ops)</a>
+        <a href="/partner">연계 장소 파트너 (/partner)</a>
+        <a href="/audit">법규 · 15개 자격사 감사 (/audit)</a>
+        <a href="/docs">OpenAPI (/docs)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner theme-ops">
+      <p class="hero-eyebrow">Workspace 2 · 구매 · 재무 · 총지배인 · 전 품목 상품 기획(MD)</p>
+      <h1>원가 · 마진 · OPEX/CAPEX 분리 · 7종 파일 가견적 · USALI 12판 월간 운영</h1>
+      <p>동일 품목의 내부 소비(OPEX)와 고객 판매(RETAIL) 트랙 분리, 반려동물(CM-09)·웰니스(CM-10)·주류 법규 차단, 36종 구매 자동 분류, CSV 결정론적 가견적, 호텔 월간 손익·등급·레지오넬라 감사를 실행합니다.</p>
+      <div class="role-boundary-note">
+        권한 경계: 내부 원가·포장비·로스율·목표 마진·USALI 부서 손익·36종 지출 분류를 노출하므로 운영 환경에서는 <code>BASISBOOK_API_TOKEN</code> Bearer 인증과 함께 사용합니다.
+      </div>
+    </section>
+
+    <div class="token-bar">
+      <label for="api-bearer-token">선택 Bearer 토큰 (메모리 전용 · 저장 안 함)</label>
+      <input id="api-bearer-token" type="password" autocomplete="off" placeholder="로컬 무인증 모드에서는 비워 두세요">
+    </div>
+
+    <div class="subtab-bar" id="ops-subtab-bar" role="tablist" aria-label="사내 운영 시나리오 탭">
+      <button type="button" class="subtab-btn is-active" data-ops-tab="md">1. 전 품목 MD 원가 · 마진 (CM-01~10)</button>
+      <button type="button" class="subtab-btn" data-ops-tab="procurement">2. 전사 36종 구매 자동 분류</button>
+      <button type="button" class="subtab-btn" data-ops-tab="file-estimate">3. 7종 파일 가견적 (CSV)</button>
+      <button type="button" class="subtab-btn" data-ops-tab="hotel">4. 호텔 월간 운영 (USALI 12판)</button>
+    </div>
+
+    <div class="workspace-grid">
+      <div>
+        <section class="card ops-panel" data-ops-panel="md">
+          <h2>전 품목 MD 원가 · 마진 · 규제 판정 (POST /api/v1/commerce/merchandise/estimate)</h2>
+          <p class="card-subtitle">프리셋을 눌러 동일 SKU의 OPEX 내부소비 차단, 반려동물 동물용 의약품 차단, 웰니스 질병치료 차단, 비전통주 온라인 차단을 즉시 확인합니다.</p>
+          <div class="preset-grid" id="ops-md-presets"></div>
+          <form id="ops-md-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="md-sku">SKU 코드</label>
+                <input id="md-sku" type="text" value="SKU-PET-001">
+              </div>
+              <div class="form-field">
+                <label for="md-name">품목명</label>
+                <input id="md-name" type="text" value="저알러지 펫 연어 트릿">
+              </div>
+              <div class="form-field">
+                <label for="md-track">회계 트랙 (CommerceTrack)</label>
+                <select id="md-track">
+                  <option value="retail_merchandise">retail_merchandise (고객 판매 상품)</option>
+                  <option value="opex_internal">opex_internal (내부 운영 소비 · 판매 차단)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="md-category">상품 카테고리 (CM-01~10)</label>
+                <select id="md-category">
+                  <option value="CM-09">CM-09 반려동물 · 펫 푸드 · 케어 · 용품</option>
+                  <option value="CM-10">CM-10 웰니스 · 건강기능식품 · 아로마 · 리커버리</option>
+                  <option value="CM-01">CM-01 뷰티 · 화장품 · 바쓰 · 향수</option>
+                  <option value="CM-02">CM-02 의류 · 패션 · 잡화</option>
+                  <option value="CM-03">CM-03 리넨 · 홈패브릭 · 리빙 · 굿즈</option>
+                  <option value="CM-04">CM-04 음료 · 카페 · 비알코올</option>
+                  <option value="CM-05">CM-05 주류 · 와인 · 전통주</option>
+                  <option value="CM-06">CM-06 케이크 · 베이커리 · 제과 · 식품</option>
+                  <option value="CM-07">CM-07 생활 · 편의 · 키즈 · 트래블</option>
+                  <option value="CM-08">CM-08 이용권 · 기프트카드 · 멤버십 · 구독</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="md-settlement">K-IFRS 1115 정산 모델</label>
+                <select id="md-settlement">
+                  <option value="principal_resale">principal_resale (본인 총액 매출)</option>
+                  <option value="agent_commission">agent_commission (대리인 순액 수수료)</option>
+                  <option value="prepaid_voucher">prepaid_voucher (선수금 부채)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="md-channel">판매 채널</label>
+                <select id="md-channel">
+                  <option value="online_delivery">online_delivery (온라인 배송)</option>
+                  <option value="walking_under_1km">walking_under_1km (도보 1km 매장)</option>
+                  <option value="vehicle_1_to_15km">vehicle_1_to_15km (차량 1~15km 제휴)</option>
+                  <option value="regional_over_15km">regional_over_15km (광역 15km 이상)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="md-base-cost">매입 원가 (원)</label>
+                <input id="md-base-cost" type="number" min="0" step="500" value="12000">
+              </div>
+              <div class="form-field">
+                <label for="md-packaging-cost">포장비 (원)</label>
+                <input id="md-packaging-cost" type="number" min="0" step="500" value="1500">
+              </div>
+              <div class="form-field">
+                <label for="md-quantity">수량</label>
+                <input id="md-quantity" type="number" min="1" step="1" value="10">
+              </div>
+              <div class="form-field">
+                <label for="md-target-margin">목표 마진율 (%)</label>
+                <input id="md-target-margin" type="number" min="0" max="95" step="1" value="40">
+              </div>
+            </div>
+            <div class="checkbox-row">
+              <label class="checkbox-label"><input id="md-pet-drug" type="checkbox"><span>동물용 의약품 표방 (차단)</span></label>
+              <label class="checkbox-label"><input id="md-pet-feed-reg" type="checkbox" checked><span>사료관리법 등록 완료</span></label>
+              <label class="checkbox-label"><input id="md-wellness-medical" type="checkbox"><span>질병 치료·의료기기 표방 (차단)</span></label>
+              <label class="checkbox-label"><input id="md-hff-notice" type="checkbox" checked><span>건강기능식품 표시·영업신고 확인</span></label>
+              <label class="checkbox-label"><input id="md-traditional-liquor" type="checkbox"><span>전통주 인증 (CM-05)</span></label>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">MD 원가 · 규제 계산</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card ops-panel is-hidden" data-ops-panel="procurement">
+          <h2>전사 36종 구매 자동 분류 (POST /api/v1/procurement/classify)</h2>
+          <p class="card-subtitle">일상 운영(OPEX)·리모델링(CAPEX)·법정 필수(P0)·선택(P1) 분류를 배치로 검증합니다.</p>
+          <form id="ops-procurement-form">
+            <div class="form-field">
+              <label for="procurement-json">구매 요청 목록 JSON</label>
+              <textarea id="procurement-json">[
+  {
+    "request_id": "REQ-01",
+    "requester_department": "시설안전",
+    "title": "승강기 정기 법정 안전검사 수수료",
+    "description": "승강기 안전관리법 의무 정기검사",
+    "estimated_amount_krw": "1800000",
+    "requested_priority": "P0_mandatory",
+    "mandatory_justification": "safety_or_law",
+    "mandatory_evidence_summary": "승강기 안전관리법 제32조 정기검사 통지서"
+  },
+  {
+    "request_id": "REQ-02",
+    "requester_department": "객실팀",
+    "title": "객실 40수 면 타월 · 리넨 보충 구매",
+    "description": "객실 회전용 소모 리넨 보충",
+    "estimated_amount_krw": "4200000"
+  },
+  {
+    "request_id": "REQ-03",
+    "requester_department": "자산개발",
+    "title": "로비 바닥 대리석 철거 및 도장 리모델링",
+    "description": "실내건축 마감 교체 공사",
+    "estimated_amount_krw": "35000000"
+  }
+]</textarea>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">36종 자동 분류 실행</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card ops-panel is-hidden" data-ops-panel="file-estimate">
+          <h2>7종 파일 결정론적 가견적 (POST /api/v1/estimates/from-file)</h2>
+          <p class="card-subtitle">PDF를 제외한 CSV/TSV/JSON/YAML 원문에서 단가 후보를 추출해 선정 전략으로 가견적을 산출합니다.</p>
+          <form id="ops-file-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="file-name">파일명 (확장자 검증 포함)</label>
+                <input id="file-name" type="text" value="pet_amenities_quotes.csv">
+              </div>
+              <div class="form-field">
+                <label for="file-item-name">품목명</label>
+                <input id="file-item-name" type="text" value="저자극 펫 샴푸 500ml">
+              </div>
+              <div class="form-field">
+                <label for="file-quantity">발주 수량</label>
+                <input id="file-quantity" type="number" min="1" step="1" value="120">
+              </div>
+              <div class="form-field">
+                <label for="file-strategy">단가 선정 전략</label>
+                <select id="file-strategy">
+                  <option value="lowest_price">최저가 (lowest_price)</option>
+                  <option value="median_price">중앙값 (median_price)</option>
+                  <option value="trimmed_mean_price">절사평균 (trimmed_mean_price)</option>
+                  <option value="latest_actual_order">최근 발주 단가 (latest_actual_order)</option>
+                  <option value="reference_rate_table">공표 단가표 (reference_rate_table)</option>
+                </select>
+              </div>
+              <div class="form-field span-2">
+                <label for="file-raw-text">CSV 견적 원문</label>
+                <textarea id="file-raw-text">vendor,unit_price,currency,unit,tax_mode,package_quantity,quoted_on_date,valid_until_date
+주식회사그린펫,11000,KRW,EA,tax_included,1,2026-12-20,2027-03-31
+코랄코스메틱,10500,KRW,EA,tax_excluded,1,2026-12-22,2027-03-31
+웰니스바이오,11800,KRW,EA,tax_included,1,2026-12-26,2027-03-31</textarea>
+              </div>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">파일 가견적 산출</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card ops-panel is-hidden" data-ops-panel="hotel">
+          <h2>호텔 월간 운영 손익 · 등급 · 레지오넬라 감사 (POST /api/v1/hotel/operations/estimate)</h2>
+          <p class="card-subtitle">USALI 12판과 2026 최저임금·4대보험·관광호텔 등급·질병관리청 레지오넬라 온도 기준을 동시 계산합니다.</p>
+          <form id="ops-hotel-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="hotel-name">호텔명</label>
+                <input id="hotel-name" type="text" value="코랄스테이 시그니처">
+              </div>
+              <div class="form-field">
+                <label for="hotel-star">등급 (HotelStarTier)</label>
+                <select id="hotel-star">
+                  <option value="4_star">4성급 (4_star)</option>
+                  <option value="5_star">5성급 (5_star)</option>
+                  <option value="3_star">3성급 (3_star)</option>
+                  <option value="2_star">2성급 (2_star)</option>
+                  <option value="1_star">1성급 (1_star)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="hotel-rooms">가용 객실 수</label>
+                <input id="hotel-rooms" type="number" min="1" max="5000" value="150">
+              </div>
+              <div class="form-field">
+                <label for="hotel-occ">예상 객실 점유율 (%)</label>
+                <input id="hotel-occ" type="number" min="1" max="100" value="76">
+              </div>
+              <div class="form-field">
+                <label for="hotel-adr">평균 객실 단가 ADR (원)</label>
+                <input id="hotel-adr" type="number" min="10000" step="5000" value="195000">
+              </div>
+              <div class="form-field">
+                <label for="hotel-area">연면적 (m²)</label>
+                <input id="hotel-area" type="number" min="100" step="100" value="11500">
+              </div>
+              <div class="form-field">
+                <label for="hotel-hot-tank">온수 탱크 온도 (°C, 기준 ≥60°C)</label>
+                <input id="hotel-hot-tank" type="number" value="62">
+              </div>
+              <div class="form-field">
+                <label for="hotel-hot-tap">수전 온수 온도 (°C, 기준 ≥50°C)</label>
+                <input id="hotel-hot-tap" type="number" value="52">
+              </div>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">USALI 12판 월간 추정 실행</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <aside class="card" aria-live="polite">
+        <h2>사내 운영 계산 · 감사 응답</h2>
+        <p class="card-subtitle">원가·수익 인식·차단 코드·마진율 및 원시 JSON/마크다운 보고서를 표시합니다.</p>
+        <div id="ops-result-panel">좌측 탭에서 프리셋 또는 계산 실행 버튼을 누르세요.</div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/static/workspace.js" defer></script>
+</body>
+</html>
