@@ -6,7 +6,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 12개 제어·도메인 계층 설명, 반증 실험 시나리오, 핵심 문서 기둥의 정적 정의를 빌더 로직과 분리해
 #   단일 정본으로 유지하고, 파일 수·포트 수·기술 스택 수 같은 동적 수치는 site_data.py가 실저장소에서 파생하게 한다.
@@ -334,10 +334,26 @@ FALSIFICATION_EXPERIMENTS: tuple[dict[str, Any], ...] = (
 
 REFERENCE_PILLAR_DEFINITIONS: tuple[dict[str, Any], ...] = (
     {
+        "id": "business-actor-mermaid-diagrams",
+        "badge": "비즈니스 액터 Mermaid (A01~A12 · 55건)",
+        "title": "12대 비즈니스·감사·전문자격사 액터별 유즈케이스 Mermaid 다이어그램 (UC-01~55)",
+        "summary": "구매·총지배인·F&B/OTA·컨시어지·사무/IT·노무·시설·건축/인허가·자금/보험·자산/세무/회계·보안/감사·15개 전문자격사 12대 액터의 55개 유즈케이스 총괄 1장 + 액터별 12장 Mermaid 자동 생성 정본.",
+        "path": "docs/use-cases/01-actor-use-case-diagrams.md",
+        "embed_markdown": True,
+    },
+    {
+        "id": "ops-actor-mermaid-diagrams",
+        "badge": "운영 액터 Mermaid (A13~A14 · 8건)",
+        "title": "기준 데이터·플랫폼/SRE 운영 액터별 유즈케이스 Mermaid 다이어그램 (OPS-01~08)",
+        "summary": "비즈니스 영역과 물리 분리된 기준 데이터·외곽 전처리 운영자(A13)와 플랫폼·SRE·릴리스 운영자(A14)의 8개 운영 유즈케이스 Mermaid 다이어그램 및 스크립트·워크플로 추적 정본.",
+        "path": "docs/runbooks/ops-actor-use-case-diagrams.md",
+        "embed_markdown": True,
+    },
+    {
         "id": "complete-user-use-cases",
-        "badge": "전 이용자 유즈케이스 (UC-01~28)",
-        "title": "8대 페르소나 · 28개 전체 유즈케이스 완전 명세서 (15개 전문자격사 협업 · 개인정보 차단 포함)",
-        "summary": "호텔 구매·총지배인·컨시어지·인사노무·시설관리·신축리모델링PM·재무세무·감사/전문자격사 8대 페르소나의 28개 유즈케이스 사전조건·입력·흐름·예외차단·구현 상태 단일 정본.",
+        "badge": "비즈니스 유즈케이스 명세 (UC-01~55)",
+        "title": "12대 비즈니스 액터 · 55개 유즈케이스 완전 명세서 (15개 전문자격사 협업 · 개인정보 차단 포함)",
+        "summary": "12대 비즈니스·감사·외부 전문자격사 액터의 55개 유즈케이스 사전조건·입력·흐름·예외차단·코드/API 1:1 추적 단일 정본.",
         "path": "docs/use-cases/00-complete-user-use-case-specification.md",
         "embed_markdown": True,
     },

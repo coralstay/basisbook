@@ -1,8 +1,9 @@
 {
-  "schema_version": 1,
-  "use_case_count": 28,
-  "implemented_use_case_count": 16,
-  "planned_use_case_count": 12,
+  "schema_version": 2,
+  "actor_count": 12,
+  "use_case_count": 55,
+  "implemented_use_case_count": 20,
+  "planned_use_case_count": 35,
   "covered_domain_modules": [
     "src/basisbook/domain/budget_optimizer",
     "src/basisbook/domain/estimation",
@@ -12,7 +13,7 @@
     "src/basisbook/domain/policies",
     "src/basisbook/domain/remodeling"
   ],
-  "tracked_symbol_count": 45,
+  "tracked_symbol_count": 51,
   "tracked_route_count": 6,
   "symbols": {
     "scripts/run_estimate_demo.py::build_sample_requests": {
@@ -79,7 +80,9 @@
       "use_cases": [
         "UC-06",
         "UC-07",
-        "UC-19"
+        "UC-19",
+        "UC-38",
+        "UC-44"
       ]
     },
     "src/basisbook/domain/budget_optimizer/optimizer.py::render_budget_plan_markdown": {
@@ -121,7 +124,11 @@
       "signature": "def compare_estimates(baseline_estimate: EstimateSummaryResult, alternative_estimate: EstimateSummaryResult) -> EstimateComparisonDiff",
       "ast_sha256": "b013022ddb9483858c30a16fba52081e5bb176dac9e49f964414b111a5ffab3e",
       "use_cases": [
-        "UC-02"
+        "UC-02",
+        "UC-31",
+        "UC-37",
+        "UC-47",
+        "UC-49"
       ]
     },
     "src/basisbook/domain/estimation/engine.py::compute_preliminary_estimate": {
@@ -132,7 +139,17 @@
         "UC-04",
         "UC-12",
         "UC-22",
-        "UC-25"
+        "UC-25",
+        "UC-29",
+        "UC-30",
+        "UC-31",
+        "UC-32",
+        "UC-35",
+        "UC-48",
+        "UC-49",
+        "UC-50",
+        "UC-51",
+        "UC-55"
       ]
     },
     "src/basisbook/domain/estimation/engine.py::normalize_unit_price_candidate": {
@@ -153,7 +170,16 @@
       "signature": "def render_estimate_markdown(estimate: EstimateSummaryResult, comparison: EstimateComparisonDiff | None=None) -> str",
       "ast_sha256": "231e16838a9ab70a0b786eca32f6dbaee790eef990742ca916bdcef6350c187b",
       "use_cases": [
-        "UC-04"
+        "UC-04",
+        "UC-29",
+        "UC-55"
+      ]
+    },
+    "src/basisbook/domain/expenditure_taxonomy/catalog.py::list_taxonomy_by_domain": {
+      "signature": "def list_taxonomy_by_domain(domain: ExpenditureDomain) -> tuple[TaxonomyItemDefinition, ...]",
+      "ast_sha256": "076c42da63843f0acb394d71174d9d55eee322898de94437fdd28119aacd4a53",
+      "use_cases": [
+        "UC-39"
       ]
     },
     "src/basisbook/domain/expenditure_taxonomy/classifier.py::_resolve_intake_route": {
@@ -167,21 +193,37 @@
       "signature": "def classified_request_to_budget_item(classified: ClassifiedPurchaseRequest, raw_request: RawPurchaseRequest, value_scores: ItemValueScores, *, is_grounded: bool=True) -> BudgetRequestItem",
       "ast_sha256": "e49955fedd430749ef64c71fa2fdabea91c3382832138cb5a0f06fb78355f0c8",
       "use_cases": [
-        "UC-16"
+        "UC-16",
+        "UC-33",
+        "UC-40"
       ]
     },
     "src/basisbook/domain/expenditure_taxonomy/classifier.py::classify_and_split_requests": {
       "signature": "def classify_and_split_requests(raw_requests: Sequence[RawPurchaseRequest]) -> TrackSplitClassificationReport",
       "ast_sha256": "ac7b7321f0906b6ced1961cc83f472b3248dc1675cacfa3e9a4681b073e4cd9f",
       "use_cases": [
-        "UC-16"
+        "UC-16",
+        "UC-33"
       ]
     },
     "src/basisbook/domain/expenditure_taxonomy/classifier.py::classify_purchase_request": {
       "signature": "def classify_purchase_request(raw_request: RawPurchaseRequest) -> ClassifiedPurchaseRequest",
       "ast_sha256": "d0707a3e5819355ccc37d29c6c3246d3406990795a365d46e554311c5d8517e9",
       "use_cases": [
-        "UC-16"
+        "UC-16",
+        "UC-37",
+        "UC-38",
+        "UC-39",
+        "UC-40",
+        "UC-47",
+        "UC-48"
+      ]
+    },
+    "src/basisbook/domain/expenditure_taxonomy/formatter.py::render_classification_report_markdown": {
+      "signature": "def render_classification_report_markdown(report: TrackSplitClassificationReport) -> str",
+      "ast_sha256": "a72b692b95b99fbd2987ebe7d6745d36b72bb6798bedd59ead7957da5b1061f5",
+      "use_cases": [
+        "UC-39"
       ]
     },
     "src/basisbook/domain/hotel_operations/engine.py::audit_star_rating_and_statutory_compliance": {
@@ -189,7 +231,9 @@
       "ast_sha256": "30ebf54811e63e7adbc4453871baa79b66ee74ce3d04afbd2aee77d5566c4201",
       "use_cases": [
         "UC-14",
-        "UC-18"
+        "UC-18",
+        "UC-42",
+        "UC-52"
       ]
     },
     "src/basisbook/domain/hotel_operations/engine.py::build_budget_requests_from_hotel_estimate": {
@@ -205,7 +249,9 @@
       "use_cases": [
         "UC-13",
         "UC-23",
-        "UC-24"
+        "UC-24",
+        "UC-41",
+        "UC-42"
       ]
     },
     "src/basisbook/domain/hotel_operations/engine.py::calculate_ffe_annual_depreciation_krw": {
@@ -213,7 +259,8 @@
       "ast_sha256": "c474db877856a411a0d940c63d437162c1f7f533adcd6b3c077a728a541f3f94",
       "use_cases": [
         "UC-14",
-        "UC-19"
+        "UC-19",
+        "UC-44"
       ]
     },
     "src/basisbook/domain/hotel_operations/engine.py::determine_target_linen_par": {
@@ -228,7 +275,18 @@
       "ast_sha256": "3ed5169092840b763ee7c1c6f9b19b4ee6945b6d92f2e318ece313599a8345f0",
       "use_cases": [
         "UC-13",
-        "UC-23"
+        "UC-23",
+        "UC-34",
+        "UC-35",
+        "UC-36",
+        "UC-43"
+      ]
+    },
+    "src/basisbook/domain/hotel_operations/models.py::HotelKpiSnapshot": {
+      "signature": "class HotelKpiSnapshot",
+      "ast_sha256": "922edc842dd008be47cf5c55052d113cdf394f2090989cb41f13a616d376fb8a",
+      "use_cases": [
+        "UC-36"
       ]
     },
     "src/basisbook/domain/hotel_operations/models.py::HotelPropertyProfile": {
@@ -236,6 +294,20 @@
       "ast_sha256": "48b51cf8456e1541e7eaf7c3da007ce80ada7ca478c034dc12d3d036587e0336",
       "use_cases": [
         "UC-18"
+      ]
+    },
+    "src/basisbook/domain/hotel_operations/models.py::UsaliAccountSchedule": {
+      "signature": "class UsaliAccountSchedule(StrEnum)",
+      "ast_sha256": "820b023ad6c139b2131de358b76ad8586274a325015481e86fc764221b3837a8",
+      "use_cases": [
+        "UC-34"
+      ]
+    },
+    "src/basisbook/domain/hotel_operations/standards_2026.py::CompanySizeTier": {
+      "signature": "class CompanySizeTier(StrEnum)",
+      "ast_sha256": "35f58a6ecdb59f590af5cfc1be233091d31196ae9314d3cb3d8d57dcde02be61",
+      "use_cases": [
+        "UC-41"
       ]
     },
     "src/basisbook/domain/ingestion/deterministic_parsers.py::parse_markdown_or_text_lines": {
@@ -250,7 +322,8 @@
       "ast_sha256": "036be57dadec9dfb4e5002618136e3e00c3132fc6b1a1f811049acba9839dca4",
       "use_cases": [
         "UC-15",
-        "UC-17"
+        "UC-17",
+        "UC-43"
       ]
     },
     "src/basisbook/domain/policies/claim_verification_policy.py::verify_numeric_claims": {
@@ -258,7 +331,9 @@
       "ast_sha256": "9ab3354d2a4e8ed5c6437c561fdb551aa3ec7166434ebe300c840ef82d605145",
       "use_cases": [
         "UC-11",
-        "UC-28"
+        "UC-28",
+        "UC-54",
+        "UC-55"
       ]
     },
     "src/basisbook/domain/policies/comparison_policy.py::detect_conflicting_facts": {
@@ -275,7 +350,9 @@
       "use_cases": [
         "UC-01",
         "UC-22",
-        "UC-26"
+        "UC-26",
+        "UC-30",
+        "UC-50"
       ]
     },
     "src/basisbook/domain/policies/control_guard_policy.py::authorize_run_control_action": {
@@ -283,7 +360,9 @@
       "ast_sha256": "451ad6e2b04381b9e174faf6d371d9ec808be96e4e8dd9da00c4c9977ed73d31",
       "use_cases": [
         "UC-11",
-        "UC-28"
+        "UC-28",
+        "UC-32",
+        "UC-53"
       ]
     },
     "src/basisbook/domain/policies/input_format_policy.py::validate_supported_document_format": {
@@ -297,7 +376,8 @@
       "signature": "class GuardrailPolicyPort(Protocol)",
       "ast_sha256": "50331564115c3dd29425f24b8f8cff0503e04bf972d4cc8f328cc4a5c7a7d132",
       "use_cases": [
-        "UC-27"
+        "UC-27",
+        "UC-53"
       ]
     },
     "src/basisbook/domain/ports/control_ports.py::ModelRouterPort": {
@@ -311,7 +391,15 @@
       "signature": "class NumericFactLedgerPort(Protocol)",
       "ast_sha256": "f565bbffa4ec7536ea00a5268553c88f7f44825e11cfcd741c6a8108e348e201",
       "use_cases": [
-        "UC-25"
+        "UC-25",
+        "UC-51"
+      ]
+    },
+    "src/basisbook/domain/ports/control_ports.py::ObservabilityAuditPort": {
+      "signature": "class ObservabilityAuditPort(Protocol)",
+      "ast_sha256": "b8e1c54e1dbcda4f8d47fcd35b7c1d16b8bea7d5bf3adb9fc105260e931c6840",
+      "use_cases": [
+        "UC-54"
       ]
     },
     "src/basisbook/domain/remodeling/composite_unit_price.py::compute_composite_unit_price": {
@@ -319,7 +407,8 @@
       "ast_sha256": "19f030c62640621e05e62fd81530fec030c43c5dab4ffe6cb7d8176925154ca0",
       "use_cases": [
         "UC-09",
-        "UC-21"
+        "UC-21",
+        "UC-46"
       ]
     },
     "src/basisbook/domain/remodeling/composite_unit_price.py::compute_remodeling_estimate": {
@@ -327,7 +416,10 @@
       "ast_sha256": "904b3abe50dec825b9a5f5b4b3126726e1be9ac1cd67fbed90bc513b0ddd06ae",
       "use_cases": [
         "UC-10",
-        "UC-20"
+        "UC-20",
+        "UC-45",
+        "UC-46",
+        "UC-52"
       ]
     },
     "src/basisbook/domain/remodeling/composite_unit_price.py::remodeling_summary_to_procurement_option": {
@@ -342,7 +434,8 @@
       "signature": "class PpsConstructionOverheadPolicy",
       "ast_sha256": "34a50cc3c4411eb52b34962708a096733b58b9cce38faf719627224324044df7",
       "use_cases": [
-        "UC-21"
+        "UC-21",
+        "UC-45"
       ]
     },
     "src/basisbook/domain/remodeling/korea_public_rates.py::PublicLaborRateEntry": {
@@ -359,7 +452,8 @@
       "signature": "def get_taxonomy_catalog() -> dict[str, Any]",
       "ast_sha256": "3175ee53e235bf311f448878dc2bc07ca830f2e4abc7f38896b7aa6160f6719b",
       "use_cases": [
-        "UC-16"
+        "UC-16",
+        "UC-39"
       ]
     },
     "POST /api/v1/budget/optimize": {
@@ -370,7 +464,8 @@
         "UC-05",
         "UC-06",
         "UC-07",
-        "UC-08"
+        "UC-08",
+        "UC-32"
       ]
     },
     "POST /api/v1/estimates/from-file": {
@@ -382,7 +477,10 @@
         "UC-02",
         "UC-03",
         "UC-04",
-        "UC-15"
+        "UC-15",
+        "UC-29",
+        "UC-32",
+        "UC-55"
       ]
     },
     "POST /api/v1/formats/validate": {
@@ -408,8 +506,138 @@
       "ast_sha256": "cfcdb8d7d3c4a2544dbabb1422b43843402cc2edb8806757fa3c95717b1fe4cf",
       "use_cases": [
         "UC-16",
-        "UC-17"
+        "UC-17",
+        "UC-39"
       ]
+    }
+  },
+  "operations": {
+    "actor_count": 2,
+    "use_case_count": 8,
+    "implemented_use_case_count": 5,
+    "planned_use_case_count": 3,
+    "tracked_symbol_count": 17,
+    "symbols": {
+      "infra/terraform/check_cost_guardrails.py::evaluate_terraform_cost_guardrails": {
+        "signature": "def evaluate_terraform_cost_guardrails(terraform_dir: pathlib.Path) -> list[str]",
+        "ast_sha256": "53e0079977d774bdaf1ccb05ee86978c47cac9beac64e5db1df0ca2ec0041866",
+        "use_cases": [
+          "OPS-07"
+        ]
+      },
+      "references/sync_references.py::validate_references_hub": {
+        "signature": "def validate_references_hub(repository_root: Path, manifest: Mapping[str, Any]) -> list[str]",
+        "ast_sha256": "7d9166708ed66c2442553235aeea86aab01de37ed5755f7eba037fb98b92d2f3",
+        "use_cases": [
+          "OPS-03"
+        ]
+      },
+      "scripts/app_tag_rollback.py::resolve_app_release_tag": {
+        "signature": "def resolve_app_release_tag(repository_root: Path, target_tag: str, runner: CommandRunner=_default_runner) -> dict[str, Any]",
+        "ast_sha256": "db06567a38215234643e572761dd3eafa4be1eb65314f89d483dc2ab7f5ce438",
+        "use_cases": [
+          "OPS-05"
+        ]
+      },
+      "scripts/app_tag_rollback.py::run_app_tag_rollback": {
+        "signature": "def run_app_tag_rollback(repository_root: Path, *, target_tag: str, confirm_tag: str, execute: bool=False, runner: CommandRunner=_default_runner) -> dict[str, Any]",
+        "ast_sha256": "eb9f298effb11f9c38153a7e8cf940ba0e00f61645fd62984089aa9d3466b762",
+        "use_cases": [
+          "OPS-05"
+        ]
+      },
+      "scripts/app_tag_rollback.py::run_tag_release": {
+        "signature": "def run_tag_release(repository_root: Path, *, project_id: str, region: str, service: str, date_yyyymmdd: str, explicit_tag: str='', revision_override: str='', image_digest_override: str='', note: str='', signing_key_path: str='', execute: bool=False, runner: CommandRunner=_default_runner) -> dict[str, Any]",
+        "ast_sha256": "49f1ff5c0e05c6aeea720c38aa6ac93386fbdeb1a05cc86ecedced86ac8fd897",
+        "use_cases": [
+          "OPS-05"
+        ]
+      },
+      "scripts/check_branch_protection.py::evaluate_branch_protection": {
+        "signature": "def evaluate_branch_protection(protection: dict[str, Any], *, expected_checks: tuple[str, ...]=EXPECTED_REQUIRED_CHECKS) -> dict[str, Any]",
+        "ast_sha256": "90edca547f0e4a22c1c13b2d532930bce5ba3469aaeab6cd5ee91ec8386620ad",
+        "use_cases": [
+          "OPS-08"
+        ]
+      },
+      "scripts/check_deploy_status.py::evaluate_live_snapshot": {
+        "signature": "def evaluate_live_snapshot(cloud_run_service: dict[str, Any] | None, orphan_counts: dict[str, int], probe_results: list[dict[str, Any]], *, capacity_tier: str='tier0') -> dict[str, Any]",
+        "ast_sha256": "c00dc0ef4ae4cd05ec5438882c504e2e029f842d0aad1e850952de818beb42ea",
+        "use_cases": [
+          "OPS-04",
+          "OPS-07"
+        ]
+      },
+      "scripts/check_license_policy.py::verify_root_license_file": {
+        "signature": "def verify_root_license_file(root_license_path: Path, expected_license: str) -> list[str]",
+        "ast_sha256": "341a6c77f4532fe73457abae2a56a4c27c8429d766752302d89c8aae36959650",
+        "use_cases": [
+          "OPS-08"
+        ]
+      },
+      "scripts/check_terraform_plan_safety.py::evaluate_terraform_plan_safety": {
+        "signature": "def evaluate_terraform_plan_safety(plan_document: Mapping[str, Any], *, target_ref: str='', allow_destructive: bool=False, allow_protected_destructive: bool=False) -> dict[str, Any]",
+        "ast_sha256": "4b02bd8da2d4743e72b49a4c4558241d6c7eb3fe020af9bedfa4560dd8d1e800",
+        "use_cases": [
+          "OPS-06"
+        ]
+      },
+      "scripts/report_workflow_incident.py::build_issue_body": {
+        "signature": "def build_issue_body(*, repo: str, dedup_key: str, severity: str, run_url: str, runbook_section: str, summary_text: str, timestamp_utc: str) -> str",
+        "ast_sha256": "18e79f1471a3c14c448049f9a7944de99357d097a9c787b2873893c3829a1884",
+        "use_cases": [
+          "OPS-04"
+        ]
+      },
+      "scripts/sync_use_cases.py::sync_or_check_use_cases": {
+        "signature": "def sync_or_check_use_cases(repository_root: Path, *, write: bool) -> dict[str, Any]",
+        "ast_sha256": "7a4970bfb45f63d3816080a66482252373827f9f212e91008e7e0621c8fdcbbc",
+        "use_cases": [
+          "OPS-08"
+        ]
+      },
+      "scripts/terraform_tag_rollback.py::run_tag_baseline": {
+        "signature": "def run_tag_baseline(repository_root: Path, *, runtime_vars: TerraformRuntimeVariables, date_yyyymmdd: str, explicit_tag: str='', note: str='', execute: bool=False, skip_live_plan_check: bool=False, signing_key_path: str='', runner: CommandRunner=_default_runner) -> dict[str, Any]",
+        "ast_sha256": "fbcc4afce6f263e96d433c03d0a95f40a919436394bd86f30ae8606bf26fb01e",
+        "use_cases": [
+          "OPS-06"
+        ]
+      },
+      "scripts/terraform_tag_rollback.py::run_worktree_rollback": {
+        "signature": "def run_worktree_rollback(repository_root: Path, *, target_ref: str, runtime_vars: TerraformRuntimeVariables, apply_changes: bool=False, confirm_ref: str='', allow_destructive: bool=False, allow_protected_destructive: bool=False, dry_run: bool=False, runner: CommandRunner=_default_runner) -> dict[str, Any]",
+        "ast_sha256": "e32583d3b32465d9a24a4a80104c3825d28a20f896bcbcc824141581ae9eba6e",
+        "use_cases": [
+          "OPS-06"
+        ]
+      },
+      "src/basisbook/domain/hotel_operations/standards_2026.py::get_star_tier_standard": {
+        "signature": "def get_star_tier_standard(star_tier: HotelStarTier) -> StarTierOperatingStandard",
+        "ast_sha256": "7515f617df0257cc38d80b870c3165460fdb8e820d194f04d2812a0c80ce568c",
+        "use_cases": [
+          "OPS-02"
+        ]
+      },
+      "src/basisbook/domain/ingestion/deterministic_parsers.py::parse_unit_price_candidates_from_bytes": {
+        "signature": "def parse_unit_price_candidates_from_bytes(filename_or_path: str, raw_bytes: bytes, document_id: str | None=None) -> ParsedUnitPriceBundle",
+        "ast_sha256": "036be57dadec9dfb4e5002618136e3e00c3132fc6b1a1f811049acba9839dca4",
+        "use_cases": [
+          "OPS-01"
+        ]
+      },
+      "src/basisbook/domain/policies/input_format_policy.py::validate_supported_document_format": {
+        "signature": "def validate_supported_document_format(filename_or_path: str) -> DocumentFormatPolicyDecision",
+        "ast_sha256": "1ad7d9efc5c19040fbff49025c7d9920eee252b5115a49c10d7630cdb0bbce40",
+        "use_cases": [
+          "OPS-01"
+        ]
+      },
+      "src/basisbook/domain/remodeling/korea_public_rates.py::PublicLaborRateEntry": {
+        "signature": "class PublicLaborRateEntry",
+        "ast_sha256": "3eefed6c9b1ebe31ec3d232956bc7de019018de9820a81954a88d1a56da6be56",
+        "use_cases": [
+          "OPS-02"
+        ]
+      }
     }
   }
 }

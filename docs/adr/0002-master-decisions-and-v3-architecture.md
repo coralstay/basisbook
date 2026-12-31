@@ -8,7 +8,7 @@ status: published
 created_date: '2026-12-28'
 reviewed_date: '2026-12-28'
 published_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # ADR-0002: `basisbook` 마스터 의사결정 정본 (`D01` ~ `D32`) 및 `v3.0` 비순환 아키텍처
@@ -80,17 +80,26 @@ updated_date: '2026-12-28'
 | `D25` | `references/` 저작권 | **A** | 8주제 재편성 + 4등급 저작권(`Public-Domain-KR-Copyright-Art7`, `KOGL-Type-1`+`NOTICE`만 커밋 허용; `KOGL-2~4`·민간 DB권·유료 표준·상업 PDF 커밋 금지) + 무단 HTML 스크래핑 제거 |
 | `D26` | `freeride` 보강 | **C (예외 확정)** | **타 세션에서 `freeride` 도서 배치·교안 작업 진행 중이므로 `~/githubs/freeride`는 현 상태 유지(수정·법령 추가·OCR 미수행)** |
 | `D27` | GitHub 거버넌스 | **A** | `coralstay/basisbook` `Public`·Pages·무우회 `main` 보호 완료; `app-prod-*`/`infra-prod-*` Tag Protection Ruleset 및 워크스페이스 등록 보강 |
-| `D28` | 아키텍처 경계 | **A** | 형제 엔진 임포트 `0`건 AST 테스트 + `hotel_operations/engine.py` 분해 + 4대보험 요율 단일화 + 아스키 아트 통일 |
+| `D28` | 아키텍처 경계 | **A** | 형제 엔진 임포트 `0`건 AST 테스트 + `hotel_operations/engine.py` 분해 + 4대보험 요율 단일화 + 액터 유즈케이스 `Mermaid` 다이어그램 자동 생성 |
 | `D29` | 개인·신용정보 차단 | **A** | `api/privacy_guard.py` 입구 `HTTP 422 Fail-Closed` 차단 + 예외/로그 원문 비반사 + 익명 집계 스키마 + 불변 원장 개인정보 적재 금지 |
 | `D30` | 국외이전 차단 | **A** | `BASISBOOK_ALLOW_OVERSEAS_LLM=false` 기본 + 국내 `Vertex AI asia-northeast3` 우선 + 해외 전송 시 익명 증명 토큰·2차 재스캔 강제 |
 | `D31` | 라이선스·`NOTICE` | **A** | 루트 `LICENSE` 공식 `Apache-2.0` 정본 복구·SHA-256 검증 + `NOTICE` 신설 + `references/` 라이선스 세탁 차단 + `canary-rollout-lab`(`AGPL-3.0-only`) CI 비배포 경계 명문화 |
 | `D32` | P0 운영 결함 7건 | **A** | 청구계정 하드코딩 제거·인자화, `cloudrun.tf` `env` ignore, `check_deploy_status.py` 고아자원/`nosniff` Fail-Closed, Rulesets 지원, Artifact Registry `ANY` 정리, `pages.yml` SHA 고정, `app_tag_rollback.py` 서명·태그정리·프로브, 최초 롤백 실증 |
 
+### 2.3 후속 실행 확정 결정 (`O1` ~ `O4`, 2027-01-01) 및 비즈니스·운영 유즈케이스 물리 분리
+
+| ID | 사안 | 확정안 | 실행 기준 |
+| :---: | :--- | :---: | :--- |
+| `O1` | `ADR-0001` 대 `ADR-0002` 충돌 해소 | **A** | `ADR-0001`의 `gVisor` 동적 재무코드(`D05`)·해외 `Google AI Studio` 직접 전송(`D30`)을 공식 대체하고, `Temporal`·`LangGraph`·영속 저장소·메신저 채널은 `Tier 1+` 선택 확장으로 격리 |
+| `O2` | 패키지 디렉터리 구조 | **A** | 현행 `src/basisbook/domain/<모듈>` + `src/basisbook/api/` 구조 유지, 형제 도메인 `import` `0`건 추상 구문 트리 검사로 내부 경계 강제 |
+| `O3` | `D03` 앱 계층 인증 방식 | **A** | 공개 프로브 4종(`/`, `/health`, `/ready`, `/api/v1/capabilities`) 비인증 유지 + 계산·분류 경로 앱 계층 `Bearer`/API Key 인증(`Secret Manager` 주입) -> 추후 `OIDC JWT` 확장 |
+| `O4` | 저장소 경계 및 유즈케이스 분리 | **단일 저장소 + 2-트랙 분리** | 현 단계 단일 저장소(`basisbook`) 유지(비공개 데이터팩·`Tier 1` 영속 원장·독립 제품화 신호 시 추출); **비즈니스(`A01`~`A12`, `UC-01`~`UC-55`)**는 `docs/use-cases/`에, **기준 데이터·플랫폼 운영(`A13`~`A14`, `OPS-01`~`OPS-08`)**은 `docs/runbooks/`에 물리 분리하고 각각 `Mermaid` 액터 다이어그램을 자동 생성 |
+
 ---
 
 ## 3. 무엇으로 확인하는가 (Verify · 판정 기준)
 
-1. **명세 정합성**: [`docs/use-cases/00-complete-user-use-case-specification.md`](../use-cases/00-complete-user-use-case-specification.md)와 [`docs/use-cases/catalog.json`](../use-cases/catalog.json)의 28개 유즈케이스가 1:1 일치하고 `make site-check`가 `0`건 위반으로 통과한다.
+1. **명세 및 다이어그램 정합성**: 비즈니스 정본([`docs/use-cases/catalog.json`](../use-cases/catalog.json), `12`대 액터 `55`건)과 운영 정본([`docs/runbooks/ops-use-cases.json`](../runbooks/ops-use-cases.json), `2`대 액터 `8`건), 자동 생성 `Mermaid` 액터 다이어그램 2종([`01-actor-use-case-diagrams.md`](../use-cases/01-actor-use-case-diagrams.md), [`ops-actor-use-case-diagrams.md`](../runbooks/ops-actor-use-case-diagrams.md))이 `make use-cases-check` 및 `make site-check`에서 `0`건 위반으로 통과한다.
 2. **공개 저장소 위생**: `scripts/check_license_policy.py`가 루트 `LICENSE` 공식 `Apache-2.0` 본문 무결성을 검증하고, 저장소 전체에서 청구 계정 하드코딩 문자열이 `0`건임을 확인한다.
 3. **후속 PR 단계 검증**: 각 PR에서 P0 차단 해제 -> `Tier 0` 실배포·이중 태그 롤백(`10~20초`) 실증 -> 도메인별 골든 테스트 및 추상 구문 트리 경계 테스트 통과로 단계별 완료를 판정한다.
 

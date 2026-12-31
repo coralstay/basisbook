@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "project": "basisbook",
+  "scope": "operations",
+  "description": "basisbook 내부 기준 데이터 팩·외곽 전처리 운영자(A13) 및 플랫폼·사이트 신뢰성 공학(SRE)·릴리스 운영자(A14)의 8개 운영 유즈케이스(OPS-01~OPS-08) 정본 — 비즈니스 카탈로그(docs/use-cases/catalog.json)와 물리 분리",
+  "actors": [
+    {
+      "id": "A13",
+      "group_id": "data-and-reference-ops",
+      "group_label": "운영 집단 1. 기준 데이터 팩 · 외곽 전처리 운영",
+      "label": "기준 데이터 팩 · 외곽 전처리 운영자",
+      "role_summary": "외곽 사람 서명 Document Pre-Staging Gate, 시행일 버전 기준 팩 관리·만료 승인, 공공 Open API·저작권 4등급 위생 검증"
+    },
+    {
+      "id": "A14",
+      "group_id": "platform-sre-release-ops",
+      "group_label": "운영 집단 2. 플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영",
+      "label": "플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영자",
+      "role_summary": "Tier 0 Cloud Run 카나리/블루-그린 배포, 이중 서명 Git 태그 롤백(app-prod-*/infra-prod-*), 고아 과금 자원·비용 가드·거버넌스 감사"
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "OPS-01",
+      "order": 1,
+      "actor_id": "A13",
+      "actor": "기준 데이터 팩 · 외곽 전처리 운영자",
+      "status": "명세 확정 (2차 구현 예정)",
+      "implementation_state": "PLANNED",
+      "title": "외곽 사람 서명 Document Pre-Staging Gate (PDF·비정형 -> 7종 계약 파일 + SHA-256 봉투 정제 반입)",
+      "situation": "외부에서 받은 PDF 견적서나 비정형 문서를 코어에 직접 넣지 않고, 외곽 전처리 계층에서 정형 7종 파일로 변환한 뒤 사람 서명 검수와 SHA-256 출처 봉투를 붙여 코어로 반입해야 한다.",
+      "expected_outcome": "비허용 형식(PDF/XML/HTML)은 코어 진입을 차단하고, 사람 서명 검수를 통과한 7종 계약 파일과 원본 해시 봉투만 코어 파서로 전달한다.",
+      "primary_module": "src/basisbook/domain/ingestion",
+      "target_module": "scripts/pre_staging_gate.py",
+      "workflows": [],
+      "test_path": "tests/unit/test_input_format_and_parsers.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_input_format_and_parsers.py -v",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "코어 7종 허용 형식 정책 검증",
+          "plain_explanation": "전처리 산출물이 허용 7종 확장자 규격에 맞는지 앞단 정책으로 검증한다.",
+          "code_path": "src/basisbook/domain/policies/input_format_policy.py",
+          "symbol_name": "validate_supported_document_format"
+        },
+        {
+          "step": 2,
+          "label": "바이트 SHA-256 봉인 및 좌표 파싱",
+          "plain_explanation": "반입된 7종 계약 파일의 바이트 해시와 행·줄 좌표를 추출해 코어로 전달한다(2차 scripts/pre_staging_gate.py 추가).",
+          "code_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
+          "symbol_name": "parse_unit_price_candidates_from_bytes"
+        }
+      ]
+    },
+    {
+      "id": "OPS-02",
+      "order": 2,
+      "actor_id": "A13",
+      "actor": "기준 데이터 팩 · 외곽 전처리 운영자",
+      "status": "명세 확정 (2차 구현 예정)",
+      "implementation_state": "PLANNED",
+      "title": "시행일 버전 기준 팩(effective_from/effective_to: 법령·노임·제비율·세율·조례) 등록·갱신 및 만료 경고",
+      "situation": "최저임금, 4대보험, 대한건설협회 시중노임단가(연 2회), 조달청 제비율, 세율, 지자체 조례는 시행일마다 개정되므로 만료된 기준 팩이 경고 없이 계산에 쓰이면 안 된다.",
+      "expected_outcome": "기준일(effective_from/effective_to)이 명시된 외부 데이터 팩을 버전 조회하고, 만료 시 자동 경고 및 사람 승인을 강제한다.",
+      "primary_module": "src/basisbook/domain/hotel_operations",
+      "target_module": "src/basisbook/ref_packs",
+      "workflows": [],
+      "test_path": "tests/unit/test_hotel_operations_engine.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_hotel_operations_engine.py -v",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "호텔 운영 기준표 조회 기점",
+          "plain_explanation": "코드 내장 2026 기준표를 시행일 기반 외부 데이터 팩(ref_packs) 조회 구조로 일반화한다(2차 구현).",
+          "code_path": "src/basisbook/domain/hotel_operations/standards_2026.py",
+          "symbol_name": "get_star_tier_standard"
+        },
+        {
+          "step": 2,
+          "label": "공표 건설 노임단가 기준일 계약",
+          "plain_explanation": "공표 기관·적용 시작/종료일 메타데이터 검증을 모든 기준 팩으로 확장한다.",
+          "code_path": "src/basisbook/domain/remodeling/korea_public_rates.py",
+          "symbol_name": "PublicLaborRateEntry"
+        }
+      ]
+    },
+    {
+      "id": "OPS-03",
+      "order": 3,
+      "actor_id": "A13",
+      "actor": "기준 데이터 팩 · 외곽 전처리 운영자",
+      "status": "명세 확정 (P0-3 위생 보강 예정)",
+      "implementation_state": "PLANNED",
+      "title": "공공 Open API 기준 데이터 동기화 및 references/ 저작권 4등급(저작권법 제7조·공공누리 제1유형) 위생 검증",
+      "situation": "공개 저장소(Apache-2.0)에 외부 사이트 HTML을 무단 스크래핑하거나 공공누리 제2~4유형·민간 DB권 자료를 커밋하면 저작권 침해 및 라이선스 세탁 문제가 발생한다.",
+      "expected_outcome": "무단 HTML 스크래핑을 제거하고 Public-Domain-KR-Copyright-Art7 및 KOGL-Type-1(+NOTICE) 외 외부 원문 커밋을 Fail-Closed 차단한다.",
+      "primary_module": "references/sync_references.py",
+      "target_module": "references/sync_references.py",
+      "workflows": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/pages.yml"
+      ],
+      "test_path": "references/test_sync_references.py",
+      "verify_command": "PYTHONDONTWRITEBYTECODE=1 python3 -B references/sync_references.py --check --json",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "레퍼런스 매니페스트·경로 비유출·저작권 4등급 검증",
+          "plain_explanation": "manifest.json 스키마·스냅샷 실존·로컬 경로 비유출을 검증하고 P0-3에서 저작권 4등급 게이트를 강제한다.",
+          "code_path": "references/sync_references.py",
+          "symbol_name": "validate_references_hub"
+        }
+      ]
+    },
+    {
+      "id": "OPS-04",
+      "order": 4,
+      "actor_id": "A14",
+      "actor": "플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영자",
+      "status": "구현·검증 완료",
+      "implementation_state": "IMPLEMENTED",
+      "title": "Tier 0 Cloud Run 카나리(1->5->25->50->100%)·블루-그린(0% green) 배포 승격 및 장애 보고",
+      "situation": "신규 컨테이너 이미지를 전면 배포하지 않고 production 승인 게이트·불변 @sha256 다이제스트·합성 프로브 15/15·오류 예산 기준을 거쳐 단계적 승격하고 실패 시 중복 방지 인시던트 이슈를 생성해야 한다.",
+      "expected_outcome": "deploy-cloudrun.yml과 rollout-control.yml로 카나리·블루-그린 승격을 통제하고 장애 시 구조화된 이슈 보고서를 자동 생성한다.",
+      "primary_module": "scripts/report_workflow_incident.py",
+      "target_module": "scripts/report_workflow_incident.py",
+      "workflows": [
+        ".github/workflows/deploy-cloudrun.yml",
+        ".github/workflows/rollout-control.yml"
+      ],
+      "test_path": "scripts/test_ops_and_rollback.py",
+      "verify_command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_ops_and_rollback.py -v",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "라이브 배포 상태·프로브 판정",
+          "plain_explanation": "Cloud Run Ready 상태, Tier 0 스케일링, 공개 프로브 HTTP 200을 판정한다.",
+          "code_path": "scripts/check_deploy_status.py",
+          "symbol_name": "evaluate_live_snapshot"
+        },
+        {
+          "step": 2,
+          "label": "중복 방지 운영 장애 이슈 본문 생성",
+          "plain_explanation": "배포·워치독 실패 시 워크플로 마커와 실행 근거를 담은 인시던트 이슈를 생성한다.",
+          "code_path": "scripts/report_workflow_incident.py",
+          "symbol_name": "build_issue_body"
+        }
+      ]
+    },
+    {
+      "id": "OPS-05",
+      "order": 5,
+      "actor_id": "A14",
+      "actor": "플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영자",
+      "status": "구현·검증 완료",
+      "implementation_state": "IMPLEMENTED",
+      "title": "서명 앱 태그(app-prod-*) 봉인, 10~20초 즉시 롤백 및 30분 카나리 워치독 자동 롤백",
+      "situation": "운영 배포 후 5xx 급증이나 지연 회귀가 발생하면 재빌드 없이 직전 안정 리비전(prev-stable) 또는 서명된 과거 app-prod-YYYYMMDD-N 태그의 불변 @sha256 리비전으로 10~20초 내 복구해야 한다.",
+      "expected_outcome": "infra-prod-* 교차 오입력을 차단하고, app-prod-* 주석의 리비전·다이제스트 일치를 검증한 뒤 Cloud Run 트래픽을 100% 되돌린다.",
+      "primary_module": "scripts/app_tag_rollback.py",
+      "target_module": "scripts/app_tag_rollback.py",
+      "workflows": [
+        ".github/workflows/rollout-control.yml",
+        ".github/workflows/canary-watchdog.yml"
+      ],
+      "test_path": "scripts/test_ops_and_rollback.py",
+      "verify_command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_ops_and_rollback.py -v",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "서명 앱 릴리스 태그 봉인",
+          "plain_explanation": "활성 Cloud Run 리비전과 불변 @sha256 다이제스트 메타데이터를 서명 Git 태그 주석에 기록한다.",
+          "code_path": "scripts/app_tag_rollback.py",
+          "symbol_name": "run_tag_release"
+        },
+        {
+          "step": 2,
+          "label": "서명 태그 메타데이터 해석·검증",
+          "plain_explanation": "app-prod-YYYYMMDD-N 형식과 불변 다이제스트 무결성을 검증한다.",
+          "code_path": "scripts/app_tag_rollback.py",
+          "symbol_name": "resolve_app_release_tag"
+        },
+        {
+          "step": 3,
+          "label": "Cloud Run 100% 트래픽 즉시 롤백",
+          "plain_explanation": "대상 리비전 다이제스트 일치를 확인한 뒤 prev-stable을 보존하며 트래픽을 100% 전환한다.",
+          "code_path": "scripts/app_tag_rollback.py",
+          "symbol_name": "run_app_tag_rollback"
+        }
+      ]
+    },
+    {
+      "id": "OPS-06",
+      "order": 6,
+      "actor_id": "A14",
+      "actor": "플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영자",
+      "status": "구현·검증 완료",
+      "implementation_state": "IMPLEMENTED",
+      "title": "서명 인프라 태그(infra-prod-*) 봉인 및 격리 워크트리 terraform plan/apply 안전 롤백",
+      "situation": "Terraform 인프라 변경을 되돌릴 때 Artifact Registry나 Workload Identity Federation 풀 같은 보호 자원이 삭제되면 전체 파이프라인이 마비되므로 격리 워크트리에서 파괴적 변경을 사전 차단해야 한다.",
+      "expected_outcome": "infra-prod-* 기준점 태그를 생성하고, 임시 git worktree에서 plan 안전성 게이트를 통과한 경우에만 동일 .tfplan을 적용하고 사후 PLAN_RC=0을 확인한다.",
+      "primary_module": "scripts/terraform_tag_rollback.py",
+      "target_module": "scripts/terraform_tag_rollback.py",
+      "workflows": [
+        ".github/workflows/terraform-ref-rollback.yml"
+      ],
+      "test_path": "scripts/test_ops_and_rollback.py",
+      "verify_command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_ops_and_rollback.py -v",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "인프라 정상 기준점 태그(infra-prod-*) 봉인",
+          "plain_explanation": "깨끗한 main 작업 트리에서 PLAN_RC=0 확인 후 서명 인프라 기준점 태그를 생성한다.",
+          "code_path": "scripts/terraform_tag_rollback.py",
+          "symbol_name": "run_tag_baseline"
+        },
+        {
+          "step": 2,
+          "label": "파괴적 변경·보호 자원 삭제 차단 게이트",
+          "plain_explanation": "Terraform JSON 플랜에서 delete/replace와 WIF·Artifact Registry 보호 자원 파괴를 차단한다.",
+          "code_path": "scripts/check_terraform_plan_safety.py",
+          "symbol_name": "evaluate_terraform_plan_safety"
+        },
+        {
+          "step": 3,
+          "label": "임시 격리 git worktree 롤백 실행 및 정리",
+          "plain_explanation": "현재 브랜치를 오염시키지 않고 격리 워크트리에서 plan/apply 및 사후 무드리프트를 검증한다.",
+          "code_path": "scripts/terraform_tag_rollback.py",
+          "symbol_name": "run_worktree_rollback"
+        }
+      ]
+    },
+    {
+      "id": "OPS-07",
+      "order": 7,
+      "actor_id": "A14",
+      "actor": "플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영자",
+      "status": "구현·검증 완료",
+      "implementation_state": "IMPLEMENTED",
+      "title": "라이브 Cloud Run 프로브·보안 헤더·고아 과금 자원 5종·월 $10 비용 가드 일간 감사",
+      "situation": "Terraform 밖에서 생성된 GKE·고정 IP·포워딩 규칙·VPC 커넥터·Cloud SQL 같은 고아 과금 자원이나 min_instances>0 설정 드리프트로 월 $10 예산이 초과되는 사고를 예방해야 한다.",
+      "expected_outcome": "정적 Terraform 비용 가드레일과 일간 라이브 고아 자원·프로브 감사가 모두 PASS를 유지하며 이상 시 경보 이슈를 발행한다.",
+      "primary_module": "scripts/check_deploy_status.py",
+      "target_module": "scripts/check_deploy_status.py",
+      "workflows": [
+        ".github/workflows/drift-check.yml",
+        ".github/workflows/cost.yml"
+      ],
+      "test_path": "scripts/test_ops_and_rollback.py",
+      "verify_command": "PYTHONDONTWRITEBYTECODE=1 python3 -B infra/terraform/check_cost_guardrails.py && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_ops_and_rollback.py -v",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "Terraform 월 $10 서버리스 정적 비용 가드레일",
+          "plain_explanation": "min=0, cpu_idle=true, max<=3, VPC 커넥터/GPU/GKE 금지 및 INCLUDE_ALL_CREDITS 예산을 정적 검증한다.",
+          "code_path": "infra/terraform/check_cost_guardrails.py",
+          "symbol_name": "evaluate_terraform_cost_guardrails"
+        },
+        {
+          "step": 2,
+          "label": "라이브 고아 과금 자원 5종 및 HTTP 프로브 감사",
+          "plain_explanation": "실제 GCP 프로젝트의 고아 과금 자원이 0건이고 공개 프로브가 HTTP 200을 반환하는지 점검한다.",
+          "code_path": "scripts/check_deploy_status.py",
+          "symbol_name": "evaluate_live_snapshot"
+        }
+      ]
+    },
+    {
+      "id": "OPS-08",
+      "order": 8,
+      "actor_id": "A14",
+      "actor": "플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영자",
+      "status": "구현·검증 완료",
+      "implementation_state": "IMPLEMENTED",
+      "title": "브랜치 보호·SPDX 라이선스/공급망·코드-유즈케이스 양방향 드리프트·온보딩 허브 거버넌스 검증",
+      "situation": "무우회 main 보호 완화, Apache-2.0 LICENSE 변조, 비호환 의존성 유입, 코드 변경 후 유즈케이스·다이어그램 미갱신이 병합되지 않도록 상시 자동 검증해야 한다.",
+      "expected_outcome": "CI·Security·Pages·pre-push 게이트가 브랜치 보호, 공식 Apache-2.0 무결성, 코드-유즈케이스 양방향 지문 잠금, 정적 온보딩 보안을 0건 위반으로 강제한다.",
+      "primary_module": "scripts/sync_use_cases.py",
+      "target_module": "scripts/sync_use_cases.py",
+      "workflows": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/security.yml",
+        ".github/workflows/pages.yml"
+      ],
+      "test_path": "scripts/test_sync_use_cases.py",
+      "verify_command": "make verify-all",
+      "logic_flow": [
+        {
+          "step": 1,
+          "label": "GitHub 브랜치 보호 및 production 환경 감사",
+          "plain_explanation": "필수 CI 검사·서명 커밋·직선 이력·관리자 우회 금지를 검증한다.",
+          "code_path": "scripts/check_branch_protection.py",
+          "symbol_name": "evaluate_branch_protection"
+        },
+        {
+          "step": 2,
+          "label": "공식 Apache-2.0 LICENSE 및 SPDX 정책 검증",
+          "plain_explanation": "루트 LICENSE 본문 무결성과 CycloneDX SBOM 의존성 라이선스 정책을 검증한다.",
+          "code_path": "scripts/check_license_policy.py",
+          "symbol_name": "verify_root_license_file"
+        },
+        {
+          "step": 3,
+          "label": "코드-유즈케이스 양방향 동기화·Mermaid 다이어그램 검증",
+          "plain_explanation": "비즈니스(UC-01~55)·운영(OPS-01~08) 카탈로그, 코드 지문 잠금, 자동 생성 Mermaid 다이어그램 드리프트를 차단한다.",
+          "code_path": "scripts/sync_use_cases.py",
+          "symbol_name": "sync_or_check_use_cases"
+        }
+      ]
+    }
+  ]
+}
