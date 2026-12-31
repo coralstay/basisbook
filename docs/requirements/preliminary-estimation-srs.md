@@ -5,14 +5,14 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # 가견적 엔진 유저 스토리 및 요구사항 명세서 (`SRS` · `EARS`)
 
 <!-- [왜] 재료비·노무비·경비·물품 구매 가견적 엔진의 가격 결정 기준과 8개 유저 스토리를 검증 가능한 요구사항으로 고정해 구현·테스트·온보딩 문서 간 기준을 일치시킨다. -->
 <!-- [동작] 상위 목표(G-001~G-003), 환경 가정(ASM-001~ASM-002), 유저 스토리(US-01~US-08), EARS 기능 요구사항(FR-001~FR-008), 정량 품질 요구사항(NFR-001~NFR-003)을 테스트 식별자와 1:1 매핑한다. -->
-<!-- [확인] ~/githubs/bin/req-lint check --strict docs/requirements/preliminary-estimation-srs.md 및 make test-domain. -->
+<!-- [확인] ~/githubs/bin/req-lint check --strict docs/requirements/preliminary-estimation-srs.md 및 make test-unit-domain. -->
 <!-- [한계] 1단계에서는 순수 Decimal 적산·비교 엔진, PDF 제외 7종 파일 파서, 마크다운/명령줄 출력을 구현하며 웹 화면과 인프라 어댑터는 2~3단계에서 연결한다. -->
 
 ## 1. 시스템 목적 및 상위 목표 (`Goals`)

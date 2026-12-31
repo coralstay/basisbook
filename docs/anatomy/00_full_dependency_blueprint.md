@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # 00. 전체 파일 의존성 역추적 해부도 (1차 목표 -> 2차 목표 -> 3차 목표)
@@ -21,9 +21,9 @@ updated_date: '2026-12-28'
 
 | 목표 단계 | 담당 영역 | 진입 장 | 현재 상태 및 판정 게이트 |
 | :--- | :--- | :--- | :--- |
-| **1차 목표 · 순수 도메인 코어와 14개 포트** | 불변 모델(`Decimal`·좌표) · 비교 가능성 정책 · 주장 근거 검증기 · 예산/소유권 가드 · 14개 `Protocol` 포트 | [01장](01_core_numeric_policies_and_ports.md) | **구현 완료** · `make test-domain`, `make lint` |
-| **2차 목표 · 7종 파일 파싱 · 불변 저장 · 격리 계산** | PDF 제외 7종 파싱(`CSV`·`TSV` / `JSON`·`JSONL`·`YAML` / `Markdown`·`TXT`) · `MinIO` `SHA-256` · `PostgreSQL numeric_facts` · `Docker`/`gVisor` 샌드박스 | [02장](02_ingestion_ledger_and_sandbox.md) | **순수 파일 파서 구현 완료 / 인프라 어댑터 2단계 예정** · `make test-domain` |
-| **3차 목표 · 오케스트레이션 · 제어 평면 · 채널 · 동기화** | `LangGraph` · `Temporal` · `Redis Streams` · `LiteLLM`/`Gemini` · 5개 채널 · `OpenTelemetry`/`Langfuse` · `DeepEval` · 온보딩 동기화 엔진 | [03장](03_orchestration_temporal_channels_and_eval.md) | **온보딩 동기화 구현 완료 / 어댑터 3~4단계 예정** · `make site-check` |
+| **1차 목표 · 순수 도메인 코어와 14개 포트** | 불변 모델(`Decimal`·좌표) · 비교 가능성 정책 · 주장 근거 검증기 · 예산/소유권 가드 · 14개 `Protocol` 포트 | [01장](01_core_numeric_policies_and_ports.md) | **구현 완료** · `make test-unit-domain`, `make lint-headers-code-srs` |
+| **2차 목표 · 7종 파일 파싱 · 불변 저장 · 격리 계산** | PDF 제외 7종 파싱(`CSV`·`TSV` / `JSON`·`JSONL`·`YAML` / `Markdown`·`TXT`) · `MinIO` `SHA-256` · `PostgreSQL numeric_facts` · `Docker`/`gVisor` 샌드박스 | [02장](02_ingestion_ledger_and_sandbox.md) | **순수 파일 파서 구현 완료 / 인프라 어댑터 2단계 예정** · `make test-unit-domain` |
+| **3차 목표 · 오케스트레이션 · 제어 평면 · 채널 · 동기화** | `LangGraph` · `Temporal` · `Redis Streams` · `LiteLLM`/`Gemini` · 5개 채널 · `OpenTelemetry`/`Langfuse` · `DeepEval` · 온보딩 동기화 엔진 | [03장](03_orchestration_temporal_channels_and_eval.md) | **온보딩 동기화 구현 완료 / 어댑터 3~4단계 예정** · `make check-onboarding-site` |
 
 ## 2. 현재 실존 파일 역추적 지도 (0단계)
 
