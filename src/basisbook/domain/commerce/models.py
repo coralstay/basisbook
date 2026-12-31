@@ -1,6 +1,6 @@
 # ---
 # title: basisbook.domain.commerce.models
-# description: '전 품목 커머스(CM-01~08), 연계 장소(VN-01~08), 4대 직교 속성, K-IFRS 1115 수익 인식 및 규제 차단 불변 모델'
+# description: '전 품목 커머스(CM-01~10, 반려동물·웰니스 포함), 연계 장소(VN-01~08), 4대 직교 속성, K-IFRS 1115 수익 인식 및 규제 차단 불변 모델'
 # authors: [coralstay, ai-antigravity]
 # license: Apache-2.0
 # status: draft
@@ -31,7 +31,7 @@ class CommerceTrack(StrEnum):
 
 
 class CommerceProductCategory(StrEnum):
-    """Eight omnichannel retail and merchandise categories (CM-01..CM-08)."""
+    """Ten omnichannel retail and merchandise categories (CM-01..CM-10, incl. Pet & Wellness)."""
 
     CM01_BEAUTY_BATH = "CM-01"
     CM02_APPAREL_FASHION = "CM-02"
@@ -39,8 +39,10 @@ class CommerceProductCategory(StrEnum):
     CM04_BEVERAGE_CAFE = "CM-04"
     CM05_ALCOHOL_WINE = "CM-05"
     CM06_BAKERY_CONFECTIONERY = "CM-06"
-    CM07_LIFESTYLE_PET_KIDS = "CM-07"
+    CM07_LIFESTYLE_KIDS_TRAVEL = "CM-07"
     CM08_VOUCHER_SUBSCRIPTION = "CM-08"
+    CM09_PET_FOOD_CARE_GOODS = "CM-09"
+    CM10_WELLNESS_SUPPLEMENT_RECOVERY = "CM-10"
 
 
 class VenueCategory(StrEnum):
@@ -116,6 +118,8 @@ class ComplianceBlockCode(StrEnum):
     MEDICAL_BOUNDARY_BLOCKED = "MEDICAL_BOUNDARY_BLOCKED"
     OUTDOOR_FALLBACK_REQUIRED = "OUTDOOR_FALLBACK_REQUIRED"
     BENCHMARK_NON_TRANSACTABLE = "BENCHMARK_NON_TRANSACTABLE"
+    PET_MEDICAL_DRUG_BLOCKED = "PET_MEDICAL_DRUG_BLOCKED"
+    WELLNESS_MEDICAL_CLAIM_BLOCKED = "WELLNESS_MEDICAL_CLAIM_BLOCKED"
 
 
 @dataclass(frozen=True, slots=True)
@@ -168,6 +172,10 @@ class MerchandiseQuoteRequest:
     is_traditional_liquor: bool = False
     has_cosmetics_responsible_seller: bool = True
     shelf_life_days: int | None = None
+    has_pet_medical_drug_claim: bool = False
+    has_pet_feed_registration: bool = True
+    has_wellness_medical_claim: bool = False
+    has_health_functional_food_notice: bool = True
 
 
 @dataclass(frozen=True, slots=True)
