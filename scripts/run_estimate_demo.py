@@ -6,14 +6,14 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 1단계 순수 가견적 엔진이 재료(포장·부가세·외화)·노무·경비에 대해 4종 단가 채택 기준과
 #   시나리오 비교, 출처 좌표 부록을 어떻게 출력하는지 외부 인프라 없이 즉시 실행해 확인할 수 있게 한다.
 # [동작] 입력: [--strategy lowest|median|trimmed|latest_order|reference] ->
 #   처리: 샘플 재료·노무·경비 내역에 대해 기준 정책과 비교 정책으로 compute_preliminary_estimate · compare_estimates 실행 ->
 #   출력: 마크다운 가견적서 표준출력 및 종료 코드 0.
-# [확인] make estimate-demo 또는 PYTHONPATH=src python3 -B scripts/run_estimate_demo.py.
+# [확인] make demo-preliminary-estimate 또는 PYTHONPATH=src python3 -B scripts/run_estimate_demo.py.
 # [한계] 샘플 인메모리 픽스처를 사용하며 실제 CSV·TSV·JSON·JSONL·YAML·Markdown·TXT 파일 적재는 domain/ingestion/deterministic_parsers.py로 수행한다(PDF 제외).
 
 """Runnable command-line demonstration for the basisbook preliminary cost estimation engine."""

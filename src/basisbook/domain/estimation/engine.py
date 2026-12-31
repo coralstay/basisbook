@@ -5,14 +5,14 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 대규모 언어 모델의 암산과 기준 혼동을 배제하고, 포장 단위·부가가치세·외화 환산 정규화와
 #   4종 단가 채택 전략, 간접비·관리비·이윤·부가가치세·절사 적산을 0원 오차 Decimal 연산으로 보장한다.
 # [동작] 입력: estimate_id, estimate_title, line_requests, pricing_policy ->
 #   처리: 정책 검증 -> 후보 단가 정규화 -> 4종 전략 단가 선택 -> 원가 적산·3구간 합계·승인 판정·SHA-256 해시 ->
 #   출력: EstimateSummaryResult 및 compare_estimates 비교 결과(EstimateComparisonDiff).
-# [확인] tests/unit/test_estimation_engine.py (TEST-001~TEST-010) 및 make test-domain.
+# [확인] tests/unit/test_estimation_engine.py (TEST-001~TEST-010) 및 make test-unit-domain.
 # [한계] 실시간 외환 환율 수집은 외곽 어댑터가 수행하며, 입력 파일은 PDF를 제외한 CSV/TSV/JSON/JSONL/YAML/Markdown/TXT로 한정한다.
 
 """Deterministic pure Decimal preliminary cost estimation and comparison engine."""
