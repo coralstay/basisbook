@@ -4,7 +4,7 @@
     "01-comparison-basis-guard": {
       "status": "PASS",
       "tests_run": 1,
-      "duration_millis": 40,
+      "duration_millis": 25,
       "output": "test_comparison_blocks_currency_period_and_basis_mismatch (tests.unit.test_domain_policies.TestDomainPolicies.test_comparison_blocks_currency_period_and_basis_mismatch) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     "02-claim-evidence-verifier": {
@@ -16,37 +16,37 @@
     "03-budget-and-tenant-guard": {
       "status": "PASS",
       "tests_run": 1,
-      "duration_millis": 1,
+      "duration_millis": 0,
       "output": "test_budget_circuit_breaker_and_ownership_authorization (tests.unit.test_domain_policies.TestDomainPolicies.test_budget_circuit_breaker_and_ownership_authorization) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     "04-domain-purity-ast-gate": {
       "status": "PASS",
       "tests_run": 1,
-      "duration_millis": 63,
-      "output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.061s\n\nOK"
+      "duration_millis": 46,
+      "output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.046s\n\nOK"
     },
     "05-onboarding-ssot-security-gate": {
       "status": "PASS",
       "tests_run": 1,
-      "duration_millis": 11,
-      "output": "test_real_catalog_passes_validation_and_cli_check (scripts.test_tech_stack_docs.TestTechStackDocs.test_real_catalog_passes_validation_and_cli_check) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.008s\n\nOK"
+      "duration_millis": 7,
+      "output": "test_real_catalog_passes_validation_and_cli_check (scripts.test_tech_stack_docs.TestTechStackDocs.test_real_catalog_passes_validation_and_cli_check) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK"
     },
     "06-estimation-four-strategies": {
       "status": "PASS",
       "tests_run": 1,
-      "duration_millis": 5,
-      "output": "test_003_supports_all_four_unit_price_selection_strategies (tests.unit.test_estimation_engine.TestEstimationEngine.test_003_supports_all_four_unit_price_selection_strategies) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+      "duration_millis": 3,
+      "output": "test_003_supports_all_four_unit_price_selection_strategies (tests.unit.test_estimation_engine.TestEstimationEngine.test_003_supports_all_four_unit_price_selection_strategies) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     "07-estimation-decimal-rollup-approval": {
       "status": "PASS",
       "tests_run": 1,
-      "duration_millis": 1,
+      "duration_millis": 0,
       "output": "test_007_triggers_human_approval_on_ungrounded_expired_or_threshold (tests.unit.test_estimation_engine.TestEstimationEngine.test_007_triggers_human_approval_on_ungrounded_expired_or_threshold) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     "08-hotel-p0-knapsack-optimizer": {
       "status": "PASS",
       "tests_run": 1,
-      "duration_millis": 4,
+      "duration_millis": 3,
       "output": "test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     "09-hotel-remodeling-2026-rates": {
