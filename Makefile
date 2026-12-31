@@ -5,7 +5,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 코드 변경 직후 실측 캡처·docsync·기술 스택·정적 온보딩 웹 허브·린트·보안 검증을
 #   일관된 명령으로 실행해 코드와 온보딩 문서·GitHub Pages 간 드리프트를 차단한다.
@@ -22,7 +22,7 @@ DOCSYNC_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/docsync,docsync)
 ACTIONLINT_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/actionlint,actionlint)
 REQ_LINT_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/req-lint,req-lint)
 
-.PHONY: help hooks lint security test test-domain test-scripts capture docsync-sync docsync-check tech-stack tech-stack-check use-cases-sync use-cases-check references-check cost-check license-check tf-validate site site-check sync-all estimate-demo hotel-demo hotel-ops-demo serve-onboarding verify-all
+.PHONY: help hooks lint security test test-domain test-scripts capture docsync-sync docsync-check tech-stack tech-stack-check use-cases-sync use-cases-check references-check formal-check cost-check license-check tf-validate site site-check sync-all estimate-demo hotel-demo hotel-ops-demo serve-onboarding verify-all
 
 help: ## 사용 가능한 타깃 목록 출력
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-22s %s\n", $$1, $$2}'
@@ -34,7 +34,7 @@ lint: ## 소스 헤더(source-header --strict) · 파이썬 린트(ruff) · 워�
 	$(SOURCE_HEADER_BIN) lint --strict .
 	$(RUFF_BIN) check src tests scripts references infra/terraform/check_cost_guardrails.py .githooks/pre-commit .githooks/pre-push
 	@if command -v $(ACTIONLINT_BIN) >/dev/null 2>&1; then $(ACTIONLINT_BIN); fi
-	@if command -v $(REQ_LINT_BIN) >/dev/null 2>&1; then $(REQ_LINT_BIN) check --strict docs/requirements/preliminary-estimation-srs.md docs/requirements/hotel-ops-and-remodeling-srs.md; fi
+	@if command -v $(REQ_LINT_BIN) >/dev/null 2>&1; then $(REQ_LINT_BIN) check --strict docs/requirements/preliminary-estimation-srs.md docs/requirements/hotel-ops-and-remodeling-srs.md docs/requirements/commerce-and-venue-srs.md; fi
 
 security: ## 비밀 키 유출 감사(gitleaks) 로컬 실행
 	$(GITLEAKS_BIN) detect --source . --no-git --redact
@@ -71,6 +71,9 @@ use-cases-check: ## 코드-유즈케이스 양방향 커버리지·정규화 AST
 
 references-check: ## 참고 도서·공표 기준·공식 문서 매니페스트(references/) 정합성 및 경로 비유출 검증
 	PYTHONDONTWRITEBYTECODE=1 python3 -B references/sync_references.py --check
+
+formal-check: ## Alloy 6·TLA+ TLC·Z3 SMT 정형명세 일괄 반증 검증
+	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/verify_formal_specs.py --write-evidence
 
 cost-check: ## Terraform $10 서버리스 정적 비용 가드레일 검증
 	PYTHONDONTWRITEBYTECODE=1 python3 -B infra/terraform/check_cost_guardrails.py
