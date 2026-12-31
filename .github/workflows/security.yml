@@ -5,7 +5,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] settlebook 보안·공급망 게이트 수준을 파이썬 컨테이너에 그대로 적용해
 #   비밀 키 유출, Dockerfile/Workflow 취약 구성, 컨테이너 HIGH/CRITICAL CVE, 금지 라이선스 유입을 병합 전에 차단한다.
@@ -60,8 +60,8 @@ jobs:
       - name: Build basisbook-api container image and run in-container HTTP smoke tests
         run: |
           docker build -t basisbook-api:security-scan .
-          docker run --rm --entrypoint python basisbook-api:security-scan -c '
-          import json, subprocess, time, urllib.request
+          docker run --rm -e BASISBOOK_API_TOKEN=ci-smoke-token --entrypoint python basisbook-api:security-scan -c '
+          import json, subprocess, time, urllib.error, urllib.request
           proc = subprocess.Popen(["python", "-m", "basisbook.api"])
           try:
               for _ in range(30):
@@ -74,16 +74,42 @@ jobs:
                       time.sleep(0.25)
               else:
                   raise RuntimeError("basisbook-api failed to become healthy")
+              with urllib.request.urlopen("http://127.0.0.1:8080/api/v1/capabilities", timeout=5) as resp:
+                  assert resp.status == 200
+              unauth_req = urllib.request.Request(
+                  "http://127.0.0.1:8080/api/v1/formats/validate",
+                  data=json.dumps({"filename": "quote.csv"}).encode(),
+                  headers={"Content-Type": "application/json"},
+                  method="POST",
+              )
+              try:
+                  urllib.request.urlopen(unauth_req, timeout=5)
+                  raise AssertionError("Expected HTTP 401 without Bearer token")
+              except urllib.error.HTTPError as err:
+                  assert err.code == 401, err.code
               for fname, expected in (("quote.pdf", False), ("quote.csv", True)):
                   req = urllib.request.Request(
                       "http://127.0.0.1:8080/api/v1/formats/validate",
                       data=json.dumps({"filename": fname}).encode(),
-                      headers={"Content-Type": "application/json"},
+                      headers={"Content-Type": "application/json", "Authorization": "Bearer ci-smoke-token"},
                       method="POST",
                   )
                   with urllib.request.urlopen(req, timeout=5) as resp:
                       body = json.loads(resp.read().decode())
                       assert body["is_allowed"] is expected, body
+              pii_req = urllib.request.Request(
+                  "http://127.0.0.1:8080/api/v1/formats/validate",
+                  data=json.dumps({"filename": "900101-1234567.csv"}).encode(),
+                  headers={"Content-Type": "application/json", "Authorization": "Bearer ci-smoke-token"},
+                  method="POST",
+              )
+              try:
+                  urllib.request.urlopen(pii_req, timeout=5)
+                  raise AssertionError("Expected HTTP 422 on Korean RRN input")
+              except urllib.error.HTTPError as err:
+                  assert err.code == 422, err.code
+                  err_body = err.read().decode()
+                  assert "900101-1234567" not in err_body
               print("IN_CONTAINER_HTTP_SMOKE_PASS")
           finally:
               proc.terminate()

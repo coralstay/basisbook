@@ -5,7 +5,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] Python 3.12 FastAPI 서비스를 월 $0~$10 스케일-투-제로 서버리스로 배포하고,
 #   카나리·블루그린·태그 롤백 워크플로가 트래픽·이미지를 교체해도 Terraform 드리프트(PLAN_RC=2)가 발생하지 않게 보호한다.
@@ -92,6 +92,7 @@ resource "google_cloud_run_v2_service" "api" {
       client_version,
       template[0].revision,
       template[0].containers[0].image,
+      template[0].containers[0].env,
       scaling,
       traffic,
     ]

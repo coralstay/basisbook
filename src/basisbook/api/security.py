@@ -5,13 +5,13 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
-# [왜] 공개 Cloud Run 엔드포인트에서 과도한 요청·대용량 페이로드 DoS·MIME 스니핑·클릭재킹·메모리 누수를
+# [왜] 공개 Cloud Run 엔드포인트에서 과도한 요청·대용량 페이로드 DoS·X-Forwarded-For 위조·비인가 계산 호출·MIME 스니핑을
 #   외부 인프라 비용 $0으로 1차 방어하고, 순수 표준 라이브러리로 작성해 프레임워크 없이도 단위 검증한다.
-# [동작] 입력: 클라이언트 식별자, 경로 분류(health/read/compute), 현재 시각 ->
-#   처리: IP 추적 상한(10,000) 내 토큰 버킷 차감·충전 및 Retry-After 산출 ->
-#   출력: RateLimitDecision(allowed, remaining_tokens, retry_after_seconds).
+# [동작] 입력: 클라이언트 헤더(X-Forwarded-For·Authorization/X-API-Key), 경로 분류(health/read/compute), 현재 시각 ->
+#   처리: 우측 신뢰 홉 IP 추출 -> 상수 시간 Bearer/API Key 검증 -> IP 상한(10,000) 토큰 버킷 차감 ->
+#   출력: RateLimitDecision 및 인증 판정 결과.
 # [확인] tests/unit/test_api_security.py 및 컨테이너 HTTP 통합 프로브.
 # [한계] 단일 인스턴스 인메모리 상태이므로 Cloud Run 다중 인스턴스 분산 속도 제한은 상용 Tier 1 Cloud Armor에서 보강한다.
 
@@ -19,6 +19,7 @@
 
 from __future__ import annotations
 
+import hmac
 import threading
 import time
 from collections import OrderedDict
@@ -27,6 +28,15 @@ from dataclasses import dataclass
 
 MAX_REQUEST_BODY_BYTES = 2 * 1024 * 1024  # 2 MiB hard cap against oversized JSON/CSV DoS
 MAX_TRACKED_CLIENT_KEYS = 10_000
+
+PUBLIC_UNAUTHENTICATED_PATHS: frozenset[str] = frozenset({
+    "/",
+    "/health",
+    "/ready",
+    "/api/v1/capabilities",
+    "/docs",
+    "/openapi.json",
+})
 
 STRICT_API_SECURITY_HEADERS: dict[str, str] = {
     "X-Content-Type-Options": "nosniff",
@@ -81,15 +91,49 @@ def classify_rate_limit_tier(method: str, path: str) -> str:
     return "compute"
 
 
-def extract_client_ip(x_forwarded_for: str | None, fallback_host: str | None) -> str:
-    """Extract the leading client IP from X-Forwarded-For or fallback peer address."""
+def extract_client_ip(
+    x_forwarded_for: str | None, fallback_host: str | None, *, trusted_proxy_hops: int = 1
+) -> str:
+    """Extract the rightmost trusted client IP from X-Forwarded-For to block left-hop spoofing."""
     if x_forwarded_for:
-        first_hop = x_forwarded_for.split(",", maxsplit=1)[0].strip()
-        if first_hop:
-            return first_hop[:64]
+        hops = [segment.strip() for segment in x_forwarded_for.split(",") if segment.strip()]
+        if hops:
+            hop_count = max(trusted_proxy_hops, 1)
+            selected_index = max(len(hops) - hop_count, 0)
+            return hops[selected_index][:64]
     if fallback_host:
         return fallback_host.strip()[:64]
     return "unknown"
+
+
+def verify_api_bearer_token(
+    request_path: str,
+    authorization_header: str | None,
+    api_key_header: str | None,
+    configured_token: str | None,
+    *,
+    require_auth: bool = False,
+) -> tuple[bool, int, str]:
+    """Verify constant-time Bearer/API Key auth for compute routes while keeping 4 public probes open."""
+    normalized_path = request_path.rstrip("/") or "/"
+    if normalized_path in PUBLIC_UNAUTHENTICATED_PATHS:
+        return True, 200, "PUBLIC_PROBE_ALLOWED"
+
+    expected_token = (configured_token or "").strip()
+    if not expected_token:
+        if require_auth:
+            return False, 503, "AUTH_NOT_CONFIGURED"
+        return True, 200, "AUTH_OPTIONAL_DEV_MODE"
+
+    presented = ""
+    if authorization_header and authorization_header.strip().lower().startswith("bearer "):
+        presented = authorization_header.strip()[7:].strip()
+    elif api_key_header:
+        presented = api_key_header.strip()
+
+    if presented and hmac.compare_digest(presented.encode("utf-8"), expected_token.encode("utf-8")):
+        return True, 200, "AUTHORIZED"
+    return False, 401, "UNAUTHORIZED"
 
 
 class BoundedTokenBucketLimiter:

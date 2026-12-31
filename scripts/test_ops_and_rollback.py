@@ -6,7 +6,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] settlebook 수준의 배포·롤백·보안·비용 방어 게이트가 파이썬 버전(basisbook)에서도
 #   회귀 없이 결정론적으로 동작하는지 오프라인 모의 실행으로 전부 검증한다.
@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -39,12 +40,14 @@ from app_tag_rollback import (  # noqa: E402
     compute_next_app_release_tag,
     format_app_release_annotation,
     parse_app_release_annotation,
+    run_app_tag_rollback,
     validate_app_release_tag,
 )
 from check_branch_protection import (  # noqa: E402
     EXPECTED_REQUIRED_CHECKS,
     evaluate_branch_protection,
     evaluate_production_environment,
+    evaluate_repository_rulesets,
 )
 from check_deploy_status import evaluate_live_snapshot, is_cloud_run_reserved_external_path  # noqa: E402
 from check_license_policy import (  # noqa: E402
@@ -164,20 +167,113 @@ class TestOpsAndRollbackGates(unittest.TestCase):
         live_pass = evaluate_live_snapshot(
             {"name": "basisbook-api", "ready": True, "min_instances": 0, "max_instances": 3, "cpu_throttling": True},
             {"gke_clusters": 0, "cloudsql_instances": 0},
-            [{"url": "https://example.run.app/health", "status_code": 200}],
+            [{"url": "https://example.run.app/health", "status_code": 200, "has_nosniff": True}],
         )
         self.assertEqual(live_pass["overall_status"], "PASS")
 
         live_orphan_fail = evaluate_live_snapshot(
             {"name": "basisbook-api", "ready": True, "min_instances": 0, "max_instances": 3, "cpu_throttling": True},
             {"gke_clusters": 1},
-            [{"url": "https://example.run.app/health", "status_code": 200}],
+            [{"url": "https://example.run.app/health", "status_code": 200, "has_nosniff": True}],
         )
         self.assertEqual(live_orphan_fail["overall_status"], "FAIL")
+
+        live_query_error_fail = evaluate_live_snapshot(
+            {"name": "basisbook-api", "ready": True, "min_instances": 0, "max_instances": 3, "cpu_throttling": True},
+            {"gke_clusters": None},
+            [{"url": "https://example.run.app/health", "status_code": 200, "has_nosniff": True}],
+        )
+        self.assertEqual(live_query_error_fail["overall_status"], "FAIL")
+
+        live_missing_nosniff_fail = evaluate_live_snapshot(
+            {"name": "basisbook-api", "ready": True, "min_instances": 0, "max_instances": 3, "cpu_throttling": True},
+            {"gke_clusters": 0},
+            [{"url": "https://example.run.app/health", "status_code": 200, "has_nosniff": False}],
+        )
+        self.assertEqual(live_missing_nosniff_fail["overall_status"], "FAIL")
+
+        good_ruleset = {
+            "name": "coralstay-main-standard",
+            "target": "branch",
+            "enforcement": "active",
+            "bypass_actors": [],
+            "rules": [
+                {"type": "required_signatures"},
+                {"type": "required_linear_history"},
+                {"type": "non_fast_forward"},
+                {"type": "deletion"},
+                {
+                    "type": "required_status_checks",
+                    "parameters": {
+                        "strict_required_status_checks_policy": True,
+                        "required_status_checks": [{"context": name} for name in EXPECTED_REQUIRED_CHECKS],
+                    },
+                },
+            ],
+        }
+        self.assertEqual(evaluate_repository_rulesets([good_ruleset])["overall_status"], "PASS")
+        bad_ruleset = {**good_ruleset, "bypass_actors": [{"actor_id": 1}]}
+        self.assertEqual(evaluate_repository_rulesets([bad_ruleset])["overall_status"], "FAIL")
 
         self.assertEqual(marker_for("drift-check-prod"), "<!-- incident-key:drift-check-prod -->")
         with self.assertRaises(ValueError):
             validate_webhook_url("http://insecure.example/hook")
+
+    def test_app_rollback_verifies_signature_removes_stale_tags_and_probes_health(self) -> None:
+        digest = "asia-northeast3-docker.pkg.dev/basisbook-coralstay/basisbook/basisbook-api@sha256:" + ("b" * 64)
+        annotation = format_app_release_annotation({
+            "project_id": "basisbook-coralstay",
+            "region": "asia-northeast3",
+            "service": "basisbook-api",
+            "revision": "basisbook-api-00001-ok",
+            "image_digest": digest,
+        })
+        service_payload = json.dumps({
+            "status": {
+                "url": "https://basisbook-api.run.app",
+                "traffic": [
+                    {"tag": "stable", "revisionName": "basisbook-api-00002-bad", "percent": 95},
+                    {"tag": "canary", "revisionName": "basisbook-api-00003-can", "percent": 5},
+                ],
+            }
+        })
+        recorded_commands: list[list[str]] = []
+
+        def fake_runner(command: list[str] | tuple[str, ...], _cwd: Path) -> subprocess.CompletedProcess[str]:
+            cmd_list = list(command)
+            recorded_commands.append(cmd_list)
+            if cmd_list[:3] == ["git", "tag", "-v"]:
+                return subprocess.CompletedProcess(cmd_list, 0, "Good signature", "")
+            if cmd_list[:3] == ["git", "tag", "-l"]:
+                return subprocess.CompletedProcess(cmd_list, 0, annotation, "")
+            if "services" in cmd_list and "describe" in cmd_list:
+                return subprocess.CompletedProcess(cmd_list, 0, service_payload, "")
+            if "revisions" in cmd_list and "describe" in cmd_list:
+                return subprocess.CompletedProcess(cmd_list, 0, digest + "\n", "")
+            return subprocess.CompletedProcess(cmd_list, 0, "ok", "")
+
+        result = run_app_tag_rollback(
+            REPOSITORY_ROOT,
+            target_tag="app-prod-20261228-1",
+            confirm_tag="app-prod-20261228-1",
+            execute=True,
+            runner=fake_runner,
+            health_prober=lambda url: {"url": f"{url}/health", "status_code": 200, "has_nosniff": True},
+        )
+        self.assertEqual(result["status"], "ROLLED_BACK")
+        self.assertEqual(result["removed_stale_tags"], ["canary"])
+        traffic_cmds = [cmd for cmd in recorded_commands if "update-traffic" in cmd]
+        self.assertTrue(any("--remove-tags=canary" in arg for arg in traffic_cmds[0]))
+
+        with self.assertRaises(RuntimeError):
+            run_app_tag_rollback(
+                REPOSITORY_ROOT,
+                target_tag="app-prod-20261228-1",
+                confirm_tag="app-prod-20261228-1",
+                execute=True,
+                runner=fake_runner,
+                health_prober=lambda url: {"url": f"{url}/health", "status_code": 503, "has_nosniff": False},
+            )
 
     def test_tampered_root_license_and_hardcoded_billing_id_are_blocked(self) -> None:
         self.assertEqual(DEFAULT_BILLING_ACCOUNT_ID, "")

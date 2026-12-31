@@ -5,7 +5,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] Cloud Run v2, Artifact Registry, WIF OIDC, Monitoring, Billing Budget에 필요한 API만 최소 활성화하고
 #   컨테이너 이미지 저장 비용 누수를 막기 위해 최근 10개 버전 보존 정리 정책을 적용한다.
@@ -57,10 +57,10 @@ resource "google_artifact_registry_repository" "docker" {
   }
 
   cleanup_policies {
-    id     = "delete-untagged-old"
+    id     = "delete-aged-beyond-keep-10"
     action = "DELETE"
     condition {
-      tag_state  = "UNTAGGED"
+      tag_state  = "ANY"
       older_than = "604800s"
     }
   }

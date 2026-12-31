@@ -577,15 +577,15 @@
         ]
       },
       "scripts/app_tag_rollback.py::resolve_app_release_tag": {
-        "signature": "def resolve_app_release_tag(repository_root: Path, target_tag: str, runner: CommandRunner=_default_runner) -> dict[str, Any]",
-        "ast_sha256": "db06567a38215234643e572761dd3eafa4be1eb65314f89d483dc2ab7f5ce438",
+        "signature": "def resolve_app_release_tag(repository_root: Path, target_tag: str, runner: CommandRunner=_default_runner, *, verify_signature: bool=True) -> dict[str, Any]",
+        "ast_sha256": "41420dfd1d1341d2341923778a331eabf81e375759ec8240eeea3d9c1fe73731",
         "use_cases": [
           "OPS-05"
         ]
       },
       "scripts/app_tag_rollback.py::run_app_tag_rollback": {
-        "signature": "def run_app_tag_rollback(repository_root: Path, *, target_tag: str, confirm_tag: str, execute: bool=False, runner: CommandRunner=_default_runner) -> dict[str, Any]",
-        "ast_sha256": "eb9f298effb11f9c38153a7e8cf940ba0e00f61645fd62984089aa9d3466b762",
+        "signature": "def run_app_tag_rollback(repository_root: Path, *, target_tag: str, confirm_tag: str, execute: bool=False, verify_signature: bool=True, runner: CommandRunner=_default_runner, health_prober: HealthProber=_default_health_prober) -> dict[str, Any]",
+        "ast_sha256": "66d7e8f77203f3ab778292704eccd563fe579d28f692f006394ad9942556e340",
         "use_cases": [
           "OPS-05"
         ]
@@ -605,8 +605,8 @@
         ]
       },
       "scripts/check_deploy_status.py::evaluate_live_snapshot": {
-        "signature": "def evaluate_live_snapshot(cloud_run_service: dict[str, Any] | None, orphan_counts: dict[str, int], probe_results: list[dict[str, Any]], *, capacity_tier: str='tier0') -> dict[str, Any]",
-        "ast_sha256": "c00dc0ef4ae4cd05ec5438882c504e2e029f842d0aad1e850952de818beb42ea",
+        "signature": "def evaluate_live_snapshot(cloud_run_service: dict[str, Any] | None, orphan_counts: dict[str, int | None], probe_results: list[dict[str, Any]], *, capacity_tier: str='tier0') -> dict[str, Any]",
+        "ast_sha256": "533a17eaaff638d5a78275d49db33dee62e0f9c66e1c85b73d9d738564cf3dcc",
         "use_cases": [
           "OPS-04",
           "OPS-07"
