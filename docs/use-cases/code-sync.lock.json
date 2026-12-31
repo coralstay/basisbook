@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "actor_count": 15,
-  "use_case_count": 61,
-  "implemented_use_case_count": 30,
+  "use_case_count": 69,
+  "implemented_use_case_count": 38,
   "planned_use_case_count": 31,
   "covered_domain_modules": [
     "src/basisbook/domain/budget_optimizer",
@@ -15,8 +15,8 @@
     "src/basisbook/domain/policies",
     "src/basisbook/domain/remodeling"
   ],
-  "tracked_symbol_count": 60,
-  "tracked_route_count": 9,
+  "tracked_symbol_count": 63,
+  "tracked_route_count": 13,
   "symbols": {
     "scripts/run_estimate_demo.py::build_sample_requests": {
       "signature": "def build_sample_requests() -> tuple[EstimateLineRequest, ...]",
@@ -30,6 +30,22 @@
       "ast_sha256": "c4291d7d13cf54807c973428ab843f5079075b9a1df17bd0b1c4c12fac29be03",
       "use_cases": [
         "UC-10"
+      ]
+    },
+    "src/basisbook/api/app.py::_register_workspace_routes": {
+      "signature": "def _register_workspace_routes(application: FastAPI) -> None",
+      "ast_sha256": "33fb399a6616cc07a7defac753e4fc031b829a31e7b1536e8ee7ddd459c19102",
+      "use_cases": [
+        "UC-66"
+      ]
+    },
+    "src/basisbook/api/app.py::_serve_workspace_html": {
+      "signature": "def _serve_workspace_html(filename: str) -> FileResponse",
+      "ast_sha256": "f30c37f95113efbe9de2a917ed5a90d49a753d166e421f442c7d59a6091b74db",
+      "use_cases": [
+        "UC-67",
+        "UC-68",
+        "UC-69"
       ]
     },
     "src/basisbook/api/privacy_guard.py::build_privacy_block_response": {
@@ -51,6 +67,13 @@
       "ast_sha256": "3a8585950d12f185bf35179479455c85c886819c1ba57acfcfb6c387fd652b25",
       "use_cases": [
         "UC-27"
+      ]
+    },
+    "src/basisbook/api/security.py::is_workspace_or_static_path": {
+      "signature": "def is_workspace_or_static_path(request_path: str) -> bool",
+      "ast_sha256": "86670f0409a59b44c2a574d9a975befd0237390c620201bbe5eeb3c03a49f59a",
+      "use_cases": [
+        "UC-66"
       ]
     },
     "src/basisbook/domain/budget_optimizer/optimizer.py::_collect_plan_approval_reasons": {
@@ -120,7 +143,9 @@
       "ast_sha256": "d51744f9382a2650af25a366d2d9fcdf2ae70da28504caed22818e83655a8d06",
       "use_cases": [
         "UC-58",
-        "UC-59"
+        "UC-59",
+        "UC-63",
+        "UC-65"
       ]
     },
     "src/basisbook/domain/commerce/engine.py::evaluate_venue_bundle_estimate": {
@@ -130,7 +155,9 @@
         "UC-12",
         "UC-57",
         "UC-60",
-        "UC-61"
+        "UC-61",
+        "UC-62",
+        "UC-64"
       ]
     },
     "src/basisbook/domain/commerce/engine.py::render_commerce_bundle_markdown": {
@@ -528,6 +555,38 @@
         "UC-39"
       ]
     },
+    "GET /audit": {
+      "handler": "get_compliance_audit_workspace",
+      "signature": "def get_compliance_audit_workspace() -> FileResponse",
+      "ast_sha256": "378e1c52e05a57469cf5c38442f2b5f4cb2a476e9cf07478e63d6671214602ee",
+      "use_cases": [
+        "UC-69"
+      ]
+    },
+    "GET /ops": {
+      "handler": "get_internal_ops_workspace",
+      "signature": "def get_internal_ops_workspace() -> FileResponse",
+      "ast_sha256": "94ea27fde62e937e0df133c0691c4f994daff03a45038e43e51a867d381c3a25",
+      "use_cases": [
+        "UC-67"
+      ]
+    },
+    "GET /partner": {
+      "handler": "get_linked_venue_partner_workspace",
+      "signature": "def get_linked_venue_partner_workspace() -> FileResponse",
+      "ast_sha256": "1ac733353f1abb3809d990b9fcece2b195de7b802e9885e7e8b2b084581ef9f3",
+      "use_cases": [
+        "UC-68"
+      ]
+    },
+    "GET /shop": {
+      "handler": "get_customer_shop_workspace",
+      "signature": "def get_customer_shop_workspace() -> FileResponse",
+      "ast_sha256": "b850c136d8de8b98a864d54f385b1d0942978d994331ce741a92e41f3a679a0e",
+      "use_cases": [
+        "UC-66"
+      ]
+    },
     "POST /api/v1/budget/optimize": {
       "handler": "post_budget_optimize",
       "signature": "def post_budget_optimize(payload: BudgetOptimizeRequest) -> dict[str, Any]",
@@ -551,7 +610,9 @@
         "UC-12",
         "UC-57",
         "UC-60",
-        "UC-61"
+        "UC-61",
+        "UC-62",
+        "UC-64"
       ]
     },
     "POST /api/v1/commerce/merchandise/estimate": {
@@ -560,7 +621,9 @@
       "ast_sha256": "ac57ea116343a9f820311e214edcc2623d22bf097704e735fb771108cc59aae3",
       "use_cases": [
         "UC-58",
-        "UC-59"
+        "UC-59",
+        "UC-63",
+        "UC-65"
       ]
     },
     "POST /api/v1/estimates/from-file": {
