@@ -5,14 +5,14 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # 01. 순수 도메인 모델 · 수치 비교 정책 · 14개 포트 계약
 
 <!-- [왜] 에이전트 오케스트레이션이나 데이터베이스 코드를 작성하기 전에, 절대 깨지면 안 되는 수치 정합성과 권한 경계를 외부 의존성 0개인 순수 파이썬으로 먼저 학습·고정한다. -->
 <!-- [동작] models.py, comparison_policy.py, claim_verification_policy.py, control_guard_policy.py, control_ports.py의 줄 번호 역추적 표, 1줄 파괴 반증 실험, 자가 점검 문항 5선을 정리한다. -->
-<!-- [확인] PYTHONPATH=src python3 -B -m unittest discover -s tests/unit -p "test_*.py" -v 및 make sync-all. -->
+<!-- [확인] PYTHONPATH=src python3 -B -m unittest discover -s tests/unit -p "test_*.py" -v 및 make sync-docs-and-evidence. -->
 <!-- [한계] 마크다운 보고서에서 DraftNumericClaim을 추출하는 구문 파서는 2단계 어댑터에서 연결한다. -->
 
 > 외부 라이브러리 의존성 `0`개인 순수 코어에서 수치 비교 오류, 환각 숫자 통과, 예산 폭주, 타 테넌트 권한 침해를 밀리초 단위 테스트로 반증한다.
@@ -31,7 +31,7 @@ updated_date: '2026-12-28'
 
 코드를 눈으로 읽는 대신 아래 1줄 파괴를 가설로 세우고 [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py)로 즉시 반증한다.
 
-- **실험 F1 (통화 혼동 차단 반증)**: [`comparison_policy.py`](../../src/basisbook/domain/policies/comparison_policy.py#L68-L77)의 `currency_mismatch` 분기를 제거한 뒤 `make test-domain`을 실행하면 `test_comparison_blocks_currency_period_and_basis_mismatch`가 실패한다.
+- **실험 F1 (통화 혼동 차단 반증)**: [`comparison_policy.py`](../../src/basisbook/domain/policies/comparison_policy.py#L68-L77)의 `currency_mismatch` 분기를 제거한 뒤 `make test-unit-domain`을 실행하면 `test_comparison_blocks_currency_period_and_basis_mismatch`가 실패한다.
 - **실험 F2 (환각 숫자 유입 차단 반증)**: [`claim_verification_policy.py`](../../src/basisbook/domain/policies/claim_verification_policy.py#L87-L94)에서 `referenced_fact_ids` 빈 값 검사를 제거하면 `test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers`가 실패한다.
 - **실험 F3 (교차 테넌트 승인 차단 반증)**: [`control_guard_policy.py`](../../src/basisbook/domain/policies/control_guard_policy.py#L73-L77)의 `actor_tenant_id != ownership_record.tenant_id` 검사를 제거하면 `test_budget_circuit_breaker_and_ownership_authorization`가 실패한다.
 - **실험 F4 (도메인 순수성 오염 반증)**: [`models.py`](../../src/basisbook/domain/models.py#L18)에 `import pydantic`을 한 줄 넣으면 `test_domain_core_imports_only_stdlib_and_domain_modules`의 추상 구문 트리 검사가 즉시 차단한다.

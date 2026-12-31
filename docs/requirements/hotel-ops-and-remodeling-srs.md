@@ -5,14 +5,14 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # 호텔 운영 조달 및 호텔 리모델링 가견적 · 예산 최적화 요구사항 명세서 (`SRS` · `EARS`)
 
 <!-- [왜] 호텔 내부 운영(구매·인력·경비)과 호텔 리모델링(건축·실내건축 표준품셈 일위대가) 요청이 예산 상한 안에서 객관적 증빙과 수학적 최적화로 결정되도록 요구사항을 고정한다. -->
 <!-- [동작] 상위 목표(G-101~G-103), 환경 가정(ASM-101~ASM-102), 기능 요구사항(FR-101~FR-106), 정량 품질 요구사항(NFR-101~NFR-102)과 검증 식별자(TEST-101~TEST-108)를 매핑한다. -->
-<!-- [확인] ~/githubs/bin/req-lint check --strict docs/requirements/hotel-ops-and-remodeling-srs.md 및 make test-domain. -->
+<!-- [확인] ~/githubs/bin/req-lint check --strict docs/requirements/hotel-ops-and-remodeling-srs.md 및 make test-unit-domain. -->
 <!-- [한계] 고객군별 주변 음식점·액티비티 제휴 패키지(경계 C)와 표준품셈 정형(CSV/JSON/YAML) 단가표 일괄 적재 어댑터는 2차 단계에서 연결하며 PDF 변환은 제외한다. -->
 
 ## 1. 시스템 목적 및 상위 목표 (`Goals`)

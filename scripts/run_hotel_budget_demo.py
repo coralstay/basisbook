@@ -6,14 +6,14 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 호텔 월 예산 상한(예: 4,000만 원) 안에서 필수 P0(안전·객실 가동) 선배정, 무증빙 P0 강등,
 #   최소 수량 분리, 호텔 객실 리모델링 일위대가 적산, 잔여 예산 배낭 최적화가 어떻게 결합되는지 즉시 확인한다.
 # [동작] 입력: [--budget-krw 40000000] ->
 #   처리: 호텔 객실 리모델링 2개 등급 일위대가 산출 + 호텔 운영 구매 요청 5건 조합 -> optimize_budget_allocation 실행 ->
 #   출력: 마크다운 예산 배분안 표준출력 및 종료 코드 0.
-# [확인] make hotel-demo 또는 PYTHONPATH=src python3 -B scripts/run_hotel_budget_demo.py.
+# [확인] make demo-hotel-budget-knapsack 또는 PYTHONPATH=src python3 -B scripts/run_hotel_budget_demo.py.
 # [한계] 리모델링 투입 품(worker_days)은 예시 수치이며 공식 표준품셈 정형(CSV/TSV/JSON/YAML) 단가표 적재 전까지 승인 대기로 표시된다.
 
 """Runnable hotel operations + remodeling budget optimization CLI demonstration."""

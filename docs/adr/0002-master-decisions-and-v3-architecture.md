@@ -15,7 +15,7 @@ updated_date: '2027-01-01'
 
 <!-- [왜] 3차례 11개 독립 적대적 반증 감사(호텔/FM·가치평가·세법·노무·인허가·개인정보·저작권·운영 파이프라인)를 거쳐 사용자가 확정한 1안(D01~D32, D26=C)을 저장소 내부 단일 정본으로 고정해 후속 PR 간 모순과 재논의를 차단한다. -->
 <!-- [동작] Why·How·Verify·Limit 프레임워크로 v3.0 5계층 플러그인 아키텍처, D01~D32 확정표, 15개 국가 전문자격사 협업 경계, 4등급 저작권 위생 규칙, P0->Tier 0->플러그인 PR 실행 순서를 명문화한다. -->
-<!-- [확인] docs/use-cases/00-complete-user-use-case-specification.md(UC-01~28 1:1 매핑), make verify-all. -->
+<!-- [확인] docs/use-cases/00-complete-user-use-case-specification.md(UC-01~28 1:1 매핑), make verify-gates-and-tests. -->
 <!-- [한계] 본 문서는 의사결정 정본이며 각 결정의 실제 코드 반영 여부는 PR별 테스트와 docs/docsync/VERIFICATION.md 기계 실측으로만 완료 판정한다. -->
 
 ## 1. 왜 이 결정이 필요한가 (Why · 배경과 반증 요약)
@@ -99,7 +99,7 @@ updated_date: '2027-01-01'
 
 ## 3. 무엇으로 확인하는가 (Verify · 판정 기준)
 
-1. **명세 및 다이어그램 정합성**: 비즈니스 정본([`docs/use-cases/catalog.json`](../use-cases/catalog.json), `12`대 액터 `55`건)과 운영 정본([`docs/runbooks/ops-use-cases.json`](../runbooks/ops-use-cases.json), `2`대 액터 `8`건), 자동 생성 `Mermaid` 액터 다이어그램 2종([`01-actor-use-case-diagrams.md`](../use-cases/01-actor-use-case-diagrams.md), [`ops-actor-use-case-diagrams.md`](../runbooks/ops-actor-use-case-diagrams.md))이 `make use-cases-check` 및 `make site-check`에서 `0`건 위반으로 통과한다.
+1. **명세 및 다이어그램 정합성**: 비즈니스 정본([`docs/use-cases/catalog.json`](../use-cases/catalog.json), `12`대 액터 `55`건)과 운영 정본([`docs/runbooks/ops-use-cases.json`](../runbooks/ops-use-cases.json), `2`대 액터 `8`건), 자동 생성 `Mermaid` 액터 다이어그램 2종([`01-actor-use-case-diagrams.md`](../use-cases/01-actor-use-case-diagrams.md), [`ops-actor-use-case-diagrams.md`](../runbooks/ops-actor-use-case-diagrams.md))이 `make check-use-cases-and-ast` 및 `make check-onboarding-site`에서 `0`건 위반으로 통과한다.
 2. **공개 저장소 위생**: `scripts/check_license_policy.py`가 루트 `LICENSE` 공식 `Apache-2.0` 본문 무결성을 검증하고, 저장소 전체에서 청구 계정 하드코딩 문자열이 `0`건임을 확인한다.
 3. **후속 PR 단계 검증**: 각 PR에서 P0 차단 해제 -> `Tier 0` 실배포·이중 태그 롤백(`10~20초`) 실증 -> 도메인별 골든 테스트 및 추상 구문 트리 경계 테스트 통과로 단계별 완료를 판정한다.
 

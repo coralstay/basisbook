@@ -12,7 +12,7 @@ updated_date: '2027-01-01'
 
 <!-- [왜] 호텔·사무/IT·시설·노무·건축/인허가·자금/보험·가치평가/세무/회계·감사/15개 전문자격사 12대 비즈니스 액터의 55개 유즈케이스와 차단 경계를 코드 구현 전 완전 명세해 기능 누락과 법적 경계 이탈을 막는다. -->
 <!-- [동작] 12대 비즈니스 액터(A01~A12), 55개 유즈케이스(구현·검증 완료 20건 + 명세 확정 35건)와 코드·API 1:1 추적 표를 유지하며, 액터별 Mermaid 다이어그램(01-actor-use-case-diagrams.md) 및 분리된 운영 유즈케이스(docs/runbooks/ops-actor-use-case-diagrams.md)와 동기화한다. -->
-<!-- [확인] docs/use-cases/catalog.json(55건 1:1 일치), make use-cases-check, make site-check, make docsync-check. -->
+<!-- [확인] docs/use-cases/catalog.json(55건 1:1 일치), make check-use-cases-and-ast, make check-onboarding-site, make check-docsync-ledger. -->
 <!-- [한계] 내부 기준 데이터·플랫폼/SRE 운영 유즈케이스(A13~A14 · OPS-01~OPS-08)는 docs/runbooks/ops-use-cases.json과 ops-actor-use-case-diagrams.md로 물리 분리해 관리한다. -->
 
 > 정본 카탈로그: [`catalog.json`](catalog.json) · 액터별 Mermaid 다이어그램(13장): [`01-actor-use-case-diagrams.md`](01-actor-use-case-diagrams.md) · 요약 지도: [`README.md`](README.md) · 분리된 운영 유즈케이스(`A13`~`A14` · `OPS-01`~`08`): [`ops-actor-use-case-diagrams.md`](../runbooks/ops-actor-use-case-diagrams.md) · 확정 의사결정: [`ADR-0002`](../adr/0002-master-decisions-and-v3-architecture.md) · 36종 분류 다이어그램: [`16-full-expenditure-taxonomy-and-crawl-boundary.md`](16-full-expenditure-taxonomy-and-crawl-boundary.md)
@@ -426,7 +426,7 @@ updated_date: '2027-01-01'
 
 | 구현 단계 | 포함 유즈케이스 | 건수 | 검증 기준 |
 | :--- | :--- | :---: | :--- |
-| **1단계 (구현·검증 완료)** | `UC-01 ~ UC-11`, `UC-13 ~ UC-17` | `16`건 | 단위 테스트 `54/54` · 반증 실험 `13/13` · `make verify-all` 통과 |
+| **1단계 (구현·검증 완료)** | `UC-01 ~ UC-11`, `UC-13 ~ UC-17` | `16`건 | 단위 테스트 `54/54` · 반증 실험 `13/13` · `make verify-gates-and-tests` 통과 |
 | **P0 차단 해제 (즉시 후속 PR)** | `UC-27`, `UC-28` + `UC-08`(버킷 상한)·`UC-10`(산안비 2025 보정) + `D03`/`D31`/`D32` | `2`건 신규 + `2`건 보강 | PII `HTTP 422` 차단 · 금지명칭 차단 · 인증/프로브 정합 · `Tier 0` GCP 실배포 및 이중 태그 롤백 실증 |
 | **2단계 (운영·노무·FM·인허가 PR)** | `UC-12`, `UC-18`, `UC-19`, `UC-20`, `UC-21`, `UC-23`, `UC-24` | `7`건 | 2026~33 노무·8단계 임계치·6대+ 법정안전·5대권역 지자체 조례 팩 골든 테스트 |
 | **3단계 (가치평가·세무·회계 PR)** | `UC-22`, `UC-25`, `UC-26` | `3`건 | 다중 가치평가 9종·러시모어·6분기 취득세·5대세목·`K-IFRS` 8종 이중원장 골든 테스트 |
@@ -439,7 +439,7 @@ updated_date: '2027-01-01'
 
 1. **정방향 AST 검증 (`Use Case -> Code`)**: 모든 `UC-01~28`의 `primary_module`, `target_module`, `logic_flow[].code_path`, `symbol_name`, `test_path` 실존 및 구현 상태 모순 검사(`PLANNED`인데 `target_module`이 이미 실존하면 실패).
 2. **역방향 100% 커버리지 (`Code -> Use Case`)**: `src/basisbook/domain/*`의 모든 도메인 패키지와 `src/basisbook/api/app.py`의 모든 비즈니스 FastAPI 라우트가 최소 1개 `IMPLEMENTED` 유즈케이스에 연결되어야 통과.
-3. **정규화 AST 지문 잠금 (`docs/use-cases/code-sync.lock.json`)**: 주석·줄 번호를 제거한 파이썬 AST 구조와 함수 시그니처의 `SHA-256`을 기록해, 로직·매개변수가 1줄이라도 바뀌면 영향받는 `UC-xx` 목록을 출력하고 `make use-cases-sync` 전까지 CI 차단.
+3. **정규화 AST 지문 잠금 (`docs/use-cases/code-sync.lock.json`)**: 주석·줄 번호를 제거한 파이썬 AST 구조와 함수 시그니처의 `SHA-256`을 기록해, 로직·매개변수가 1줄이라도 바뀌면 영향받는 `UC-xx` 목록을 출력하고 `make sync-use-cases-and-diagrams` 전까지 CI 차단.
 4. **삼각 문서 자동 동기화**: `catalog.json`과 실제 코드 AST에서 본 절과 `docs/use-cases/README.md`, `GitHub Pages`(`docs/data.json`)를 자동 생성해 수동 불일치 원천 차단.
 
 <!-- use-case-sync:start id="spec.code-map" -->

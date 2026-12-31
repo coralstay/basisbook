@@ -6,14 +6,14 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 원시 테스트 캡처 단계에서 로컬 홈 경로가 누출되거나 JUnit XML·실험 로그 구조가 깨지는 것을 사전에 차단한다.
 # [동작] 입력: sanitize_output_text, run_unittest_suite_to_junit, capture_experiment_logs ->
 #   처리: 경로 살균, JUnit XML 속성 정합성, 5종 반증 실험 PASS 캡처 검증 ->
 #   출력: unittest PASS/FAIL 판정.
 # [확인] PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_capture_evidence.py -v.
-# [한계] 외부 바이너리(gitleaks, source-header) 실행 자체는 make capture 통합 실행에서 검증한다.
+# [한계] 외부 바이너리(gitleaks, source-header) 실행 자체는 make capture-evidence-snapshots 통합 실행에서 검증한다.
 
 """Unit tests for scripts/capture_evidence.py."""
 

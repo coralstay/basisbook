@@ -196,7 +196,7 @@
       "title": "4가지 가격 결정 기준(최저가 · 절사평균 · 최근 실거래가 · 표준단가표)으로 가견적 비교하기",
       "situation": "같은 구매 목록이라도 '최저가 기준'으로 뽑은 예산과 '작년 실제 발주 단가 기준'으로 뽑은 예산이 얼마나 차이 나는지 나란히 보고 싶다.",
       "expected_outcome": "4가지 단가 채택 기준 중 원하는 두 기준의 가견적을 동시에 계산해 항목별 차액(원)과 증감률(%)을 비교표로 보여준다.",
-      "verify_command": "make estimate-demo",
+      "verify_command": "make demo-preliminary-estimate",
       "test_path": "tests/unit/test_estimation_engine.py",
       "logic_flow": [
         {
@@ -284,7 +284,7 @@
       "title": "성수기 객실 점유율에 맞춘 하우스키핑 외주 인력과 운영 경비 산출하기",
       "situation": "연말 객실 예약이 95%에 도달해 정규 인력만으로 체크인 시간 내 객실 정비가 불가능하다. 추가 외주 인력(인·일)과 세탁·운반 경비를 가견적하고 근거 보고서를 뽑아야 한다.",
       "expected_outcome": "투입 공수(노무)와 운반·세탁(경비)을 기준 노임·견적과 연결해 원가표와 출처 부록이 담긴 마크다운 가견적서로 출력한다.",
-      "verify_command": "make estimate-demo",
+      "verify_command": "make demo-preliminary-estimate",
       "test_path": "tests/unit/test_estimation_engine.py",
       "logic_flow": [
         {
@@ -439,7 +439,7 @@
       "title": "남은 예산 안에서 대체 옵션(표준 대 프리미엄)을 조합해 총 가치가 최대인 구매안 찾기",
       "situation": "잔여 예산 1,000만 원에서 복도 리모델링 프리미엄(700만 원)을 고르면 다른 개선을 1개밖에 못 하지만, 표준 등급(400만 원)으로 낮추면 LED 절전(300만 원)과 욕실 보수(300만 원)를 함께 할 수 있다.",
       "expected_outcome": "4축 가중 가치 점수(재무·고객·성수기·공급위험)를 계산한 뒤 다중 선택 배낭 동적 계획법으로 전체 가치가 가장 높은 조합을 정확히 찾아내고 보고서를 출력한다.",
-      "verify_command": "make hotel-demo",
+      "verify_command": "make demo-hotel-budget-knapsack",
       "test_path": "tests/unit/test_hotel_budget_and_remodeling.py",
       "logic_flow": [
         {
@@ -520,7 +520,7 @@
       "title": "조달청 2026 제비율 · 휴업 객실 매출 손실까지 합쳐 리모델링과 운영 구매를 함께 비교하기",
       "situation": "5층 6실 리모델링은 공사비만 드는 것이 아니라 공사 기간 7일 동안 객실을 못 팔아 생기는 휴업 기회비용(6실 × 16만 원 × 7일)도 발생한다. 이 리모델링을 다른 운영 구매 요청과 같은 월 예산 안에서 비교하고 싶다.",
       "expected_outcome": "2026 조달청 제비율(건강보험 3.595% · 국민연금 4.75% · 장기요양 13.14% · 재료비 제외 이윤 · 부가가치세)로 공사비를 계산하고, 휴업 기회비용과 미검증 품셈 승인 경고를 붙여 배낭 최적화 옵션으로 변환한다.",
-      "verify_command": "make hotel-demo",
+      "verify_command": "make demo-hotel-budget-knapsack",
       "test_path": "tests/unit/test_hotel_budget_and_remodeling.py",
       "logic_flow": [
         {
@@ -564,7 +564,7 @@
       "title": "환각 수치 · 만료 견적 · 예산 폭주 · 타 테넌트 무단 승인 차단하기",
       "situation": "대규모 언어 모델이 문서에 없는 숫자를 지어내거나, 유효기간이 지난 견적이 섞이거나, 무한 루프로 토큰 예산을 넘기거나, 다른 호텔(타 테넌트) 사용자가 승인 신호를 보내는 사고를 막아야 한다.",
       "expected_outcome": "출처·계산 기록이 없는 수치는 출력을 차단하고, 만료 견적·미검증 품셈은 승인 대기로 멈추며, 예산 초과 및 타 테넌트 제어 요청은 즉시 BLOCK한다.",
-      "verify_command": "make test-domain",
+      "verify_command": "make test-unit-domain",
       "test_path": "tests/unit/test_domain_policies.py",
       "logic_flow": [
         {
@@ -643,7 +643,7 @@
       "title": "성급(1~5성)·객실 수·점유율만 넣어 USALI 12판 월간 운영 가견적 뽑기 (2026 노무·4대보험·린넨 PAR)",
       "situation": "150실 4성급 호텔이 예상 점유율 82%, 평균객실단가 185,000원, 외주 24시간 세탁 조건으로 다음 달 인건비(프런트 3교대 야간 50% 가산 포함)·하우스키핑·어메니티·린넨 PAR·식음료·시설(POM)·에너지(EWW)·FF&E 적립금 가견적을 산출해야 한다.",
       "expected_outcome": "2026년 최저임금(10,320원)·4대보험 사업주 부담률(숙박업 산재 0.86% 포함)·성급별 하우스키핑 생산성·린넨 4 PAR 부족분 P0 분리·USALI 12판 GOP/CPOR/RevPAR 보고서를 자동 산출한다.",
-      "verify_command": "make hotel-ops-demo",
+      "verify_command": "make demo-hotel-usali-ops",
       "test_path": "tests/unit/test_hotel_operations_engine.py",
       "logic_flow": [
         {

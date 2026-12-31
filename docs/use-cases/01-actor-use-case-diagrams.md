@@ -12,7 +12,7 @@ updated_date: '2027-01-01'
 
 <!-- [왜] 12대 비즈니스 액터(구매·총지배인·F&B/OTA·컨시어지·사무/IT·노무·시설·건축/인허가·자금/보험·자산/세무/회계·보안/감사·15개 전문자격사)가 사용하는 55개 유즈케이스를 한눈에 파악하고 코드와 동기화한다. -->
 <!-- [동작] scripts/sync_use_cases.py가 docs/use-cases/catalog.json에서 총괄 Mermaid 1장과 액터별 상세 Mermaid 12장(총 13장)을 결정론적으로 자동 생성한다. -->
-<!-- [확인] make use-cases-check (catalog.json과 본 문서 간 불일치 0건 검증). -->
+<!-- [확인] make check-use-cases-and-ast (catalog.json과 본 문서 간 불일치 0건 검증). -->
 <!-- [한계] 내부 기준 데이터·플랫폼/SRE 운영 유즈케이스(A13~A14 · OPS-01~OPS-08)는 의도적으로 분리해 docs/runbooks/ops-actor-use-case-diagrams.md에서 별도 관리한다. -->
 
 > 비즈니스 정본: [`catalog.json`](catalog.json) · 요약 지도: [`README.md`](README.md) · 상세 명세서: [`00-complete-user-use-case-specification.md`](00-complete-user-use-case-specification.md) · 분리된 운영 다이어그램(`A13`~`A14`): [`ops-actor-use-case-diagrams.md`](../runbooks/ops-actor-use-case-diagrams.md)

@@ -495,7 +495,7 @@ def _compare_symbol_maps(
             findings.append({
                 "code": f"{code_prefix}LOCK_SYMBOL_ADDED",
                 "path": str(LOCK_REL_PATH),
-                "message": f"New symbol '{symbol_key}' missing from {LOCK_REL_PATH} (run make use-cases-sync)",
+                "message": f"New symbol '{symbol_key}' missing from {LOCK_REL_PATH} (run make sync-use-cases-and-diagrams)",
             })
             continue
         if (
@@ -508,14 +508,14 @@ def _compare_symbol_maps(
                 "path": symbol_key.split("::", 1)[0],
                 "message": (
                     f"Code AST/signature changed in '{symbol_key}' -> review affected use cases [{affected}] "
-                    "and run 'make use-cases-sync'"
+                    "and run 'make sync-use-cases-and-diagrams'"
                 ),
             })
     for removed_key in sorted(set(committed_symbols) - set(computed_symbols)):
         findings.append({
             "code": f"{code_prefix}LOCK_SYMBOL_REMOVED",
             "path": str(LOCK_REL_PATH),
-            "message": f"Stale symbol '{removed_key}' in {LOCK_REL_PATH} (run make use-cases-sync)",
+            "message": f"Stale symbol '{removed_key}' in {LOCK_REL_PATH} (run make sync-use-cases-and-diagrams)",
         })
     return findings
 
@@ -538,7 +538,7 @@ def compare_code_sync_lock(
                 "path": "src/basisbook/api/app.py",
                 "message": (
                     f"API handler for '{route_key}' changed -> review affected use cases [{affected}] "
-                    "and run 'make use-cases-sync'"
+                    "and run 'make sync-use-cases-and-diagrams'"
                 ),
             })
     if "operations" in computed_lock or "operations" in committed_lock:
@@ -553,7 +553,7 @@ def compare_code_sync_lock(
         findings.append({
             "code": "LOCK_METADATA_DRIFT",
             "path": str(LOCK_REL_PATH),
-            "message": f"{LOCK_REL_PATH} metadata drifted from catalog/code (run make use-cases-sync)",
+            "message": f"{LOCK_REL_PATH} metadata drifted from catalog/code (run make sync-use-cases-and-diagrams)",
         })
     return findings
 
@@ -659,7 +659,7 @@ def _check_expected_file(
         return [{
             "code": code,
             "path": str(rel_path),
-            "message": f"{rel_path} {label} drifted from catalog/code (run make use-cases-sync)",
+            "message": f"{rel_path} {label} drifted from catalog/code (run make sync-use-cases-and-diagrams)",
         }]
     return []
 
@@ -724,7 +724,7 @@ def sync_or_check_use_cases(repository_root: Path, *, write: bool) -> dict[str, 
         findings.append({
             "code": "MISSING_CODE_SYNC_LOCK",
             "path": str(LOCK_REL_PATH),
-            "message": f"Missing {LOCK_REL_PATH} (run make use-cases-sync)",
+            "message": f"Missing {LOCK_REL_PATH} (run make sync-use-cases-and-diagrams)",
         })
     else:
         findings.extend(compare_code_sync_lock(json.loads(lock_path.read_text(encoding="utf-8")), lock_payload))
