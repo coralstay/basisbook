@@ -558,9 +558,9 @@
   "operations": {
     "actor_count": 2,
     "use_case_count": 8,
-    "implemented_use_case_count": 5,
-    "planned_use_case_count": 3,
-    "tracked_symbol_count": 17,
+    "implemented_use_case_count": 6,
+    "planned_use_case_count": 2,
+    "tracked_symbol_count": 18,
     "symbols": {
       "infra/terraform/check_cost_guardrails.py::evaluate_terraform_cost_guardrails": {
         "signature": "def evaluate_terraform_cost_guardrails(terraform_dir: pathlib.Path) -> list[str]",
@@ -569,9 +569,16 @@
           "OPS-07"
         ]
       },
+      "references/sync_references.py::reject_unauthorized_html_scraping": {
+        "signature": "def reject_unauthorized_html_scraping(manifest: Mapping[str, Any]) -> list[dict[str, Any]]",
+        "ast_sha256": "20814af0e4102a30337a194f5b7ff382e6bdf5adee56ea06d53fe2ea0aaefb34",
+        "use_cases": [
+          "OPS-03"
+        ]
+      },
       "references/sync_references.py::validate_references_hub": {
         "signature": "def validate_references_hub(repository_root: Path, manifest: Mapping[str, Any]) -> list[str]",
-        "ast_sha256": "7d9166708ed66c2442553235aeea86aab01de37ed5755f7eba037fb98b92d2f3",
+        "ast_sha256": "2c69cc1fcc8eca420f9ff23b162992f710f7ea72c4f7a3a121e3fba54df43131",
         "use_cases": [
           "OPS-03"
         ]
