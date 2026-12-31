@@ -5,7 +5,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] PDF 변환 오차를 원천 배제하고, 파일로 직접 주어진 CSV·TSV·JSON·JSONL·YAML·Markdown·TXT에서
 #   행 번호·줄 번호·JSON Pointer 좌표를 유지한 채 Decimal 단가 후보(UnitPriceCandidate)를 결정론적으로 추출한다.
@@ -77,7 +77,7 @@ def _parse_decimal_field(raw_value: Any, field_name: str, coordinate_label: str)
     try:
         return Decimal(cleaned)
     except InvalidOperation as error:
-        raise ValueError(f"Invalid decimal '{raw_value}' for '{field_name}' at {coordinate_label}") from error
+        raise ValueError(f"Invalid decimal value for '{field_name}' at {coordinate_label}") from error
 
 
 def _parse_optional_date(raw_value: Any) -> date | None:

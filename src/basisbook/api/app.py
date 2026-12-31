@@ -5,12 +5,13 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
-# [왜] 순수 도메인 코어(가견적·호텔 운영 USALI 12판·P0/P1 배낭 최적화·7종 입력 형식 정책)를
+# [왜] 순수 도메인 코어(가견적·호텔 운영 USALI 12판·P0/P1 배낭 최적화·7종 입력 형식 정책·규정준수 봉투)를
 #   Google Cloud Run v2에서 HTTPS로 즉시 호출·프로브·카나리·블루그린·태그 롤백 검증할 수 있는 경량 API 서버를 제공한다.
 # [동작] 입력: HTTP 요청 ->
-#   처리: 본문 크기 2 MiB 검사 -> 3등급 토큰 버킷 속도 제한 -> Pydantic 2 검증 -> 순수 도메인 엔진 호출 ->
+#   처리: 본문 크기 2 MiB 검사 -> 3등급 토큰 버킷 속도 제한 -> 입구 개인·신용정보 HTTP 422 차단 ->
+#   사전 고지(HTTP 428) 게이트 -> Pydantic 2 검증 -> 순수 도메인 엔진 호출 -> ComplianceGuardedArtifact 비우회 포장 ->
 #   OWASP 보안 헤더 및 X-Basisbook-Revision(K_REVISION) 주입 -> 구조화 JSON 로그 기록 ->
 #   출력: 결정론적 JSON 응답(Decimal 문자열 보존).
 # [확인] 컨테이너 pytest/unittest 통합 검증, Cloud Run 라이브 프로브(/, /health, /ready, /api/v1/capabilities).
@@ -32,6 +33,10 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 
+from basisbook.api.privacy_guard import (
+    build_privacy_block_response,
+    scan_raw_bytes_for_prohibited_data,
+)
 from basisbook.api.schemas import (
     BudgetOptimizeRequest,
     EstimateFromFileRequest,
@@ -51,6 +56,11 @@ from basisbook.domain.budget_optimizer.models import BudgetRequestItem, ItemValu
 from basisbook.domain.budget_optimizer.optimizer import (
     optimize_budget_allocation,
     render_budget_plan_markdown,
+)
+from basisbook.domain.compliance import (
+    ForbiddenStatutoryTitleError,
+    verify_notice_acknowledgment,
+    wrap_compliance_guarded_artifact,
 )
 from basisbook.domain.estimation.engine import compute_preliminary_estimate
 from basisbook.domain.estimation.formatter import render_estimate_markdown
@@ -72,6 +82,13 @@ from basisbook.domain.policies.input_format_policy import (
 )
 
 APP_VERSION = "0.1.0"
+DEFAULT_DATA_EFFECTIVE_DATE = "2026-09-01"
+COMPUTE_COMPLIANCE_PATHS: frozenset[str] = frozenset({
+    "/api/v1/estimates/from-file",
+    "/api/v1/hotel/operations/estimate",
+    "/api/v1/budget/optimize",
+    "/api/v1/procurement/classify",
+})
 _logger = logging.getLogger("basisbook.api")
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
@@ -137,6 +154,69 @@ def _apply_security_headers(response: Response, request_path: str, k_revision: s
     response.headers["X-RateLimit-Remaining"] = str(remaining)
 
 
+def _base_error_headers(k_revision: str, request_id: str) -> dict[str, str]:
+    return {**STRICT_API_SECURITY_HEADERS, "X-Basisbook-Revision": k_revision, "X-Request-Id": request_id}
+
+
+async def _check_ingress_body_and_privacy(
+    request: Request, k_revision: str, request_id: str
+) -> Response | None:
+    if request.method.upper() not in {"POST", "PUT", "PATCH"}:
+        return None
+    raw_body = await request.body()
+    if len(raw_body) > MAX_REQUEST_BODY_BYTES:
+        return JSONResponse(
+            status_code=413,
+            content={"error": "payload_too_large", "max_bytes": MAX_REQUEST_BODY_BYTES},
+            headers=_base_error_headers(k_revision, request_id),
+        )
+    privacy_report = scan_raw_bytes_for_prohibited_data(raw_body)
+    if not privacy_report.is_clean:
+        return JSONResponse(
+            status_code=422,
+            content=build_privacy_block_response(privacy_report),
+            headers=_base_error_headers(k_revision, request_id),
+        )
+    return None
+
+
+def _check_notice_ack_gate(request: Request, k_revision: str, request_id: str) -> Response | None:
+    if request.url.path not in COMPUTE_COMPLIANCE_PATHS:
+        return None
+    if os.environ.get("BASISBOOK_REQUIRE_NOTICE_ACK", "false").strip().lower() != "true":
+        return None
+    acknowledged = request.headers.get("x-basisbook-notice-ack", "").strip().lower() == "true"
+    notice_version = request.headers.get("x-basisbook-notice-version", "").strip()
+    decision = verify_notice_acknowledgment(notice_acknowledged=acknowledged, notice_version=notice_version)
+    if not decision.is_acknowledged:
+        return JSONResponse(
+            status_code=decision.http_status_if_blocked,
+            content={
+                "error": decision.reason_code,
+                "required_notice_version": decision.required_notice_version,
+            },
+            headers=_base_error_headers(k_revision, request_id),
+        )
+    return None
+
+
+def _wrap_compute_response(
+    domain_key: str, payload: dict[str, Any], *, data_effective_date: str = DEFAULT_DATA_EFFECTIVE_DATE
+) -> dict[str, Any]:
+    try:
+        artifact = wrap_compliance_guarded_artifact(
+            domain_key=domain_key,
+            payload=payload,
+            data_effective_date=data_effective_date,
+        )
+    except ForbiddenStatutoryTitleError as compliance_error:
+        raise HTTPException(
+            status_code=422,
+            detail={"error": "forbidden_statutory_title", "count": len(compliance_error.detected_titles)},
+        ) from compliance_error
+    return {**artifact.payload, "compliance": _serialize_json_safe(asdict(artifact.compliance))}
+
+
 def _register_defense_middleware(application: FastAPI, limiter: BoundedTokenBucketLimiter) -> None:
     @application.middleware("http")
     async def defense_and_observability_middleware(request: Request, call_next: Any) -> Response:
@@ -149,7 +229,7 @@ def _register_defense_middleware(application: FastAPI, limiter: BoundedTokenBuck
             return JSONResponse(
                 status_code=413,
                 content={"error": "payload_too_large", "max_bytes": MAX_REQUEST_BODY_BYTES},
-                headers={**STRICT_API_SECURITY_HEADERS, "X-Basisbook-Revision": k_revision, "X-Request-Id": request_id},
+                headers=_base_error_headers(k_revision, request_id),
             )
 
         client_ip = extract_client_ip(
@@ -163,12 +243,17 @@ def _register_defense_middleware(application: FastAPI, limiter: BoundedTokenBuck
                 status_code=429,
                 content={"error": "rate_limit_exceeded", "tier": decision.tier_name},
                 headers={
-                    **STRICT_API_SECURITY_HEADERS,
+                    **_base_error_headers(k_revision, request_id),
                     "Retry-After": str(decision.retry_after_seconds),
-                    "X-Basisbook-Revision": k_revision,
-                    "X-Request-Id": request_id,
                 },
             )
+
+        blocked_response = await _check_ingress_body_and_privacy(request, k_revision, request_id)
+        if blocked_response is not None:
+            return blocked_response
+        notice_blocked = _check_notice_ack_gate(request, k_revision, request_id)
+        if notice_blocked is not None:
+            return notice_blocked
 
         response: Response = await call_next(request)
         _apply_security_headers(response, request.url.path, k_revision, request_id, decision.remaining_tokens)
@@ -275,13 +360,17 @@ def _register_domain_routes(application: FastAPI) -> None:
                 line_requests=(line_request,),
                 pricing_policy=policy,
             )
-            return {
-                "document_sha256_hex": bundle.document_sha256_hex,
-                "document_format": bundle.document_format.value,
-                "candidate_count": len(bundle.candidates),
-                "summary": _serialize_json_safe(asdict(summary)),
-                "markdown": render_estimate_markdown(summary),
-            }
+            return _wrap_compute_response(
+                "estimation",
+                {
+                    "document_sha256_hex": bundle.document_sha256_hex,
+                    "document_format": bundle.document_format.value,
+                    "candidate_count": len(bundle.candidates),
+                    "summary": _serialize_json_safe(asdict(summary)),
+                    "markdown": render_estimate_markdown(summary),
+                },
+                data_effective_date=payload.quote_reference_date.isoformat(),
+            )
         except UnsupportedDocumentFormatError as format_error:
             raise HTTPException(status_code=415, detail=str(format_error)) from format_error
         except ValueError as validation_error:
@@ -292,10 +381,13 @@ def _register_domain_routes(application: FastAPI) -> None:
         try:
             profile = HotelPropertyProfile(**payload.model_dump())
             estimate = estimate_hotel_monthly_operations(profile)
-            return {
-                "estimate": _serialize_json_safe(asdict(estimate)),
-                "markdown": format_hotel_operations_markdown(estimate),
-            }
+            return _wrap_compute_response(
+                "hotel_operations",
+                {
+                    "estimate": _serialize_json_safe(asdict(estimate)),
+                    "markdown": format_hotel_operations_markdown(estimate),
+                },
+            )
         except ValueError as validation_error:
             raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
 
@@ -309,10 +401,13 @@ def _register_domain_routes(application: FastAPI) -> None:
                 request_items=_build_domain_budget_items(payload),
                 budget_bucket_krw=payload.budget_bucket_krw,
             )
-            return {
-                "plan": _serialize_json_safe(asdict(plan)),
-                "markdown": render_budget_plan_markdown(plan),
-            }
+            return _wrap_compute_response(
+                "budget_optimizer",
+                {
+                    "plan": _serialize_json_safe(asdict(plan)),
+                    "markdown": render_budget_plan_markdown(plan),
+                },
+            )
         except ValueError as validation_error:
             raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
 
@@ -330,10 +425,13 @@ def _register_taxonomy_routes(application: FastAPI) -> None:
         try:
             raw_requests = tuple(RawPurchaseRequest(**item.model_dump()) for item in payload.requests)
             report = classify_and_split_requests(raw_requests)
-            return {
-                "report": _serialize_json_safe(asdict(report)),
-                "markdown": render_classification_report_markdown(report),
-            }
+            return _wrap_compute_response(
+                "expenditure_taxonomy",
+                {
+                    "report": _serialize_json_safe(asdict(report)),
+                    "markdown": render_classification_report_markdown(report),
+                },
+            )
         except (KeyError, ValueError) as validation_error:
             raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
 

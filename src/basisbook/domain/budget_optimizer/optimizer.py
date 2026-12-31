@@ -5,7 +5,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 주관적 P0 남발을 증빙 강제 규칙으로 차단하고, 잔여 예산에서 대체 거래처·여유 수량·리모델링 등급
 #   옵션 중 총 가치 점수가 정확히 최대가 되는 조합을 결정론적 동적 계획법으로 산출한다.
@@ -40,6 +40,7 @@ _ZERO = Decimal("0")
 _ONE = Decimal("1")
 _HUNDRED = Decimal("100")
 _SCORE_QUANT = Decimal("0.01")
+MAX_KNAPSACK_BUCKETS = 50_000
 
 
 def validate_value_weights(value_weights: ValueScoreWeights) -> None:
@@ -195,6 +196,11 @@ def _solve_multiple_choice_knapsack(
     capacity_buckets = int((remaining_budget_krw / bucket_krw).to_integral_value(rounding=ROUND_CEILING))
     if remaining_budget_krw < bucket_krw * Decimal(capacity_buckets):
         capacity_buckets = max(0, capacity_buckets - 1)
+    if capacity_buckets > MAX_KNAPSACK_BUCKETS:
+        raise ValueError(
+            f"Knapsack bucket count {capacity_buckets} exceeds safety limit {MAX_KNAPSACK_BUCKETS}; "
+            "increase budget_bucket_krw"
+        )
 
     dp_scores: list[int] = [-1] * (capacity_buckets + 1)
     dp_costs: list[Decimal] = [Decimal("0")] * (capacity_buckets + 1)
