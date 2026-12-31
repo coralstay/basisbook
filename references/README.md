@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # `basisbook` 통합 레퍼런스 허브 (`references/`)
@@ -56,9 +56,11 @@ references/
 ## 3. 검증 및 동기화 명령
 
 ```bash
-# 오프라인 정본·스냅샷·도서 목록 무결성 검증
-python3 -B references/sync_references.py --check
+# 오프라인 정본·저작권 4등급·미선언 스냅샷·경로 비유출 검증
+python3 -B references/sync_references.py --check --json
 
-# 공식 문서 URL 스냅샷 수집 (네트워크 필요)
-python3 -B references/sync_references.py --docs --only-missing
+# 단위 반증 테스트 실행 (무단 HTML 스크래핑 차단 및 저작권 4등급 검증)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest references/test_sync_references.py -v
 ```
+
+> `ADR-0002 D25`에 따라 무단 외부 HTML 스크래핑(`--docs`)은 Fail-Closed 비활성화되어 있다. `Public-Domain-KR-Copyright-Art7`, `KOGL-Type-1`(+`NOTICE` 출처 표기), `Original-Factual-Summary`(25KB 이하 자체 사실 요약) 외 자료(`KOGL-Type-2~4`, `Private-DB-Rights-Forbidden`, `Paid-Standard-Forbidden`, `Link-Only-External`)는 `references/manifest.json` 링크 메타데이터로만 등록한다.

@@ -89,11 +89,11 @@
       "order": 3,
       "actor_id": "A13",
       "actor": "기준 데이터 팩 · 외곽 전처리 운영자",
-      "status": "명세 확정 (P0-3 위생 보강 예정)",
-      "implementation_state": "PLANNED",
+      "status": "구현·검증 완료",
+      "implementation_state": "IMPLEMENTED",
       "title": "공공 Open API 기준 데이터 동기화 및 references/ 저작권 4등급(저작권법 제7조·공공누리 제1유형) 위생 검증",
       "situation": "공개 저장소(Apache-2.0)에 외부 사이트 HTML을 무단 스크래핑하거나 공공누리 제2~4유형·민간 DB권 자료를 커밋하면 저작권 침해 및 라이선스 세탁 문제가 발생한다.",
-      "expected_outcome": "무단 HTML 스크래핑을 제거하고 Public-Domain-KR-Copyright-Art7 및 KOGL-Type-1(+NOTICE) 외 외부 원문 커밋을 Fail-Closed 차단한다.",
+      "expected_outcome": "무단 HTML 스크래핑을 제거하고 Public-Domain-KR-Copyright-Art7, KOGL-Type-1(+NOTICE), Original-Factual-Summary 외 외부 원문 커밋과 미선언 스냅샷을 Fail-Closed 차단한다.",
       "primary_module": "references/sync_references.py",
       "target_module": "references/sync_references.py",
       "workflows": [
@@ -101,14 +101,21 @@
         ".github/workflows/pages.yml"
       ],
       "test_path": "references/test_sync_references.py",
-      "verify_command": "PYTHONDONTWRITEBYTECODE=1 python3 -B references/sync_references.py --check --json",
+      "verify_command": "PYTHONDONTWRITEBYTECODE=1 python3 -B references/sync_references.py --check --json && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest references/test_sync_references.py -v",
       "logic_flow": [
         {
           "step": 1,
-          "label": "레퍼런스 매니페스트·경로 비유출·저작권 4등급 검증",
-          "plain_explanation": "manifest.json 스키마·스냅샷 실존·로컬 경로 비유출을 검증하고 P0-3에서 저작권 4등급 게이트를 강제한다.",
+          "label": "레퍼런스 매니페스트·저작권 4등급·미선언 스냅샷·경로 비유출 검증",
+          "plain_explanation": "manifest.json 저작권 4등급 분류·출처 기관·KOGL-Type-1 NOTICE 귀속·양방향 미선언 스냅샷·내부 경로 비유출을 Fail-Closed 검증한다.",
           "code_path": "references/sync_references.py",
           "symbol_name": "validate_references_hub"
+        },
+        {
+          "step": 2,
+          "label": "무단 외부 HTML 스크래핑 Fail-Closed 차단",
+          "plain_explanation": "ADR-0002 D25에 따라 외부 사이트 무단 HTML 수집(--docs)을 차단하고 링크 전용 메타데이터·검증된 요약 정책만 허용한다.",
+          "code_path": "references/sync_references.py",
+          "symbol_name": "reject_unauthorized_html_scraping"
         }
       ]
     },

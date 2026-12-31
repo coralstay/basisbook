@@ -5,20 +5,20 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # USALI 12판 · STR 경영지표 및 호텔 운영 벤치마크 기준
 
 <!-- [왜] 호텔 월간 운영 가견적 엔진이 임의의 추정치가 아니라 글로벌 호텔 책임회계 표준(USALI 12th Revised Edition)과 STR 핵심 성과지표 산식에 따라 계정·비율·이탈 경보를 계산하도록 출처 스냅샷을 고정한다. -->
-<!-- [동작] 보유 자료(~/githubs/freeride/business/contents/글로벌-호텔회계-USALI-및-STR-경영지표-레퍼런스)와 글로벌 벤치마킹 기준(CBRE·HVS·STR)의 핵심 계정·비율 표를 수록한다. -->
+<!-- [동작] USALI 12th Revised Edition 계정 분류 체계와 STR 핵심 성과지표 산식·업계 정상 범위를 basisbook 내부 매핑용 자체 작성 사실 요약표로 수록한다. -->
 <!-- [확인] references/sync_references.py --check 및 src/basisbook/domain/hotel_operations/standards_2026.py 단위 테스트 대조. -->
 <!-- [한계] 업계 벤치마크 비율은 호텔 입지·건물 연식·위탁계약 조건에 따라 달라지므로, 실제 계약 단가가 입력되면 계약 단가를 우선 적용하고 벤치마크는 편차 경보 기준으로만 사용한다. -->
 
-## 1. 원본 출처
+## 1. 원본 출처 및 저작권 경계
 
-- 보유 정본 자료: `~/githubs/freeride/business/contents/글로벌-호텔회계-USALI-및-STR-경영지표-레퍼런스/글로벌-호텔회계-USALI-및-STR-경영지표-레퍼런스.md`
-- 회계 표준: American Hotel and Lodging Association / Hospitality Financial and Technology Professionals, *Uniform System of Accounts for the Lodging Industry (USALI) 12th Revised Edition* (2026년 1월 1일 시행)
+- **저작권 등급**: `Original-Factual-Summary` (`basisbook` 내부 매핑·산식 검증을 위해 자체 작성한 사실 요약본; `USALI`·`STR` 원문 표준 및 상업 도서를 복제·배포하지 않으며 `HFTP`/`AHLA`/`CoStar(STR)`와 무관하다 — 루트 `NOTICE` 제3항 참조)
+- **참조 표준명**: American Hotel and Lodging Association / Hospitality Financial and Technology Professionals, *Uniform System of Accounts for the Lodging Industry (USALI) 12th Revised Edition* (2026년 1월 1일 시행), 공식 포털 `https://www.hftp.org/`
 
 ## 2. USALI 12판 계정 체계 (`basisbook` 매핑 기준)
 

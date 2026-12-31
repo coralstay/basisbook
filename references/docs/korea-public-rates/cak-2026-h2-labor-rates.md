@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # 대한건설협회 2026년 하반기 시중노임단가 스냅샷
@@ -15,6 +15,7 @@ updated_date: '2026-12-28'
 <!-- [확인] tests/unit/test_hotel_budget_and_remodeling.py (TEST-105)와 수치 1:1 일치. -->
 <!-- [한계] 1일 8시간 순수 기본급 기준이며 제수당·상여금·퇴직급여는 미포함이다. 타 직종은 공표 원문에서 추가 적재한다. -->
 
+- **저작권 등급**: `Original-Factual-Summary` (대한건설협회 원문 간행물·전체 데이터베이스를 복제·배포하지 않으며, 국가승인통계 제365001호 공표 수치 중 5개 직종 단순 사실값만 `basisbook` 검증용으로 자체 작성 요약)
 - **공표 기관**: 대한건설협회 (`https://www.cak.or.kr/`)
 - **적용 시점**: `2026-09-01` 시행 (하반기) · **산정 기준**: 1일 8시간 순수 기본급 (원 단위)
 

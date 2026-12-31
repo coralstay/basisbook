@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # 로컬 공식 기준 및 문서 스냅샷 색인 (`references/docs/`)
@@ -13,7 +13,7 @@ updated_date: '2026-12-28'
 <!-- [왜] 코드에 반영된 외부 공표 단가와 제비율의 원문 수치·시행일·적용 한계를 저장소 내부에 보관해 사후 감사와 재현을 보장한다. -->
 <!-- [동작] 분야별 로컬 스냅샷 파일 링크 표를 유지한다. -->
 <!-- [확인] python3 -B references/sync_references.py --check. -->
-<!-- [한계] 신규 공식 문서 수집은 python3 -B references/sync_references.py --docs로 추가한다. -->
+<!-- [한계] 무단 외부 HTML 스크래핑(--docs)은 ADR-0002 D25 저작권 4등급 정책에 따라 차단된다. -->
 
 | 영역 | 문서 | 시행 기준 | 연결 코드 |
 | :--- | :--- | :---: | :--- |
