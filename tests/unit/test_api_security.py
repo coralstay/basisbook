@@ -5,7 +5,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 공개 Cloud Run API의 요청 폭주(HTTP 429)·메모리 고갈(IP 테이블 상한)·보안 헤더 누락을
 #   외부 프레임워크 없이 결정적 가상 시계로 단위 검증한다.
@@ -26,6 +26,7 @@ from basisbook.api.security import (
     RateLimitBucketSpec,
     classify_rate_limit_tier,
     extract_client_ip,
+    verify_api_bearer_token,
 )
 
 
@@ -63,9 +64,31 @@ class TestApiSecurityPrimitives(unittest.TestCase):
         self.assertEqual(classify_rate_limit_tier("GET", "/ready"), "health")
         self.assertEqual(classify_rate_limit_tier("GET", "/api/v1/capabilities"), "read")
         self.assertEqual(classify_rate_limit_tier("POST", "/api/v1/budget/optimize"), "compute")
-        self.assertEqual(extract_client_ip("198.51.100.5, 10.0.0.1", "127.0.0.1"), "198.51.100.5")
+        self.assertEqual(extract_client_ip("198.51.100.5, 203.0.113.9", "127.0.0.1"), "203.0.113.9")
+        self.assertEqual(extract_client_ip("198.51.100.5", "127.0.0.1"), "198.51.100.5")
         self.assertEqual(STRICT_API_SECURITY_HEADERS["X-Content-Type-Options"], "nosniff")
         self.assertEqual(STRICT_API_SECURITY_HEADERS["X-Frame-Options"], "DENY")
+
+    def test_bearer_auth_keeps_public_probes_open_and_protects_compute_routes(self) -> None:
+        self.assertEqual(verify_api_bearer_token("/health", None, None, "secret-token")[0:2], (True, 200))
+        self.assertEqual(verify_api_bearer_token("/api/v1/capabilities", None, None, "secret-token")[0:2], (True, 200))
+        self.assertEqual(verify_api_bearer_token("/api/v1/budget/optimize", None, None, "secret-token")[0:2], (False, 401))
+        self.assertEqual(
+            verify_api_bearer_token("/api/v1/budget/optimize", "Bearer wrong", None, "secret-token")[0:2],
+            (False, 401),
+        )
+        self.assertEqual(
+            verify_api_bearer_token("/api/v1/budget/optimize", "Bearer secret-token", None, "secret-token")[0:2],
+            (True, 200),
+        )
+        self.assertEqual(
+            verify_api_bearer_token("/api/v1/budget/optimize", None, "secret-token", "secret-token")[0:2],
+            (True, 200),
+        )
+        self.assertEqual(
+            verify_api_bearer_token("/api/v1/budget/optimize", None, None, "", require_auth=True)[0:2],
+            (False, 503),
+        )
 
 
 if __name__ == "__main__":

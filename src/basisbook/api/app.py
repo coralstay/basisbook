@@ -51,6 +51,7 @@ from basisbook.api.security import (
     BoundedTokenBucketLimiter,
     classify_rate_limit_tier,
     extract_client_ip,
+    verify_api_bearer_token,
 )
 from basisbook.domain.budget_optimizer.models import BudgetRequestItem, ItemValueScores, ProcurementOption
 from basisbook.domain.budget_optimizer.optimizer import (
@@ -180,6 +181,24 @@ async def _check_ingress_body_and_privacy(
     return None
 
 
+def _check_api_authentication(request: Request, k_revision: str, request_id: str) -> Response | None:
+    configured_token = os.environ.get("BASISBOOK_API_TOKEN", "")
+    require_auth = os.environ.get("BASISBOOK_REQUIRE_AUTH", "false").strip().lower() == "true"
+    is_allowed, status_code, reason_code = verify_api_bearer_token(
+        request.url.path,
+        request.headers.get("authorization"),
+        request.headers.get("x-api-key"),
+        configured_token,
+        require_auth=require_auth,
+    )
+    if is_allowed:
+        return None
+    headers = _base_error_headers(k_revision, request_id)
+    if status_code == 401:
+        headers["WWW-Authenticate"] = "Bearer"
+    return JSONResponse(status_code=status_code, content={"error": reason_code.lower()}, headers=headers)
+
+
 def _check_notice_ack_gate(request: Request, k_revision: str, request_id: str) -> Response | None:
     if request.url.path not in COMPUTE_COMPLIANCE_PATHS:
         return None
@@ -248,6 +267,9 @@ def _register_defense_middleware(application: FastAPI, limiter: BoundedTokenBuck
                 },
             )
 
+        auth_blocked = _check_api_authentication(request, k_revision, request_id)
+        if auth_blocked is not None:
+            return auth_blocked
         blocked_response = await _check_ingress_body_and_privacy(request, k_revision, request_id)
         if blocked_response is not None:
             return blocked_response
