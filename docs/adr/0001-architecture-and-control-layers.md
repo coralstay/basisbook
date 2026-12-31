@@ -5,15 +5,19 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # ADR-0001: 12계층 아키텍처 · `Temporal`-`LangGraph` 경계 · 수치 비교 3단계 분리
 
 <!-- [왜] 근거 추적형 문서 연구·수치 비교 봇의 핵심 기술 선택과 경계 조건을 Why·How·Verify·Limit 프레임워크로 영구 기록한다. -->
-<!-- [동작] 12계층 기술 스택, Temporal과 LangGraph 분리 규칙, 수치 추출·계산·검증 3단계, Google AI Ultra 모델 계층화 정책을 명문화한다. -->
+<!-- [동작] 12계층 기술 스택, Temporal과 LangGraph 분리 규칙, 수치 추출·계산·검증 3단계, Tier 1+ 선택 확장 경계와 ADR-0002 부분 대체 범위를 명문화한다. -->
 <!-- [확인] src/basisbook/domain/ports/control_ports.py(14개 포트), tests/unit/test_domain_policies.py, make verify-all. -->
-<!-- [한계] 0단계 시점의 아키텍처 기준선이며 실측 지연·처리량 수치는 2~4단계 통합 벤치마크 후 갱신한다. -->
+<!-- [한계] 본 문서의 gVisor 동적 재무코드 실행과 Google AI Studio 국외 직접 전송 전제는 ADR-0002(D05·D30·O1=A)로 공식 대체되었으며, 영속 DB·Temporal·LangGraph·메신저 채널은 Tier 1+ 선택 확장 계층으로 분리 보관한다. -->
+
+> **부분 대체 안내 (`O1=A` 확정, 2027-01-01)**: 본 문서 중 **유효 유지 항목**은 `Functional Core, Imperative Shell (함수형 코어, 명령형 셸)`, 외부 의존성 `0`개 도메인 코어, `14`개 `Protocol` 포트 계약, `PDF` 제외 `7`종 파일 파싱 경계입니다. 반면 아래 두 항목은 [ADR-0002](0002-master-decisions-and-v3-architecture.md)로 공식 대체(`superseded`)되었고, `Temporal`·`LangGraph`·`PostgreSQL`/`MinIO`/`Redis`·메신저 3종은 `Tier 0` 무상태 코어와 분리된 **`Tier 1+` 선택 확장 계층**으로 격리합니다.
+> 1. `gVisor` 동적 재무 코드 실행 -> **고정 결정론 파이썬 수식 전용** (`ADR-0002` `D05`)
+> 2. `Google AI Studio` 해외 직접 전송 -> **`BASISBOOK_ALLOW_OVERSEAS_LLM=false` 기본 차단 및 국내 리전(`asia-northeast3`) 우선** (`ADR-0002` `D30`)
 
 ## 1. 왜 이 아키텍처가 필요한가 (Why · 문제와 배경)
 
