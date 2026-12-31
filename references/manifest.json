@@ -1,13 +1,32 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project": "basisbook",
-  "description": "호텔 운영·호텔 리모델링 가견적 및 파이썬 12계층 에이전트 아키텍처 공식 문서·공표 기준·오픈소스 단일 정본",
+  "description": "호텔 운영·호텔 리모델링 가견적 및 파이썬 12계층 에이전트 아키텍처 공식 문서·공표 기준·오픈소스 단일 정본 (ADR-0002 D25 4등급 저작권 위생 적용)",
+  "copyright_policy": {
+    "adr_reference": "ADR-0002 D25",
+    "allowed_local_snapshot_tiers": [
+      "Public-Domain-KR-Copyright-Art7",
+      "KOGL-Type-1",
+      "Original-Factual-Summary"
+    ],
+    "link_only_forbidden_snapshot_tiers": [
+      "KOGL-Type-2",
+      "KOGL-Type-3",
+      "KOGL-Type-4",
+      "Private-DB-Rights-Forbidden",
+      "Paid-Standard-Forbidden",
+      "Link-Only-External"
+    ],
+    "html_scraping_allowed": false
+  },
   "official_docs": [
     {
       "category": "hotel-operations",
       "slug": "usali-12th-and-str-benchmarks",
       "title": "USALI 12판 · STR 경영지표 및 호텔 운영 벤치마크 기준",
       "url": "https://www.hftp.org/",
+      "copyright_tier": "Original-Factual-Summary",
+      "source_authority": "HFTP / AHLA / CoStar STR (상표·표준명 참조 전용, basisbook 자체 사실·산식 요약)",
       "local_snapshot": "references/docs/hotel-operations/usali-12th-and-str-benchmarks.md",
       "used_for": "USALI 12판 계정 분류, STR KPI(RevPAR·CPOR·GOPPAR), F&B 원가율, POMEC·FF&E 기준"
     },
@@ -16,6 +35,8 @@
       "slug": "korea-2026-hotel-rating-and-safety",
       "title": "2026 한국관광공사 관광호텔업 등급평가지표 · 질병관리청 레지오넬라 지침 · 공정위 내용연수",
       "url": "https://www.hotelrating.or.kr/",
+      "copyright_tier": "Original-Factual-Summary",
+      "source_authority": "문화체육관광부·한국관광공사·질병관리청·공정거래위원회 고시(제2025-14호) 기반 자체 사실 요약",
       "local_snapshot": "references/docs/hotel-operations/korea-2026-hotel-rating-and-safety.md",
       "used_for": "1~5성급 등급보류 필수 항목, 6대 법정 안전점검, 레지오넬라 수질·수온, FF&E 내용연수"
     },
@@ -24,6 +45,8 @@
       "slug": "korea-2026-payroll-and-housekeeping-standards",
       "title": "2026 대한민국 최저임금·4대보험 요율 및 호텔 하우스키핑·린넨 PAR 기준",
       "url": "https://www.moel.go.kr/",
+      "copyright_tier": "Original-Factual-Summary",
+      "source_authority": "고용노동부(근로기준법·최저임금법·고시 제2025-91호) 및 호텔 실무 계수 기반 자체 사실 요약",
       "local_snapshot": "references/docs/hotel-operations/korea-2026-payroll-and-housekeeping-standards.md",
       "used_for": "최저임금 10,320원, 야간·연장 50% 가산, 2026 4대보험(숙박 산재 0.86%), 하우스키핑 생산성·린넨 PAR"
     },
@@ -32,6 +55,8 @@
       "slug": "cak-2026-h2-labor-rates",
       "title": "대한건설협회 — 2026년 하반기 적용 건설업 임금실태조사 (시중노임단가)",
       "url": "https://www.cak.or.kr/",
+      "copyright_tier": "Original-Factual-Summary",
+      "source_authority": "대한건설협회 국가승인통계(제365001호) 공표 5개 직종 단순 수치 사실 요약 (원문 DB 비배포)",
       "local_snapshot": "references/docs/korea-public-rates/cak-2026-h2-labor-rates.md",
       "used_for": "호텔 리모델링 내장공·타일공·도장공·방수공·보통인부 일당 산정"
     },
@@ -40,6 +65,8 @@
       "slug": "pps-2026-building-overhead",
       "title": "조달청 — 2026년 시설공사(건축) 원가계산 제비율 적용기준",
       "url": "https://www.pps.go.kr/",
+      "copyright_tier": "Public-Domain-KR-Copyright-Art7",
+      "source_authority": "조달청 시설공사 원가계산 제비율 적용기준 (대한민국 저작권법 제7조 보호 제외 행정 공표 기준)",
       "local_snapshot": "references/docs/korea-public-rates/pps-2026-building-overhead.md",
       "used_for": "간접노무비·2026 사회보험료·산업안전보건관리비·일반관리비·재료비 제외 이윤"
     },
@@ -48,6 +75,8 @@
       "slug": "kict-standard-pumsem",
       "title": "한국건설기술연구원(KICT) — 건설공사 표준품셈 (건축 · 유지관리부문)",
       "url": "https://www.codil.or.kr/",
+      "copyright_tier": "Private-DB-Rights-Forbidden",
+      "source_authority": "한국건설기술연구원(KICT) 건설기준정보시스템(CODIL) — 원문·DB 커밋 금지, 링크 전용",
       "local_snapshot": "",
       "used_for": "석고보드·도장·타일·방수·철거 공종별 단위(m2/m3/t) 및 투입 품 기준"
     },
@@ -56,6 +85,8 @@
       "slug": "langgraph-concepts",
       "title": "LangGraph — Stateful Graph Orchestration and Checkpointing",
       "url": "https://langchain-ai.github.io/langgraph/concepts/",
+      "copyright_tier": "Link-Only-External",
+      "source_authority": "LangChain AI (LangGraph 공식 문서, 링크 전용)",
       "local_snapshot": "",
       "used_for": "계층적 문서 탐색 그래프 및 사람 개입 승인(interrupt) 체크포인트"
     },
@@ -64,6 +95,8 @@
       "slug": "temporal-python-sdk",
       "title": "Temporal — Python SDK Durable Execution and Signals",
       "url": "https://docs.temporal.io/develop/python",
+      "copyright_tier": "Link-Only-External",
+      "source_authority": "Temporal Technologies (Python SDK 공식 문서, 링크 전용)",
       "local_snapshot": "",
       "used_for": "장기 승인 대기·워커 장애 복구·실행 중 취소 시그널 제어 평면"
     },
@@ -72,6 +105,8 @@
       "slug": "mcp-specification",
       "title": "Model Context Protocol — Tools and Server Specification",
       "url": "https://modelcontextprotocol.io/introduction",
+      "copyright_tier": "Link-Only-External",
+      "source_authority": "Model Context Protocol Specification (공식 명세, 링크 전용)",
       "local_snapshot": "",
       "used_for": "외부 단가·환율·저장소 도구 표준 연동"
     },
@@ -80,6 +115,8 @@
       "slug": "litellm-gemini",
       "title": "LiteLLM — Google Gemini Routing and Context Caching",
       "url": "https://docs.litellm.ai/docs/providers/gemini",
+      "copyright_tier": "Link-Only-External",
+      "source_authority": "BerriAI / LiteLLM (공식 문서, 링크 전용)",
       "local_snapshot": "",
       "used_for": "Google AI Ultra 공식 크레딧 기반 Gemini 3계층 라우팅 및 캐싱"
     },
@@ -88,6 +125,8 @@
       "slug": "rfc4180-json-yaml-markdown-specs",
       "title": "RFC 4180 CSV/TSV · JSON/JSONL · YAML 1.2 · CommonMark (PDF 제외 7종 입력 규격)",
       "url": "https://datatracker.ietf.org/doc/html/rfc4180",
+      "copyright_tier": "Link-Only-External",
+      "source_authority": "IETF / YAML.org / CommonMark (공개 기술 규격, 링크 전용)",
       "local_snapshot": "",
       "used_for": "PDF 변환 오차 배제 및 정형 2종·반정형 3종·비정형 2종 결정론적 파싱과 원본 좌표 추출"
     },
@@ -96,6 +135,8 @@
       "slug": "postgresql-pgvector",
       "title": "PostgreSQL and pgvector — Hybrid Search and Decimal Ledger",
       "url": "https://github.com/pgvector/pgvector",
+      "copyright_tier": "Link-Only-External",
+      "source_authority": "PostgreSQL Global Development Group / pgvector (공식 문서, 링크 전용)",
       "local_snapshot": "",
       "used_for": "수치 사실 원장(numeric_facts), 체크포인트, 하이브리드 검색"
     },
@@ -104,6 +145,8 @@
       "slug": "owasp-asvs",
       "title": "OWASP ASVS — Application Security Verification Standard",
       "url": "https://owasp.org/www-project-application-security-verification-standard/",
+      "copyright_tier": "Link-Only-External",
+      "source_authority": "OWASP Foundation (ASVS 공식 문서, 링크 전용)",
       "local_snapshot": "",
       "used_for": "정적 온보딩 페이지 엄격 CSP·싱크 차단 및 웹 보안 기준"
     },
@@ -112,14 +155,18 @@
       "slug": "gvisor-security",
       "title": "gVisor — User-space Kernel Container Sandbox",
       "url": "https://gvisor.dev/docs/",
+      "copyright_tier": "Link-Only-External",
+      "source_authority": "gVisor Authors (공식 문서, 링크 전용)",
       "local_snapshot": "",
-      "used_for": "Decimal·pint·pandas 코드 격리 실행 샌드박스"
+      "used_for": "격리 컨테이너 런타임 참고 명세 (ADR-0002 D05에 따라 동적 재무코드 실행에는 미사용)"
     },
     {
       "category": "security-and-standards",
       "slug": "iso-29148-ears",
       "title": "ISO/IEC/IEEE 29148 and EARS Requirements Syntax",
       "url": "https://alistairmavin.com/ears/",
+      "copyright_tier": "Paid-Standard-Forbidden",
+      "source_authority": "ISO/IEC/IEEE 29148 (유료 국제 표준 원문 커밋 금지) · EARS 공개 참고 링크 전용",
       "local_snapshot": "",
       "used_for": "요구사항 모호어 차단 및 req-lint 검증 규격"
     }
