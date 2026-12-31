@@ -3,7 +3,7 @@
   "repo": "basisbook",
   "license": "Apache-2.0",
   "created_date": "2026-12-28",
-  "updated_date": "2026-12-28",
+  "updated_date": "2027-01-01",
   "overview_title": "basisbook 기술 스택 · 공식 문서 · 코드 역추적 허브",
   "overview_description": "basisbook의 12개 제어·문서 연구 계층 기술 스택을 pyproject.toml 매니페스트 및 실제 코드 경로와 1:1 역추적하는 단일 정본",
   "manifest_coverage": {
@@ -19,7 +19,7 @@
       "id": "01-orchestration-and-models",
       "filename": "01-orchestration-and-models.md",
       "title": "01. 오케스트레이션 · 모델 라우팅 · 제어 평면",
-      "summary": "Python 3.12, LangGraph, langchain-core, LiteLLM(Google Gemini), Model Context Protocol, Temporal 기반 상태 전이·모델 계층화·내구성 실행 계층"
+      "summary": "Python 3.14, LangGraph, langchain-core, LiteLLM(Google Gemini), Model Context Protocol, Temporal 기반 상태 전이·모델 계층화·내구성 실행 계층"
     },
     {
       "id": "02-ingestion-and-numeric-storage",
@@ -50,17 +50,17 @@
     {
       "id": "python-runtime",
       "domain": "01-orchestration-and-models",
-      "name": "Python 3.12 (최소 3.11+)",
-      "version": ">=3.11",
+      "name": "Python 3.14 (dev-toolchain 3.14.11)",
+      "version": ">=3.14,<3.15",
       "category": "런타임 · 언어",
       "role": "외부 의존성 0개 순수 도메인 코어(Decimal · dataclass · Protocol) 및 전체 에이전트 백엔드 런타임",
-      "official_doc_root": "https://docs.python.org/3.12/",
+      "official_doc_root": "https://docs.python.org/3.14/",
       "oss_repo": "https://github.com/python/cpython",
       "manifest_packages": [],
       "used_in": [
         {
           "path": "pyproject.toml",
-          "note": "requires-python = '>=3.11' 및 pyright pythonVersion = '3.12' 선언"
+          "note": "requires-python = '>=3.14,<3.15' 및 pyright pythonVersion = '3.14' (.tool-versions 3.14.11 연동) 선언"
         },
         {
           "path": "src/basisbook/domain/models.py",
