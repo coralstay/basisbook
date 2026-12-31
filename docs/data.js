@@ -3057,7 +3057,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "tests/unit/test_domain_policies.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_domain_policies.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 30,
+      "captured_duration_millis": 70,
       "captured_output": "test_comparison_blocks_currency_period_and_basis_mismatch (tests.unit.test_domain_policies.TestDomainPolicies.test_comparison_blocks_currency_period_and_basis_mismatch) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3078,7 +3078,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/policies/claim_verification_policy.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/claim_verification_policy.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 0,
+      "captured_duration_millis": 1,
       "captured_output": "test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers (tests.unit.test_domain_policies.TestDomainPolicies.test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3099,7 +3099,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/policies/control_guard_policy.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/control_guard_policy.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 0,
+      "captured_duration_millis": 2,
       "captured_output": "test_budget_circuit_breaker_and_ownership_authorization (tests.unit.test_domain_policies.TestDomainPolicies.test_budget_circuit_breaker_and_ownership_authorization) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3120,8 +3120,8 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/ports/control_ports.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 42,
-      "captured_output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.042s\n\nOK"
+      "captured_duration_millis": 80,
+      "captured_output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.079s\n\nOK"
     },
     {
       "id": "05-onboarding-ssot-security-gate",
@@ -3141,8 +3141,8 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "scripts/build_site.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/scripts/build_site.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 6,
-      "captured_output": "test_real_catalog_passes_validation_and_cli_check (scripts.test_tech_stack_docs.TestTechStackDocs.test_real_catalog_passes_validation_and_cli_check) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK"
+      "captured_duration_millis": 8,
+      "captured_output": "test_real_catalog_passes_validation_and_cli_check (scripts.test_tech_stack_docs.TestTechStackDocs.test_real_catalog_passes_validation_and_cli_check) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.007s\n\nOK"
     },
     {
       "id": "06-estimation-four-strategies",
@@ -3162,7 +3162,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/estimation/engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 3,
+      "captured_duration_millis": 4,
       "captured_output": "test_003_supports_all_four_unit_price_selection_strategies (tests.unit.test_estimation_engine.TestEstimationEngine.test_003_supports_all_four_unit_price_selection_strategies) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3204,7 +3204,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 2,
+      "captured_duration_millis": 3,
       "captured_output": "test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3225,7 +3225,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/remodeling/composite_unit_price.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 0,
+      "captured_duration_millis": 1,
       "captured_output": "test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3246,8 +3246,8 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/hotel_operations/engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 2,
-      "captured_output": "test_110_housekeeping_and_front_desk_night_shift_50pct_premium (tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_110_housekeeping_and_front_desk_night_shift_50pct_premium) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+      "captured_duration_millis": 4,
+      "captured_output": "test_110_housekeeping_and_front_desk_night_shift_50pct_premium (tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_110_housekeeping_and_front_desk_night_shift_50pct_premium) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
     },
     {
       "id": "11-hotel-star-rating-compliance-audit",
@@ -3267,7 +3267,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "tests/unit/test_hotel_operations_engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_operations_engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 0,
+      "captured_duration_millis": 1,
       "captured_output": "test_112_star_rating_and_legionella_compliance_audit (tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_112_star_rating_and_legionella_compliance_audit) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3288,8 +3288,8 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ingestion/deterministic_parsers.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 1,
-      "captured_output": "test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance (tests.unit.test_input_format_and_parsers.TestInputFormatAndParsers.test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+      "captured_duration_millis": 4,
+      "captured_output": "test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance (tests.unit.test_input_format_and_parsers.TestInputFormatAndParsers.test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
     },
     {
       "id": "13-expenditure-taxonomy-opex-capex-split",
@@ -3310,7 +3310,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 2,
+      "captured_duration_millis": 4,
       "captured_output": "test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex (tests.unit.test_expenditure_taxonomy.TestExpenditureTaxonomy.test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
     }
   ],
@@ -3467,7 +3467,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
     {
       "id": "01-orchestration-and-models",
       "title": "01. 오케스트레이션 · 모델 라우팅 · 제어 평면",
-      "summary": "Python 3.12, LangGraph, langchain-core, LiteLLM(Google Gemini), Model Context Protocol, Temporal 기반 상태 전이·모델 계층화·내구성 실행 계층"
+      "summary": "Python 3.14, LangGraph, langchain-core, LiteLLM(Google Gemini), Model Context Protocol, Temporal 기반 상태 전이·모델 계층화·내구성 실행 계층"
     },
     {
       "id": "02-ingestion-and-numeric-storage",
@@ -3495,8 +3495,8 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "id": "python-runtime",
       "domain": "01-orchestration-and-models",
       "domain_title": "01. 오케스트레이션 · 모델 라우팅 · 제어 평면",
-      "name": "Python 3.12 (최소 3.11+)",
-      "version": ">=3.11",
+      "name": "Python 3.14 (dev-toolchain 3.14.11)",
+      "version": ">=3.14,<3.15",
       "category": "런타임 · 언어",
       "role": "외부 의존성 0개 순수 도메인 코어(Decimal · dataclass · Protocol) 및 전체 에이전트 백엔드 런타임",
       "primary_path": "pyproject.toml",
