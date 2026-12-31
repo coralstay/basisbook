@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: Apache-2.0
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # 조달청 2026년 건축공사 원가계산 제비율 적용기준 스냅샷
@@ -15,6 +15,7 @@ updated_date: '2026-12-28'
 <!-- [확인] src/basisbook/domain/remodeling/composite_unit_price.py 및 TEST-106 단위 테스트. -->
 <!-- [한계] 간접노무비율·기타경비율·안전관리비율은 공사 규모와 입찰공고일에 따라 달라지므로 실발주 시 최신 조달청 엑셀표로 덮어쓴다. -->
 
+- **저작권 등급**: `Public-Domain-KR-Copyright-Art7` (대한민국 저작권법 제7조 보호 제외 국가기관 행정 공표 기준 요약; 원공표 기준의 권리는 원공표 기관 기준을 따르며 최신 제비율표는 조달청 원문에서 확인)
 - **공표 기관**: 조달청 시설공사 원가계산 제비율 적용기준 (`https://www.pps.go.kr/`)
 - **주요 2026년 개정 요율 (2026-01-01 적용)**:
   - **건강보험료율**: 직접노무비의 `3.595%` (2025년 `3.545%`에서 상향)
