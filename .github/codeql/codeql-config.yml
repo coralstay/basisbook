@@ -1,0 +1,28 @@
+# ---
+# title: .github/codeql/codeql-config.yml
+# description: 'CodeQL Python · JavaScript · GitHub Actions security-extended 정적 애플리케이션 보안 분석 제외 경로 설정'
+# authors: [coralstay, ai-antigravity]
+# license: MIT
+# status: draft
+# created_date: '2027-01-01'
+# updated_date: '2027-01-01'
+# ---
+# [왜] 외부 참고 문서 스냅샷(references/)과 자동 생성 정적 번들(docs/data.js · docs/reports/raw/)을
+#   CodeQL 오염 추적 대상에서 제외해 실제 소스·워크플로의 OWASP 취약점만 오탐 없이 집중 분석한다.
+# [동작] security-extended 쿼리 스위트를 활성화하고 생성 산출물·외부 스냅샷 경로를 paths-ignore로 지정한다.
+# [확인] .github/workflows/codeql.yml 및 scripts/test_pipeline_and_reports.py.
+# [한계] 동적 런타임 비즈니스 로직 결함은 단위·통합·Headless Chrome E2E·3계층 정형검증이 보완한다.
+
+name: "basisbook CodeQL OWASP Security Extended"
+
+queries:
+  - uses: security-extended
+
+paths-ignore:
+  - "references/**"
+  - "docs/data.js"
+  - "docs/data.json"
+  - "docs/diagrams/**"
+  - "docs/reports/raw/**"
+  - "**/__pycache__/**"
+  - "**/.venv/**"
