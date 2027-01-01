@@ -3,7 +3,7 @@
 # title: scripts.test_ops_and_rollback
 # description: '비용 가드레일·이중 태그 롤백(app-prod/infra-prod)·SPDX 라이선스·브랜치 보호·고아 과금 감사·인시던트 보고 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'
@@ -127,7 +127,8 @@ class TestOpsAndRollbackGates(unittest.TestCase):
 
     def test_spdx_license_policy_allows_mit_apache_and_blocks_agpl(self) -> None:
         policy = json.loads((REPOSITORY_ROOT / "license-policy.json").read_text(encoding="utf-8"))
-        self.assertEqual(verify_root_license_file(REPOSITORY_ROOT / "LICENSE", "Apache-2.0"), [])
+        self.assertEqual(policy["projectLicense"], "MIT")
+        self.assertEqual(verify_root_license_file(REPOSITORY_ROOT / "LICENSE", "MIT"), [])
         self.assertEqual(evaluate_spdx_expression("MIT OR AGPL-3.0-only", policy), "ALLOW")
         self.assertEqual(evaluate_spdx_expression("MIT AND AGPL-3.0-only", policy), "DENY")
 
@@ -293,13 +294,22 @@ class TestOpsAndRollbackGates(unittest.TestCase):
         self.assertEqual(runtime_vars.alert_webhook_url, "https://hooks.example.com/alert")
 
         valid_text = (REPOSITORY_ROOT / "LICENSE").read_text(encoding="utf-8")
-        tampered_text = valid_text.replace("non-exclusive", "non-commercial")
+        tampered_mit_text = valid_text.replace("without restriction", "for non-commercial use only")
         with tempfile.TemporaryDirectory() as tmp_dir:
-            tampered_path = Path(tmp_dir) / "LICENSE"
-            tampered_path.write_text(tampered_text, encoding="utf-8")
-            errors = verify_root_license_file(tampered_path, "Apache-2.0")
-            self.assertTrue(any("non-commercial" in message for message in errors))
-            self.assertTrue(any("SHA-256 mismatch" in message for message in errors))
+            tampered_mit_path = Path(tmp_dir) / "LICENSE"
+            tampered_mit_path.write_text(tampered_mit_text, encoding="utf-8")
+            mit_errors = verify_root_license_file(tampered_mit_path, "MIT")
+            self.assertTrue(any("non-commercial" in message for message in mit_errors))
+            self.assertTrue(any("SHA-256 mismatch" in message for message in mit_errors))
+
+            tampered_apache_path = Path(tmp_dir) / "LICENSE_APACHE"
+            tampered_apache_path.write_text(
+                "Apache License\nnon-commercial clause\nEND OF TERMS AND CONDITIONS\n",
+                encoding="utf-8",
+            )
+            apache_errors = verify_root_license_file(tampered_apache_path, "Apache-2.0")
+            self.assertTrue(any("non-commercial" in message for message in apache_errors))
+            self.assertTrue(any("SHA-256 mismatch" in message for message in apache_errors))
 
 
 if __name__ == "__main__":

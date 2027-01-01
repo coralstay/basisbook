@@ -3,15 +3,15 @@
 # title: scripts.check_license_policy
 # description: 'SPDX 표현식(OR·AND·WITH) 파서와 license-policy.json으로 LICENSE·CycloneDX SBOM의 오픈소스 라이선스를 검증하는 게이트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] settlebook 오픈소스 공급망 라이선스 게이트를 파이썬 프로젝트에 이식해, 전이 의존성에
 #   AGPL·GPL·SSPL·BUSL 등 비상용·강한 카피레프트 라이선스가 유입되면 CI·릴리스 단계에서 즉시 차단한다.
 # [동작] 입력: --root-license LICENSE, --sbom <*.cdx.json>... ->
-#   처리: license-policy.json 로드 -> 루트 Apache-2.0 확인 -> CycloneDX SBOM 컴포넌트의 SPDX 표현식을
+#   처리: license-policy.json 로드 -> 루트 LICENSE 공식 본문(MIT·Apache-2.0) SHA-256 확인 -> CycloneDX SBOM 컴포넌트의 SPDX 표현식을
 #   OR(관대 우선)/AND(엄격 우선)/WITH 재귀 하강 파싱 및 앱 계층(pkg:pypi/)·OS 계층(pkg:deb/) 분리 판정 ->
 #   출력: PASS/FAIL 요약, JSON 리포트, Step Summary 마크다운 및 종료 코드 0/1.
 # [확인] python3 -B -m unittest scripts/test_ops_and_rollback.py -v 및 security.yml/deploy-cloudrun.yml.
@@ -33,6 +33,8 @@ REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_POLICY_PATH = REPOSITORY_ROOT / "license-policy.json"
 APACHE_2_0_END_MARKER = "END OF TERMS AND CONDITIONS"
 APACHE_2_0_TERMS_SHA256 = "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe"
+MIT_START_MARKER = "Permission is hereby granted, free of charge"
+MIT_TERMS_SHA256 = "21a2121221d2a35df2d8d333d00a61ed240446b6107092741ff996941acdc919"
 
 DECISION_RANK = {"ALLOW": 0, "NOTICE": 1, "UNKNOWN": 2, "DENY": 3}
 
@@ -206,13 +208,23 @@ def audit_cyclonedx_sbom(sbom_data: dict[str, Any], policy: dict[str, Any]) -> d
     }
 
 
-def verify_root_license_file(root_license_path: Path, expected_license: str) -> list[str]:
-    """Verify root LICENSE exists and matches canonical Apache-2.0 terms without tampering."""
-    if not root_license_path.is_file():
-        return [f"Missing root LICENSE file at {root_license_path}"]
-    content = root_license_path.read_text(encoding="utf-8").replace("\r\n", "\n")
-    if expected_license != "Apache-2.0":
-        return []
+def _verify_mit_license_content(content: str) -> list[str]:
+    errors: list[str] = []
+    if "MIT License" not in content or "Copyright" not in content or MIT_START_MARKER not in content:
+        return ["Root LICENSE file does not contain canonical MIT License terms"]
+    if "non-commercial" in content.lower():
+        errors.append("Root LICENSE file contains tampered non-commercial clause")
+    terms_start = content.index(MIT_START_MARKER)
+    terms_block = content[terms_start:].strip()
+    actual_sha256 = hashlib.sha256(terms_block.encode("utf-8")).hexdigest()
+    if actual_sha256 != MIT_TERMS_SHA256:
+        errors.append(
+            f"Root LICENSE MIT terms SHA-256 mismatch: actual={actual_sha256} expected={MIT_TERMS_SHA256}"
+        )
+    return errors
+
+
+def _verify_apache_2_0_license_content(content: str) -> list[str]:
     errors: list[str] = []
     if "Apache License" not in content or APACHE_2_0_END_MARKER not in content:
         return ["Root LICENSE file does not contain canonical Apache License 2.0 terms"]
@@ -228,6 +240,18 @@ def verify_root_license_file(root_license_path: Path, expected_license: str) -> 
     return errors
 
 
+def verify_root_license_file(root_license_path: Path, expected_license: str) -> list[str]:
+    """Verify root LICENSE exists and matches canonical MIT or Apache-2.0 terms without tampering."""
+    if not root_license_path.is_file():
+        return [f"Missing root LICENSE file at {root_license_path}"]
+    content = root_license_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    if expected_license == "MIT":
+        return _verify_mit_license_content(content)
+    if expected_license == "Apache-2.0":
+        return _verify_apache_2_0_license_content(content)
+    return [f"Unsupported expected root license identifier: {expected_license}"]
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point for open-source license compliance gate."""
     parser = argparse.ArgumentParser(description="basisbook SPDX license compliance gate.")
@@ -239,7 +263,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parsed = parser.parse_args(argv)
 
     policy = json.loads(Path(parsed.policy).read_text(encoding="utf-8"))
-    errors = verify_root_license_file(Path(parsed.root_license), str(policy.get("projectLicense", "Apache-2.0")))
+    errors = verify_root_license_file(Path(parsed.root_license), str(policy.get("projectLicense", "MIT")))
     sbom_results: list[dict[str, Any]] = []
     for sbom_path in parsed.sbom:
         result = audit_cyclonedx_sbom(json.loads(Path(sbom_path).read_text(encoding="utf-8")), policy)
