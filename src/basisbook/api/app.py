@@ -49,6 +49,16 @@ from basisbook.api.schemas import (
     ProcurementOptionSchema,
     VenueBundleEstimateApiRequest,
 )
+from basisbook.api.schemas_analytics import (
+    ChannelComparisonApiRequest,
+    FinopsSubscriptionAuditApiRequest,
+    FnbBanquetApiRequest,
+    PartnerSupplierCompareApiRequest,
+    QuoteExpiryAuditApiRequest,
+    SecurityBaselineApiRequest,
+    StabilizedNoiApiRequest,
+    VarianceAnalysisApiRequest,
+)
 from basisbook.api.security import (
     MAX_REQUEST_BODY_BYTES,
     STRICT_API_SECURITY_HEADERS,
@@ -63,6 +73,10 @@ from basisbook.domain.budget_optimizer.models import BudgetRequestItem, ItemValu
 from basisbook.domain.budget_optimizer.optimizer import (
     optimize_budget_allocation,
     render_budget_plan_markdown,
+)
+from basisbook.domain.channel_revenue import (
+    ChannelInputMetrics,
+    compare_distribution_channels,
 )
 from basisbook.domain.commerce import (
     COMMERCE_PRODUCT_CATALOG,
@@ -85,6 +99,7 @@ from basisbook.domain.compliance import (
     wrap_compliance_guarded_artifact,
 )
 from basisbook.domain.estimation.engine import compute_preliminary_estimate
+from basisbook.domain.estimation.expiry import QuoteExpiryCandidate, audit_candidate_quote_expiry
 from basisbook.domain.estimation.formatter import render_estimate_markdown
 from basisbook.domain.estimation.models import EstimateLineRequest, PricingPolicy
 from basisbook.domain.expenditure_taxonomy import (
@@ -93,14 +108,41 @@ from basisbook.domain.expenditure_taxonomy import (
     classify_and_split_requests,
     render_classification_report_markdown,
 )
+from basisbook.domain.expenditure_taxonomy.three_track import (
+    ThreeTrackPurchaseInput,
+    classify_three_track_and_structured_p0,
+)
+from basisbook.domain.fnb_banquet import (
+    FnbBanquetEstimateRequest,
+    evaluate_fnb_and_banquet_estimate,
+)
 from basisbook.domain.hotel_operations.engine import estimate_hotel_monthly_operations
 from basisbook.domain.hotel_operations.formatter import format_hotel_operations_markdown
 from basisbook.domain.hotel_operations.models import HotelPropertyProfile
+from basisbook.domain.hotel_operations.stabilized_noi import (
+    NonRecurringAdjustmentItem,
+    UsaliAnnualNoiInput,
+    compute_annual_stabilized_noi,
+)
 from basisbook.domain.ingestion.deterministic_parsers import parse_unit_price_candidates_from_bytes
+from basisbook.domain.it_finops import (
+    SecurityBaselineItem,
+    SubscriptionLineInput,
+    audit_it_subscriptions,
+    evaluate_security_and_training_baseline,
+)
+from basisbook.domain.partner_packages import (
+    PartnerSupplierOption,
+    compare_partner_suppliers,
+)
 from basisbook.domain.policies.input_format_policy import (
     ALLOWED_EXTENSION_REGISTRY,
     UnsupportedDocumentFormatError,
     evaluate_document_format,
+)
+from basisbook.domain.variance_analytics import (
+    VarianceLineInput,
+    analyze_budget_vs_actual_variance,
 )
 
 APP_VERSION = "0.1.0"
@@ -108,7 +150,15 @@ DEFAULT_DATA_EFFECTIVE_DATE = "2026-09-01"
 WEB_ASSETS_DIR = Path(__file__).resolve().parent.parent / "web"
 COMPUTE_COMPLIANCE_PATHS: frozenset[str] = frozenset({
     "/api/v1/estimates/from-file",
+    "/api/v1/estimates/expiry-audit",
+    "/api/v1/estimates/variance",
     "/api/v1/hotel/operations/estimate",
+    "/api/v1/hotel/operations/stabilized-noi",
+    "/api/v1/hotel/fnb/estimate",
+    "/api/v1/hotel/channels/net-revpar",
+    "/api/v1/partners/supplier-compare",
+    "/api/v1/finops/subscription-audit",
+    "/api/v1/finops/security-baseline",
     "/api/v1/budget/optimize",
     "/api/v1/procurement/classify",
     "/api/v1/commerce/merchandise/estimate",
@@ -480,10 +530,24 @@ def _register_taxonomy_routes(application: FastAPI) -> None:
         try:
             raw_requests = tuple(RawPurchaseRequest(**item.model_dump()) for item in payload.requests)
             report = classify_and_split_requests(raw_requests)
+            three_track_inputs = tuple(
+                ThreeTrackPurchaseInput(
+                    request_id=req.request_id,
+                    title=req.title,
+                    description=req.description,
+                    estimated_amount_krw=req.estimated_amount_krw,
+                    requests_p0_mandatory=(
+                        req.requested_priority is not None and req.requested_priority.value == "P0_mandatory"
+                    ),
+                )
+                for req in raw_requests
+            )
+            three_track_report = classify_three_track_and_structured_p0(three_track_inputs)
             return _wrap_compute_response(
                 "expenditure_taxonomy",
                 {
                     "report": _serialize_json_safe(asdict(report)),
+                    "three_track_report": _serialize_json_safe(asdict(three_track_report)),
                     "markdown": render_classification_report_markdown(report),
                 },
             )
@@ -569,6 +633,93 @@ def _register_workspace_routes(application: FastAPI) -> None:
         return _serve_workspace_html("audit.html")
 
 
+def _register_stage1_estimation_and_hotel_routes(application: FastAPI) -> None:
+    @application.post("/api/v1/estimates/expiry-audit")
+    def post_estimates_expiry_audit(payload: QuoteExpiryAuditApiRequest) -> dict[str, Any]:
+        try:
+            candidates = tuple(QuoteExpiryCandidate(**item.model_dump()) for item in payload.candidates)
+            report = audit_candidate_quote_expiry(
+                candidates, payload.reference_date, warning_window_days=payload.warning_window_days
+            )
+            return _wrap_compute_response("estimation", {"audit": _serialize_json_safe(asdict(report))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/estimates/variance")
+    def post_estimates_variance(payload: VarianceAnalysisApiRequest) -> dict[str, Any]:
+        try:
+            lines = tuple(VarianceLineInput(**item.model_dump()) for item in payload.lines)
+            report = analyze_budget_vs_actual_variance(payload.analysis_id, lines)
+            return _wrap_compute_response("variance_analytics", {"variance": _serialize_json_safe(asdict(report))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/hotel/operations/stabilized-noi")
+    def post_hotel_stabilized_noi(payload: StabilizedNoiApiRequest) -> dict[str, Any]:
+        try:
+            adjustments = tuple(NonRecurringAdjustmentItem(**item.model_dump()) for item in payload.adjustments)
+            raw_fields = payload.model_dump(exclude={"adjustments"})
+            noi_input = UsaliAnnualNoiInput(**raw_fields, adjustments=adjustments)
+            result = compute_annual_stabilized_noi(noi_input)
+            return _wrap_compute_response("hotel_operations", {"stabilized_noi": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/hotel/fnb/estimate")
+    def post_hotel_fnb_estimate(payload: FnbBanquetApiRequest) -> dict[str, Any]:
+        try:
+            request_data = FnbBanquetEstimateRequest(**payload.model_dump())
+            result = evaluate_fnb_and_banquet_estimate(request_data)
+            return _wrap_compute_response("fnb_banquet", {"fnb_estimate": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+
+def _register_stage1_partner_and_finops_routes(application: FastAPI) -> None:
+    @application.post("/api/v1/hotel/channels/net-revpar")
+    def post_hotel_channels_net_revpar(payload: ChannelComparisonApiRequest) -> dict[str, Any]:
+        try:
+            channels = tuple(ChannelInputMetrics(**item.model_dump()) for item in payload.channels)
+            result = compare_distribution_channels(payload.season_label, payload.available_room_nights, channels)
+            return _wrap_compute_response("channel_revenue", {"channel_report": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/partners/supplier-compare")
+    def post_partners_supplier_compare(payload: PartnerSupplierCompareApiRequest) -> dict[str, Any]:
+        try:
+            options = tuple(PartnerSupplierOption(**item.model_dump()) for item in payload.options)
+            result = compare_partner_suppliers(
+                payload.package_title,
+                payload.participant_count,
+                options,
+                is_rain_or_adverse_weather=payload.is_rain_or_adverse_weather,
+            )
+            return _wrap_compute_response("partner_packages", {"supplier_report": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/finops/subscription-audit")
+    def post_finops_subscription_audit(payload: FinopsSubscriptionAuditApiRequest) -> dict[str, Any]:
+        try:
+            items = tuple(SubscriptionLineInput(**item.model_dump()) for item in payload.items)
+            result = audit_it_subscriptions(items)
+            return _wrap_compute_response("it_finops", {"subscription_audit": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/finops/security-baseline")
+    def post_finops_security_baseline(payload: SecurityBaselineApiRequest) -> dict[str, Any]:
+        try:
+            items = tuple(SecurityBaselineItem(**item.model_dump()) for item in payload.items)
+            result = evaluate_security_and_training_baseline(
+                items, payload.reference_date, warning_window_days=payload.warning_window_days
+            )
+            return _wrap_compute_response("it_finops", {"security_baseline": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+
 def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI:
     """Build and configure the hardened FastAPI application instance."""
     limiter = rate_limiter or BoundedTokenBucketLimiter()
@@ -591,6 +742,8 @@ def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI
     _register_domain_routes(application)
     _register_taxonomy_routes(application)
     _register_commerce_routes(application)
+    _register_stage1_estimation_and_hotel_routes(application)
+    _register_stage1_partner_and_finops_routes(application)
     return application
 
 
