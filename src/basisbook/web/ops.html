@@ -9,11 +9,12 @@
 <body data-workspace="ops">
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="/shop">
+      <a class="brand" href="/hub">
         <span class="brand-badge" aria-hidden="true">BB</span>
         <span>basisbook 역할별 로컬 워크스페이스</span>
       </a>
       <nav class="workspace-nav" aria-label="역할별 워크스페이스 전환">
+        <a href="/hub">로컬 허브 (/hub)</a>
         <a href="/shop">고객 스토어 · 번들 (/shop)</a>
         <a href="/ops" class="is-active">사내 운영 · 재무 · MD (/ops)</a>
         <a href="/partner">연계 장소 파트너 (/partner)</a>
@@ -54,6 +55,7 @@
       <button type="button" class="subtab-btn" data-ops-tab="stage1-analytics">5. 운영 분석 · 식음 · 채널 · FinOps</button>
       <button type="button" class="subtab-btn" data-ops-tab="stage2-field">6. 노무 · 시설안전 · 인허가</button>
       <button type="button" class="subtab-btn" data-ops-tab="stage3-finance">7. 자금 · 가치평가 · 세무 · 실사</button>
+      <button type="button" class="subtab-btn" data-ops-tab="db-history">8. 로컬 SQLite 이력 · 2027 기준 팩</button>
     </div>
 
     <div class="workspace-grid">
@@ -176,6 +178,72 @@
             </div>
             <div class="actions-row">
               <button type="submit" class="btn-primary">36종 자동 분류 실행</button>
+              <button type="button" id="ops-load-taxonomy-btn" class="btn-secondary">전사 36종 지출 분류표 조회 (GET /api/v1/taxonomy/catalog)</button>
+            </div>
+          </form>
+          <hr>
+          <h3>P0/P1 다중 선택 배낭 예산 최적화 (POST /api/v1/budget/optimize)</h3>
+          <p class="card-subtitle">법정 필수(P0)를 우선 확보한 뒤 잔여 예산으로 4축 가치 점수가 최대인 선택(P1) 조합을 계산합니다.</p>
+          <form id="ops-budget-form">
+            <div class="form-field">
+              <label for="budget-optimize-json">예산 최적화 요청 JSON</label>
+              <textarea id="budget-optimize-json">{
+  "plan_id": "BUD-LOCAL-01",
+  "plan_title": "호텔 분기 P0/P1 배낭 예산 최적화",
+  "total_budget_krw": "12000000",
+  "budget_bucket_krw": "100000",
+  "items": [
+    {
+      "request_id": "REQ-P0-SAFETY",
+      "department": "시설안전",
+      "domain_scope": "hotel_operations",
+      "title": "승강기·소방 법정 정기 안전검사",
+      "financial_impact_score": "95",
+      "guest_experience_score": "90",
+      "seasonal_urgency_score": "100",
+      "supply_risk_score": "95",
+      "mandatory_justification": "safety_or_law",
+      "mandatory_evidence_summary": "소방시설법·승강기안전관리법 정기검사 통지서",
+      "minimum_mandatory_option": {
+        "option_id": "OPT-SAFE-MIN",
+        "option_label": "법정 필수 점검 최소 계약",
+        "total_cost_krw": "4000000",
+        "value_multiplier": "1.0",
+        "is_grounded": true
+      },
+      "discretionary_options": []
+    },
+    {
+      "request_id": "REQ-P1-LINEN",
+      "department": "객실팀",
+      "domain_scope": "hotel_operations",
+      "title": "프리미엄 40수 면 리넨 보충",
+      "financial_impact_score": "75",
+      "guest_experience_score": "88",
+      "seasonal_urgency_score": "70",
+      "supply_risk_score": "65",
+      "discretionary_options": [
+        {
+          "option_id": "OPT-LINEN-STD",
+          "option_label": "표준 보충 300세트",
+          "total_cost_krw": "4500000",
+          "value_multiplier": "1.0",
+          "is_grounded": true
+        },
+        {
+          "option_id": "OPT-LINEN-PLUS",
+          "option_label": "확장 보충 500세트",
+          "total_cost_krw": "7500000",
+          "value_multiplier": "1.35",
+          "is_grounded": true
+        }
+      ]
+    }
+  ]
+}</textarea>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">배낭 예산 최적화 실행</button>
             </div>
           </form>
         </section>
@@ -185,6 +253,10 @@
           <p class="card-subtitle">PDF를 제외한 CSV/TSV/JSON/YAML 원문에서 단가 후보를 추출해 선정 전략으로 가견적을 산출합니다.</p>
           <form id="ops-file-form">
             <div class="form-grid">
+              <div class="form-field span-2">
+                <label for="file-upload-input">로컬 견적 파일 불러오기 (CSV · TSV · JSON · JSONL · YAML · MD · TXT / PDF 차단)</label>
+                <input id="file-upload-input" type="file" accept=".csv,.tsv,.json,.jsonl,.yaml,.yml,.md,.txt">
+              </div>
               <div class="form-field">
                 <label for="file-name">파일명 (확장자 검증 포함)</label>
                 <input id="file-name" type="text" value="pet_amenities_quotes.csv">
@@ -217,6 +289,7 @@
             </div>
             <div class="actions-row">
               <button type="submit" class="btn-primary">파일 가견적 산출</button>
+              <button type="button" id="ops-expiry-audit-btn" class="btn-secondary">단가 유효기간 만료 감사 실행 (UC-30)</button>
             </div>
           </form>
         </section>
@@ -324,6 +397,83 @@
             </div>
             <div class="actions-row">
               <button type="submit" class="btn-primary">3단계 자금·세무·실사 API 실행</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card ops-panel is-hidden" data-ops-panel="db-history">
+          <h2>로컬 SQLite 3 계산 이력 및 2027 기준 팩 관리</h2>
+          <p class="card-subtitle">로컬 <code>SQLite 3</code> 데이터베이스에 영속 저장된 비식별 계산 이력 조회 및 시행일 버전 기준 팩(<code>effective_from</code>~<code>effective_to</code>) 감사·갱신을 실행합니다.</p>
+          <form id="ops-history-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="history-domain-filter">도메인 필터 (선택)</label>
+                <input id="history-domain-filter" type="text" placeholder="예: estimation, valuation, commerce">
+              </div>
+              <div class="form-field">
+                <label for="history-limit">조회 건수</label>
+                <input id="history-limit" type="number" min="1" max="200" value="25">
+              </div>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">SQLite 계산 이력 조회 (GET /api/v1/history/calculations)</button>
+            </div>
+          </form>
+          <hr>
+          <h3>기준 팩 시행일 감사 (GET /api/v1/ref-packs)</h3>
+          <form id="ops-refpacks-audit-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="refpacks-audit-date">감사 기준일 (YYYY-MM-DD)</label>
+                <input id="refpacks-audit-date" type="date" value="2027-01-01">
+              </div>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">기준 팩 만료·활성 상태 감사</button>
+            </div>
+          </form>
+          <hr>
+          <h3>로컬 기준 팩 등록 · 갱신 (POST /api/v1/ref-packs)</h3>
+          <form id="ops-refpack-upsert-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="refpack-id">팩 ID</label>
+                <input id="refpack-id" type="text" value="kr_min_wage_2027">
+              </div>
+              <div class="form-field">
+                <label for="refpack-domain">도메인 키</label>
+                <input id="refpack-domain" type="text" value="labor_hr_kr">
+              </div>
+              <div class="form-field">
+                <label for="refpack-version">버전</label>
+                <input id="refpack-version" type="text" value="2027.01-confirmed">
+              </div>
+              <div class="form-field">
+                <label for="refpack-authority">공표 기관</label>
+                <input id="refpack-authority" type="text" value="고용노동부 최저임금위원회">
+              </div>
+              <div class="form-field">
+                <label for="refpack-effective-from">시행 시작일</label>
+                <input id="refpack-effective-from" type="date" value="2027-01-01">
+              </div>
+              <div class="form-field">
+                <label for="refpack-effective-to">시행 종료일</label>
+                <input id="refpack-effective-to" type="date" value="2027-12-31">
+              </div>
+              <div class="form-field span-2">
+                <label for="refpack-source-ref">근거 출처</label>
+                <input id="refpack-source-ref" type="text" value="2027년 적용 최저임금 로컬 확정 스냅샷">
+              </div>
+              <div class="form-field span-2">
+                <label for="refpack-payload-json">기준 팩 데이터 JSON</label>
+                <textarea id="refpack-payload-json">{
+  "hourly_minimum_wage_krw": "10320",
+  "is_provisional_baseline": false
+}</textarea>
+              </div>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">SQLite 기준 팩 영속 저장</button>
             </div>
           </form>
         </section>
