@@ -11,7 +11,7 @@ updated_date: '2027-01-02'
 # `settlebook` 대비 `basisbook` 전수 이식 총람 (`SETTLEBOOK_PARITY_INVENTORY.md`)
 
 <!-- [왜] A·B안 구현과 settlebook의 문서화·자동화·GitHub Pages 수준을 basisbook에 빠짐없이 이식한 내역과 기술 스택 차이로 인해 적응·제외한 경계를 마크다운 1장에 투명하게 기록해 API·정책 의사결정의 기준표로 삼는다. -->
-<!-- [동작] PR #25~#29 5단계에 걸쳐 이식된 런타임·저장소·계약·문서·자동화·GitHub Pages 전 요소, basisbook 고유 자산, 그리고 의도적 제외·대체 항목을 1:1 경로와 검증 명령으로 대조한다. -->
+<!-- [동작] PR #25~#28·#30 5단계에 걸쳐 이식된 런타임·저장소·계약·문서·자동화·GitHub Pages 전 요소, basisbook 고유 자산, 그리고 의도적 제외·대체 항목을 1:1 경로와 검증 명령으로 대조한다. -->
 <!-- [확인] python3 -B scripts/code_doc_impact_guard.py --check-refs, make verify-gates-and-tests, make check-onboarding-site. -->
 <!-- [한계] 본 문서는 정적 이식 기준표이며, 향후 API·정책 확정 시 관련 코드와 docs/specs/·contracts/openapi/ 정본을 함께 갱신한다. -->
 
@@ -25,7 +25,7 @@ updated_date: '2027-01-02'
 | **2단계 (B안)** | PR `#26` (`d1a2f07`) | `pyright` 0오류, `coverage` `>=80%` + 배지, 실 `Headless Chrome` CDP E2E(5개 워크스페이스), `OpenAPI 3.1` 계약·호환성 Diff, 웹 번들 gzip 예산, 옵트인 로컬 `LaunchAgent` | `pyright` 0오류(튜플 쉼표 누락 33건 실버그 수정), 커버리지 `88.91%`, `OpenAPI` `55`경로, Chrome E2E `0`콘솔 오류 |
 | **3단계 (문서)** | PR `#27` (`9d2821c`) | `START_HERE.md`, `docs/GUIDE.md`, Copilot/Agent 지침, `docs/specs/` 5대 전략·피트니스·카오스·11개 슬라이스, `docs/reference/` 6종, 사후 회고, 해부 4~6장, 기술 스택 4축, `docsync` 13역할 활성화 | `76`파일 반영, `docsync` 13/13 문서 역할 활성, 기술 스택 18/18 4축(`Why/How/Limit`) 구비 |
 | **4단계 (자동화)** | PR `#28` (`c02138f`) | 강화 `pre-push`, `PreToolUse` 가드, `.gitleaks.toml`, `.actrc`, Terraform `checks.tf`·목 테스트 10종·`tflint`·`Infracost`, 피트니스·SSOT·중복·봉인 리포트·카오스·주간 다이제스트·운영 스크립트, `CodeQL SAST`, 주간·합성 워크플로 7종 | 워크플로 `16`개(`actionlint`+`shellcheck` 0건, `Checkov` 501/501), `terraform test` 10/10, `Z3` CI 6/6 `unsat`, `CodeQL` 고위험 URL 검열 버그 실탐지·수정 |
-| **5단계 (Pages)** | PR `#29` (현 브랜치) | `settlebook` GitHub Pages 12대 기능 전수 이식(C4 인터랙티브 지도·정형 보증 배너·페르소나·액터·11슬라이스·`#architecture`/`#limits`/`#standards`·OpenAPI 탐색기·4축 기술 스택·강화 모달·반응형 CSS·OWASP ASVS 5종 추가 감사) + 본 총람 문서 | `build_site --strict` 0건, `docs/` 번들 예산 통과, 로컬 `127.0.0.1:8787` 실 Chrome 콘솔 오류 0건 |
+| **5단계 (Pages)** | PR `#30` | `settlebook` GitHub Pages 12대 기능 전수 이식(C4 인터랙티브 지도·정형 보증 배너·페르소나·액터·11슬라이스·`#architecture`/`#limits`/`#standards`·OpenAPI 탐색기·4축 기술 스택·강화 모달·반응형 CSS·OWASP ASVS 5종 추가 감사) + 본 총람 문서 | `build_site --strict` 0건, `docs/` 번들 예산 통과, CI 실 `Headless Chrome` 3/3(`docs/index.html` 포함) 콘솔 오류 0건 |
 
 ---
 
@@ -68,7 +68,7 @@ updated_date: '2027-01-02'
 | **운영 · 용량 · 단가 · 합성 프로브** | 상용 전환 6대 조건 감사, 용량 등급 히스테리시스, 서울 리전 단가 시뮬레이터, SSRF 차단 합성 프로브, 기술 스택 외부 링크 실측 | [`scripts/check_prod_cutover_readiness.py`](../../scripts/check_prod_cutover_readiness.py), [`scripts/evaluate_capacity_tier.py`](../../scripts/evaluate_capacity_tier.py), [`scripts/live_pricing.py`](../../scripts/live_pricing.py), [`scripts/run_synthetic_traffic.py`](../../scripts/run_synthetic_traffic.py), [`scripts/weekly_copilot_review.py`](../../scripts/weekly_copilot_review.py), [`scripts/generate_tech_stack_docs.py`](../../scripts/generate_tech_stack_docs.py) | `Decimal` 서울 리전 비용 추정, SSRF 허용 목록, 호스트명 정확 일치 검증 |
 | **워크플로 16종 · 메타 계약 테스트** | `CodeQL SAST`(Python·JS·Actions), 주간·합성 워크플로 7종, 확장 `ci.yml`/`security.yml`(`pip-audit`)/`cost.yml`/`dependabot.yml`/`Makefile`, 파이프라인 메타 테스트 | [`.github/workflows/codeql.yml`](../../.github/workflows/codeql.yml), [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`.github/workflows/security.yml`](../../.github/workflows/security.yml), [`.github/workflows/cost.yml`](../../.github/workflows/cost.yml), [`scripts/test_pipeline_and_reports.py`](../../scripts/test_pipeline_and_reports.py), [`Makefile`](../../Makefile) | 전 워크플로 `ubuntu-24.04`·40자 SHA 고정·최소 권한·`timeout`·`concurrency`·`actionlint`+`shellcheck`·`Checkov` 통과, CI `Z3` 6/6 `unsat` 실행 |
 
-### 2-4. `settlebook` GitHub Pages 정적 쇼케이스 12대 요소 전수 이식 (PR `#29`)
+### 2-4. `settlebook` GitHub Pages 정적 쇼케이스 12대 요소 전수 이식 (PR `#30`)
 
 | 번호 | 이식 요소 | 구현 위치 (`docs/` · `scripts/`) |
 | :---: | :--- | :--- |
