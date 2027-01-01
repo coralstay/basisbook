@@ -6,13 +6,13 @@
 # license: MIT
 # status: draft
 # created_date: '2027-01-01'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 정적 구문 검사(node --check)와 서버 ASGI 통합 테스트만으로는 실제 Chromium 브라우저 환경에서의
-#   Content-Security-Policy 위반, DOM 이벤트 바인딩 누락, 한글 시나리오 헤더 인코딩, 워크스페이스 상호작용 오류를 잡을 수 없다.
-# [동작] 입력: 임시 SQLite 데이터베이스로 기동한 로컬 uvicorn 서버(127.0.0.1 임의 포트)와 실제 Headless Chrome ->
+#   Content-Security-Policy 위반, DOM 이벤트 바인딩 누락, 한글 시나리오 헤더 인코딩, 워크스페이스·GitHub Pages 쇼케이스 상호작용 오류를 잡을 수 없다.
+# [동작] 입력: 임시 SQLite 데이터베이스로 기동한 로컬 uvicorn 서버·docs/ 정적 HTTP 서버와 실제 Headless Chrome ->
 #   처리: 순수 표준 라이브러리 RFC 6455 WebSocket 기반 Chrome DevTools Protocol 클라이언트로
-#   /hub, /shop, /ops, /partner, /audit 5개 화면을 열고 버튼 클릭·폼 제출·시나리오 A/B 비교를 수행 ->
+#   /hub, /shop, /ops, /partner, /audit 5개 화면 및 GitHub Pages 쇼케이스(docs/index.html)를 열고 상호작용을 수행 ->
 #   출력: JS 콘솔 오류 0건, 미포착 예외 0건, HTTP 4xx/5xx 0건, 렌더링된 실측 결과 DOM 텍스트 단언.
 # [확인] make test-e2e-browser 및 .github/workflows/ci.yml 브라우저 종단간 검증 단계.
 # [한계] 로컬 또는 CI 러너에 Google Chrome/Chromium 바이너리와 FastAPI/uvicorn 런타임이 있어야 실행된다.
@@ -23,7 +23,9 @@ from __future__ import annotations
 
 import base64
 import contextlib
+import functools
 import hashlib
+import http.server
 import json
 import os
 import shutil
@@ -32,6 +34,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 import urllib.error
@@ -304,7 +307,7 @@ class TestWorkspacesBrowserE2E(unittest.TestCase):
         if cls.temp_dir is not None:
             cls.temp_dir.cleanup()
 
-    def _open_page_cdp(self, path: str) -> MinimalCdpClient:
+    def _open_url_cdp(self, target_url: str) -> MinimalCdpClient:
         targets = wait_for_http_json(f"http://127.0.0.1:{self.cdp_port}/json/list", timeout_seconds=10.0)
         page_target = next((item for item in targets if item.get("type") == "page"), None)
         self.assertIsNotNone(page_target, f"No page target returned by Chrome: {targets}")
@@ -314,9 +317,12 @@ class TestWorkspacesBrowserE2E(unittest.TestCase):
         client.send("Runtime.enable")
         client.send("Log.enable")
         client.send("Network.enable")
-        client.send("Page.navigate", {"url": f"{self.base_url}{path}"})
+        client.send("Page.navigate", {"url": target_url})
         client.wait_until("document.readyState === 'complete'")
         return client
+
+    def _open_page_cdp(self, path: str) -> MinimalCdpClient:
+        return self._open_url_cdp(f"{self.base_url}{path}")
 
     def _assert_zero_browser_errors(self, client: MinimalCdpClient, page_path: str) -> None:
         console_errors: list[str] = []
@@ -465,6 +471,65 @@ class TestWorkspacesBrowserE2E(unittest.TestCase):
             self._assert_zero_browser_errors(client, "/ops")
         finally:
             client.close()
+
+    def test_03_github_pages_showcase_renders_12_dimensions_with_zero_errors(self) -> None:
+        docs_dir = REPOSITORY_ROOT / "docs"
+        quiet_handler = functools.partial(_QuietDocsHandler, directory=str(docs_dir))
+        docs_port = allocate_free_loopback_port()
+        http_server = http.server.ThreadingHTTPServer(("127.0.0.1", docs_port), quiet_handler)
+        server_thread = threading.Thread(target=http_server.serve_forever, daemon=True)
+        server_thread.start()
+        try:
+            client = self._open_url_cdp(f"http://127.0.0.1:{docs_port}/index.html")
+            try:
+                summary = json.loads(
+                    str(
+                        client.wait_until(
+                            """(() => {
+                                const c4Svg = document.querySelector('#onboarding-system-map svg');
+                                const slices = document.querySelectorAll('#onboarding-slices-grid .slice-card').length;
+                                const openapiRows = document.querySelectorAll('#openapi-tbody tr').length;
+                                const techRows = document.querySelectorAll('#tech-tbody tr').length;
+                                const formalCards = document.querySelectorAll('#formal-verification-banner .formal-card').length;
+                                const techTotal = (document.getElementById('tech-total-count')?.textContent || '').trim();
+                                if (!c4Svg || slices < 11 || openapiRows < 15 || techRows < 10 || formalCards < 4) return '';
+                                return JSON.stringify({slices, openapiRows, techRows, formalCards, techTotal});
+                            })()"""
+                        )
+                    )
+                )
+                self.assertEqual(summary["slices"], 11)
+                self.assertEqual(summary["openapiRows"], 15)
+                self.assertEqual(summary["techRows"], 10)
+                self.assertEqual(summary["formalCards"], 4)
+                self.assertEqual(summary["techTotal"], "18")
+
+                client.evaluate("document.getElementById('open-parity-inventory-btn').click()")
+                modal_text = str(
+                    client.wait_until(
+                        """(() => {
+                            const modal = document.getElementById('doc-reader-dialog');
+                            if (!modal || !modal.open) return '';
+                            const bodyText = document.getElementById('doc-reader-body')?.innerText || '';
+                            return bodyText.includes('settlebook') ? bodyText : '';
+                        })()"""
+                    )
+                )
+                self.assertIn("settlebook", modal_text)
+                client.evaluate("document.getElementById('doc-reader-close').click()")
+                self._assert_zero_browser_errors(client, "/docs/index.html")
+            finally:
+                client.close()
+        finally:
+            http_server.shutdown()
+            http_server.server_close()
+
+
+class _QuietDocsHandler(http.server.SimpleHTTPRequestHandler):
+    """Serve docs/ static showcase files silently during Headless Chrome E2E verification."""
+
+    def log_message(self, format: str, *args: object) -> None:
+        del format, args
 
 
 if __name__ == "__main__":
