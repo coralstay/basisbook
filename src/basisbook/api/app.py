@@ -59,6 +59,20 @@ from basisbook.api.schemas_analytics import (
     StabilizedNoiApiRequest,
     VarianceAnalysisApiRequest,
 )
+from basisbook.api.schemas_field import (
+    CapexRankingApiRequest,
+    ConstructionLicenseAuditApiRequest,
+    ContractorComplianceApiRequest,
+    EquipmentLccApiRequest,
+    FacilityEnergyBaselineApiRequest,
+    FacilityStatutoryAuditApiRequest,
+    HeadcountThresholdApiRequest,
+    PayrollProjectionApiRequest,
+    RegionalOrdinanceApiRequest,
+    RemodelingBranchApiRequest,
+    ShiftAndDailyWorkerApiRequest,
+    TotalProjectCostApiRequest,
+)
 from basisbook.api.security import (
     MAX_REQUEST_BODY_BYTES,
     STRICT_API_SECURITY_HEADERS,
@@ -112,6 +126,16 @@ from basisbook.domain.expenditure_taxonomy.three_track import (
     ThreeTrackPurchaseInput,
     classify_three_track_and_structured_p0,
 )
+from basisbook.domain.facility_mgmt import (
+    BuildingFacilityProfile,
+    CapexCandidateProject,
+    EnergyMonthlyReading,
+    EquipmentLccInput,
+    audit_statutory_facility_obligations,
+    compare_equipment_lifecycle_cost,
+    forecast_seasonal_energy_baseline,
+    rank_multiyear_capex_projects,
+)
 from basisbook.domain.fnb_banquet import (
     FnbBanquetEstimateRequest,
     evaluate_fnb_and_banquet_estimate,
@@ -131,6 +155,16 @@ from basisbook.domain.it_finops import (
     audit_it_subscriptions,
     evaluate_security_and_training_baseline,
 )
+from basisbook.domain.labor_hr_kr import (
+    AnonymousWageGroupInput,
+    ContractorComplianceInput,
+    HeadcountThresholdInput,
+    ShiftAndDailyWorkerInput,
+    audit_outsourcing_dispatch_risk,
+    audit_shift_e9_and_daily_workers,
+    evaluate_headcount_thresholds_and_levy,
+    project_korea_payroll_2026_to_2033,
+)
 from basisbook.domain.partner_packages import (
     PartnerSupplierOption,
     compare_partner_suppliers,
@@ -139,6 +173,16 @@ from basisbook.domain.policies.input_format_policy import (
     ALLOWED_EXTENSION_REGISTRY,
     UnsupportedDocumentFormatError,
     evaluate_document_format,
+)
+from basisbook.domain.remodeling_permit import (
+    ConstructionLicenseAuditInput,
+    RegionalOrdinanceInput,
+    RemodelingBranchInput,
+    TotalProjectCostInput,
+    audit_construction_overhead_and_license,
+    classify_remodeling_permit_branch,
+    estimate_permitting_and_total_project_cost,
+    evaluate_regional_ordinance_and_site_risks,
 )
 from basisbook.domain.variance_analytics import (
     VarianceLineInput,
@@ -159,6 +203,18 @@ COMPUTE_COMPLIANCE_PATHS: frozenset[str] = frozenset({
     "/api/v1/partners/supplier-compare",
     "/api/v1/finops/subscription-audit",
     "/api/v1/finops/security-baseline",
+    "/api/v1/labor/payroll-projection",
+    "/api/v1/labor/shift-and-contractor-audit",
+    "/api/v1/labor/headcount-thresholds",
+    "/api/v1/labor/contractor-compliance",
+    "/api/v1/facility/statutory-audit",
+    "/api/v1/facility/lcc-compare",
+    "/api/v1/facility/energy-baseline",
+    "/api/v1/facility/capex-ranking",
+    "/api/v1/permitting/total-project-cost",
+    "/api/v1/permitting/regional-ordinance",
+    "/api/v1/remodeling/overhead-and-license-audit",
+    "/api/v1/permitting/remodeling-branch",
     "/api/v1/budget/optimize",
     "/api/v1/procurement/classify",
     "/api/v1/commerce/merchandise/estimate",
@@ -720,6 +776,121 @@ def _register_stage1_partner_and_finops_routes(application: FastAPI) -> None:
             raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
 
 
+def _register_stage2_labor_routes(application: FastAPI) -> None:
+    @application.post("/api/v1/labor/payroll-projection")
+    def post_labor_payroll_projection(payload: PayrollProjectionApiRequest) -> dict[str, Any]:
+        try:
+            groups = tuple(AnonymousWageGroupInput(**item.model_dump()) for item in payload.groups)
+            result = project_korea_payroll_2026_to_2033(
+                groups, start_year=payload.start_year, end_year=payload.end_year
+            )
+            return _wrap_compute_response("labor_hr_kr", {"payroll_projection": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/labor/shift-and-contractor-audit")
+    def post_labor_shift_audit(payload: ShiftAndDailyWorkerApiRequest) -> dict[str, Any]:
+        try:
+            result = audit_shift_e9_and_daily_workers(ShiftAndDailyWorkerInput(**payload.model_dump()))
+            return _wrap_compute_response("labor_hr_kr", {"shift_audit": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/labor/headcount-thresholds")
+    def post_labor_headcount_thresholds(payload: HeadcountThresholdApiRequest) -> dict[str, Any]:
+        try:
+            result = evaluate_headcount_thresholds_and_levy(HeadcountThresholdInput(**payload.model_dump()))
+            return _wrap_compute_response("labor_hr_kr", {"headcount_thresholds": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/labor/contractor-compliance")
+    def post_labor_contractor_compliance(payload: ContractorComplianceApiRequest) -> dict[str, Any]:
+        try:
+            result = audit_outsourcing_dispatch_risk(ContractorComplianceInput(**payload.model_dump()))
+            return _wrap_compute_response("labor_hr_kr", {"contractor_audit": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+
+def _register_stage2_facility_routes(application: FastAPI) -> None:
+    @application.post("/api/v1/facility/statutory-audit")
+    def post_facility_statutory_audit(payload: FacilityStatutoryAuditApiRequest) -> dict[str, Any]:
+        try:
+            result = audit_statutory_facility_obligations(BuildingFacilityProfile(**payload.model_dump()))
+            return _wrap_compute_response("facility_mgmt", {"statutory_audit": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/facility/lcc-compare")
+    def post_facility_lcc_compare(payload: EquipmentLccApiRequest) -> dict[str, Any]:
+        try:
+            result = compare_equipment_lifecycle_cost(EquipmentLccInput(**payload.model_dump()))
+            return _wrap_compute_response("facility_mgmt", {"lcc_comparison": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/facility/energy-baseline")
+    def post_facility_energy_baseline(payload: FacilityEnergyBaselineApiRequest) -> dict[str, Any]:
+        try:
+            readings = tuple(EnergyMonthlyReading(**item.model_dump()) for item in payload.readings)
+            result = forecast_seasonal_energy_baseline(payload.building_name, readings)
+            return _wrap_compute_response("facility_mgmt", {"energy_baseline": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/facility/capex-ranking")
+    def post_facility_capex_ranking(payload: CapexRankingApiRequest) -> dict[str, Any]:
+        try:
+            projects = tuple(
+                CapexCandidateProject(
+                    project_id=item.project_id,
+                    project_name=item.project_name,
+                    initial_capex_krw=item.initial_capex_krw,
+                    annual_net_cash_inflows_krw=tuple(item.annual_net_cash_inflows_krw),
+                )
+                for item in payload.projects
+            )
+            result = rank_multiyear_capex_projects(projects, discount_rate_percent=payload.discount_rate_percent)
+            return _wrap_compute_response("facility_mgmt", {"capex_ranking": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+
+def _register_stage2_permitting_routes(application: FastAPI) -> None:
+    @application.post("/api/v1/permitting/total-project-cost")
+    def post_permitting_total_project_cost(payload: TotalProjectCostApiRequest) -> dict[str, Any]:
+        try:
+            result = estimate_permitting_and_total_project_cost(TotalProjectCostInput(**payload.model_dump()))
+            return _wrap_compute_response("remodeling_permit", {"total_project_cost": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/permitting/regional-ordinance")
+    def post_permitting_regional_ordinance(payload: RegionalOrdinanceApiRequest) -> dict[str, Any]:
+        try:
+            result = evaluate_regional_ordinance_and_site_risks(RegionalOrdinanceInput(**payload.model_dump()))
+            return _wrap_compute_response("remodeling_permit", {"ordinance_audit": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/remodeling/overhead-and-license-audit")
+    def post_remodeling_overhead_and_license_audit(payload: ConstructionLicenseAuditApiRequest) -> dict[str, Any]:
+        try:
+            result = audit_construction_overhead_and_license(ConstructionLicenseAuditInput(**payload.model_dump()))
+            return _wrap_compute_response("remodeling_permit", {"license_audit": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/permitting/remodeling-branch")
+    def post_permitting_remodeling_branch(payload: RemodelingBranchApiRequest) -> dict[str, Any]:
+        try:
+            result = classify_remodeling_permit_branch(RemodelingBranchInput(**payload.model_dump()))
+            return _wrap_compute_response("remodeling_permit", {"remodeling_branch": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+
 def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI:
     """Build and configure the hardened FastAPI application instance."""
     limiter = rate_limiter or BoundedTokenBucketLimiter()
@@ -744,6 +915,9 @@ def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI
     _register_commerce_routes(application)
     _register_stage1_estimation_and_hotel_routes(application)
     _register_stage1_partner_and_finops_routes(application)
+    _register_stage2_labor_routes(application)
+    _register_stage2_facility_routes(application)
+    _register_stage2_permitting_routes(application)
     return application
 
 
