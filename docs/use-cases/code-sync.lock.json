@@ -29,7 +29,7 @@
     "src/basisbook/domain/variance_analytics"
   ],
   "tracked_symbol_count": 87,
-  "tracked_route_count": 43,
+  "tracked_route_count": 44,
   "symbols": {
     "scripts/run_estimate_demo.py::build_sample_requests": {
       "signature": "def build_sample_requests() -> tuple[EstimateLineRequest, ...]",
@@ -221,7 +221,7 @@
     },
     "src/basisbook/domain/compliance/guard.py::validate_non_high_impact_ai_usage": {
       "signature": "def validate_non_high_impact_ai_usage(requested_use_case: str='', *, free_text_context: str='') -> None",
-      "ast_sha256": "c5110e11cb1ebb46af1a16647394f60e9c4b506dfba4e54ffafa3449d84efdbc",
+      "ast_sha256": "2bddb8cf707962708e6b6b74f2d6c128420b01f45b0779d00cb289287033d2ff",
       "use_cases": [
         "UC-53"
       ]
@@ -679,6 +679,14 @@
       "ast_sha256": "1e2a86eb8f119fe99e5a51aa758566a74c7dfe0f6c8d27c2b769263874360fe0",
       "use_cases": [
         "UC-56"
+      ]
+    },
+    "GET /api/v1/compliance/notice": {
+      "handler": "get_compliance_notice",
+      "signature": "def get_compliance_notice() -> dict[str, Any]",
+      "ast_sha256": "3e73bf965ad3211974f48e58574c119cbab628fce2c536ff96153fa9735d3398",
+      "use_cases": [
+        "UC-53"
       ]
     },
     "GET /api/v1/taxonomy/catalog": {
