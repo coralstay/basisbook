@@ -19,6 +19,7 @@
   "use strict";
 
   const SAFE_GITHUB_PREFIX = "https://github.com/coralstay/basisbook/";
+  const SAFE_DIAGRAM_SVG_PATTERN = /^diagrams\/mmd-[0-9a-f]{16}\.svg$/;
   const TECH_PAGE_SIZE = 10;
 
   const uiState = {
@@ -185,10 +186,12 @@
     }
   }
 
-  function renderSafeMarkdown(container, markdownText, baseDocPath) {
+  function renderSafeMarkdown(container, markdownText, baseDocPath, mermaidSvgPaths) {
     clearChildren(container);
     const lines = String(markdownText || "").split(/\r?\n/);
     let index = 0;
+    let mermaidIndex = 0;
+    const svgPathList = Array.isArray(mermaidSvgPaths) ? mermaidSvgPaths : [];
     while (index < lines.length) {
       const line = lines[index];
       const trimmed = line.trim();
@@ -197,14 +200,48 @@
         continue;
       }
       if (trimmed.indexOf("```") === 0) {
+        const fenceLanguage = trimmed.slice(3).trim().toLowerCase();
         const codeLines = [];
         index += 1;
         while (index < lines.length && lines[index].trim().indexOf("```") !== 0) {
           codeLines.push(lines[index]);
           index += 1;
         }
+        const sourceText = codeLines.join("\n");
+        if (fenceLanguage === "mermaid") {
+          const candidateSvg = svgPathList[mermaidIndex] || "";
+          mermaidIndex += 1;
+          if (SAFE_DIAGRAM_SVG_PATTERN.test(candidateSvg)) {
+            const figure = createElement("figure", "mermaid-figure");
+            const openLink = createElement("a", "mermaid-open-link");
+            openLink.href = candidateSvg;
+            openLink.target = "_blank";
+            openLink.rel = "noopener noreferrer";
+            const img = createElement("img", "mermaid-svg");
+            img.src = candidateSvg;
+            img.alt = "Mermaid 다이어그램 " + String(mermaidIndex);
+            img.loading = "lazy";
+            openLink.appendChild(img);
+            figure.appendChild(openLink);
+
+            const caption = createElement("figcaption", "mermaid-caption");
+            caption.appendChild(
+              createElement("span", "", "다이어그램을 클릭하면 새 탭에서 고해상도 벡터(SVG) 원본으로 확대할 수 있습니다.")
+            );
+            const details = createElement("details", "mermaid-source-details");
+            details.appendChild(createElement("summary", "", "Mermaid 원본 문법 보기"));
+            const sourcePre = createElement("pre");
+            sourcePre.appendChild(createElement("code", "", sourceText));
+            details.appendChild(sourcePre);
+            caption.appendChild(details);
+            figure.appendChild(caption);
+            container.appendChild(figure);
+            index += 1;
+            continue;
+          }
+        }
         const preBlock = createElement("pre");
-        preBlock.appendChild(createElement("code", "", codeLines.join("\n")));
+        preBlock.appendChild(createElement("code", "", sourceText));
         container.appendChild(preBlock);
         index += 1;
         continue;
@@ -307,7 +344,12 @@
     if (nextButton) {
       nextButton.disabled = uiState.modalIndex >= uiState.modalEntries.length - 1;
     }
-    renderSafeMarkdown(document.getElementById("doc-reader-body"), entry.markdown, entry.path);
+    renderSafeMarkdown(
+      document.getElementById("doc-reader-body"),
+      entry.markdown,
+      entry.path,
+      entry.mermaid_svg_paths
+    );
   }
 
   function openDocumentModal(entries, startIndex) {
