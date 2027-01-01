@@ -57,7 +57,28 @@
         </section>
 
         <section class="card">
-          <h2>2. 런타임 정책 · 3계층 정형 검증 요약 (GET /api/v1/capabilities)</h2>
+          <h2>2. 비식별 검토·승인 증적 SHA-256 해시 원장 조회 (GET /api/v1/audit/evidence-hashes · UC-54)</h2>
+          <p class="card-subtitle">개인식별정보 없이 기록된 모든 계산 산출물의 <code>ComplianceGuardedArtifact</code> SHA-256 지문과 연쇄 해시 체인 무결성(GCS Bucket Lock 5년 보존 계약)을 실시간 조회·검증합니다.</p>
+          <form id="audit-ledger-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="audit-domain-filter">도메인 필터 (선택)</label>
+                <input id="audit-domain-filter" type="text" placeholder="예: valuation, tax_accounting_kr, commerce">
+              </div>
+              <div class="form-field">
+                <label for="audit-hash-filter">산출물 SHA-256 정확 조회 (선택 64자)</label>
+                <input id="audit-hash-filter" type="text" placeholder="비워 두면 최신 기록 전체 조회">
+              </div>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">해시 원장 · 체인 무결성 조회</button>
+            </div>
+          </form>
+          <div id="audit-ledger-summary">원장 조회 버튼을 눌러 실시간 해시 체인 상태를 확인하세요.</div>
+        </section>
+
+        <section class="card">
+          <h2>3. 런타임 정책 · 3계층 정형 검증 요약 (GET /api/v1/capabilities)</h2>
           <p class="card-subtitle">서버에 활성화된 입력 정책, 공표 기준, 정형 증명 범위(Alloy 6 · TLA+ TLC · Z3 SMT)를 표시합니다.</p>
           <div id="audit-capabilities-box">불러오는 중...</div>
         </section>

@@ -511,6 +511,352 @@
     },
   ];
 
+  const STAGE1_OPS_PRESETS = [
+    {
+      title: "실적 차이 분해 (UC-31)",
+      description: "예산 대 실적 단가·수량 차이 분해",
+      endpoint: "/api/v1/estimates/variance",
+      payload: {
+        analysis_id: "VAR-2026-Q3",
+        lines: [
+          {
+            line_id: "L-LINEN",
+            item_name: "객실 40수 타월 보충",
+            unit_name: "EA",
+            estimated_quantity: "200",
+            estimated_unit_price_krw: "12000",
+            actual_quantity: "220",
+            actual_unit_price_krw: "13200",
+          },
+        ],
+      },
+    },
+    {
+      title: "안정화 연간 NOI (UC-34)",
+      description: "USALI 12판 비경상 조정 및 안정화 NOI",
+      endpoint: "/api/v1/hotel/operations/stabilized-noi",
+      payload: {
+        property_name: "코랄스테이 150실",
+        fiscal_year: 2026,
+        annual_rooms_revenue_krw: "6800000000",
+        annual_fnb_revenue_krw: "1800000000",
+        annual_other_operated_revenue_krw: "600000000",
+        annual_departmental_expenses_krw: "3100000000",
+        annual_undistributed_expenses_krw: "2400000000",
+        schedule_11_property_tax_krw: "320000000",
+        schedule_11_insurance_krw: "160000000",
+        ffe_reserve_rate_percent: "4.0",
+        adjustments: [
+          {
+            adjustment_id: "ADJ-ONE-OFF",
+            description: "일회성 로비 개보수 임시 비용 환입",
+            amount_krw: "120000000",
+            is_non_recurring: true,
+          },
+        ],
+      },
+    },
+    {
+      title: "식음·연회 원가 (UC-35)",
+      description: "조식·연회 식자재·인건비·의제매입 공제 추정",
+      endpoint: "/api/v1/hotel/fnb/estimate",
+      payload: {
+        event_or_outlet_name: "그랜드 볼룸 · 올데이 다이닝",
+        guest_count: 320,
+        food_revenue_per_guest_krw: "68000",
+        beverage_revenue_per_guest_krw: "17000",
+        venue_rental_revenue_krw: "3000000",
+        food_cost_rate_percent: "31.0",
+        beverage_cost_rate_percent: "22.0",
+        banquet_casual_staff_count: 14,
+      },
+    },
+    {
+      title: "채널 Net RevPAR (UC-36)",
+      description: "직판 대 OTA 수수료 차감 순기여 비교",
+      endpoint: "/api/v1/hotel/channels/net-revpar",
+      payload: {
+        season_label: "2026 성수기 8월",
+        available_room_nights: 4650,
+        channels: [
+          {
+            channel_id: "DIRECT",
+            channel_name: "자사 공식 홈페이지",
+            room_nights_sold: 1500,
+            gross_adr_krw: "220000",
+            commission_rate_percent: "2.5",
+            payment_gateway_fee_percent: "2.1",
+            marketing_spend_krw: "9000000",
+          },
+          {
+            channel_id: "OTA_GLOBAL",
+            channel_name: "글로벌 OTA",
+            room_nights_sold: 2100,
+            gross_adr_krw: "225000",
+            commission_rate_percent: "17.5",
+            payment_gateway_fee_percent: "2.5",
+            marketing_spend_krw: "8400000",
+          },
+        ],
+      },
+    },
+    {
+      title: "IT SaaS 구독 감사 (UC-38)",
+      description: "미사용 좌석·중복 구독 연간 절감 산출",
+      endpoint: "/api/v1/finops/subscription-audit",
+      payload: {
+        items: [
+          {
+            subscription_id: "SUB-COLLAB-01",
+            service_name: "클라우드 협업 SaaS",
+            category: "SaaS",
+            licensed_seats: 120,
+            active_seats: 78,
+            monthly_cost_krw: "2160000",
+            is_duplicate_capability: true,
+          },
+        ],
+      },
+    },
+  ];
+
+  const STAGE2_OPS_PRESETS = [
+    {
+      title: "2026~2033 연금·통상임금 (UC-23)",
+      description: "국민연금 4.75%->6.50% 단계 인상 익명 집계",
+      endpoint: "/api/v1/labor/payroll-projection",
+      payload: {
+        start_year: 2026,
+        end_year: 2033,
+        groups: [
+          {
+            group_code: "FRONT-OPS",
+            headcount: 25,
+            average_monthly_base_wage_krw: "3200000",
+            monthly_fixed_bonus_ordinary_wage_krw: "300000",
+            monthly_overtime_hours_per_person: "10",
+          },
+        ],
+      },
+    },
+    {
+      title: "8단계 임계치·장애인부담금 (UC-41)",
+      description: "상시근로자 규모별 의무·5구간 부담금",
+      endpoint: "/api/v1/labor/headcount-thresholds",
+      payload: {
+        regular_worker_count: 120,
+        hired_disabled_worker_count: 1,
+      },
+    },
+    {
+      title: "6대+ 법정 안전 P0 바닥원가 (UC-18)",
+      description: "소방·시설물안전·전기·기계·승강기·레지오넬라",
+      endpoint: "/api/v1/facility/statutory-audit",
+      payload: {
+        building_name: "코랄스테이 본관",
+        gross_floor_area_sqm: "12000",
+        floors_above_ground: 18,
+        electrical_capacity_kw: "1200",
+        cooling_tower_count: 2,
+        elevator_count: 4,
+        has_sprinkler_system: true,
+        building_age_years: 12,
+      },
+    },
+    {
+      title: "설비 15년 LCC 교체 대 유지 (UC-19)",
+      description: "ISO 15686-5 순현재가치 교체 경제성 비교",
+      endpoint: "/api/v1/facility/lcc-compare",
+      payload: {
+        equipment_name: "중앙 냉동기 300RT",
+        horizon_years: 15,
+        discount_rate_percent: "6.0",
+        keep_annual_energy_cost_krw: "95000000",
+        keep_annual_maintenance_krw: "18000000",
+        keep_major_overhaul_cost_krw: "70000000",
+        keep_major_overhaul_year: 3,
+        replace_initial_capex_krw: "220000000",
+        replace_annual_energy_cost_krw: "58000000",
+        replace_annual_maintenance_krw: "6000000",
+      },
+    },
+    {
+      title: "3단 총사업비 · 브리지이자 (UC-20)",
+      description: "직접공사비 + 인허가/부담금 + 브리지이자/휴업손실",
+      endpoint: "/api/v1/permitting/total-project-cost",
+      payload: {
+        project_name: "오피스->부티크 호텔 전환",
+        delivery_track: "remodeling",
+        direct_and_indirect_construction_krw: "3500000000",
+        statutory_levies_and_permits_krw: "210000000",
+        bridge_loan_principal_krw: "2500000000",
+        waiting_and_construction_months: 12,
+        monthly_foregone_contribution_margin_krw: "75000000",
+        closure_months: 6,
+      },
+    },
+    {
+      title: "지자체 조례·학교정화구역 (UC-21)",
+      description: "제주·서울 하수도원인자부담금 및 절대정화구역 차단",
+      endpoint: "/api/v1/permitting/regional-ordinance",
+      payload: {
+        municipality_code: "JEJU",
+        gross_floor_area_sqm: "3200",
+        estimated_daily_sewage_tons: "55",
+        distance_to_nearest_school_meters: 45,
+      },
+    },
+  ];
+
+  const STAGE3_OPS_PRESETS = [
+    {
+      title: "6종 보험 비교 · 특수건물 경보 (UC-47)",
+      description: "연면적 2,000m²+ 특수건물 의무 화재 공백 탐지",
+      endpoint: "/api/v1/treasury/insurance-compare",
+      payload: {
+        property_name: "코랄 해안 리조트",
+        gross_floor_area_sqm: "4500",
+        quotes: [
+          {
+            quote_id: "Q-CGL-A",
+            insurer_alias: "손보A",
+            coverage_type: "commercial_general_liability",
+            annual_premium_krw: "18000000",
+            coverage_limit_krw: "5000000000",
+          },
+          {
+            quote_id: "Q-CGL-B",
+            insurer_alias: "손보B",
+            coverage_type: "commercial_general_liability",
+            annual_premium_krw: "22500000",
+            coverage_limit_krw: "5000000000",
+          },
+        ],
+      },
+    },
+    {
+      title: "관광기금 -1.25%p 대 시중대출 (UC-49)",
+      description: "개보수 80억 한도 분기 및 총이자 절감",
+      endpoint: "/api/v1/treasury/tourism-fund-compare",
+      payload: {
+        project_name: "리조트 개보수 기금 융자",
+        loan_purpose: "renovation_remodeling",
+        requested_principal_krw: "10000000000",
+        grace_period_years: 3,
+        repayment_years: 5,
+      },
+    },
+    {
+      title: "다중 가치평가 9종·러시모어 (UC-22)",
+      description: "Tier 1 5종 + Tier 2 4종 + Cap Rate 민감도",
+      endpoint: "/api/v1/valuation/simulate",
+      payload: {
+        property_name: "부산 오션뷰 150실",
+        room_count: 150,
+        stabilized_annual_noi_krw: "2400000000",
+      },
+    },
+    {
+      title: "리파이낸싱 3중 제약·IRR 입찰가 (UC-50)",
+      description: "K-IFRS 1113 모드 · LTV/DSCR/Debt Yield · 입찰가 역산",
+      endpoint: "/api/v1/valuation/refinancing-and-bid",
+      payload: {
+        property_name: "부산 오션뷰 150실",
+        valuation_mode: "kifrs_1113_fair_value",
+        stabilized_annual_noi_krw: "2400000000",
+        reference_property_value_krw: "40000000000",
+        target_after_tax_irr_percent: "12.00",
+      },
+    },
+    {
+      title: "2026 한국 5대 세목 시뮬레이션 (UC-25)",
+      description: "법인세·보유세·종부세 80억·의제매입·외국인 환급",
+      endpoint: "/api/v1/tax/korea-five-taxes",
+      payload: {
+        entity_name: "코랄스테이 운영법인",
+        reference_date: "2026-09-01",
+        annual_taxable_income_krw: "1500000000",
+        is_reit_or_pfv: true,
+        building_assessed_value_krw: "6000000000",
+        land_assessed_value_krw: "12000000000",
+        annual_taxable_revenue_krw: "8000000000",
+        annual_input_vat_krw: "450000000",
+        foreign_tourist_vat_refund_sales_krw: "500000000",
+        fnb_agricultural_purchase_krw: "212000000",
+      },
+    },
+    {
+      title: "대도시 6분기 취득세·추징 게이트 (UC-51)",
+      description: "9.4% 중과·리츠 2년 추징·외투 일몰·스프링클러 감면",
+      endpoint: "/api/v1/tax/acquisition-tax-branches",
+      payload: {
+        project_name: "강남 부티크 호텔 매입",
+        reference_date: "2026-09-01",
+        transaction_kind: "over_metro_purchase",
+        acquisition_tax_base_krw: "20000000000",
+        is_reit_or_pfv: true,
+        claims_foreign_investment_exemption: true,
+        has_sprinkler_retrofit_art47_6: true,
+      },
+    },
+    {
+      title: "K-IFRS 8종 브리지 · 1118 MPM (UC-26)",
+      description: "1016/1040 · 1036 손상 · 1012 미할인 · 1118 영업이익 조정",
+      endpoint: "/api/v1/accounting/kifrs-bridge",
+      payload: {
+        entity_name: "코랄스테이 운영법인",
+        operating_model: "owner_operated_hotel",
+        accounting_carrying_amount_krw: "30000000000",
+        tax_base_amount_krw: "25000000000",
+        fair_value_level3_krw: "29000000000",
+        value_in_use_krw: "29500000000",
+        lease_liability_pv_krw: "1000000000",
+        usali_adjusted_noi_mpm_krw: "2400000000",
+        annual_depreciation_and_amortization_krw: "900000000",
+        ffe_reserve_cash_setaside_krw: "300000000",
+      },
+    },
+    {
+      title: "기존 호텔 인수·전환 종합 실사 (UC-52)",
+      description: "위반건축·설비·노무·리모델링·취득세 단방향 DAG 통합",
+      endpoint: "/api/v1/acquisition/due-diligence",
+      payload: {
+        target_property_name: "도심 노후 비즈니스 호텔",
+        purchase_price_krw: "25000000000",
+        acquisition_tax_rate_percent: "9.40",
+        has_building_code_violation: true,
+        estimated_violation_penalty_krw: "300000000",
+        remodeling_total_project_cost_krw: "5000000000",
+        annual_labor_succession_delta_krw: "150000000",
+        stabilized_annual_noi_krw: "1800000000",
+        reference_cap_rate_percent: "6.50",
+      },
+    },
+  ];
+
+  const PARTNER_SUPPLIER_OPTIONS = [
+    {
+      supplier_id: "SUP-OUT-ONLY",
+      supplier_name: "야외 전용 서핑 파트너",
+      category_label: "아웃도어",
+      distance_meters: 4500,
+      is_indoor_all_weather: false,
+      customer_unit_price_krw: "60000",
+      supply_unit_cost_krw: "42000",
+      commission_rate_percent: "15",
+    },
+    {
+      supplier_id: "SUP-INDOOR-SAFE",
+      supplier_name: "우천 전천후 실내 펫·클라이밍 파트너",
+      category_label: "실내 액티비티",
+      distance_meters: 1800,
+      is_indoor_all_weather: true,
+      customer_unit_price_krw: "65000",
+      supply_unit_cost_krw: "46000",
+      commission_rate_percent: "18",
+    },
+  ];
+
   function createEl(tagName, className, textValue) {
     const element = document.createElement(tagName);
     if (className) {
@@ -955,6 +1301,52 @@
       const reply = await postJson("/api/v1/hotel/operations/estimate", payload);
       renderOpsResponse(resultPanel, reply, "json");
     });
+
+    function wireStageJsonRunner(presets, containerId, formId, endpointId, payloadId) {
+      const container = document.getElementById(containerId);
+      const formEl = document.getElementById(formId);
+      const endpointInput = document.getElementById(endpointId);
+      const payloadArea = document.getElementById(payloadId);
+      if (!container || !formEl || !endpointInput || !payloadArea) {
+        return;
+      }
+      function selectPreset(preset, autoSubmit) {
+        endpointInput.value = preset.endpoint;
+        payloadArea.value = JSON.stringify(preset.payload, null, 2);
+        if (autoSubmit) {
+          formEl.requestSubmit();
+        }
+      }
+      presets.forEach(function (preset) {
+        const card = createEl("button", "preset-card");
+        card.type = "button";
+        card.appendChild(createEl("span", "preset-title", preset.title));
+        card.appendChild(createEl("span", "preset-desc", preset.description));
+        card.addEventListener("click", function () {
+          selectPreset(preset, true);
+        });
+        container.appendChild(card);
+      });
+      if (presets.length > 0) {
+        selectPreset(presets[0], false);
+      }
+      formEl.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        let parsedPayload = null;
+        try {
+          parsedPayload = JSON.parse(payloadArea.value);
+        } catch (syntaxError) {
+          renderOpsResponse(resultPanel, { ok: false, status: 400, body: { error: String(syntaxError) } }, "json");
+          return;
+        }
+        const reply = await postJson(endpointInput.value.trim(), parsedPayload);
+        renderOpsResponse(resultPanel, reply, "json");
+      });
+    }
+
+    wireStageJsonRunner(STAGE1_OPS_PRESETS, "ops-stage1-presets", "ops-stage1-form", "stage1-endpoint", "stage1-payload");
+    wireStageJsonRunner(STAGE2_OPS_PRESETS, "ops-stage2-presets", "ops-stage2-form", "stage2-endpoint", "stage2-payload");
+    wireStageJsonRunner(STAGE3_OPS_PRESETS, "ops-stage3-presets", "ops-stage3-form", "stage3-endpoint", "stage3-payload");
   }
 
   function renderPartnerResult(container, responseWrap) {
@@ -1055,6 +1447,48 @@
       const reply = await postJson("/api/v1/commerce/bundle/estimate", payload);
       renderPartnerResult(resultPanel, reply);
     });
+
+    const supplierPresets = document.getElementById("partner-supplier-presets");
+    const supplierForm = document.getElementById("partner-supplier-form");
+    if (supplierPresets && supplierForm) {
+      [
+        { title: "맑은 날씨 · 전체 공급사 비교", description: "실외 포함 단가·수수료 비교", isRain: false },
+        { title: "우천 발생 · 실내 대체 보장만 선정", description: "실내 대체 없는 실외 공급사 자동 배제", isRain: true },
+      ].forEach(function (scenario) {
+        const card = createEl("button", "preset-card");
+        card.type = "button";
+        card.appendChild(createEl("span", "preset-title", scenario.title));
+        card.appendChild(createEl("span", "preset-desc", scenario.description));
+        card.addEventListener("click", function () {
+          document.getElementById("supplier-rain-flag").checked = scenario.isRain;
+          supplierForm.requestSubmit();
+        });
+        supplierPresets.appendChild(card);
+      });
+
+      supplierForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const payload = {
+          package_title: document.getElementById("supplier-package-title").value.trim(),
+          participant_count: Number(document.getElementById("supplier-participants").value || "1"),
+          is_rain_or_adverse_weather: document.getElementById("supplier-rain-flag").checked,
+          options: PARTNER_SUPPLIER_OPTIONS,
+        };
+        const reply = await postJson("/api/v1/partners/supplier-compare", payload);
+        clearNode(resultPanel);
+        resultPanel.appendChild(
+          createEl(
+            "span",
+            "status-badge " + (reply.ok ? "pass" : "block"),
+            "HTTP " + reply.status + " · 제휴 공급사 비교 (UC-37)"
+          )
+        );
+        if (reply.body && reply.body.compliance) {
+          appendComplianceBox(resultPanel, reply.body.compliance);
+        }
+        appendRawJsonPreview(resultPanel, "공급사 비교 결과 JSON", reply.body);
+      });
+    }
   }
 
   function initAuditWorkspace() {
@@ -1145,13 +1579,62 @@
       renderAuditResult("ComplianceGuardedArtifact 15개 업역 면책 봉투", reply, null);
     });
 
+    const ledgerForm = document.getElementById("audit-ledger-form");
+    const ledgerSummary = document.getElementById("audit-ledger-summary");
+
+    async function refreshAuditLedger() {
+      if (!ledgerSummary) {
+        return;
+      }
+      const queryParams = new URLSearchParams();
+      const domainFilter = document.getElementById("audit-domain-filter").value.trim();
+      const hashFilter = document.getElementById("audit-hash-filter").value.trim();
+      if (domainFilter) {
+        queryParams.set("domain_key", domainFilter);
+      }
+      if (hashFilter) {
+        queryParams.set("artifact_hash", hashFilter);
+      }
+      const queryStr = queryParams.toString();
+      const targetUrl = queryStr ? "/api/v1/audit/evidence-hashes?" + queryStr : "/api/v1/audit/evidence-hashes";
+      const reply = await getJson(targetUrl);
+      clearNode(ledgerSummary);
+      if (!reply.ok || !reply.body) {
+        ledgerSummary.appendChild(createEl("span", "status-badge block", "HTTP " + reply.status));
+        return;
+      }
+      const chain = reply.body.chain_verification || {};
+      const isChainValid = Boolean(chain.is_chain_valid);
+      ledgerSummary.appendChild(
+        createEl(
+          "span",
+          "status-badge " + (isChainValid ? "pass" : "block"),
+          isChainValid ? "PASS · 해시 체인 무결성 정상" : "FAIL · 해시 체인 변조 탐지"
+        )
+      );
+      appendMetricGrid(ledgerSummary, [
+        { label: "누적 비식별 증적", value: String(reply.body.total_recorded_entries || 0) + "건" },
+        { label: "필터 일치 건수", value: String(reply.body.matched_entry_count || 0) + "건" },
+        { label: "WORM 보존 계약", value: String(reply.body.bucket_lock_retention_years || 5) + "년" },
+        { label: "최신 체인 SHA-256", value: String(chain.latest_chain_sha256 || "").slice(0, 16) },
+      ]);
+      renderAuditResult("비식별 감사 해시 원장 조회 (UC-54)", reply, null);
+    }
+
+    if (ledgerForm) {
+      ledgerForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        await refreshAuditLedger();
+      });
+    }
+
     getJson("/api/v1/capabilities")
       .then(function (reply) {
         clearNode(capabilitiesBox);
         appendMetricGrid(capabilitiesBox, [
           { label: "Alloy 6 관계·규제 주장", value: "9/9 UNSAT · 증인 1/1 SAT" },
           { label: "TLA+ TLC 상태 공간", value: "1,600 고유 상태 · 위반 0건" },
-          { label: "Z3 SMT 산술 보존식", value: "3/3 unsat (반례 0건)" },
+          { label: "Z3 SMT 산술·정책 불변식", value: "6/6 unsat (반례 0건)" },
           { label: "PDF 입력 정책", value: reply.body && reply.body.input_policy && reply.body.input_policy.pdf_blocked ? "원천 차단 (7종 허용)" : "-" },
         ]);
         appendRawJsonPreview(capabilitiesBox, "/api/v1/capabilities 응답", reply.body);
@@ -1160,6 +1643,8 @@
         clearNode(capabilitiesBox);
         capabilitiesBox.appendChild(createEl("div", "", "Capabilities 조회 실패: " + String(error)));
       });
+
+    refreshAuditLedger().catch(function () {});
   }
 
   document.addEventListener("DOMContentLoaded", function () {

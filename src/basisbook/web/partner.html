@@ -140,6 +140,30 @@
             </div>
           </form>
         </section>
+
+        <section class="card">
+          <h2>제휴 공급사 복수 견적 · 우천 대체 비교 (POST /api/v1/partners/supplier-compare · UC-37)</h2>
+          <p class="card-subtitle">기상 악화(우천) 시 실내 대체 보장이 없는 실외 공급사를 자동 배제하고 최적 단가·수수료 조건을 비교합니다.</p>
+          <div class="preset-grid" id="partner-supplier-presets"></div>
+          <form id="partner-supplier-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="supplier-package-title">제휴 패키지명</label>
+                <input id="supplier-package-title" type="text" value="주말 해양·펫 액티비티 제휴 패키지">
+              </div>
+              <div class="form-field">
+                <label for="supplier-participants">참가 인원</label>
+                <input id="supplier-participants" type="number" min="1" step="1" value="6">
+              </div>
+            </div>
+            <div class="checkbox-row">
+              <label class="checkbox-label"><input id="supplier-rain-flag" type="checkbox"><span>기상 악화 · 우천 발생 시나리오 (실내 대체 없는 실외 업체 자동 제외)</span></label>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">제휴 공급사 비교 실행</button>
+            </div>
+          </form>
+        </section>
       </div>
 
       <aside class="card" aria-live="polite">

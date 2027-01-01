@@ -43,6 +43,9 @@
       <button type="button" class="subtab-btn" data-ops-tab="procurement">2. 전사 36종 구매 자동 분류</button>
       <button type="button" class="subtab-btn" data-ops-tab="file-estimate">3. 7종 파일 가견적 (CSV)</button>
       <button type="button" class="subtab-btn" data-ops-tab="hotel">4. 호텔 월간 운영 (USALI 12판)</button>
+      <button type="button" class="subtab-btn" data-ops-tab="stage1-analytics">5. 운영 분석 · 식음 · 채널 · FinOps</button>
+      <button type="button" class="subtab-btn" data-ops-tab="stage2-field">6. 노무 · 시설안전 · 인허가</button>
+      <button type="button" class="subtab-btn" data-ops-tab="stage3-finance">7. 자금 · 가치평가 · 세무 · 실사</button>
     </div>
 
     <div class="workspace-grid">
@@ -256,6 +259,63 @@
             </div>
             <div class="actions-row">
               <button type="submit" class="btn-primary">USALI 12판 월간 추정 실행</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card ops-panel is-hidden" data-ops-panel="stage1-analytics">
+          <h2>1단계 운영 분석 · 식음 · 채널 순기여 · IT FinOps 실행기</h2>
+          <p class="card-subtitle">프리셋을 선택해 가견적 만료·실적 차이(UC-30/31), 안정화 NOI(UC-34), 식음·연회(UC-35), 채널 Net RevPAR(UC-36), IT 구독·보안(UC-38/40)을 즉시 검증합니다.</p>
+          <div class="preset-grid" id="ops-stage1-presets"></div>
+          <form id="ops-stage1-form">
+            <div class="form-field">
+              <label for="stage1-endpoint">대상 API 엔드포인트</label>
+              <input id="stage1-endpoint" type="text" readonly value="/api/v1/estimates/variance">
+            </div>
+            <div class="form-field">
+              <label for="stage1-payload">요청 JSON 본문</label>
+              <textarea id="stage1-payload">{}</textarea>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">1단계 운영 분석 API 실행</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card ops-panel is-hidden" data-ops-panel="stage2-field">
+          <h2>2단계 고용·노무 · 시설안전·LCC · 인허가·조례 실행기</h2>
+          <p class="card-subtitle">프리셋을 선택해 2026~2033 연금·통상임금(UC-23), 규모 임계치·장애인부담금(UC-41), 6대+ 법정 안전 P0 바닥원가(UC-18), 설비 LCC(UC-19), 3단 총사업비(UC-20), 지자체 조례(UC-21)를 검증합니다.</p>
+          <div class="preset-grid" id="ops-stage2-presets"></div>
+          <form id="ops-stage2-form">
+            <div class="form-field">
+              <label for="stage2-endpoint">대상 API 엔드포인트</label>
+              <input id="stage2-endpoint" type="text" readonly value="/api/v1/labor/payroll-projection">
+            </div>
+            <div class="form-field">
+              <label for="stage2-payload">요청 JSON 본문</label>
+              <textarea id="stage2-payload">{}</textarea>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">2단계 현장·인허가 API 실행</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card ops-panel is-hidden" data-ops-panel="stage3-finance">
+          <h2>3단계 자금·보험 · 가치평가 · 한국 5대 세목/K-IFRS · 인수실사 실행기</h2>
+          <p class="card-subtitle">프리셋을 선택해 6종 보험(UC-47), 관광기금 우대융자(UC-49), 다중 가치평가 9종(UC-22), 3모드 리파이낸싱·목표 IRR 입찰가(UC-50), 한국 5대 세목(UC-25), 대도시 6분기 취득세(UC-51), K-IFRS 8종 브리지(UC-26), 인수실사(UC-52)를 검증합니다.</p>
+          <div class="preset-grid" id="ops-stage3-presets"></div>
+          <form id="ops-stage3-form">
+            <div class="form-field">
+              <label for="stage3-endpoint">대상 API 엔드포인트</label>
+              <input id="stage3-endpoint" type="text" readonly value="/api/v1/valuation/simulate">
+            </div>
+            <div class="form-field">
+              <label for="stage3-payload">요청 JSON 본문</label>
+              <textarea id="stage3-payload">{}</textarea>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">3단계 자금·세무·실사 API 실행</button>
             </div>
           </form>
         </section>
