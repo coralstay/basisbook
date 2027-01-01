@@ -1,0 +1,89 @@
+# ---
+# title: .github/workflows/weekly-adversarial-llm-chaos.yml
+# description: '매주 월요일 오전 09:25 KST(00:25 UTC)에 읽기 전용 적대적 장애 가설을 기계적 코드 근거 검증(GROUNDED)하고 SHA-256 봉인 아티팩트로 발행하는 워크플로'
+# authors: [coralstay, ai-antigravity]
+# license: MIT
+# status: draft
+# created_date: '2027-01-01'
+# updated_date: '2027-01-01'
+# ---
+# [왜] 주간 단위로 장애·보안 가설이 실제 파일과 심볼에 근거하는지(GROUNDED) 기계 검증하고
+#   SHA-256 봉인 리포트로 기록해 환각성 보안 지적을 차단한다.
+# [동작] 매주 월요일 00:25 UTC 및 수동 실행 -> run_llm_adversarial_chaos.py 실행 및 --check 봉인 검증 -> 아티팩트 업로드.
+# [확인] ~/githubs/bin/actionlint .github/workflows/weekly-adversarial-llm-chaos.yml 및 scripts/test_pipeline_and_reports.py.
+# [한계] 기본 실행은 offline_baseline 결정론적 검증으로 외부 키 없이도 안전하게 동작한다.
+
+name: Weekly Adversarial LLM Chaos Analysis
+
+on:
+  schedule:
+    - cron: "25 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "분석 프로바이더 (offline_baseline | auto)"
+        required: false
+        default: "offline_baseline"
+        type: choice
+        options:
+          - offline_baseline
+          - auto
+      lookback_days:
+        description: "최근 변경분 분석 기간 (일, 1~30)"
+        required: false
+        default: "7"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-adversarial-llm-chaos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: Adversarial Chaos Analysis (Read-Only Grounded)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Run read-only grounded adversarial chaos analysis and verify SHA-256 seal
+        env:
+          INPUT_PROVIDER: ${{ inputs.provider || 'offline_baseline' }}
+          INPUT_LOOKBACK_DAYS: ${{ inputs.lookback_days || '7' }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$INPUT_LOOKBACK_DAYS" =~ ^[0-9]+$ ]] || [ "$INPUT_LOOKBACK_DAYS" -lt 1 ] || [ "$INPUT_LOOKBACK_DAYS" -gt 30 ]; then
+            echo "::error::lookback_days must be an integer between 1 and 30: $INPUT_LOOKBACK_DAYS"
+            exit 1
+          fi
+          OUT_DIR="$RUNNER_TEMP/adversarial-llm-chaos"
+          mkdir -p "$OUT_DIR"
+          python3 -B scripts/run_llm_adversarial_chaos.py \
+            --output-dir "$OUT_DIR" \
+            --provider "$INPUT_PROVIDER" \
+            --environment ci-ephemeral \
+            --lookback-days "$INPUT_LOOKBACK_DAYS" \
+            --step-summary "$GITHUB_STEP_SUMMARY"
+          python3 -B scripts/run_llm_adversarial_chaos.py --check --output-dir "$OUT_DIR"
+
+      - name: Upload sealed adversarial chaos report artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: adversarial-llm-chaos-report
+          path: |
+            ${{ runner.temp }}/adversarial-llm-chaos/latest.json
+            ${{ runner.temp }}/adversarial-llm-chaos/ADVERSARIAL_REPORT.md
+          retention-days: 30

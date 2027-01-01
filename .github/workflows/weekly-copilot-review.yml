@@ -1,0 +1,148 @@
+# ---
+# title: .github/workflows/weekly-copilot-review.yml
+# description: '수동 실행(workflow_dispatch)으로 증분·전체 변경분 읽기 전용 코드 리뷰 아카이브를 docs/reviews/에 기록·검증하고 서명 커밋 PR을 여는 워크플로'
+# authors: [coralstay, ai-antigravity]
+# license: MIT
+# status: draft
+# created_date: '2027-01-01'
+# updated_date: '2027-01-01'
+# ---
+# [왜] 일상 PR 리뷰와 별도로 아카이브 감사가 필요할 때 읽기 전용 범위 격리(docs/reviews/ 외부 변경 금지)와
+#   MIT 헤더 검증을 거쳐 리뷰 이력을 남긴다.
+# [동작] workflow_dispatch -> weekly_copilot_review.py 실행 및 --check 검증 -> 범위 가드 -> dry_run=false 시 Verified PR 생성.
+# [확인] ~/githubs/bin/actionlint .github/workflows/weekly-copilot-review.yml 및 scripts/test_pipeline_and_reports.py.
+# [한계] 자동 리뷰 결과의 코드 수정 반영은 별도 기능 브랜치와 필수 CI 게이트를 거쳐 사람이 승인한다.
+
+name: Weekly Copilot Code Review
+
+on:
+  workflow_dispatch:
+    inputs:
+      review_mode:
+        description: "리뷰 범위 모드 (incremental | full-snapshot)"
+        required: false
+        default: "incremental"
+        type: choice
+        options:
+          - incremental
+          - full-snapshot
+      base_ref:
+        description: "비교 기준 Git 참조 또는 커밋 해시"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "리뷰 생성·검증·아티팩트 업로드만 실행하고 PR은 생략"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-copilot-review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Weekly Read-Only Code Review Archive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      review_created: ${{ steps.copilot-review.outputs.review_created }}
+      review_file: ${{ steps.copilot-review.outputs.review_file }}
+      review_range: ${{ steps.copilot-review.outputs.review_range }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Generate read-only weekly review record under docs/reviews/
+        id: copilot-review
+        env:
+          REVIEW_MODE: ${{ inputs.review_mode || 'incremental' }}
+          BASE_REF: ${{ inputs.base_ref || '' }}
+        run: |
+          args=(
+            scripts/weekly_copilot_review.py
+            --mode "$REVIEW_MODE"
+            --license MIT
+            --step-summary "$GITHUB_STEP_SUMMARY"
+            --github-output "$GITHUB_OUTPUT"
+          )
+          if [ -n "$BASE_REF" ]; then
+            args+=(--base-ref "$BASE_REF")
+          fi
+          python3 -B "${args[@]}"
+
+      - name: Verify generated review headers and metadata integrity (--check)
+        run: python3 -B scripts/weekly_copilot_review.py --check --license MIT
+
+      - name: Guard against unexpected modifications outside docs/reviews/
+        run: |
+          git diff --quiet -- . ':(exclude)docs/reviews/**'
+          UNEXPECTED="$(git ls-files --others --exclude-standard -- . ':(exclude)docs/reviews/**')"
+          if [ -n "$UNEXPECTED" ]; then
+            echo "::error::Unexpected modifications outside docs/reviews/: $UNEXPECTED"
+            exit 1
+          fi
+
+      - name: Upload weekly review artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: weekly-copilot-reviews
+          path: docs/reviews/
+
+  open-pr:
+    name: Open or Update Weekly Review Pull Request
+    needs: review
+    if: inputs.dry_run != true && needs.review.outputs.review_created == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Download weekly review artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: weekly-copilot-reviews
+          path: docs/reviews/
+
+      - name: Re-verify review artifacts and open Verified PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          REVIEW_FILE: ${{ needs.review.outputs.review_file }}
+          REVIEW_RANGE: ${{ needs.review.outputs.review_range }}
+        run: |
+          python3 -B scripts/weekly_copilot_review.py --check --license MIT
+          BRANCH="chore/weekly-copilot-review"
+          DATE_TAG="$(date -u +%Y-%m-%d)"
+          PR_TITLE="chore(reviews): 주간 읽기 전용 코드 리뷰 아카이브 (${DATE_TAG})"
+          PR_BODY="수동 감사 실행으로 기록된 코드 리뷰(\`${REVIEW_FILE}\`, 범위 \`${REVIEW_RANGE}\`)입니다."
+          python3 -B scripts/create_verified_pr_commit.py \
+            --branch "$BRANCH" \
+            --headline "$PR_TITLE" \
+            --allowed-prefix "docs/reviews/"
+          EXISTING="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$EXISTING" ]; then
+            gh pr create --base main --head "$BRANCH" --title "$PR_TITLE" --body "$PR_BODY"
+          else
+            gh pr edit "$EXISTING" --title "$PR_TITLE" --body "$PR_BODY"
+          fi

@@ -1,0 +1,61 @@
+# ---
+# title: .github/workflows/weekly-tech-stack-link-check.yml
+# description: '매주 월요일 오전 09:45 KST(00:45 UTC)에 기술 스택 정본(catalog.json)의 외부 공식 문서·오픈소스 URL HTTP 200 도달성을 실측하는 읽기 전용 워크플로'
+# authors: [coralstay, ai-antigravity]
+# license: MIT
+# status: draft
+# created_date: '2027-01-01'
+# updated_date: '2027-01-01'
+# ---
+# [왜] 외부 공식 문서 사이트 개편이나 오픈소스 저장소 이동은 오프라인 PR 게이트만으로 탐지할 수 없으므로
+#   주간 정기 실행으로 링크 유효성을 자동 검증한다.
+# [동작] 매주 월요일 00:45 UTC 및 수동 실행 시 generate_tech_stack_docs.py --check --verify-links --warn-on-rate-limit를 실행하고 Step Summary에 기록한다.
+# [확인] ~/githubs/bin/actionlint .github/workflows/weekly-tech-stack-link-check.yml 및 scripts/test_pipeline_and_reports.py.
+# [한계] 외부 사이트의 일시적 속도 제한(HTTP 429)은 --warn-on-rate-limit 옵션으로 경고 처리한다.
+
+name: Weekly Tech Stack Link Verification
+
+on:
+  schedule:
+    - cron: "45 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-tech-stack-link-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-tech-stack-links:
+    name: Verify Tech Stack Official Docs & OSS Links
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Run offline contract check and live external link verification
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## Weekly Tech Stack Link Verification"
+            echo ""
+            echo '```text'
+          } >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          python3 -B scripts/generate_tech_stack_docs.py --check --verify-links --warn-on-rate-limit 2>&1 | tee "$RUNNER_TEMP/tech-stack-verify.log"
+          status="${PIPESTATUS[0]}"
+          set -e
+          cat "$RUNNER_TEMP/tech-stack-verify.log" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"

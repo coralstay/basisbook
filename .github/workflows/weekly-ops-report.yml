@@ -1,0 +1,141 @@
+# ---
+# title: .github/workflows/weekly-ops-report.yml
+# description: '매주 월요일 오전 09:15 KST(00:15 UTC)에 로컬 운영·클라우드 유휴($0)·OpenAPI 계약·공급망 운영 리포트를 갱신하고 변경 시 서명 커밋 PR을 여는 워크플로'
+# authors: [coralstay, ai-antigravity]
+# license: MIT
+# status: draft
+# created_date: '2027-01-01'
+# updated_date: '2027-01-01'
+# ---
+# [왜] 주간 단위로 운영 모드·클라우드 유휴 비용($0)·OpenAPI 경로 수·라이선스/비밀 상태를 SHA-256 봉인 스냅샷으로 갱신한다.
+# [동작] 매주 월요일 00:15 UTC 및 수동 실행 -> generate_ops_report.py --write --check -> docsync/온보딩 동기화 -> 변경 시 PR 갱신.
+# [확인] ~/githubs/bin/actionlint .github/workflows/weekly-ops-report.yml 및 workflow_dispatch dry_run.
+# [한계] 클라우드 배포가 유휴 상태이므로 --skip-http 로컬 기준 스냅샷을 사용한다.
+
+name: Weekly Service Operations Report
+
+on:
+  schedule:
+    - cron: "15 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "운영 리포트 생성·SHA-256 검증·아티팩트 업로드만 실행하고 PR은 생략"
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-ops-report-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate-weekly-ops-report:
+    name: Weekly Service Operations Report
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Generate weekly service operations report and verify SHA-256 seal
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/generate_ops_report.py --write --skip-http --step-summary "$GITHUB_STEP_SUMMARY"
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/generate_ops_report.py --check
+
+      - name: Sync and verify docsync v2 ledger and badges
+        uses: coralstay/docsync/actions/sync@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
+        with:
+          commit_sha: ${{ github.sha }}
+
+      - name: Verify offline docsync v2 strict consistency
+        uses: coralstay/docsync/actions/check@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
+        with:
+          strict: "true"
+
+      - name: Rebuild and verify GitHub Pages showcase data
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/build_site.py
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/build_site.py --check --strict --json
+
+      - name: Upload weekly service operations report artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: weekly-ops-reports
+          path: |
+            docs/ops-reports/
+            docs/docsync/
+            docs/badges/
+            docs/data.json
+            docs/data.js
+            docs/index.html
+            README.md
+
+      - name: Check GitHub App PR automation credentials
+        id: check-pr-app
+        if: inputs.dry_run != true
+        env:
+          HAS_CLIENT_ID: ${{ vars.PR_APP_CLIENT_ID != '' }}
+          HAS_PRIVATE_KEY: ${{ secrets.PR_APP_PRIVATE_KEY != '' }}
+        run: |
+          if [ "$HAS_CLIENT_ID" = "true" ] && [ "$HAS_PRIVATE_KEY" = "true" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Mint ephemeral GitHub App installation token
+        id: pr-app-token
+        if: inputs.dry_run != true && steps.check-pr-app.outputs.enabled == 'true'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.PR_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PR_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open or update weekly service operations report Pull Request
+        if: inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ steps.pr-app-token.outputs.token || github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          if git diff --quiet docs/ops-reports/ docs/docsync/ docs/badges/ docs/data.json docs/data.js docs/index.html README.md \
+            && [ -z "$(git ls-files --others --exclude-standard docs/ops-reports/ docs/docsync/ docs/badges/ docs/data.json docs/data.js docs/index.html README.md)" ]; then
+            echo "No ops report changes detected."
+            exit 0
+          fi
+          BRANCH="chore/weekly-ops-report"
+          DATE_TAG="$(date -u +%Y-%m-%d)"
+          PR_TITLE="chore(ops): 주간 서비스 운영 기계 실측 리포트 갱신 (${DATE_TAG})"
+          PR_BODY="매주 월요일 오전 09:15 KST 자동 실행으로 갱신된 서비스 운영 스냅샷입니다."
+          python3 scripts/create_verified_pr_commit.py \
+            --branch "$BRANCH" \
+            --headline "$PR_TITLE" \
+            --allowed-prefix "docs/ops-reports/" \
+            --allowed-prefix "docs/docsync/" \
+            --allowed-prefix "docs/badges/" \
+            --allowed-prefix "docs/data.json" \
+            --allowed-prefix "docs/data.js" \
+            --allowed-prefix "docs/index.html" \
+            --allowed-prefix "README.md"
+          EXISTING="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$EXISTING" ]; then
+            gh pr create --base main --head "$BRANCH" --title "$PR_TITLE" --body "$PR_BODY"
+          else
+            gh pr edit "$EXISTING" --title "$PR_TITLE" --body "$PR_BODY"
+          fi
