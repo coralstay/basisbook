@@ -6,7 +6,7 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] drift-check.yml이나 canary-watchdog.yml이 실패하거나 자동 롤백을 실행할 때 별도 유료 SaaS 없이
 #   중복 방지 HTML 마커 기반 GitHub 인시던트 이슈와 선택적 Slack/Discord 웹훅으로 즉시 인지·추적한다.
@@ -34,6 +34,16 @@ from typing import Any
 GITHUB_API_BASE = "https://api.github.com"
 MAX_SUMMARY_CHARS = 2500
 VALID_SEVERITIES = frozenset({"SEV-1", "SEV-2", "SEV-3"})
+
+
+SEVERITY_RANK: dict[str, int] = {"SEV-3": 1, "SEV-2": 2, "SEV-1": 3}
+
+
+def should_escalate_severity_label(existing_labels: Sequence[str], new_severity: str) -> bool:
+    """Return True when new_severity is strictly higher than any existing SEV-* label."""
+    target_rank = SEVERITY_RANK.get(new_severity, 0)
+    current_max = max((SEVERITY_RANK.get(str(label), 0) for label in existing_labels), default=0)
+    return target_rank > current_max
 
 
 def marker_for(dedup_key: str) -> str:
@@ -131,18 +141,28 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--run-url", required=True)
     parser.add_argument("--runbook-section", default="시나리오 1")
     parser.add_argument("--summary-text", default="")
+    parser.add_argument("--summary-file", default="")
+    parser.add_argument("--webhook-url", default="")
     parser.add_argument("--dry-run", action="store_true")
     parsed = parser.parse_args(argv)
 
+    summary_text = parsed.summary_text
+    if parsed.summary_file:
+        from pathlib import Path
+
+        summary_file_path = Path(parsed.summary_file)
+        if summary_file_path.is_file():
+            summary_text = summary_file_path.read_text(encoding="utf-8")
+
     timestamp_utc = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-    webhook_url = validate_webhook_url(os.environ.get("ALERT_WEBHOOK_URL", ""))
+    webhook_url = validate_webhook_url(parsed.webhook_url or os.environ.get("ALERT_WEBHOOK_URL", ""))
     body = build_issue_body(
         repo=parsed.repo,
         dedup_key=parsed.dedup_key,
         severity=parsed.severity,
         run_url=parsed.run_url,
         runbook_section=parsed.runbook_section,
-        summary_text=parsed.summary_text,
+        summary_text=summary_text,
         timestamp_utc=timestamp_utc,
     )
     if parsed.dry_run:

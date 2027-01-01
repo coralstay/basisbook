@@ -175,6 +175,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--region", default=DEFAULT_REGION)
     parser.add_argument("--capacity-tier", default="tier0")
     parser.add_argument("--public-url", default="")
+    parser.add_argument("--skip-http", action="store_true")
     parser.add_argument("--json", action="store_true")
     parsed = parser.parse_args(argv)
 
@@ -188,7 +189,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "cloudsql_instances": _count_gcloud_resources(["sql", "instances", "list", f"--project={parsed.project}"]),
     }
     base_url = parsed.public_url or (service_summary.get("url", "") if service_summary else "")
-    probes = _run_http_probes(base_url)
+    probes = [] if parsed.skip_http else _run_http_probes(base_url)
     report = evaluate_live_snapshot(service_summary, orphan_counts, probes, capacity_tier=parsed.capacity_tier)
 
     print(json.dumps(report, ensure_ascii=False, indent=2) if parsed.json else render_markdown_report(report))
