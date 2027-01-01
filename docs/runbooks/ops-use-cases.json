@@ -92,7 +92,7 @@
       "status": "구현·검증 완료",
       "implementation_state": "IMPLEMENTED",
       "title": "공공 Open API 기준 데이터 동기화 및 references/ 저작권 4등급(저작권법 제7조·공공누리 제1유형) 위생 검증",
-      "situation": "공개 저장소(Apache-2.0)에 외부 사이트 HTML을 무단 스크래핑하거나 공공누리 제2~4유형·민간 DB권 자료를 커밋하면 저작권 침해 및 라이선스 세탁 문제가 발생한다.",
+      "situation": "공개 저장소(MIT)에 외부 사이트 HTML을 무단 스크래핑하거나 공공누리 제2~4유형·민간 DB권 자료를 커밋하면 저작권 침해 및 라이선스 세탁 문제가 발생한다.",
       "expected_outcome": "무단 HTML 스크래핑을 제거하고 Public-Domain-KR-Copyright-Art7, KOGL-Type-1(+NOTICE), Original-Factual-Summary 외 외부 원문 커밋과 미선언 스냅샷을 Fail-Closed 차단한다.",
       "primary_module": "references/sync_references.py",
       "target_module": "references/sync_references.py",
@@ -280,8 +280,8 @@
       "status": "구현·검증 완료",
       "implementation_state": "IMPLEMENTED",
       "title": "브랜치 보호·SPDX 라이선스/공급망·코드-유즈케이스 양방향 드리프트·온보딩 허브 거버넌스 검증",
-      "situation": "무우회 main 보호 완화, Apache-2.0 LICENSE 변조, 비호환 의존성 유입, 코드 변경 후 유즈케이스·다이어그램 미갱신이 병합되지 않도록 상시 자동 검증해야 한다.",
-      "expected_outcome": "CI·Security·Pages·pre-push 게이트가 브랜치 보호, 공식 Apache-2.0 무결성, 코드-유즈케이스 양방향 지문 잠금, 정적 온보딩 보안을 0건 위반으로 강제한다.",
+      "situation": "무우회 main 보호 완화, MIT LICENSE 변조, 비호환 의존성 유입, 코드 변경 후 유즈케이스·다이어그램 미갱신이 병합되지 않도록 상시 자동 검증해야 한다.",
+      "expected_outcome": "CI·Security·Pages·pre-push 게이트가 브랜치 보호, 공식 MIT 무결성, 코드-유즈케이스 양방향 지문 잠금, 정적 온보딩 보안을 0건 위반으로 강제한다.",
       "primary_module": "scripts/sync_use_cases.py",
       "target_module": "scripts/sync_use_cases.py",
       "workflows": [
@@ -301,7 +301,7 @@
         },
         {
           "step": 2,
-          "label": "공식 Apache-2.0 LICENSE 및 SPDX 정책 검증",
+          "label": "공식 MIT LICENSE 및 SPDX 정책 검증",
           "plain_explanation": "루트 LICENSE 본문 무결성과 CycloneDX SBOM 의존성 라이선스 정책을 검증한다.",
           "code_path": "scripts/check_license_policy.py",
           "symbol_name": "verify_root_license_file"

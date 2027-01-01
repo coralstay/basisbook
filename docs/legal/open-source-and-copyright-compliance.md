@@ -1,8 +1,8 @@
 ---
 title: basisbook 오픈소스 라이선스 · 외부 참고 자료 저작권 4등급 준수 증명서
-description: 'Apache-2.0 루트 라이선스 무결성, 프로덕션 25/25 허용 라이선스 감사, 선택 의존성 LGPL-3.0/GCS 경계, 빌드 도구 경계 및 ADR-0002 D25 저작권 4등급 감사 요약'
+description: 'MIT 루트 라이선스 무결성, 프로덕션 25/25 허용 라이선스 감사, 선택 의존성 LGPL-3.0/GCS 경계, 빌드 도구 경계 및 ADR-0002 D25 저작권 4등급 감사 요약'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2027-01-01'
 updated_date: '2027-01-01'
@@ -21,7 +21,7 @@ updated_date: '2027-01-01'
 
 | 계층 | 대상 범위 | 라이선스 현황 | 검증 게이트 |
 | :--- | :--- | :--- | :--- |
-| 자체 소스 코드 | `src/`, `scripts/`, `tests/`, `docs/`, `infra/` | `100%` `Apache-2.0` (`LICENSE` SHA-256 검증 통과) | `make check-spdx-licenses`, `source-header lint --strict` |
+| 자체 소스 코드 | `src/`, `scripts/`, `tests/`, `docs/`, `infra/` | `100%` `MIT` (`LICENSE` 공식 본문 SHA-256 검증 통과 · 2027-01-01 이전 공개 커밋은 기존 `Apache-2.0` 유지) | `make check-spdx-licenses`, `source-header lint --strict` |
 | 순수 도메인 코어 | `src/basisbook/domain/*` (`22`개 패키지) | 서드파티 외부 의존성 `0`개 (Python 3.14 표준 라이브러리 전용) | `tests/unit/test_domain_policies.py` |
 | 프로덕션 컨테이너 런타임 | [`Dockerfile`](../../Dockerfile) 설치 `25`개 패키지 (`fastapi`, `pydantic`, `uvicorn`, `starlette`, `PyYAML`, `markdown-it-py`, `structlog` 등) | `25/25` 허용 라이선스 (`MIT`, `BSD-3-Clause`, `Apache-2.0`, `PSF-2.0`) · 카피레프트 `0`건 | `security.yml` CycloneDX Software Bill of Materials (소프트웨어 자재 명세서, SBOM) + `check_license_policy.py` |
 | 정적 웹 자산 | `docs/` (GitHub Pages) 및 `src/basisbook/web/` | 서드파티 자바스크립트·외부 폰트·외부 이미지 `0`개, 자체 작성 자산 및 자체 다이어그램 정적 SVG `25`장만 포함 | `make check-onboarding-site`, `make check-mermaid-diagrams` |

@@ -2,7 +2,7 @@
 title: basisbook 프로젝트 개요
 description: '근거 추적형 문서 연구 및 결정적 수치 비교 에이전트 봇(basisbook) 아키텍처·온보딩 동기화·실행 안내'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'
@@ -82,4 +82,4 @@ flowchart LR
 - **구현 완료 (0~1단계 + 클라우드 배포/롤백 기준선)**: 순수 도메인 코어·정책·14개 포트 계약, 7종 결정론적 파일 파서, `FastAPI` 보안 서버·하드닝 멀티스테이지 컨테이너, Google Cloud Run v2 Terraform·3-SA WIF·비용/라이선스/브랜치 보호/고아 자원 게이트, 이중 태그 롤백(`app-prod-*` · `infra-prod-*`), `docsync` 원장 및 GitHub Pages 자동 배포 파이프라인.
 - **미구현 (2~4단계 예정)**: `Docker Compose` 인프라·`Alembic` 스키마·`MinIO`·`PostgreSQL` 수치 원장·`Docker`/`gVisor` 샌드박스·`LiteLLM`/`Gemini`(2단계), `LangGraph`·`Temporal`·`Redis Streams`·`FastAPI`·명령줄 인터페이스·관측성(3단계), 메신저 3종·외부 도구·`DeepEval` 평가셋(4단계).
 - **의도적 제외**: `PDF`·바이너리 오피스 변환, `XML`·`HTML` 웹 스크래핑, 실시간 양방향 음성·영상 스트리밍.
-- **라이선스**: `Apache-2.0`
+- **라이선스**: `MIT`

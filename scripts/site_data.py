@@ -3,7 +3,7 @@
 # title: scripts.site_data
 # description: 'basisbook 온보딩 정적 허브 데이터 조립 · AST 포트 추출 · 경로 살균 · OWASP ASVS 정적 보안 감사 순수 코어'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'
@@ -674,7 +674,7 @@ def build_showcase_dataset(repository_root: Path) -> dict[str, Any]:
         "schema_version": SCHEMA_VERSION,
         "project_name": "basisbook",
         "package_version": "0.1.0",
-        "license": "Apache-2.0",
+        "license": "MIT",
         "repo_url": REPO_URL,
         "pages_url": PAGES_URL,
         "counts": counts,

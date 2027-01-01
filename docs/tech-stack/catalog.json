@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repo": "basisbook",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "created_date": "2026-12-28",
   "updated_date": "2027-01-01",
   "overview_title": "basisbook 기술 스택 · 공식 문서 · 코드 역추적 허브",
