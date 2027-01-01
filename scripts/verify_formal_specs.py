@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # ---
 # title: scripts.verify_formal_specs
-# description: 'Alloy 6(관계·규제 불변식), TLA+ TLC(승인·정산 상태 머신), Z3 SMT(회계·로스 산술 보존) 통합 정형검증 실행기'
+# description: 'Alloy 6(관계·규제 불변식), TLA+ TLC(승인·정산·API 멱등성·VPC JWT 키회전 3대 상태 머신), Z3 SMT(회계·로스 산술 보존) 통합 정형검증 실행기'
 # authors: [coralstay, ai-antigravity]
 # license: MIT
 # status: draft
 # created_date: '2027-01-01'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 15대 액터와 상품 8군 × 연계 장소 8군 × 4대 직교 속성의 조합 폭발과 승인·정산 우회 결함을
 #   Alloy, TLA+ TLC, Z3 세 정형 엔진으로 기계 반증하고 그 실측 결과를 단일 JSON 증거로 봉인한다.
@@ -36,6 +36,23 @@ REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 ALLOY_SPEC_PATH = REPOSITORY_ROOT / "formal" / "alloy" / "CommerceAndVenueModel.als"
 TLA_SPEC_PATH = REPOSITORY_ROOT / "formal" / "tla" / "CommerceApprovalAndSettlement.tla"
 TLA_CFG_PATH = REPOSITORY_ROOT / "formal" / "tla" / "CommerceApprovalAndSettlement.cfg"
+TLA_MODELS: tuple[tuple[str, Path, Path], ...] = (
+    (
+        "CommerceApprovalAndSettlement",
+        TLA_SPEC_PATH,
+        TLA_CFG_PATH,
+    ),
+    (
+        "ApiIdempotencyAndLedger",
+        REPOSITORY_ROOT / "formal" / "tla" / "ApiIdempotencyAndLedger.tla",
+        REPOSITORY_ROOT / "formal" / "tla" / "ApiIdempotencyAndLedger.cfg",
+    ),
+    (
+        "VpcJwtKeyRotationAndRevocation",
+        REPOSITORY_ROOT / "formal" / "tla" / "VpcJwtKeyRotationAndRevocation.tla",
+        REPOSITORY_ROOT / "formal" / "tla" / "VpcJwtKeyRotationAndRevocation.cfg",
+    ),
+)
 EVIDENCE_OUT_PATH = REPOSITORY_ROOT / "docs" / "reports" / "raw" / "formal-verification.json"
 
 Z3_SMT_CONSTRAINTS = """
@@ -293,10 +310,33 @@ def verify_z3_invariants() -> dict[str, Any]:
         }
 
 
+def verify_all_tla_models() -> dict[str, Any]:
+    """Run TLA+ TLC over all registered basisbook state-machine models and aggregate state counts."""
+    model_results: list[dict[str, Any]] = []
+    for model_name, spec_path, cfg_path in TLA_MODELS:
+        result = verify_tla_model(spec_path, cfg_path)
+        model_results.append({"name": model_name, **result})
+    all_passed = bool(model_results) and all(item["passed"] for item in model_results)
+    total_generated = sum(int(item.get("generated_states", 0)) for item in model_results)
+    total_distinct = sum(int(item.get("distinct_states", 0)) for item in model_results)
+    first_error = next((str(item.get("error_excerpt", "")) for item in model_results if not item["passed"]), "")
+    return {
+        "tool": "tlc",
+        "spec": ", ".join(str(item.get("spec", "")) for item in model_results),
+        "status": "PASS" if all_passed else "FAIL",
+        "passed": all_passed,
+        "models_verified": len(model_results),
+        "generated_states": total_generated,
+        "distinct_states": total_distinct,
+        "models": model_results,
+        "error_excerpt": first_error,
+    }
+
+
 def run_all_formal_checks() -> dict[str, Any]:
-    """Execute Alloy, TLA+ TLC, and Z3 formal verification checks and aggregate verdict."""
+    """Execute Alloy, TLA+ TLC (all 3 models), and Z3 formal verification checks and aggregate verdict."""
     alloy_result = verify_alloy_model(ALLOY_SPEC_PATH)
-    tla_result = verify_tla_model(TLA_SPEC_PATH, TLA_CFG_PATH)
+    tla_result = verify_all_tla_models()
     z3_result = verify_z3_invariants()
     overall_passed = bool(alloy_result["passed"] and tla_result["passed"] and z3_result["passed"])
     return {

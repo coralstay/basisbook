@@ -15,12 +15,47 @@
     },
     "tla_tlc": {
       "tool": "tlc",
-      "spec": "formal/tla/CommerceApprovalAndSettlement.tla",
+      "spec": "formal/tla/CommerceApprovalAndSettlement.tla, formal/tla/ApiIdempotencyAndLedger.tla, formal/tla/VpcJwtKeyRotationAndRevocation.tla",
       "status": "PASS",
       "passed": true,
-      "returncode": 0,
-      "generated_states": 2913,
-      "distinct_states": 1600,
+      "models_verified": 3,
+      "generated_states": 660966,
+      "distinct_states": 31277,
+      "models": [
+        {
+          "name": "CommerceApprovalAndSettlement",
+          "tool": "tlc",
+          "spec": "formal/tla/CommerceApprovalAndSettlement.tla",
+          "status": "PASS",
+          "passed": true,
+          "returncode": 0,
+          "generated_states": 2913,
+          "distinct_states": 1600,
+          "error_excerpt": ""
+        },
+        {
+          "name": "ApiIdempotencyAndLedger",
+          "tool": "tlc",
+          "spec": "formal/tla/ApiIdempotencyAndLedger.tla",
+          "status": "PASS",
+          "passed": true,
+          "returncode": 0,
+          "generated_states": 3223,
+          "distinct_states": 1097,
+          "error_excerpt": ""
+        },
+        {
+          "name": "VpcJwtKeyRotationAndRevocation",
+          "tool": "tlc",
+          "spec": "formal/tla/VpcJwtKeyRotationAndRevocation.tla",
+          "status": "PASS",
+          "passed": true,
+          "returncode": 0,
+          "generated_states": 654830,
+          "distinct_states": 28580,
+          "error_excerpt": ""
+        }
+      ],
       "error_excerpt": ""
     },
     "z3": {

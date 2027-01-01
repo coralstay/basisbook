@@ -6,7 +6,7 @@
 # license: MIT
 # status: draft
 # created_date: '2027-01-01'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 정형명세 실행기가 Alloy 반례 발견이나 Witness 미충족을 잘못 PASS로 판정하거나
 #   Z3 6개 핵심 보존 제약이 누락되는 회귀를 단위 테스트로 차단한다.
@@ -34,6 +34,7 @@ from verify_formal_specs import (  # noqa: E402
     ALLOY_SPEC_PATH,
     EVIDENCE_OUT_PATH,
     TLA_CFG_PATH,
+    TLA_MODELS,
     TLA_SPEC_PATH,
     Z3_SMT_CONSTRAINTS,
     _evaluate_alloy_receipt,
@@ -47,9 +48,15 @@ class TestVerifyFormalSpecs(unittest.TestCase):
         self.assertTrue(ALLOY_SPEC_PATH.is_file())
         self.assertTrue(TLA_SPEC_PATH.is_file())
         self.assertTrue(TLA_CFG_PATH.is_file())
+        self.assertEqual(len(TLA_MODELS), 3)
+        for _model_name, spec_path, cfg_path in TLA_MODELS:
+            self.assertTrue(spec_path.is_file(), f"Missing TLA+ spec: {spec_path}")
+            self.assertTrue(cfg_path.is_file(), f"Missing TLA+ cfg: {cfg_path}")
         self.assertTrue(EVIDENCE_OUT_PATH.is_file())
         evidence = json.loads(EVIDENCE_OUT_PATH.read_text(encoding="utf-8"))
         self.assertEqual(evidence.get("verdict"), "PASS")
+        self.assertEqual(evidence["engines"]["tla_tlc"]["models_verified"], 3)
+        self.assertGreaterEqual(evidence["engines"]["tla_tlc"]["distinct_states"], 30_000)
         self.assertEqual(evidence["engines"]["z3"]["properties_checked"], 6)
 
     def test_z3_smt_constraints_declare_six_check_sat_obligations(self) -> None:
