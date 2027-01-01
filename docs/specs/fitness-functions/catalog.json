@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "repository": "coralstay/basisbook",
+  "description": "Architectural Fitness Functions Single Source of Truth covering domain purity, compliance, storage, OpenAPI, web security, formal verification, IaC/cost, and SSOT documentation.",
+  "domains": [
+    {"id": "domain-core", "title": "1. 순수 도메인 코어 · 수치 결정론 · 법규 면책"},
+    {"id": "storage-api", "title": "2. 로컬 SQLite 3 · FastAPI 보안 · OpenAPI 3.1 계약"},
+    {"id": "web-e2e", "title": "3. 역할 웹 워크스페이스 · 정적 허브 보안 · 번들 예산 · 브라우저 E2E"},
+    {"id": "formal-chaos", "title": "4. 3계층 정형명세 (Alloy 6 · TLA+ · Z3) · 카오스 안전망"},
+    {"id": "iac-cost-supply-chain", "title": "5. Terraform · FinOps $10 가드 · 공급망 · 라이선스 · 롤백"},
+    {"id": "ssot-governance", "title": "6. Code-as-SSOT 문서 동기화 · 린트 · 타입 · 커버리지 · 훅"}
+  ],
+  "functions": [
+    {
+      "id": "FF-01",
+      "domain": "domain-core",
+      "name": "Pure Domain Stdlib-Only AST Boundary",
+      "metric": "External third-party imports in src/basisbook/domain/* == 0",
+      "code_path": "tests/unit/test_domain_policies.py",
+      "workflow": ".github/workflows/ci.yml",
+      "standard_ref": "docs/adr/0002-master-decisions-and-v3-architecture.md",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_domain_policies.py -v",
+      "evidence_path": "docs/reports/raw/unit-tests.xml"
+    },
+    {
+      "id": "FF-02",
+      "domain": "domain-core",
+      "name": "7-Format Input Policy & PDF Fail-Closed Block",
+      "metric": "PDF/XML/HTML acceptance == 0; 7 allowed formats parse with SHA-256 + SourceLocation",
+      "code_path": "src/basisbook/domain/policies/input_format_policy.py",
+      "workflow": ".github/workflows/ci.yml",
+      "standard_ref": "docs/requirements/preliminary-estimation-srs.md",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_input_format_and_parsers.py -v",
+      "evidence_path": "docs/reports/raw/unit-tests.xml"
+    },
+    {
+      "id": "FF-03",
+      "domain": "domain-core",
+      "name": "15 Regulated Professions Compliance & Non-Echoing PII/AI Guard",
+      "metric": "ComplianceGuardedArtifact on 100% compute responses; PII & High-Impact AI HTTP 422 non-echoing",
+      "code_path": "src/basisbook/domain/compliance/guard.py",
+      "workflow": ".github/workflows/ci.yml",
+      "standard_ref": "docs/reference/SAAS_COMPLIANCE_AND_DELIVERY_STANDARD.md",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_privacy_and_compliance.py -v",
+      "evidence_path": "docs/reports/raw/unit-tests.xml"
+    },
+    {
+      "id": "FF-04",
+      "domain": "domain-core",
+      "name": "4,096 Exhaustive Commerce & Venue Invariant Matrix",
+      "metric": "4,096/4,096 linked-venue combinations satisfy K-IFRS 1115 & safety invariants",
+      "code_path": "src/basisbook/domain/commerce/engine.py",
+      "workflow": ".github/workflows/ci.yml",
+      "standard_ref": "docs/requirements/commerce-and-venue-srs.md",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_commerce_and_venue_engine.py -v",
+      "evidence_path": "docs/reports/raw/unit-tests.xml"
+    },
+    {
+      "id": "FF-05",
+      "domain": "storage-api",
+      "name": "SQLite 3 Schema Migration, Hash Chain, & Verified Backup/Restore",
+      "metric": "v1->v2 lossless migration, 0700/0600 perms, tampered backup rejected fail-closed",
+      "code_path": "src/basisbook/storage/sqlite_store.py",
+      "workflow": ".github/workflows/ci.yml",
+      "standard_ref": "docs/specs/LOCAL_PERSISTENCE_AND_STORAGE_STRATEGY.md",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_local_sqlite_storage.py -v",
+      "evidence_path": "docs/reports/raw/unit-tests.xml"
+    },
+    {
+      "id": "FF-06",
+      "domain": "storage-api",
+      "name": "FastAPI Defense Middleware (413/429/401/428/422) & 100% Web Route Coverage",
+      "metric": "All 48 /api/v1/* routes wired into web UI; ASGI integration 6/6 PASS",
+      "code_path": "src/basisbook/api/app.py",
+      "workflow": ".github/workflows/ci.yml",
+      "standard_ref": "docs/specs/OVERLOAD_AND_RESILIENCE_STRATEGY.md",
+      "verify_command": "make test-integration-api",
+      "evidence_path": "docs/reports/raw/unit-tests.xml"
+    },
+    {
+      "id": "FF-07",
+      "domain": "storage-api",
+      "name": "OpenAPI 3.1 Contract Snapshot & Breaking-Change Diff Gate",
+      "metric": "Zero snapshot drift against live FastAPI schema; 0 unapproved breaking changes across 55 paths",
+      "code_path": "scripts/check_openapi_compat.py",
+      "workflow": ".github/workflows/ci.yml",
+      "standard_ref": "contracts/openapi/basisbook-v1.openapi.json",
+      "verify_command": "make check-openapi-compat",
+      "evidence_path": "contracts/openapi/basisbook-v1.openapi.json"
+    },
+    {
+      "id": "FF-08",
+      "domain": "web-e2e",
+      "name": "Static Web OWASP ASVS CSP, Zero-Inline DOM, & Bundle Gzip Budget",
+      "metric": "0 unsafe JS/CSS/SVG sinks; workspace gzip <= 70 KiB; 0 external CDN URLs",
+      "code_path": "scripts/check_web_bundle_budget.py",
+      "workflow": ".github/workflows/ci.yml",
+      "standard_ref": "docs/security/owasp-audit-report.md",
+      "verify_command": "make check-web-bundle-budget && make check-onboarding-site",
+      "evidence_path": "docs/data.json"
+    },
+    {
+      "id": "FF-09",
+      "domain": "web-e2e",
+      "name": "Real Headless Chrome (CDP) 5-Workspace Browser End-to-End Suite",
+      "metric": "0 JS console errors, 0 uncaught exceptions, 0 HTTP >= 400 across /hub,/shop,/ops,/partner,/audit",
+      "code_path": "tests/e2e/test_workspaces_browser_e2e.py",
+      "workflow": ".github/workflows/ci.yml",
+      "standard_ref": "docs/GUIDE.md",
+      "verify_command": "make test-e2e-browser",
+      "evidence_path": "docs/docsync/facts.v1.json"
+    },
+    {
+      "id": "FF-10",
+      "domain": "formal-chaos",
+      "name": "3-Layer Formal Verification (Alloy 6 + TLA+ TLC + Z3 SMT)",
+      "metric": "Alloy 9/9 UNSAT + 1/1 SAT; TLA+ 1,600 states 0 violations; Z3 6/6 unsat",
+      "code_path": "scripts/verify_formal_specs.py",
+      "workflow": ".github/workflows/ci.yml",
+      "standard_ref": "formal/README.md",
+      "verify_command": "make verify-formal-specs",
+      "evidence_path": "docs/reports/raw/formal-verification.json"
+    },
+    {
+      "id": "FF-11",
+      "domain": "formal-chaos",
+      "name": "4-Domain Chaos Toolkit Fault-Injection Baseline",
+      "metric": "12/12 Chaos Toolkit experiments valid with prod_write_forbidden=true",
+      "code_path": "docs/specs/chaos/experiments.json",
+      "workflow": ".github/workflows/ci.yml",
+      "standard_ref": "docs/specs/DR_AND_CHAOS_ENGINEERING_STRATEGY.md",
+      "verify_command": "python3 -B scripts/run_chaos_suite.py --check",
+      "evidence_path": "docs/specs/chaos/experiments.json"
+    },
+    {
+      "id": "FF-12",
+      "domain": "iac-cost-supply-chain",
+      "name": "Terraform $10 Serverless Cost Guardrail & Dual-Tag Rollback Safety",
+      "metric": "min=0, cpu_idle=true, max<=3, budget <= 15,000 KRW; protected resources deletion blocked",
+      "code_path": "infra/terraform/check_cost_guardrails.py",
+      "workflow": ".github/workflows/cost.yml",
+      "standard_ref": "docs/specs/DEPLOYMENT_STRATEGY.md",
+      "verify_command": "make check-terraform-cost && make check-terraform-format",
+      "evidence_path": "docs/docsync/facts.v1.json"
+    },
+    {
+      "id": "FF-13",
+      "domain": "iac-cost-supply-chain",
+      "name": "Supply Chain Secrets (Gitleaks), Trivy, Checkov, & MIT SPDX Policy",
+      "metric": "0 leaked secrets; 0 HIGH/CRITICAL Trivy findings; canonical MIT LICENSE SHA-256 intact",
+      "code_path": "scripts/check_license_policy.py",
+      "workflow": ".github/workflows/security.yml",
+      "standard_ref": "docs/legal/open-source-and-copyright-compliance.md",
+      "verify_command": "make scan-secrets-gitleaks && make check-spdx-licenses",
+      "evidence_path": "docs/reports/raw/gitleaks.json"
+    },
+    {
+      "id": "FF-14",
+      "domain": "ssot-governance",
+      "name": "Static Quality: Ruff Complexity <= 10, Pyright 0 Errors, Coverage >= 80%",
+      "metric": "ruff violations == 0; pyright errors == 0; combined coverage >= 80.0% (measured 88.91%)",
+      "code_path": "scripts/measure_coverage.py",
+      "workflow": ".github/workflows/ci.yml",
+      "standard_ref": "pyproject.toml",
+      "verify_command": "make lint-headers-code-srs && make lint-typecheck-pyright && make measure-test-coverage",
+      "evidence_path": "docs/reports/raw/coverage.json"
+    },
+    {
+      "id": "FF-15",
+      "domain": "ssot-governance",
+      "name": "Bidirectional Code-Use-Case AST Lock, Tech Stack, Mermaid SVGs, & docsync",
+      "metric": "69/69 business + 8/8 ops UCs IMPLEMENTED, 0 AST drift, 25/25 CSP-safe SVGs, docsync 0 findings",
+      "code_path": "scripts/sync_use_cases.py",
+      "workflow": ".github/workflows/ci.yml",
+      "standard_ref": "START_HERE.md",
+      "verify_command": "make check-use-cases-and-ast && make check-tech-stack-docs && make check-mermaid-diagrams && make check-docsync-ledger",
+      "evidence_path": "docs/use-cases/code-sync.lock.json"
+    }
+  ]
+}
