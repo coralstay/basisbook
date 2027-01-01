@@ -270,9 +270,15 @@ class TestSyncUseCases(unittest.TestCase):
         self.assertEqual(result["verdict"], "PASS", result["findings"])
         self.assertEqual(result["summary"]["actor_count"], 15)
         self.assertEqual(result["summary"]["use_case_count"], 69)
+        self.assertEqual(result["summary"]["implemented_use_case_count"], 69)
+        self.assertEqual(result["summary"]["planned_use_case_count"], 0)
+        self.assertEqual(result["summary"]["covered_domain_modules"], 22)
         self.assertEqual(result["summary"]["ops_actor_count"], 2)
         self.assertEqual(result["summary"]["ops_use_case_count"], 8)
-        self.assertGreaterEqual(result["summary"]["tracked_route_count"], 13)
+        self.assertGreaterEqual(result["summary"]["tracked_route_count"], 43)
+
+        ops_catalog = json.loads((REPOSITORY_ROOT / "docs" / "runbooks" / "ops-use-cases.json").read_text(encoding="utf-8"))
+        self.assertTrue(all(uc["implementation_state"] == "IMPLEMENTED" for uc in ops_catalog["use_cases"]))
 
         business_md = (REPOSITORY_ROOT / "docs" / "use-cases" / "01-actor-use-case-diagrams.md").read_text(
             encoding="utf-8"
