@@ -16,7 +16,7 @@ updated_date: '2027-01-01'
 <!-- [한계] 내부 기준 데이터·플랫폼/SRE 운영 유즈케이스(A13~A14 · OPS-01~OPS-08)는 의도적으로 분리해 docs/runbooks/ops-actor-use-case-diagrams.md에서 별도 관리한다. -->
 
 > 비즈니스 정본: [`catalog.json`](catalog.json) · 요약 지도: [`README.md`](README.md) · 상세 명세서: [`00-complete-user-use-case-specification.md`](00-complete-user-use-case-specification.md) · 분리된 운영 다이어그램(`A13`~`A14`): [`ops-actor-use-case-diagrams.md`](../runbooks/ops-actor-use-case-diagrams.md)
-> 현황 요약: 비즈니스 액터 **`15`명** · 총 유즈케이스 **`69`건** (구현·검증 완료 `47`건 · 명세 확정 예정 `22`건) · 색상 범례: 초록(`구현 완료`) · 빨강(`P0 최우선 예정`) · 노랑(`2차/3차 예정`)
+> 현황 요약: 비즈니스 액터 **`15`명** · 총 유즈케이스 **`69`건** (구현·검증 완료 `59`건 · 명세 확정 예정 `10`건) · 색상 범례: 초록(`구현 완료`) · 빨강(`P0 최우선 예정`) · 노랑(`2차/3차 예정`)
 
 ---
 
@@ -45,13 +45,13 @@ flowchart LR
     ROOT --> GRP_daily_operations
     subgraph GRP_field_labor_facility_construction["집단 2. 현장 인력 · 시설 · 건축/인허가"]
         ACT_A06["A06 인사 · 노무 · 현장 인력 관리자<br/>총 4건"]
-        SUM_A06["UC-23, UC-24, UC-41, UC-42<br/>구현 0 · 예정 4"]
+        SUM_A06["UC-23, UC-24, UC-41, UC-42<br/>구현 4 · 예정 0"]
         ACT_A06 --> SUM_A06
         ACT_A07["A07 시설관리(FM) · 안전 · 에너지 관리자<br/>총 4건"]
-        SUM_A07["UC-18, UC-19, UC-43, UC-44<br/>구현 0 · 예정 4"]
+        SUM_A07["UC-18, UC-19, UC-43, UC-44<br/>구현 4 · 예정 0"]
         ACT_A07 --> SUM_A07
         ACT_A08["A08 신축 · 리모델링 · 실내건축 담당자<br/>총 6건"]
-        SUM_A08["UC-09 ~ UC-46 (6건)<br/>구현 2 · 예정 4"]
+        SUM_A08["UC-09 ~ UC-46 (6건)<br/>구현 6 · 예정 0"]
         ACT_A08 --> SUM_A08
     end
     ROOT --> GRP_field_labor_facility_construction
@@ -94,8 +94,8 @@ flowchart LR
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ROOT moduleNode;
     class ACT_A01,ACT_A02,ACT_A03,ACT_A04,ACT_A05,ACT_A06,ACT_A07,ACT_A08,ACT_A09,ACT_A10,ACT_A11,ACT_A12,ACT_A15,ACT_A16,ACT_A17 actorNode;
-    class SUM_A01,SUM_A02,SUM_A03,SUM_A04,SUM_A05,SUM_A12,SUM_A15,SUM_A16,SUM_A17 implemented;
-    class SUM_A06,SUM_A07,SUM_A08,SUM_A09,SUM_A10,SUM_A11 planned;
+    class SUM_A01,SUM_A02,SUM_A03,SUM_A04,SUM_A05,SUM_A06,SUM_A07,SUM_A08,SUM_A12,SUM_A15,SUM_A16,SUM_A17 implemented;
+    class SUM_A09,SUM_A10,SUM_A11 planned;
 ```
 
 ---
@@ -383,7 +383,7 @@ flowchart LR
 | `UC-39` | 전산장비·사무용품·복리후생·법무/세무 자문 OPEX 7종 자동 분류 및 결재선 편성 | 구현·검증 완료 | `src/basisbook/domain/expenditure_taxonomy` | `GET /api/v1/taxonomy/catalog`<br>`POST /api/v1/procurement/classify` | [`test_expenditure_taxonomy.py`](../../tests/unit/test_expenditure_taxonomy.py) |
 | `UC-40` | ISMS-P·도메인·SSL 인증서·법정 필수교육 P0 유지 원가 관리 | 구현·검증 완료 | `src/basisbook/domain/it_finops` | `POST /api/v1/finops/security-baseline` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
 
-### A06. 인사 · 노무 · 현장 인력 관리자 (`4`건 · 구현 `0` / 예정 `4`)
+### A06. 인사 · 노무 · 현장 인력 관리자 (`4`건 · 구현 `4` / 예정 `0`)
 
 - **소속 집단**: 집단 2. 현장 인력 · 시설 · 건축/인허가
 - **역할 요약**: 2026~33 연금·통상임금 익명 집계, 8단계 규모 임계치·장애인부담금, 4조3교대·E-9·일용직·불법파견 점검
@@ -391,15 +391,15 @@ flowchart LR
 ```mermaid
 flowchart LR
     ACT_A06["A06: 인사 · 노무 · 현장 인력 관리자"]
-    ITEM_UC_23["UC-23: 2026~2033 국민연금 단계 인상·통상임금·8단계 규모 임계치 반영 익명 집계 노…<br/>[2차 예정]"]
-    MOD_A06_1["목표 모듈<br/>domain/labor_hr_kr"]
-    EP_A06_1["POST /api/v1/labor/payroll-projection (예정)"]
-    ITEM_UC_24["UC-24: 4조3교대(4.75명)·E-9 외국인근로자·건설일용(월 8일/원천징수 2.97%/퇴직…<br/>[2차 예정]"]
-    EP_A06_2["POST /api/v1/labor/shift-and-contractor-audit…"]
-    ITEM_UC_41["UC-41: 8단계 상시근로자 임계치(5~300인)·장애인고용부담금 5구간·안전보건 선임 의무 판정<br/>[2차 예정]"]
-    EP_A06_3["POST /api/v1/labor/headcount-thresholds (예정)"]
-    ITEM_UC_42["UC-42: 외주 하우스키핑·시설 도급의 파견법 위장도급·불법파견 사전 점검<br/>[2차 예정]"]
-    EP_A06_4["POST /api/v1/labor/contractor-compliance (예정)"]
+    ITEM_UC_23["UC-23: 2026~2033 국민연금 단계 인상·통상임금·8단계 규모 임계치 반영 익명 집계 노…<br/>[구현 완료]"]
+    MOD_A06_1["모듈<br/>domain/labor_hr_kr"]
+    EP_A06_1["POST /api/v1/labor/payroll-projection"]
+    ITEM_UC_24["UC-24: 4조3교대(4.75명)·E-9 외국인근로자·건설일용(월 8일/원천징수 2.97%/퇴직…<br/>[구현 완료]"]
+    EP_A06_2["POST /api/v1/labor/shift-and-contractor-audit"]
+    ITEM_UC_41["UC-41: 8단계 상시근로자 임계치(5~300인)·장애인고용부담금 5구간·안전보건 선임 의무 판정<br/>[구현 완료]"]
+    EP_A06_3["POST /api/v1/labor/headcount-thresholds"]
+    ITEM_UC_42["UC-42: 외주 하우스키핑·시설 도급의 파견법 위장도급·불법파견 사전 점검<br/>[구현 완료]"]
+    EP_A06_4["POST /api/v1/labor/contractor-compliance"]
     ACT_A06 --> ITEM_UC_23
     ITEM_UC_23 --> MOD_A06_1
     MOD_A06_1 --> EP_A06_1
@@ -420,19 +420,19 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A06 actorNode;
-    class ITEM_UC_23,ITEM_UC_24,ITEM_UC_41,ITEM_UC_42 planned;
+    class ITEM_UC_23,ITEM_UC_24,ITEM_UC_41,ITEM_UC_42 implemented;
     class MOD_A06_1 moduleNode;
     class EP_A06_1,EP_A06_2,EP_A06_3,EP_A06_4 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| `UC-23` | 2026~2033 국민연금 단계 인상·통상임금·8단계 규모 임계치 반영 익명 집계 노무비 시뮬레이션 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/labor_hr_kr`<br>(기점: `src/basisbook/domain/hotel_operations`) | `POST /api/v1/labor/payroll-projection (예정)` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
-| `UC-24` | 4조3교대(4.75명)·E-9 외국인근로자·건설일용(월 8일/원천징수 2.97%/퇴직공제)·불법파견 점검 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/labor_hr_kr`<br>(기점: `src/basisbook/domain/hotel_operations`) | `POST /api/v1/labor/shift-and-contractor-audit (예정)` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
-| `UC-41` | 8단계 상시근로자 임계치(5~300인)·장애인고용부담금 5구간·안전보건 선임 의무 판정 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/labor_hr_kr`<br>(기점: `src/basisbook/domain/hotel_operations`) | `POST /api/v1/labor/headcount-thresholds (예정)` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
-| `UC-42` | 외주 하우스키핑·시설 도급의 파견법 위장도급·불법파견 사전 점검 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/labor_hr_kr`<br>(기점: `src/basisbook/domain/hotel_operations`) | `POST /api/v1/labor/contractor-compliance (예정)` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
+| `UC-23` | 2026~2033 국민연금 단계 인상·통상임금·8단계 규모 임계치 반영 익명 집계 노무비 시뮬레이션 | 구현·검증 완료 | `src/basisbook/domain/labor_hr_kr` | `POST /api/v1/labor/payroll-projection` | [`test_stage2_field_domains.py`](../../tests/unit/test_stage2_field_domains.py) |
+| `UC-24` | 4조3교대(4.75명)·E-9 외국인근로자·건설일용(월 8일/원천징수 2.97%/퇴직공제)·불법파견 점검 | 구현·검증 완료 | `src/basisbook/domain/labor_hr_kr` | `POST /api/v1/labor/shift-and-contractor-audit` | [`test_stage2_field_domains.py`](../../tests/unit/test_stage2_field_domains.py) |
+| `UC-41` | 8단계 상시근로자 임계치(5~300인)·장애인고용부담금 5구간·안전보건 선임 의무 판정 | 구현·검증 완료 | `src/basisbook/domain/labor_hr_kr` | `POST /api/v1/labor/headcount-thresholds` | [`test_stage2_field_domains.py`](../../tests/unit/test_stage2_field_domains.py) |
+| `UC-42` | 외주 하우스키핑·시설 도급의 파견법 위장도급·불법파견 사전 점검 | 구현·검증 완료 | `src/basisbook/domain/labor_hr_kr` | `POST /api/v1/labor/contractor-compliance` | [`test_stage2_field_domains.py`](../../tests/unit/test_stage2_field_domains.py) |
 
-### A07. 시설관리(FM) · 안전 · 에너지 관리자 (`4`건 · 구현 `0` / 예정 `4`)
+### A07. 시설관리(FM) · 안전 · 에너지 관리자 (`4`건 · 구현 `4` / 예정 `0`)
 
 - **소속 집단**: 집단 2. 현장 인력 · 시설 · 건축/인허가
 - **역할 요약**: 6대+ 법정 안전점검 P0 바닥원가, ISO 55001 15~30년 LCC, 에너지·CMMS 연동, 다년 CAPEX 투자 순위
@@ -440,15 +440,15 @@ flowchart LR
 ```mermaid
 flowchart LR
     ACT_A07["A07: 시설관리(FM) · 안전 · 에너지 관리자"]
-    ITEM_UC_18["UC-18: 연면적·층수·설비 기반 6대+ 법정 안전점검 의무 자동 판정 및 P0 바닥원가 산출<br/>[2차 예정]"]
-    MOD_A07_1["목표 모듈<br/>domain/facility_mgmt"]
-    EP_A07_1["POST /api/v1/facility/statutory-audit (예정)"]
-    ITEM_UC_19["UC-19: ISO 41001/55001/15686-5 기반 설비 대장 및 15~30년 생애주기비…<br/>[2차 예정]"]
-    EP_A07_2["POST /api/v1/facility/lcc-compare (예정)"]
-    ITEM_UC_43["UC-43: 에너지·수도·광열(EWW) 계절 변동 추정 및 CMMS/BEMS 7종 집계 파일 읽기…<br/>[2차 예정]"]
-    EP_A07_3["POST /api/v1/facility/energy-baseline (예정)"]
-    ITEM_UC_44["UC-44: 다년 설비·리모델링 CAPEX 투자 순위(NPV · IRR · Yield on Cos…<br/>[2차 예정]"]
-    EP_A07_4["POST /api/v1/facility/capex-ranking (예정)"]
+    ITEM_UC_18["UC-18: 연면적·층수·설비 기반 6대+ 법정 안전점검 의무 자동 판정 및 P0 바닥원가 산출<br/>[구현 완료]"]
+    MOD_A07_1["모듈<br/>domain/facility_mgmt"]
+    EP_A07_1["POST /api/v1/facility/statutory-audit"]
+    ITEM_UC_19["UC-19: ISO 41001/55001/15686-5 기반 설비 대장 및 15~30년 생애주기비…<br/>[구현 완료]"]
+    EP_A07_2["POST /api/v1/facility/lcc-compare"]
+    ITEM_UC_43["UC-43: 에너지·수도·광열(EWW) 계절 변동 추정 및 CMMS/BEMS 7종 집계 파일 읽기…<br/>[구현 완료]"]
+    EP_A07_3["POST /api/v1/facility/energy-baseline"]
+    ITEM_UC_44["UC-44: 다년 설비·리모델링 CAPEX 투자 순위(NPV · IRR · Yield on Cos…<br/>[구현 완료]"]
+    EP_A07_4["POST /api/v1/facility/capex-ranking"]
     ACT_A07 --> ITEM_UC_18
     ITEM_UC_18 --> MOD_A07_1
     MOD_A07_1 --> EP_A07_1
@@ -469,19 +469,19 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A07 actorNode;
-    class ITEM_UC_18,ITEM_UC_19,ITEM_UC_43,ITEM_UC_44 planned;
+    class ITEM_UC_18,ITEM_UC_19,ITEM_UC_43,ITEM_UC_44 implemented;
     class MOD_A07_1 moduleNode;
     class EP_A07_1,EP_A07_2,EP_A07_3,EP_A07_4 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| `UC-18` | 연면적·층수·설비 기반 6대+ 법정 안전점검 의무 자동 판정 및 P0 바닥원가 산출 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/facility_mgmt`<br>(기점: `src/basisbook/domain/hotel_operations`) | `POST /api/v1/facility/statutory-audit (예정)` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
-| `UC-19` | ISO 41001/55001/15686-5 기반 설비 대장 및 15~30년 생애주기비용(LCC) 수리 대 교체 비교 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/facility_mgmt`<br>(기점: `src/basisbook/domain/hotel_operations`) | `POST /api/v1/facility/lcc-compare (예정)` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
-| `UC-43` | 에너지·수도·광열(EWW) 계절 변동 추정 및 CMMS/BEMS 7종 집계 파일 읽기 연동 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/facility_mgmt`<br>(기점: `src/basisbook/domain/hotel_operations`) | `POST /api/v1/facility/energy-baseline (예정)` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
-| `UC-44` | 다년 설비·리모델링 CAPEX 투자 순위(NPV · IRR · Yield on Cost) 산출 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/facility_mgmt`<br>(기점: `src/basisbook/domain/budget_optimizer`) | `POST /api/v1/facility/capex-ranking (예정)` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |
+| `UC-18` | 연면적·층수·설비 기반 6대+ 법정 안전점검 의무 자동 판정 및 P0 바닥원가 산출 | 구현·검증 완료 | `src/basisbook/domain/facility_mgmt` | `POST /api/v1/facility/statutory-audit` | [`test_stage2_field_domains.py`](../../tests/unit/test_stage2_field_domains.py) |
+| `UC-19` | ISO 41001/55001/15686-5 기반 설비 대장 및 15~30년 생애주기비용(LCC) 수리 대 교체 비교 | 구현·검증 완료 | `src/basisbook/domain/facility_mgmt` | `POST /api/v1/facility/lcc-compare` | [`test_stage2_field_domains.py`](../../tests/unit/test_stage2_field_domains.py) |
+| `UC-43` | 에너지·수도·광열(EWW) 계절 변동 추정 및 CMMS/BEMS 7종 집계 파일 읽기 연동 | 구현·검증 완료 | `src/basisbook/domain/facility_mgmt` | `POST /api/v1/facility/energy-baseline` | [`test_stage2_field_domains.py`](../../tests/unit/test_stage2_field_domains.py) |
+| `UC-44` | 다년 설비·리모델링 CAPEX 투자 순위(NPV · IRR · Yield on Cost) 산출 | 구현·검증 완료 | `src/basisbook/domain/facility_mgmt` | `POST /api/v1/facility/capex-ranking` | [`test_stage2_field_domains.py`](../../tests/unit/test_stage2_field_domains.py) |
 
-### A08. 신축 · 리모델링 · 실내건축 담당자 (`6`건 · 구현 `2` / 예정 `4`)
+### A08. 신축 · 리모델링 · 실내건축 담당자 (`6`건 · 구현 `6` / 예정 `0`)
 
 - **소속 집단**: 집단 2. 현장 인력 · 시설 · 건축/인허가
 - **역할 요약**: 공표 노임 일위대가, 조달청 2025/2026 제비율·면허 예외, 신축10/리모5 인허가·3단 총사업비·지자체 조례
@@ -493,15 +493,15 @@ flowchart LR
     MOD_A08_1["모듈<br/>domain/remodeling"]
     EP_A08_1["POST /api/v1/remodeling/estimate (예정)"]
     ITEM_UC_10["UC-10: 조달청 2026 제비율 · 휴업 객실 매출 손실까지 합쳐 리모델링과 운영 구매를 함께…<br/>[구현 완료]"]
-    ITEM_UC_20["UC-20: 신축 10단계 · 리모델링 5분기 인허가 절차 및 3단 총사업비(공사·부담금·공기이자…<br/>[2차 예정]"]
-    MOD_A08_2["목표 모듈<br/>domain/remodeling_permit"]
-    EP_A08_2["POST /api/v1/permitting/total-project-cost (예…"]
-    ITEM_UC_21["UC-21: 지자체 연도 고시 조례 팩 적용 + 위반건축·생활숙박시설·관광진흥개발기금·상가 환산보…<br/>[2차 예정]"]
-    EP_A08_3["POST /api/v1/permitting/regional-ordinance (예…"]
-    ITEM_UC_45["UC-45: 경미한 공사 면허 예외(5,000만/1,500만·6대 안전공종)·2025 산안비·건설…<br/>[2차 예정]"]
+    ITEM_UC_20["UC-20: 신축 10단계 · 리모델링 5분기 인허가 절차 및 3단 총사업비(공사·부담금·공기이자…<br/>[구현 완료]"]
+    MOD_A08_2["모듈<br/>domain/remodeling_permit"]
+    EP_A08_2["POST /api/v1/permitting/total-project-cost"]
+    ITEM_UC_21["UC-21: 지자체 연도 고시 조례 팩 적용 + 위반건축·생활숙박시설·관광진흥개발기금·상가 환산보…<br/>[구현 완료]"]
+    EP_A08_3["POST /api/v1/permitting/regional-ordinance"]
+    ITEM_UC_45["UC-45: 경미한 공사 면허 예외(5,000만/1,500만·6대 안전공종)·2025 산안비·건설…<br/>[구현 완료]"]
     EP_A08_4["POST /api/v1/remodeling/overhead-and-license-…"]
-    ITEM_UC_46["UC-46: 리모델링 5분기(단순/대수선/증축/상위군 용도변경 내진·소방 소급/해체허가) 판정<br/>[2차 예정]"]
-    EP_A08_5["POST /api/v1/permitting/remodeling-branch (예정)"]
+    ITEM_UC_46["UC-46: 리모델링 5분기(단순/대수선/증축/상위군 용도변경 내진·소방 소급/해체허가) 판정<br/>[구현 완료]"]
+    EP_A08_5["POST /api/v1/permitting/remodeling-branch"]
     ACT_A08 --> ITEM_UC_09
     ITEM_UC_09 --> MOD_A08_1
     MOD_A08_1 --> EP_A08_1
@@ -527,8 +527,7 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A08 actorNode;
-    class ITEM_UC_09,ITEM_UC_10 implemented;
-    class ITEM_UC_20,ITEM_UC_21,ITEM_UC_45,ITEM_UC_46 planned;
+    class ITEM_UC_09,ITEM_UC_10,ITEM_UC_20,ITEM_UC_21,ITEM_UC_45,ITEM_UC_46 implemented;
     class MOD_A08_1,MOD_A08_2 moduleNode;
     class EP_A08_1,EP_A08_2,EP_A08_3,EP_A08_4,EP_A08_5 routeNode;
 ```
@@ -537,10 +536,10 @@ flowchart LR
 | :---: | :--- | :---: | :--- | :--- | :--- |
 | `UC-09` | 객실·욕실 실내건축 공종의 m2당 일위대가 산출하기 (2026 공표 노임 + 영업중 할증) | 구현·검증 완료 | `src/basisbook/domain/remodeling` | `POST /api/v1/remodeling/estimate (예정)` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |
 | `UC-10` | 조달청 2026 제비율 · 휴업 객실 매출 손실까지 합쳐 리모델링과 운영 구매를 함께 비교하기 | 구현·검증 완료 | `src/basisbook/domain/remodeling` | `POST /api/v1/remodeling/estimate (예정)` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |
-| `UC-20` | 신축 10단계 · 리모델링 5분기 인허가 절차 및 3단 총사업비(공사·부담금·공기이자) 산출 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/remodeling_permit`<br>(기점: `src/basisbook/domain/remodeling`) | `POST /api/v1/permitting/total-project-cost (예정)` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |
-| `UC-21` | 지자체 연도 고시 조례 팩 적용 + 위반건축·생활숙박시설·관광진흥개발기금·상가 환산보증금 실사 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/remodeling_permit`<br>(기점: `src/basisbook/domain/remodeling`) | `POST /api/v1/permitting/regional-ordinance (예정)` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |
-| `UC-45` | 경미한 공사 면허 예외(5,000만/1,500만·6대 안전공종)·2025 산안비·건설 산재 제비율 감사 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/remodeling_permit`<br>(기점: `src/basisbook/domain/remodeling`) | `POST /api/v1/remodeling/overhead-and-license-audit (예정)` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |
-| `UC-46` | 리모델링 5분기(단순/대수선/증축/상위군 용도변경 내진·소방 소급/해체허가) 판정 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/remodeling_permit`<br>(기점: `src/basisbook/domain/remodeling`) | `POST /api/v1/permitting/remodeling-branch (예정)` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |
+| `UC-20` | 신축 10단계 · 리모델링 5분기 인허가 절차 및 3단 총사업비(공사·부담금·공기이자) 산출 | 구현·검증 완료 | `src/basisbook/domain/remodeling_permit` | `POST /api/v1/permitting/total-project-cost` | [`test_stage2_field_domains.py`](../../tests/unit/test_stage2_field_domains.py) |
+| `UC-21` | 지자체 연도 고시 조례 팩 적용 + 위반건축·생활숙박시설·관광진흥개발기금·상가 환산보증금 실사 | 구현·검증 완료 | `src/basisbook/domain/remodeling_permit` | `POST /api/v1/permitting/regional-ordinance` | [`test_stage2_field_domains.py`](../../tests/unit/test_stage2_field_domains.py) |
+| `UC-45` | 경미한 공사 면허 예외(5,000만/1,500만·6대 안전공종)·2025 산안비·건설 산재 제비율 감사 | 구현·검증 완료 | `src/basisbook/domain/remodeling_permit` | `POST /api/v1/remodeling/overhead-and-license-audit` | [`test_stage2_field_domains.py`](../../tests/unit/test_stage2_field_domains.py) |
+| `UC-46` | 리모델링 5분기(단순/대수선/증축/상위군 용도변경 내진·소방 소급/해체허가) 판정 | 구현·검증 완료 | `src/basisbook/domain/remodeling_permit` | `POST /api/v1/permitting/remodeling-branch` | [`test_stage2_field_domains.py`](../../tests/unit/test_stage2_field_domains.py) |
 
 ### A09. 자금 · 보험 · 리스 · 결제(Treasury) 담당자 (`3`건 · 구현 `0` / 예정 `3`)
 
