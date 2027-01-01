@@ -1,16 +1,17 @@
 # ---
 # title: .github/workflows/cost
-# description: 'Terraform 정적 비용 가드레일($10 스케일-투-제로) 및 롤백·운영 테스트를 강제하는 비용 정책 워크플로'
+# description: 'Terraform 정적 비용 가드레일($10 스케일-투-제로)·서울 리전 단위 원가 시뮬레이션·선택적 Infracost 및 롤백 테스트를 강제하는 비용 정책 워크플로'
 # authors: [coralstay, ai-antigravity]
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'
 # ---
-# [왜] 인프라 변경 PR에서 유휴 과금·VPC 커넥터·GPU·노드풀·예산 해제가 병합되는 것을 오프라인 비용 가드레일로 즉시 차단한다.
-# [동작] check_cost_guardrails.py 및 scripts/test_ops_and_rollback.py 실행 후 Step Summary에 판정 기록.
-# [확인] ~/githubs/bin/actionlint 및 GitHub Actions PR 실행.
-# [한계] 동적 트래픽 비용은 GCP Billing Budget 및 check_deploy_status.py 고아 자원 감사와 병행한다.
+# [왜] 인프라 변경 PR에서 유휴 과금·VPC 커넥터·GPU·노드풀·예산 해제가 병합되는 것을 오프라인 비용 가드레일과
+#   서울 리전 단위 원가 시뮬레이터 및 선택적 Infracost 게이트로 즉시 차단한다.
+# [동작] check_cost_guardrails.py + live_pricing.py + test_ops_and_rollback.py 실행 및 선택적 Infracost 추정 후 Step Summary 기록.
+# [확인] ~/githubs/bin/actionlint .github/workflows/cost.yml 및 GitHub Actions PR 실행.
+# [한계] Infracost API 키가 없는 환경에서는 오프라인 가드레일과 서울 리전 단가 시뮬레이터로 상시 보호한다.
 
 name: Cost Policy
 
@@ -32,7 +33,7 @@ jobs:
   cost-gate:
     name: Terraform Cost Policy ($10 Serverless Gate)
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,13 +43,45 @@ jobs:
         with:
           python-version: "3.14"
 
-      - name: Enforce offline Terraform $10 serverless cost guardrails
+      - name: Enforce offline Terraform $10 serverless cost guardrails and Seoul unit-cost simulation
         run: |
           python3 -B infra/terraform/check_cost_guardrails.py | tee cost-gate.txt
+          python3 -B scripts/live_pricing.py --mode tier0 --markdown > pricing-summary.md
           PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_ops_and_rollback.py -v
           {
             echo "## Terraform Cost Guardrail Verdict"
             echo '```text'
             cat cost-gate.txt
             echo '```'
+            cat pricing-summary.md
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check optional Infracost credentials availability
+        id: infracost-auth
+        env:
+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+        run: |
+          if [ -n "$INFRACOST_API_KEY" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::INFRACOST_API_KEY 미설정 — 오프라인 정적 비용 가드레일과 서울 리전 단위 원가 시뮬레이션으로 검증을 완료했습니다."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Infracost CLI (optional when secret configured)
+        if: steps.infracost-auth.outputs.enabled == 'true'
+        uses: infracost/actions/setup@57439dfedd082925ec2ea437469312b772518f17 # v5
+        with:
+          api-key: ${{ secrets.INFRACOST_API_KEY }}
+
+      - name: Run Infracost breakdown and guard <= $10 USD/mo
+        if: steps.infracost-auth.outputs.enabled == 'true'
+        run: |
+          infracost breakdown --config-file=infracost.yml --format=json --out-file="$RUNNER_TEMP/infracost.json"
+          python3 - <<'PY'
+          import json, os, pathlib, sys
+          data = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "infracost.json").read_text(encoding="utf-8"))
+          monthly = float(data.get("totalMonthlyCost") or 0.0)
+          print(f"Infracost estimated monthly cost: USD {monthly:.2f}/mo (cap: $10.00)")
+          sys.exit(0 if 0.0 <= monthly <= 10.0 else 1)
+          PY
