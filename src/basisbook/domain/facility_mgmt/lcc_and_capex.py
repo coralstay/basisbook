@@ -2,7 +2,7 @@
 # title: basisbook.domain.facility_mgmt.lcc_and_capex
 # description: 'ISO 41001/55001/15686-5 15~30년 설비 생애주기비용(LCC: NPV·EUAC)(UC-19) 및 다년 CAPEX 투자 순위(UC-44) 엔진'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

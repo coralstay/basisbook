@@ -2,7 +2,7 @@
 # title: .github/workflows/pages
 # description: 'main 브랜치 코드 변경 시마다 실측 증거 캡처·온보딩 데이터 재생성·엄격 보안 검증 후 GitHub Pages에 자동 배포하는 워크플로'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

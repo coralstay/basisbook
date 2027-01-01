@@ -2,7 +2,7 @@
 # title: basisbook.__init__
 # description: 'basisbook 패키지 메타데이터와 버전 상수를 노출하는 최상위 모듈'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

@@ -2,7 +2,7 @@
 # title: .github/workflows/terraform-ref-rollback
 # description: '이전 Terraform 인프라 Git 태그(infra-prod-*) 기준으로 읽기 전용 롤백 플랜 및 파괴적 변경 안전성 게이트를 평가하는 워크플로'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

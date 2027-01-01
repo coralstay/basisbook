@@ -2,7 +2,7 @@
 # title: basisbook.domain.expenditure_taxonomy.classifier
 # description: '구매·공사·금융·액티비티 요청을 OPEX/CAPEX 분리·36종 표준 분류·P0/P1 증빙 판정·결재선·크롤링 경계로 결정론적 라우팅하는 순수 도메인 분류기'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

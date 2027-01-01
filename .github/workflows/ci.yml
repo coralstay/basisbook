@@ -2,7 +2,7 @@
 # title: .github/workflows/ci
 # description: 'PR·main 푸시·배포 전 호출 시 도메인 단위 테스트·ruff·docsync·온보딩 정본·레퍼런스·Terraform·비용 가드·라이선스·Trivy IaC를 일괄 검증하는 CI 워크플로'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

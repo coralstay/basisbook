@@ -3,7 +3,7 @@
 # title: scripts.showcase_catalog
 # description: 'basisbook 온보딩·쇼케이스 허브의 12계층 정의·반증 실험·핵심 문서 기둥 정적 메타데이터 정본'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

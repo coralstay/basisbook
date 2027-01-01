@@ -3,7 +3,7 @@
 # title: scripts.check_terraform_plan_safety
 # description: 'Terraform 이전 Git 태그(infra-prod-*) 롤백 플랜 JSON의 파괴적 변경·보호 자원 교체를 사전 차단하는 순수 코어 및 CLI'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

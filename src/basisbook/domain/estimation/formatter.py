@@ -2,7 +2,7 @@
 # title: basisbook.domain.estimation.formatter
 # description: '산출된 가견적과 시나리오 비교 결과 및 원본 출처 부록을 마크다운 보고서로 결정론적 렌더링하는 순수 포매터'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

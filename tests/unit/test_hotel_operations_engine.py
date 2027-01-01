@@ -2,7 +2,7 @@
 # title: tests.unit.test_hotel_operations_engine
 # description: 'USALI 12판 호텔 운영 가견적, 2026 최저임금·4대보험·야간가산, 린넨 PAR, 2026 등급·레지오넬라 감사, 공정위 내용연수 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

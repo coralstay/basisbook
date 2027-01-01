@@ -2,7 +2,7 @@
 # title: basisbook.domain.valuation.engine
 # description: 'Tier 1 5종 + Tier 2 4종 다중 가치평가·러시모어 분리(UC-22) 및 3모드·리파이낸싱 3중 제약·목표 IRR 입찰가 역산(UC-50) 엔진'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

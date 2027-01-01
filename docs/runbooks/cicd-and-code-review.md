@@ -2,7 +2,7 @@
 title: basisbook 지속적 통합·배포 파이프라인 및 브랜치 보호 운영 가이드
 description: '확장형 트렁크 기반 개발, 무우회 브랜치 보호, CI·Security·Cost·Deploy·Rollout·Watchdog·Drift·Pages 전체 워크플로 정본'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

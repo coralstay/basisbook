@@ -3,7 +3,7 @@
 # title: scripts.run_hotel_operations_demo
 # description: 'USALI 12판·2026 관광호텔업 등급지표·2026 최저임금/4대보험·레지오넬라 기준 150실 4성급 호텔 월간 운영 가견적 데모'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

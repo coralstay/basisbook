@@ -2,7 +2,7 @@
 # title: tests.unit.test_api_security
 # description: 'FastAPI 방어선(3등급 토큰 버킷 속도 제한, IP 테이블 상한 축출, OWASP 보안 헤더, 클라이언트 IP 추출) 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

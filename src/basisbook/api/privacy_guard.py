@@ -2,7 +2,7 @@
 # title: basisbook.api.privacy_guard
 # description: '개인정보 보호법·신용정보법 입구 HTTP 422 Fail-Closed 차단기, 원문 비반사 오류 정리 및 국외이전(제28조의8) 게이트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

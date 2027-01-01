@@ -2,7 +2,7 @@
 # title: basisbook.domain.__init__
 # description: '외부 라이브러리 의존성이 0개인 basisbook 순수 함수형 도메인 코어 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

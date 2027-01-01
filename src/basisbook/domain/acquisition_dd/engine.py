@@ -2,7 +2,7 @@
 # title: basisbook.domain.acquisition_dd.engine
 # description: '기존 호텔 인수·전환 단방향 DAG 종합 실사 엔진(UC-52: 총인수원가·순수익률·적신호·전문자격사 실사 체크리스트)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

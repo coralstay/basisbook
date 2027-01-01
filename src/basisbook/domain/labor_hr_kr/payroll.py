@@ -2,7 +2,7 @@
 # title: basisbook.domain.labor_hr_kr.payroll
 # description: '2026~2033 국민연금 단계 인상·통상임금 익명 노무비 추정(UC-23) 및 4조3교대·E-9·건설/연회 일용직 계산(UC-24)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

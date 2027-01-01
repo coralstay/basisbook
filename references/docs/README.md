@@ -2,7 +2,7 @@
 title: 로컬 공식 기준 및 문서 스냅샷 색인
 description: 'basisbook 코드에 직접 인용된 공표 단가·제비율 기준 및 공식 문서 로컬 스냅샷 목차'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

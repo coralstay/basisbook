@@ -3,7 +3,7 @@
 # title: scripts.test_sync_use_cases
 # description: '코드-유즈케이스 양방향 커버리지·정규화 지문 드리프트·액터 정합성·비즈니스/운영 Mermaid 다이어그램 동기화 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

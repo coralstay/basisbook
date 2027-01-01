@@ -2,7 +2,7 @@
 # title: basisbook.domain.audit_ledger
 # description: '개인정보 없는 비식별 검토·승인 증적 SHA-256 해시 체인 원장 및 조회·무결성 검증(UC-54) 순수 도메인 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

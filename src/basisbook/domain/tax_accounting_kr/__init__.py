@@ -2,7 +2,7 @@
 # title: basisbook.domain.tax_accounting_kr
 # description: '2026 한국 5대 세목(UC-25)·대도시 6분기 취득세(UC-51)·K-IFRS 8종 브리지 및 1118 MPM(UC-26) 순수 도메인 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

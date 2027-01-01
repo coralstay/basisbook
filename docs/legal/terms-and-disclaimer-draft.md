@@ -2,7 +2,7 @@
 title: basisbook 이용약관 · 비법정 참고 고지 · 15개 국가 전문자격사 경계 초안
 description: '변호사 최종 검토용 이용약관, 약관법 제7조 책임 유보, 표시광고법 제10조 산술 범위, 15개 전문자격사 업역 비침범 및 HTTP 428 사전 고지 동의 초안'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2027-01-01'
 updated_date: '2027-01-01'

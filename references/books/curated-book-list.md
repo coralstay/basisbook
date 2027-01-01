@@ -2,7 +2,7 @@
 title: 보유 도서 · 법령 · 국가건설기준 선별 목록
 description: '~/githubs/freeride 보유 자료 중 호텔 운영 조달·호텔 리모델링(건축·실내건축)·한국 법령·파이썬 에이전트 구현에 직결되는 도서와 기준 매핑'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

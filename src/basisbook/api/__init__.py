@@ -2,7 +2,7 @@
 # title: basisbook.api
 # description: 'Google Cloud Run v2 배포용 FastAPI HTTP 셸, 토큰 버킷 속도 제한·보안 헤더·요청 크기 방어 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

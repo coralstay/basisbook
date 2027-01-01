@@ -3,7 +3,7 @@
 # title: tests.unit.test_stage3_finance_and_audit
 # description: '3단계 자금·보험(UC-47~49)·가치평가(UC-22/50)·세무/K-IFRS(UC-25/26/51)·인수실사(UC-52)·감사해시원장(UC-54) 결정론·반증 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

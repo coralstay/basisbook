@@ -2,7 +2,7 @@
 # title: basisbook.domain.tax_accounting_kr.kifrs_bridge
 # description: 'K-IFRS 8개 기준서(1012/1016/1023/1036/1040/1113/1116/1118) 이중 원장 브리지 및 2027 MPM 차이조정표(UC-26)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

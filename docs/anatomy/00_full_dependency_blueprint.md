@@ -2,7 +2,7 @@
 title: 00. 전체 파일 의존성 역추적 해부도 (3단계 학습 목표)
 description: 'basisbook 순수 도메인 코어·문서 파싱/수치 원장/샌드박스·오케스트레이션/제어 평면/온보딩 동기화를 3단계 의존성 순서로 학습하는 전체 해부 지도'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

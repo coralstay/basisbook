@@ -2,7 +2,7 @@
 # title: basisbook.domain.labor_hr_kr.workforce_audit
 # description: '8단계 상시근로자 임계치(5~300인)·장애인고용부담금 5구간(UC-41) 및 외주 위장도급·불법파견 사전 점검(UC-42)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

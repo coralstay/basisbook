@@ -2,7 +2,7 @@
 # title: basisbook.domain.remodeling_permit
 # description: '신축 10단계·리모델링 5분기 인허가·3단 총사업비(UC-20·46), 지자체 조례 팩·위반건축/생숙 실사(UC-21), 면허 예외·2025 산안비·건설 산재 감사(UC-45) 순수 도메인 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

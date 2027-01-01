@@ -2,7 +2,7 @@
 # title: basisbook.domain.tax_accounting_kr.taxes
 # description: '2026 한국 5대 세목 시뮬레이션(UC-25) 및 대도시 6분기 취득세·특례 일몰·최소납부세제(UC-51) 순수 엔진'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

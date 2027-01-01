@@ -2,7 +2,7 @@
 # title: basisbook.api.__main__
 # description: 'Docker 컨테이너 및 Cloud Run v2에서 셸 래퍼 없이 uvicorn ASGI 서버를 기동하는 모듈 진입점'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

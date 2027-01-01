@@ -2,7 +2,7 @@
 # title: basisbook.domain.hotel_operations.standards_2026
 # description: 'USALI 12판, 2026 관광호텔업 등급평가지표, 2026 최저임금·4대보험, 질병관리청 레지오넬라, 공정위 내용연수, 하우스키핑·린넨 PAR 기준 상수 정본'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

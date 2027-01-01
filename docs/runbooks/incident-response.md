@@ -2,7 +2,7 @@
 title: basisbook 운영 장애 대응 아키텍처 및 런북
 description: 'Google Cloud Run v2 서버리스·이중 Git 태그 롤백(app-prod/infra-prod)·WIF 3계정·드리프트 및 고아 과금 자원 5대 장애 대응 표준 런북'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2026-12-28'

@@ -2,7 +2,7 @@
 # title: basisbook.domain.channel_revenue.engine
 # description: '직판·OTA·기업체 채널별 수수료·결제비·마케팅비 차감 Net ADR · Net RevPAR 비교 엔진(UC-36)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

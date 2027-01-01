@@ -3,7 +3,7 @@
 # title: scripts.check_deploy_status
 # description: '실제 GCP basisbook-coralstay 라이브 Cloud Run 상태·보안 헤더·고아 과금 자원 5종(GKE·고정 IP·포워딩 규칙·VPC 커넥터·Cloud SQL) 점검 CLI'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

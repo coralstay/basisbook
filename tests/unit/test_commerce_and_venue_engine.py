@@ -3,7 +3,7 @@
 # title: tests.unit.test_commerce_and_venue_engine
 # description: '전 품목 상품 10군(CM-01~10, 반려동물·웰니스 포함) 및 연계 장소 8군(VN-01~08) × 4속성(4,096조합) Alloy·Z3 불변식 전수 반증 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

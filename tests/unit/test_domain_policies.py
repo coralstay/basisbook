@@ -3,7 +3,7 @@
 # title: tests.unit.test_domain_policies
 # description: '순수 도메인 코어의 수치 비교 가능성·주장 검증·예산 차단·소유권 인가·외부 의존성 0개 경계 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

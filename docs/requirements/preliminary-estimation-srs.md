@@ -2,7 +2,7 @@
 title: 가견적 엔진 유저 스토리 및 소프트웨어 요구사항 명세서
 description: '재료비·노무비·경비·물품 구매 근거 추적형 가견적 엔진의 유저 스토리(US-01~US-08) 및 ISO/IEC/IEEE 29148·EARS 요구사항 명세'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

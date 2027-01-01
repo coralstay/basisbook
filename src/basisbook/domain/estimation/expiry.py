@@ -2,7 +2,7 @@
 # title: basisbook.domain.estimation.expiry
 # description: '거래처 단가 유효기간 만료 임박(D-14)·만료 경과 추적 및 재견적 경보 순수 도메인 엔진(UC-30)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

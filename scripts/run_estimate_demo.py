@@ -3,7 +3,7 @@
 # title: scripts.run_estimate_demo
 # description: '재료비·노무비·경비 다품목 가견적 산출 및 2종 가격 기준 비교 마크다운을 즉시 출력하는 명령줄 데모'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

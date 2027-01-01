@@ -2,7 +2,7 @@
 title: 호텔 운영 조달 및 호텔 리모델링 가견적·예산 최적화 요구사항 명세서
 description: '호텔 내부 조달·인력·경비와 호텔 리모델링(건축·실내건축 일위대가)의 증빙 기반 P0/P1 분리 및 다중 선택 배낭 예산 최적화 SRS'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

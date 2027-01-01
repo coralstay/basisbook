@@ -2,7 +2,7 @@
 title: basisbook 통합 레퍼런스 허브
 description: '보유 도서·법령·국가건설기준 선별 목록, 2026 공표 단가·제비율 스냅샷, 공식 문서·오픈소스 동기화 단일 허브'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

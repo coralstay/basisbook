@@ -2,7 +2,7 @@
 # title: basisbook.domain.budget_optimizer.models
 # description: '호텔 운영·리모델링 구매 요청, 증빙 사유, 4축 가치 점수, 대체 옵션, 배낭 최적화 계획 불변 모델'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

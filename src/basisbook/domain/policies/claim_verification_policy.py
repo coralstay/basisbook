@@ -2,7 +2,7 @@
 # title: basisbook.domain.policies.claim_verification_policy
 # description: '보고서 초안의 모든 수치 주장을 수치 사실 원장과 샌드박스 계산 기록에 1:1 대조하는 순수 검증기'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

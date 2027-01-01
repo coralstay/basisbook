@@ -2,7 +2,7 @@
 # title: basisbook.ref_packs
 # description: '시행일 버전(effective_from/effective_to) 기반 공표 기준 팩 레지스트리 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

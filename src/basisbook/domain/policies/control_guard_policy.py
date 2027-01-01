@@ -2,7 +2,7 @@
 # title: basisbook.domain.policies.control_guard_policy
 # description: '예산·반복 횟수 회로 차단기와 테넌트·소유권 기반 승인·취소 인가 순수 정책'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

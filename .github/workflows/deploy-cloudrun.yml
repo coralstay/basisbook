@@ -2,7 +2,7 @@
 # title: .github/workflows/deploy-cloudrun
 # description: '사람 수동 실행(workflow_dispatch) 시 CI·Trivy CVE·SBOM·SPDX 라이선스·SLSA v1.0 통과 후 Cloud Run basisbook-api를 dev 0% 프리뷰, prod 카나리 또는 prod 블루-그린으로 배포하는 워크플로'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

@@ -2,7 +2,7 @@
 # title: basisbook.api.schemas_analytics
 # description: '1단계 운영 분석·단가 만료·실적 차이·안정화 NOI·식음연회·채널 Net RevPAR·제휴 비교·IT FinOps용 Pydantic 2 엄격 스키마'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

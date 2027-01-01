@@ -3,7 +3,7 @@
 # title: references.test_sync_references
 # description: 'references/manifest.json 저작권 4등급·NOTICE 귀속·미선언 스냅샷·무단 HTML 스크래핑 차단 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

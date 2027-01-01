@@ -2,7 +2,7 @@
 title: 02. 문서 파싱 · 불변 저장 · 수치 원장 · 격리 샌드박스
 description: 'PDF 제외 7종 입력 파일(CSV·TSV / JSON·JSONL·YAML / Markdown·TXT) 결정론적 파싱, MinIO SHA-256 불변 아카이빙, PostgreSQL numeric_facts 원장, Docker/gVisor 계산 샌드박스 설계 해부'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2026-12-28'

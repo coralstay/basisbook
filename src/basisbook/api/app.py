@@ -2,7 +2,7 @@
 # title: basisbook.api.app
 # description: 'Google Cloud Run v2 서버리스 운영용 FastAPI 앱(보안 헤더·3등급 속도 제한·본문 상한·구조화 로그·가견적/호텔운영/배낭최적화 엔드포인트)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

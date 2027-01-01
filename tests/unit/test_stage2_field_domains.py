@@ -3,7 +3,7 @@
 # title: tests.unit.test_stage2_field_domains
 # description: '2단계 고용·노무(UC-23·24·41·42), 시설관리(UC-18·19·43·44), 인허가·조례·면허/산안비(UC-20·21·45·46) 결정론·반증 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

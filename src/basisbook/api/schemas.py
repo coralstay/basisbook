@@ -2,7 +2,7 @@
 # title: basisbook.api.schemas
 # description: 'FastAPI 입출력 계약용 Pydantic 2 엄격 스키마(extra=forbid · Decimal 문자열 정밀도 보존)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

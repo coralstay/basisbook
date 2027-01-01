@@ -2,7 +2,7 @@
 # title: basisbook.domain.estimation.engine
 # description: '재료비·노무비·경비 정규화·4종 단가 채택·Decimal 적산·3구간 산출·시나리오 비교 순수 엔진'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

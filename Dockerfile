@@ -2,7 +2,7 @@
 # title: Dockerfile
 # description: 'Checkov·Trivy HIGH/CRITICAL 0-CVE 기준을 충족하는 비루트(UID 10001) 멀티스테이지 Python 3.14 Cloud Run 컨테이너'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

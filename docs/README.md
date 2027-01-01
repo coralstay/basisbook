@@ -2,7 +2,7 @@
 title: basisbook 전체 문서 색인
 description: 'settlebook 4분할 문서 체계를 계승한 basisbook 코드 연동 명세·수직 슬라이스·정형검증(Alloy/TLA+/Z3)·ADR·해부·기계실측·운영표준·외부원문 단일 색인'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

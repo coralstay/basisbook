@@ -2,7 +2,7 @@
 # title: .github/workflows/rollout-control
 # description: '빌드 없이 10~20초 내에 Cloud Run 상태 조회, 카나리 승격, 블루-그린 전환(production 승인), 비상 prev-stable 및 app-prod-* Git 태그 롤백(production-rollback 즉시 실행)을 수행하는 워크플로'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

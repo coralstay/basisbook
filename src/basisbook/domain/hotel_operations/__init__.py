@@ -2,7 +2,7 @@
 # title: basisbook.domain.hotel_operations
 # description: 'USALI 12판·2026 한국 관광호텔업 등급평가지표·2026 노무/4대보험·질병관리청 레지오넬라 기반 호텔 운영 가견적 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

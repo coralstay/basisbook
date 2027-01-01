@@ -3,7 +3,7 @@
 # title: scripts.app_tag_rollback
 # description: 'Cloud Run 애플리케이션 서명 Git 태그(app-prod-YYYYMMDD-N) 생성·메타데이터 해석 및 10~20초 태그 기반 즉시 롤백 CLI'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

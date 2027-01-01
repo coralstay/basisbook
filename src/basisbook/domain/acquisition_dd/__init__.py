@@ -2,7 +2,7 @@
 # title: basisbook.domain.acquisition_dd
 # description: '기존 호텔 인수·전환 종합 실사(건축·설비·노무·세무·가치평가 단방향 DAG 통합, UC-52) 순수 도메인 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

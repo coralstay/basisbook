@@ -3,7 +3,7 @@
 # title: scripts.test_showcase_site
 # description: 'basisbook 정적 온보딩 허브(docs/ · scripts/site_data.py · scripts/build_site.py) 보안·AST 동기화·정본 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

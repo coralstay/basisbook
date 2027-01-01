@@ -2,7 +2,7 @@
 title: basisbook OWASP ASVS 보안 감사 및 공급망 방어 보고서
 description: 'FastAPI 방어선, PDF 차단 입력 형식 정책, 정적 온보딩 웹 보안, 비루트 컨테이너, WIF 3계정 무키 OIDC, Trivy·Checkov·Gitleaks·SPDX 라이선스 감사 정본'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

@@ -3,7 +3,7 @@
 # title: tests.unit.test_estimation_engine
 # description: '재료비·노무비·경비 가견적 엔진의 정규화·4종 단가 채택·Decimal 적산·시나리오 비교·승인 게이트·결정론 단위 테스트(TEST-001~TEST-010)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

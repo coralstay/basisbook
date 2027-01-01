@@ -2,7 +2,7 @@
 # title: infra/terraform/monitoring.tf
 # description: '$0 무료 Google Cloud Monitoring 4대 황금 신호 대시보드, 3종 경보 정책 및 선택적 이메일·웹훅 알림 채널'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

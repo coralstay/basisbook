@@ -2,7 +2,7 @@
 # title: infra/terraform/cloudrun.tf
 # description: 'basisbook-api Google Cloud Run v2 스케일-투-제로 서버리스 서비스(min=0, cpu_idle=true, ignore_changes 드리프트 방지)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

@@ -2,7 +2,7 @@
 # title: basisbook.domain.policies.__init__
 # description: '수치 비교 가능성·주장 근거 검증·예산/소유권 제어 순수 정책 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

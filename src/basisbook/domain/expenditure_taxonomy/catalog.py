@@ -2,7 +2,7 @@
 # title: basisbook.domain.expenditure_taxonomy.catalog
 # description: 'USALI 12판·국내 호텔 기준·K-IFRS/ITAM/FinOps·주변 액티비티·금융상품·KCS/조달청 실내건축 10대 공종을 포괄하는 36종 표준 지출 분류 사전'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

@@ -2,7 +2,7 @@
 # title: basisbook.domain.it_finops.engine
 # description: '클라우드·AI 토큰·SaaS 유휴 절감 감사(UC-38) 및 ISMS-P·도메인·SSL·법정 필수교육 P0 유지 원가 캘린더(UC-40)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

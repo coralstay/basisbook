@@ -2,7 +2,7 @@
 # title: basisbook.domain.expenditure_taxonomy.formatter
 # description: 'OPEX(일상 운영) 대 CAPEX(실내건축·리모델링) 분리 분류 및 P0/P1 판정 결과를 감사·결재용 마크다운 표로 출력하는 순수 포매터'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

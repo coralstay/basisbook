@@ -2,7 +2,7 @@
 # title: basisbook.domain.hotel_operations.engine
 # description: 'USALI 12판 기반 호텔 월간 운영 가견적, 2026 노무·4대보험, 린넨 PAR, 성급·레지오넬라 P0 감사 및 배낭 최적화 브리지 엔진'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

@@ -2,7 +2,7 @@
 # title: basisbook.domain.facility_mgmt.statutory_and_energy
 # description: '연면적·층수·설비 기반 6대+ 법정 안전점검 P0 바닥원가(UC-18) 및 계절별 에너지·수도 EWW 기준선(UC-43) 엔진'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

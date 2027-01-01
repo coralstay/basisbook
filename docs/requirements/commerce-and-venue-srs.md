@@ -2,7 +2,7 @@
 title: 전 품목 커머스(CM-01~10)·반려동물·웰니스·연계 장소(VN-01~08 × 4속성) 및 역할 분리 웹 워크스페이스 요구사항 명세서
 description: '일반 소비자·반려인·웰니스·기업 대상 전 품목 10대 상품군(CM-01~10)과 연계 장소 8대 기능군 × 4대 직교 속성 번들 가견적·K-IFRS 1115·규제 차단·역할 분리 웹 워크스페이스 EARS SRS'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2027-01-01'
 updated_date: '2027-01-01'

@@ -2,7 +2,7 @@
 # title: basisbook.domain.fnb_banquet.engine
 # description: 'USALI Schedule 2 식음료 원가율·연회 행사 공헌이익·단기 도우미 노무비·면세농산물 의제매입(6/106) 산출 엔진(UC-35)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

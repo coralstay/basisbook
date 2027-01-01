@@ -2,7 +2,7 @@
 # title: basisbook.domain.partner_packages.engine
 # description: '거리·시즌·우천 대체 조건별 제휴 공급자 마진·수수료 정산 비교 엔진(UC-37)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

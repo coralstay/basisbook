@@ -2,7 +2,7 @@
 # title: .github/workflows/drift-check
 # description: '매일 09:30 KST 읽기 전용 Terraform 드리프트 탐지(PLAN_RC=0) 및 라이브·고아 과금 자원 감사 워크플로'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

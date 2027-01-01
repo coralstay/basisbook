@@ -2,7 +2,7 @@
 title: USALI 12판 · STR 경영지표 및 호텔 운영 벤치마크 기준 요약
 description: '보유 도서(USALI·STR 레퍼런스)와 시중 호텔 운영 벤치마크에서 발췌한 계정 분류, 부문 이익률, F&B 원가율, POMEC·유틸리티·FF&E 적립률 정본 스냅샷'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

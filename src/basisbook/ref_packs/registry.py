@@ -2,7 +2,7 @@
 # title: basisbook.ref_packs.registry
 # description: '시행일(effective_from/effective_to) 버전 기준 팩 조회·만료 임박 경고·만료 시 Fail-Closed 차단 및 사람 승인 게이트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

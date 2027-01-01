@@ -3,7 +3,7 @@
 # title: tests.unit.test_hotel_budget_and_remodeling
 # description: '호텔 운영 P0/P1 분리·다중 선택 배낭 전수 대조·호텔 리모델링 일위대가 및 2026 조달청 제비율 단위 테스트(TEST-101~TEST-108)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

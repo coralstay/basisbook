@@ -2,7 +2,7 @@
 # title: tests.unit.test_input_format_and_parsers
 # description: 'PDF·바이너리·XML/HTML 차단 정책과 정형(CSV/TSV)·반정형 3종(JSON/JSONL/YAML)·비정형 2종(Markdown/TXT) 결정론적 파서 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

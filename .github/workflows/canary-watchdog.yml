@@ -2,7 +2,7 @@
 # title: .github/workflows/canary-watchdog
 # description: '카나리 활성 중 30분 주기로 오류율·p95·합성 프로브를 감시해 퇴행 시 즉시 자동 롤백하고 분리 잡으로 인시던트를 기록하는 워치독 워크플로'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

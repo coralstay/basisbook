@@ -2,7 +2,7 @@
 # title: basisbook.domain.commerce.catalog
 # description: '전 품목 판매 상품 10대 카테고리(CM-01~10, 반려동물·웰니스 포함) 및 연계 가능 장소 8대 기능군(VN-01~08) 표준 분류 사전'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

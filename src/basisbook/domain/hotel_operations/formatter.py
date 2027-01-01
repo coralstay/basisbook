@@ -2,7 +2,7 @@
 # title: basisbook.domain.hotel_operations.formatter
 # description: 'USALI 12판 호텔 월간 운영 가견적·STR KPI·성급·레지오넬라 P0 감사 결과를 한국어 마크다운 표로 출력하는 순수 포매터'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

@@ -2,7 +2,7 @@
 title: basisbook 코드 연동 명세 · 정형 검증 허브
 description: 'settlebook/docs/specs/ 구조를 따라 코드·테스트·정형명세 변경 시 같은 Pull Request에서 함께 갱신하는 구현 명세·수직 슬라이스·정형 증명 단일 색인'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2027-01-01'
 updated_date: '2027-01-01'

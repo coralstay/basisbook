@@ -2,7 +2,7 @@
 title: basisbook 사이트 신뢰성 공학(SRE) 운영 기준 명세서
 description: 'Google SRE 정본 기준 4대 황금 신호, SLI/SLO(99.5%), 다중 창 소진율 경보, 오류 예산 배포 동결 정책, 속도 제한 및 복구 훈련 정본'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2026-12-28'

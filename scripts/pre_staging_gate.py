@@ -3,7 +3,7 @@
 # title: scripts.pre_staging_gate
 # description: '외곽 사람 서명 Document Pre-Staging Gate(비허용 PDF·XML·HTML 차단, 7종 계약 파일 SHA-256 봉투 생성·검증)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

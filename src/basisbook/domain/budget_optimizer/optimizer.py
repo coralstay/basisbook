@@ -2,7 +2,7 @@
 # title: basisbook.domain.budget_optimizer.optimizer
 # description: '객관 증빙 기반 P0 최소 필수분 선배정 및 잔여 예산 다중 선택 배낭 동적 계획법(MCKP) 순수 최적화 엔진'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

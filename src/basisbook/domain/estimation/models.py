@@ -2,7 +2,7 @@
 # title: basisbook.domain.estimation.models
 # description: '재료비·노무비·경비 가견적 항목, 단가 후보, 가격 결정 정책, 산출 결과 및 시나리오 비교 불변 모델'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

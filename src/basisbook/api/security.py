@@ -2,7 +2,7 @@
 # title: basisbook.api.security
 # description: 'settlebook 방어 패턴을 파이썬으로 이식한 3등급 토큰 버킷 속도 제한기, OWASP 보안 헤더, 요청 크기 상한, 구조화 로그 유틸리티'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'
