@@ -25,30 +25,30 @@
       "order": 1,
       "actor_id": "A13",
       "actor": "기준 데이터 팩 · 외곽 전처리 운영자",
-      "status": "명세 확정 (2차 구현 예정)",
-      "implementation_state": "PLANNED",
+      "status": "구현·검증 완료",
+      "implementation_state": "IMPLEMENTED",
       "title": "외곽 사람 서명 Document Pre-Staging Gate (PDF·비정형 -> 7종 계약 파일 + SHA-256 봉투 정제 반입)",
       "situation": "외부에서 받은 PDF 견적서나 비정형 문서를 코어에 직접 넣지 않고, 외곽 전처리 계층에서 정형 7종 파일로 변환한 뒤 사람 서명 검수와 SHA-256 출처 봉투를 붙여 코어로 반입해야 한다.",
       "expected_outcome": "비허용 형식(PDF/XML/HTML)은 코어 진입을 차단하고, 사람 서명 검수를 통과한 7종 계약 파일과 원본 해시 봉투만 코어 파서로 전달한다.",
-      "primary_module": "src/basisbook/domain/ingestion",
+      "primary_module": "scripts/pre_staging_gate.py",
       "target_module": "scripts/pre_staging_gate.py",
       "workflows": [],
-      "test_path": "tests/unit/test_input_format_and_parsers.py",
-      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_input_format_and_parsers.py -v",
+      "test_path": "tests/unit/test_stage1_ops_and_analytics.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v",
       "logic_flow": [
         {
           "step": 1,
-          "label": "코어 7종 허용 형식 정책 검증",
-          "plain_explanation": "전처리 산출물이 허용 7종 확장자 규격에 맞는지 앞단 정책으로 검증한다.",
-          "code_path": "src/basisbook/domain/policies/input_format_policy.py",
-          "symbol_name": "validate_supported_document_format"
+          "label": "7종 계약 형식 검증 및 사람 서명 SHA-256 봉투 발행",
+          "plain_explanation": "비허용 형식(PDF/XML/HTML)을 차단하고 7종 계약 파일에 바이트 SHA-256과 사람 검수자 HMAC 서명을 봉인한다.",
+          "code_path": "scripts/pre_staging_gate.py",
+          "symbol_name": "create_signed_pre_staging_envelope"
         },
         {
           "step": 2,
-          "label": "바이트 SHA-256 봉인 및 좌표 파싱",
-          "plain_explanation": "반입된 7종 계약 파일의 바이트 해시와 행·줄 좌표를 추출해 코어로 전달한다(2차 scripts/pre_staging_gate.py 추가).",
-          "code_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
-          "symbol_name": "parse_unit_price_candidates_from_bytes"
+          "label": "코어 반입 전 봉투 무결성·서명 Fail-Closed 검증",
+          "plain_explanation": "변조된 바이트·미허용 확장자·서명 불일치를 코어 파서 진입 전에 차단한다.",
+          "code_path": "scripts/pre_staging_gate.py",
+          "symbol_name": "verify_pre_staging_envelope"
         }
       ]
     },
@@ -57,30 +57,30 @@
       "order": 2,
       "actor_id": "A13",
       "actor": "기준 데이터 팩 · 외곽 전처리 운영자",
-      "status": "명세 확정 (2차 구현 예정)",
-      "implementation_state": "PLANNED",
+      "status": "구현·검증 완료",
+      "implementation_state": "IMPLEMENTED",
       "title": "시행일 버전 기준 팩(effective_from/effective_to: 법령·노임·제비율·세율·조례) 등록·갱신 및 만료 경고",
       "situation": "최저임금, 4대보험, 대한건설협회 시중노임단가(연 2회), 조달청 제비율, 세율, 지자체 조례는 시행일마다 개정되므로 만료된 기준 팩이 경고 없이 계산에 쓰이면 안 된다.",
       "expected_outcome": "기준일(effective_from/effective_to)이 명시된 외부 데이터 팩을 버전 조회하고, 만료 시 자동 경고 및 사람 승인을 강제한다.",
-      "primary_module": "src/basisbook/domain/hotel_operations",
+      "primary_module": "src/basisbook/ref_packs",
       "target_module": "src/basisbook/ref_packs",
       "workflows": [],
-      "test_path": "tests/unit/test_hotel_operations_engine.py",
-      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_hotel_operations_engine.py -v",
+      "test_path": "tests/unit/test_stage1_ops_and_analytics.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v",
       "logic_flow": [
         {
           "step": 1,
-          "label": "호텔 운영 기준표 조회 기점",
-          "plain_explanation": "코드 내장 2026 기준표를 시행일 기반 외부 데이터 팩(ref_packs) 조회 구조로 일반화한다(2차 구현).",
-          "code_path": "src/basisbook/domain/hotel_operations/standards_2026.py",
-          "symbol_name": "get_star_tier_standard"
+          "label": "시행일 기준 팩 버전 조회 및 만료 Fail-Closed 차단",
+          "plain_explanation": "effective_from~effective_to 기준으로 ACTIVE/EXPIRING_SOON/EXPIRED_BLOCKED를 판정하고 만료 시 사람 승인을 강제한다.",
+          "code_path": "src/basisbook/ref_packs/registry.py",
+          "symbol_name": "resolve_reference_pack"
         },
         {
           "step": 2,
-          "label": "공표 건설 노임단가 기준일 계약",
-          "plain_explanation": "공표 기관·적용 시작/종료일 메타데이터 검증을 모든 기준 팩으로 확장한다.",
-          "code_path": "src/basisbook/domain/remodeling/korea_public_rates.py",
-          "symbol_name": "PublicLaborRateEntry"
+          "label": "전체 공표 기준 팩 일괄 만료 감사",
+          "plain_explanation": "등록된 최저임금·4대보험·노임·제비율·세율·지자체 조례 팩의 만료 임박 및 만료 상태를 일괄 집계한다.",
+          "code_path": "src/basisbook/ref_packs/registry.py",
+          "symbol_name": "audit_all_reference_packs"
         }
       ]
     },

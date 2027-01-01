@@ -1317,36 +1317,29 @@
       "actor_id": "A01",
       "category": "hotel-procurement",
       "category_label": "호텔 조달 · 운영 · 매출",
-      "status": "명세 확정 (2차 구현 예정)",
+      "status": "구현·검증 완료",
       "actor": "호텔 구매 · 객실 · 자재 담당자",
       "title": "거래처 단가 유효기간 만료 임박·경과 추적 및 재견적 경보",
       "situation": "거래처 견적서와 기준 단가표는 유효기간이 지나면 시세 변동으로 예산 오차를 유발하므로 만료 임박·경과 단가를 발주 전에 일괄 식별해야 한다.",
       "expected_outcome": "기준일 대비 만료 임박(D-14) 및 만료 경과 거래처 후보 목록을 분류하고 재견적 요청 체크리스트를 출력한다.",
-      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_estimation_engine.py -v",
-      "test_path": "tests/unit/test_estimation_engine.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v",
+      "test_path": "tests/unit/test_stage1_ops_and_analytics.py",
       "logic_flow": [
         {
           "step": 1,
-          "label": "만료 단가 승인 대기 판정 기점",
-          "plain_explanation": "기존 견적 유효기간 경과 감지 로직에 만료 임박 일괄 감사 및 재견적 경보 규칙을 확장한다(2차 구현).",
-          "code_path": "src/basisbook/domain/estimation/engine.py",
-          "symbol_name": "compute_preliminary_estimate"
-        },
-        {
-          "step": 2,
-          "label": "기간 기준 비교 호환성 검사",
-          "plain_explanation": "기준 기간이 어긋나는 구 단가와 신규 단가의 혼합 비교를 사전에 차단한다.",
-          "code_path": "src/basisbook/domain/policies/comparison_policy.py",
-          "symbol_name": "evaluate_comparison_compatibility"
+          "label": "거래처 단가 유효기간 일괄 감사 및 재견적 체크리스트 산출",
+          "plain_explanation": "기준일 대비 만료 임박(D-14)·만료 경과·유효기간 미기재 견적을 분류하고 SHA-256 해시를 봉인한다.",
+          "code_path": "src/basisbook/domain/estimation/expiry.py",
+          "symbol_name": "audit_candidate_quote_expiry"
         }
       ],
-      "implementation_state": "PLANNED",
+      "implementation_state": "IMPLEMENTED",
       "primary_module": "src/basisbook/domain/estimation",
       "target_module": "src/basisbook/domain/estimation",
-      "api_routes": [],
-      "target_api_routes": [
+      "api_routes": [
         "POST /api/v1/estimates/expiry-audit"
-      ]
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-31",
@@ -1354,36 +1347,29 @@
       "actor_id": "A01",
       "category": "hotel-procurement",
       "category_label": "호텔 조달 · 운영 · 매출",
-      "status": "명세 확정 (2차 구현 예정)",
+      "status": "구현·검증 완료",
       "actor": "호텔 구매 · 객실 · 자재 담당자",
       "title": "가견적 대 실제 발주·집행 실적 차이 분석 (Budget-vs-Actual Variance)",
       "situation": "발주 완료 후 실제 세금계산서·집행 금액과 초기 가견적을 품목별·단가/수량 요인별로 분해해 다음 분기 기준 단가를 보정해야 한다.",
       "expected_outcome": "품목별 가격 차이(Price Variance)와 수량 차이(Quantity Variance)를 Decimal로 분해하고 오차 임계 초과 원인을 보고한다.",
-      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_estimation_engine.py -v",
-      "test_path": "tests/unit/test_estimation_engine.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v",
+      "test_path": "tests/unit/test_stage1_ops_and_analytics.py",
       "logic_flow": [
         {
           "step": 1,
-          "label": "두 견적·실적 스냅샷 차액 비교 기점",
-          "plain_explanation": "기존 compare_estimates 비교 엔진을 단가·수량 요인 분해 모듈(variance_analytics)로 확장한다(2차 구현).",
-          "code_path": "src/basisbook/domain/estimation/engine.py",
-          "symbol_name": "compare_estimates"
-        },
-        {
-          "step": 2,
-          "label": "기준 가견적 산출 재사용",
-          "plain_explanation": "기준 가견적 원장 해시와 실제 발주 집계 파일을 1:1 대조한다.",
-          "code_path": "src/basisbook/domain/estimation/engine.py",
-          "symbol_name": "compute_preliminary_estimate"
+          "label": "가격 차이·수량 차이 정확 분해 및 다음 분기 기준 단가 보정",
+          "plain_explanation": "가견적과 실적 간 총차이를 Price Variance와 Quantity Variance로 보존식 오차 0원으로 분해하고 허용 오차 초과를 탐지한다.",
+          "code_path": "src/basisbook/domain/variance_analytics/engine.py",
+          "symbol_name": "analyze_budget_vs_actual_variance"
         }
       ],
-      "implementation_state": "PLANNED",
-      "primary_module": "src/basisbook/domain/estimation",
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/variance_analytics",
       "target_module": "src/basisbook/domain/variance_analytics",
-      "api_routes": [],
-      "target_api_routes": [
+      "api_routes": [
         "POST /api/v1/estimates/variance"
-      ]
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-32",
@@ -1429,36 +1415,29 @@
       "actor_id": "A02",
       "category": "budget-knapsack",
       "category_label": "전사 36종 · P0/P1 배낭",
-      "status": "명세 확정 (2차 구현 예정)",
+      "status": "구현·검증 완료",
       "actor": "총지배인 · 전사 예산 결재자",
       "title": "OPEX · FF&E Reserve · CAPEX 3트랙 자본화 분리 및 구조화 P0 증빙 검증",
       "situation": "호텔 계약 의무 FF&E Reserve(매출 4%) 지출이 일상 OPEX나 대형 CAPEX와 섞이면 자본화 기준과 결재선이 어긋나고 단순 텍스트 증빙만으로 P0가 통과될 위험이 있다.",
       "expected_outcome": "모든 지출을 OPEX / FF&E Reserve / CAPEX 3트랙으로 분리하고, P0 승격에는 SHA-256 문서 해시·만기일·계측값 기반 구조화 증빙을 강제한다.",
-      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_expenditure_taxonomy.py -v",
-      "test_path": "tests/unit/test_expenditure_taxonomy.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v",
+      "test_path": "tests/unit/test_stage1_ops_and_analytics.py",
       "logic_flow": [
         {
           "step": 1,
-          "label": "2트랙 분류기 -> 3트랙(FF&E Reserve) 확장 기점",
-          "plain_explanation": "기존 OPEX/CAPEX 분리기에 계약 의무 FF&E Reserve 제3트랙과 구조화 P0 증빙 필드를 추가한다(2차 구현).",
-          "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
-          "symbol_name": "classify_and_split_requests"
-        },
-        {
-          "step": 2,
-          "label": "트랙별 예산 요청 항목 변환",
-          "plain_explanation": "3트랙 각각 독립된 예산 통으로 BudgetRequestItem을 생성해 교차 집행을 차단한다.",
-          "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
-          "symbol_name": "classified_request_to_budget_item"
+          "label": "OPEX · FF&E Reserve · CAPEX 3트랙 분리 및 구조화 P0 증빙 검증",
+          "plain_explanation": "3트랙 자본화 분리와 64자 SHA-256 문서 해시·만기일·계측값 기반 구조화 P0 증빙 미충족 시 P1 자동 강등을 강제한다.",
+          "code_path": "src/basisbook/domain/expenditure_taxonomy/three_track.py",
+          "symbol_name": "classify_three_track_and_structured_p0"
         }
       ],
-      "implementation_state": "PLANNED",
+      "implementation_state": "IMPLEMENTED",
       "primary_module": "src/basisbook/domain/expenditure_taxonomy",
       "target_module": "src/basisbook/domain/expenditure_taxonomy",
-      "api_routes": [],
-      "target_api_routes": [
+      "api_routes": [
         "POST /api/v1/procurement/classify"
-      ]
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-34",
@@ -1466,36 +1445,29 @@
       "actor_id": "A02",
       "category": "hotel-procurement",
       "category_label": "호텔 조달 · 운영 · 매출",
-      "status": "명세 확정 (2차 구현 예정)",
+      "status": "구현·검증 완료",
       "actor": "총지배인 · 전사 예산 결재자",
       "title": "USALI 12판 Schedule 10·11·1-1·15·16 완전 반영 및 안정화 연간 NOI 변환",
       "situation": "월간 운영 GOP에서 위탁경영수수료(Schedule 10), 비운영 세금·보험·임차료(Schedule 11), 일회성 손익을 차감하지 않고 가치평가로 넘기면 순영업소득(NOI)이 과대계상된다.",
       "expected_outcome": "USALI 12판 전체 하위 스케줄과 일회성 표식(is_non_recurring)을 반영한 AnnualStabilizedNoiAdapter로 단방향 안정화 연간 NOI를 출력한다.",
-      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_hotel_operations_engine.py -v",
-      "test_path": "tests/unit/test_hotel_operations_engine.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v",
+      "test_path": "tests/unit/test_stage1_ops_and_analytics.py",
       "logic_flow": [
         {
           "step": 1,
-          "label": "월간 USALI 운영 손익 엔진 확장 기점",
-          "plain_explanation": "월간 운영 산출에 Schedule 10·11·1-1·15·16 항목과 일회성 제외 안정화 연간 NOI 어댑터를 연결한다(2차 구현).",
-          "code_path": "src/basisbook/domain/hotel_operations/engine.py",
-          "symbol_name": "estimate_hotel_monthly_operations"
-        },
-        {
-          "step": 2,
-          "label": "USALI 12판 계정 스케줄 열거형 확장",
-          "plain_explanation": "위탁경영수수료·비운영세금·보험·임차료·FF&E 적립금 계정을 표준 스케줄로 고정한다.",
-          "code_path": "src/basisbook/domain/hotel_operations/models.py",
-          "symbol_name": "UsaliAccountSchedule"
+          "label": "USALI 12판 Schedule 10·11 차감 및 일회성 제외 안정화 연간 NOI 산출",
+          "plain_explanation": "위탁경영수수료(Schedule 10)·비운영비용(Schedule 11)·FF&E Reserve·일회성 손익을 정규화해 단방향 안정화 NOI를 산출한다.",
+          "code_path": "src/basisbook/domain/hotel_operations/stabilized_noi.py",
+          "symbol_name": "compute_annual_stabilized_noi"
         }
       ],
-      "implementation_state": "PLANNED",
+      "implementation_state": "IMPLEMENTED",
       "primary_module": "src/basisbook/domain/hotel_operations",
       "target_module": "src/basisbook/domain/hotel_operations",
-      "api_routes": [],
-      "target_api_routes": [
+      "api_routes": [
         "POST /api/v1/hotel/operations/stabilized-noi"
-      ]
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-35",
@@ -1503,36 +1475,29 @@
       "actor_id": "A03",
       "category": "hotel-procurement",
       "category_label": "호텔 조달 · 운영 · 매출",
-      "status": "명세 확정 (2차 구현 예정)",
+      "status": "구현·검증 완료",
       "actor": "식음료(F&B) · 연회 · 세일즈(OTA) 담당자",
       "title": "식자재·음료 원가율(F&B Cost %)·연회 행사 가견적 및 면세농산물 의제매입 연계",
       "situation": "조식 뷔페·레스토랑·대규모 연회 행사마다 식자재·음료 원가율, 단기 연회 도우미 인건비, 면세농산물 의제매입세액공제(6/106) 효과를 반영한 가견적이 필요하다.",
       "expected_outcome": "USALI Schedule 2 기준 식음료·연회 원가율과 행사별 공헌이익 가견적을 산출하고 세무 시뮬레이션(UC-25)에 면세농산물 매입 집계치를 단방향 전달한다.",
-      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_hotel_operations_engine.py -v",
-      "test_path": "tests/unit/test_hotel_operations_engine.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v",
+      "test_path": "tests/unit/test_stage1_ops_and_analytics.py",
       "logic_flow": [
         {
           "step": 1,
-          "label": "호텔 운영 F&B 원가 기준 기점",
-          "plain_explanation": "성급별 F&B 원가율 기준을 연회·식자재 레시피별 가견적 모듈(fnb_banquet)로 세분화한다(2차 구현).",
-          "code_path": "src/basisbook/domain/hotel_operations/engine.py",
-          "symbol_name": "estimate_hotel_monthly_operations"
-        },
-        {
-          "step": 2,
-          "label": "공통 Decimal 가견적 코어 재사용",
-          "plain_explanation": "식자재 손실률·포장 단위·단기 연회 인건비를 공통 Decimal 적산기로 계산한다.",
-          "code_path": "src/basisbook/domain/estimation/engine.py",
-          "symbol_name": "compute_preliminary_estimate"
+          "label": "식음·연회 원가율·공헌이익 및 면세농산물 의제매입(6/106) 계산",
+          "plain_explanation": "식자재·음료 원가율, 연회 단기 인건비, 6/106 의제매입세액공제 추정치와 행사 공헌이익을 산출한다.",
+          "code_path": "src/basisbook/domain/fnb_banquet/engine.py",
+          "symbol_name": "evaluate_fnb_and_banquet_estimate"
         }
       ],
-      "implementation_state": "PLANNED",
-      "primary_module": "src/basisbook/domain/hotel_operations",
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/fnb_banquet",
       "target_module": "src/basisbook/domain/fnb_banquet",
-      "api_routes": [],
-      "target_api_routes": [
+      "api_routes": [
         "POST /api/v1/hotel/fnb/estimate"
-      ]
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-36",
@@ -1540,36 +1505,29 @@
       "actor_id": "A03",
       "category": "hotel-procurement",
       "category_label": "호텔 조달 · 운영 · 매출",
-      "status": "명세 확정 (2차 구현 예정)",
+      "status": "구현·검증 완료",
       "actor": "식음료(F&B) · 연회 · 세일즈(OTA) 담당자",
       "title": "OTA 수수료·마케팅 채널 원가 및 순기여 객실수익(Net RevPAR) 비교",
       "situation": "자사 웹사이트 직판, 글로벌 OTA(15~22% 수수료), 기업체·단체 특가 채널 간 판매 수수료와 광고비를 차감한 순기여 수익을 비교해 채널 믹스를 정해야 한다.",
       "expected_outcome": "채널별 총 ADR, OTA 수수료, 마케팅·결제 수수료를 차감한 Net ADR·Net RevPAR 비교표와 성수기/비수기 최적 채널 배분 참고안을 출력한다.",
-      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_hotel_operations_engine.py -v",
-      "test_path": "tests/unit/test_hotel_operations_engine.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v",
+      "test_path": "tests/unit/test_stage1_ops_and_analytics.py",
       "logic_flow": [
         {
           "step": 1,
-          "label": "운영 매출·마케팅(S&M) 계산 기점",
-          "plain_explanation": "기존 월간 운영 매출·판매마케팅 비용 모델에서 채널별 수수료·순기여 모듈(channel_revenue)을 분리한다(2차 구현).",
-          "code_path": "src/basisbook/domain/hotel_operations/engine.py",
-          "symbol_name": "estimate_hotel_monthly_operations"
-        },
-        {
-          "step": 2,
-          "label": "STR KPI(RevPAR·GOPPAR) 스냅샷 확장",
-          "plain_explanation": "기존 RevPAR 지표에 채널 수수료 차감 Net RevPAR 비교 필드를 확장한다.",
-          "code_path": "src/basisbook/domain/hotel_operations/models.py",
-          "symbol_name": "HotelKpiSnapshot"
+          "label": "채널별 수수료·마케팅 차감 Net ADR · Net RevPAR 비교 산출",
+          "plain_explanation": "직판·OTA·기업체 채널의 수수료·결제비·광고비를 차감한 Net ADR과 혼합 Net RevPAR 순위를 산출한다.",
+          "code_path": "src/basisbook/domain/channel_revenue/engine.py",
+          "symbol_name": "compare_distribution_channels"
         }
       ],
-      "implementation_state": "PLANNED",
-      "primary_module": "src/basisbook/domain/hotel_operations",
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/channel_revenue",
       "target_module": "src/basisbook/domain/channel_revenue",
-      "api_routes": [],
-      "target_api_routes": [
+      "api_routes": [
         "POST /api/v1/hotel/channels/net-revpar"
-      ]
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-37",
@@ -1577,36 +1535,29 @@
       "actor_id": "A04",
       "category": "safety-and-partners",
       "category_label": "보안 · 개인정보 · 제휴 · 자격사",
-      "status": "명세 확정 (2차 구현 예정)",
+      "status": "구현·검증 완료",
       "actor": "컨시어지 · 제휴 상품 기획자",
       "title": "주변 상점·액티비티 거리·시즌·날씨 조건별 대체 공급자 비교 및 수수료 정산",
       "situation": "우천 시 해양 액티비티를 실내 스파·문화 바우처로 전환하거나 성수기 제휴 식당·셔틀 공급자를 비교할 때 거리·시즌·수수료율 차이를 반영해 마진을 계산해야 한다.",
       "expected_outcome": "정제된 제휴 단가(7종 파일) 기준으로 거리·날씨 대체 시나리오별 고객 판매가·공급 원가·제휴 수수료 정산 비교표를 출력한다.",
-      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_expenditure_taxonomy.py -v",
-      "test_path": "tests/unit/test_expenditure_taxonomy.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v",
+      "test_path": "tests/unit/test_stage1_ops_and_analytics.py",
       "logic_flow": [
         {
           "step": 1,
-          "label": "주변 상권·제휴 5종 분류 및 출처 경계 판정",
-          "plain_explanation": "제휴 요청의 장소·거리·출처 채널을 판정하고 비정형 URL은 외부 크롤러 경계(UC-17)로 분리한다.",
-          "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
-          "symbol_name": "classify_purchase_request"
-        },
-        {
-          "step": 2,
-          "label": "대체 공급자 시나리오 차액 비교",
-          "plain_explanation": "기본·우천·성수기 공급자 조합 간 원가·수수료·마진 차이를 비교한다(2차 partner_packages 구현).",
-          "code_path": "src/basisbook/domain/estimation/engine.py",
-          "symbol_name": "compare_estimates"
+          "label": "거리·시즌·우천 대체 조건별 제휴 공급자 마진·정산 비교",
+          "plain_explanation": "우천 시 실내 대체 공급자 자동 선정, 시즌 할증 원가·제휴 수수료 정산 비교표를 산출한다.",
+          "code_path": "src/basisbook/domain/partner_packages/engine.py",
+          "symbol_name": "compare_partner_suppliers"
         }
       ],
-      "implementation_state": "PLANNED",
-      "primary_module": "src/basisbook/domain/expenditure_taxonomy",
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/partner_packages",
       "target_module": "src/basisbook/domain/partner_packages",
-      "api_routes": [],
-      "target_api_routes": [
+      "api_routes": [
         "POST /api/v1/partners/supplier-compare"
-      ]
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-38",
@@ -1614,36 +1565,29 @@
       "actor_id": "A05",
       "category": "budget-knapsack",
       "category_label": "전사 36종 · P0/P1 배낭",
-      "status": "명세 확정 (2차 구현 예정)",
+      "status": "구현·검증 완료",
       "actor": "사무 · 경영지원 · IT · FinOps 담당자",
       "title": "클라우드·AI API 토큰·SaaS/ERP 구독 FinOps 가견적 및 중복·유휴 절감 비교",
       "situation": "클라우드 과금, 대규모 언어 모델 API 토큰, 부서별 SaaS·ERP·IDE 구독이 누적되면서 월간 고정비가 증가해 유휴·중복 좌석 절감 시나리오를 비교해야 한다.",
       "expected_outcome": "구독 좌석·사용량 파일(CSV/JSON)로 월·연간 총비용, 유휴 라이선스 절감액, P0 필수 인프라 대 P1 선택 구독 우선순위를 산출한다.",
-      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_expenditure_taxonomy.py -v",
-      "test_path": "tests/unit/test_expenditure_taxonomy.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v",
+      "test_path": "tests/unit/test_stage1_ops_and_analytics.py",
       "logic_flow": [
         {
           "step": 1,
-          "label": "클라우드·SaaS FinOps 표준 분류",
-          "plain_explanation": "요청을 사무/IT FinOps 카테고리와 IT_FINOPS 결재선으로 분류한다.",
-          "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
-          "symbol_name": "classify_purchase_request"
-        },
-        {
-          "step": 2,
-          "label": "IT 구독 예산 배낭 최적화 연계",
-          "plain_explanation": "필수 시스템 유지(P0)를 선배정하고 추가 SaaS·좌석 업그레이드(P1)를 잔여 IT 예산 안에서 최적화한다(2차 it_finops 구현).",
-          "code_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
-          "symbol_name": "optimize_budget_allocation"
+          "label": "클라우드·AI 토큰·SaaS 유휴/중복 절감 및 P0/P1 감사",
+          "plain_explanation": "좌석 사용률과 중복 구독 여부를 계산해 연간 절감액과 P0 필수 인프라·P1 선택 구독 예산을 분리한다.",
+          "code_path": "src/basisbook/domain/it_finops/engine.py",
+          "symbol_name": "audit_it_subscriptions"
         }
       ],
-      "implementation_state": "PLANNED",
-      "primary_module": "src/basisbook/domain/expenditure_taxonomy",
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/it_finops",
       "target_module": "src/basisbook/domain/it_finops",
-      "api_routes": [],
-      "target_api_routes": [
+      "api_routes": [
         "POST /api/v1/finops/subscription-audit"
-      ]
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-39",
@@ -1696,36 +1640,29 @@
       "actor_id": "A05",
       "category": "budget-knapsack",
       "category_label": "전사 36종 · P0/P1 배낭",
-      "status": "명세 확정 (2차 구현 예정)",
+      "status": "구현·검증 완료",
       "actor": "사무 · 경영지원 · IT · FinOps 담당자",
       "title": "ISMS-P·도메인·SSL 인증서·법정 필수교육 P0 유지 원가 관리",
       "situation": "도메인·SSL 만료, ISMS-P 인증 심사, 개인정보·산업안전·성희롱 예방 등 법정 필수교육 누락은 서비스 중단 및 과태료 사유이므로 연간 P0 바닥원가로 고정 관리해야 한다.",
       "expected_outcome": "만기일과 법정 주기가 부착된 정보보호·교육 P0 바닥원가 캘린더와 누락 경보를 산출한다.",
-      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_expenditure_taxonomy.py -v",
-      "test_path": "tests/unit/test_expenditure_taxonomy.py",
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v",
+      "test_path": "tests/unit/test_stage1_ops_and_analytics.py",
       "logic_flow": [
         {
           "step": 1,
-          "label": "정보보호·법정교육 P0 분류 기점",
-          "plain_explanation": "ISMS-P·도메인·SSL·법정교육 요청을 P0 증빙 대상으로 분류한다.",
-          "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
-          "symbol_name": "classify_purchase_request"
-        },
-        {
-          "step": 2,
-          "label": "P0 예산 항목 변환 연계",
-          "plain_explanation": "만기 증빙이 확인된 정보보호·교육 비용을 P0 선배정 BudgetRequestItem으로 변환한다(2차 it_finops 구현).",
-          "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
-          "symbol_name": "classified_request_to_budget_item"
+          "label": "정보보호·도메인·SSL·법정 필수교육 P0 바닥원가 및 만기 경보 산출",
+          "plain_explanation": "ISMS-P·도메인·SSL·법정 필수교육의 연간 P0 바닥원가와 만료 경과·만료 임박 경보 캘린더를 산출한다.",
+          "code_path": "src/basisbook/domain/it_finops/engine.py",
+          "symbol_name": "evaluate_security_and_training_baseline"
         }
       ],
-      "implementation_state": "PLANNED",
-      "primary_module": "src/basisbook/domain/expenditure_taxonomy",
+      "implementation_state": "IMPLEMENTED",
+      "primary_module": "src/basisbook/domain/it_finops",
       "target_module": "src/basisbook/domain/it_finops",
-      "api_routes": [],
-      "target_api_routes": [
+      "api_routes": [
         "POST /api/v1/finops/security-baseline"
-      ]
+      ],
+      "target_api_routes": []
     },
     {
       "id": "UC-41",

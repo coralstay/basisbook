@@ -2,21 +2,26 @@
   "schema_version": 2,
   "actor_count": 15,
   "use_case_count": 69,
-  "implemented_use_case_count": 38,
-  "planned_use_case_count": 31,
+  "implemented_use_case_count": 47,
+  "planned_use_case_count": 22,
   "covered_domain_modules": [
     "src/basisbook/domain/budget_optimizer",
+    "src/basisbook/domain/channel_revenue",
     "src/basisbook/domain/commerce",
     "src/basisbook/domain/compliance",
     "src/basisbook/domain/estimation",
     "src/basisbook/domain/expenditure_taxonomy",
+    "src/basisbook/domain/fnb_banquet",
     "src/basisbook/domain/hotel_operations",
     "src/basisbook/domain/ingestion",
+    "src/basisbook/domain/it_finops",
+    "src/basisbook/domain/partner_packages",
     "src/basisbook/domain/policies",
-    "src/basisbook/domain/remodeling"
+    "src/basisbook/domain/remodeling",
+    "src/basisbook/domain/variance_analytics"
   ],
-  "tracked_symbol_count": 63,
-  "tracked_route_count": 13,
+  "tracked_symbol_count": 70,
+  "tracked_route_count": 21,
   "symbols": {
     "scripts/run_estimate_demo.py::build_sample_requests": {
       "signature": "def build_sample_requests() -> tuple[EstimateLineRequest, ...]",
@@ -113,7 +118,6 @@
         "UC-06",
         "UC-07",
         "UC-19",
-        "UC-38",
         "UC-44"
       ]
     },
@@ -122,6 +126,13 @@
       "ast_sha256": "ed7c9f72671e3b72980d1b454ca617fc5261d0ed11790424ed9420d6e11880c8",
       "use_cases": [
         "UC-08"
+      ]
+    },
+    "src/basisbook/domain/channel_revenue/engine.py::compare_distribution_channels": {
+      "signature": "def compare_distribution_channels(season_label: str, available_room_nights: int, channels: Sequence[ChannelInputMetrics]) -> ChannelComparisonReport",
+      "ast_sha256": "6604a2c8a98b917184806d9ff01f26a06368f47e38ef26dc11877b9c03ec6e0e",
+      "use_cases": [
+        "UC-36"
       ]
     },
     "src/basisbook/domain/commerce/catalog.py::get_commerce_category_definition": {
@@ -235,8 +246,6 @@
       "ast_sha256": "b013022ddb9483858c30a16fba52081e5bb176dac9e49f964414b111a5ffab3e",
       "use_cases": [
         "UC-02",
-        "UC-31",
-        "UC-37",
         "UC-47",
         "UC-49"
       ]
@@ -250,10 +259,7 @@
         "UC-22",
         "UC-25",
         "UC-29",
-        "UC-30",
-        "UC-31",
         "UC-32",
-        "UC-35",
         "UC-48",
         "UC-49",
         "UC-50",
@@ -273,6 +279,13 @@
       "ast_sha256": "17b6985360915977b58de77f8a181e3b2d42e187fb7031efb76706e4f20eea35",
       "use_cases": [
         "UC-01"
+      ]
+    },
+    "src/basisbook/domain/estimation/expiry.py::audit_candidate_quote_expiry": {
+      "signature": "def audit_candidate_quote_expiry(candidates: Sequence[QuoteExpiryCandidate], reference_date: date, *, warning_window_days: int=14) -> QuoteExpiryAuditReport",
+      "ast_sha256": "b6b31d6f4ec86a13b01087bef2d23fafed49193e7cf4193e91b6083014b1f600",
+      "use_cases": [
+        "UC-30"
       ]
     },
     "src/basisbook/domain/estimation/formatter.py::render_estimate_markdown": {
@@ -302,17 +315,14 @@
       "signature": "def classified_request_to_budget_item(classified: ClassifiedPurchaseRequest, raw_request: RawPurchaseRequest, value_scores: ItemValueScores, *, is_grounded: bool=True) -> BudgetRequestItem",
       "ast_sha256": "e49955fedd430749ef64c71fa2fdabea91c3382832138cb5a0f06fb78355f0c8",
       "use_cases": [
-        "UC-16",
-        "UC-33",
-        "UC-40"
+        "UC-16"
       ]
     },
     "src/basisbook/domain/expenditure_taxonomy/classifier.py::classify_and_split_requests": {
       "signature": "def classify_and_split_requests(raw_requests: Sequence[RawPurchaseRequest]) -> TrackSplitClassificationReport",
       "ast_sha256": "ac7b7321f0906b6ced1961cc83f472b3248dc1675cacfa3e9a4681b073e4cd9f",
       "use_cases": [
-        "UC-16",
-        "UC-33"
+        "UC-16"
       ]
     },
     "src/basisbook/domain/expenditure_taxonomy/classifier.py::classify_purchase_request": {
@@ -320,10 +330,7 @@
       "ast_sha256": "d0707a3e5819355ccc37d29c6c3246d3406990795a365d46e554311c5d8517e9",
       "use_cases": [
         "UC-16",
-        "UC-37",
-        "UC-38",
         "UC-39",
-        "UC-40",
         "UC-47",
         "UC-48"
       ]
@@ -333,6 +340,20 @@
       "ast_sha256": "a72b692b95b99fbd2987ebe7d6745d36b72bb6798bedd59ead7957da5b1061f5",
       "use_cases": [
         "UC-39"
+      ]
+    },
+    "src/basisbook/domain/expenditure_taxonomy/three_track.py::classify_three_track_and_structured_p0": {
+      "signature": "def classify_three_track_and_structured_p0(items: Sequence[ThreeTrackPurchaseInput]) -> ThreeTrackCapitalizationReport",
+      "ast_sha256": "dd7a777257ca1e491ab4f7dc29853e5d7856547b61c44ea004bb9ec4c6fe3a48",
+      "use_cases": [
+        "UC-33"
+      ]
+    },
+    "src/basisbook/domain/fnb_banquet/engine.py::evaluate_fnb_and_banquet_estimate": {
+      "signature": "def evaluate_fnb_and_banquet_estimate(request: FnbBanquetEstimateRequest) -> FnbBanquetEstimateResult",
+      "ast_sha256": "1a2b33c2ef5c09790fe8304c3ab2337a0cdc7463c8a1f89d40b74d7a5d8464ce",
+      "use_cases": [
+        "UC-35"
       ]
     },
     "src/basisbook/domain/hotel_operations/engine.py::audit_star_rating_and_statutory_compliance": {
@@ -385,17 +406,7 @@
       "use_cases": [
         "UC-13",
         "UC-23",
-        "UC-34",
-        "UC-35",
-        "UC-36",
         "UC-43"
-      ]
-    },
-    "src/basisbook/domain/hotel_operations/models.py::HotelKpiSnapshot": {
-      "signature": "class HotelKpiSnapshot",
-      "ast_sha256": "922edc842dd008be47cf5c55052d113cdf394f2090989cb41f13a616d376fb8a",
-      "use_cases": [
-        "UC-36"
       ]
     },
     "src/basisbook/domain/hotel_operations/models.py::HotelPropertyProfile": {
@@ -405,9 +416,9 @@
         "UC-18"
       ]
     },
-    "src/basisbook/domain/hotel_operations/models.py::UsaliAccountSchedule": {
-      "signature": "class UsaliAccountSchedule(StrEnum)",
-      "ast_sha256": "820b023ad6c139b2131de358b76ad8586274a325015481e86fc764221b3837a8",
+    "src/basisbook/domain/hotel_operations/stabilized_noi.py::compute_annual_stabilized_noi": {
+      "signature": "def compute_annual_stabilized_noi(input_data: UsaliAnnualNoiInput) -> StabilizedAnnualNoiResult",
+      "ast_sha256": "b3c5034467a01bf852351f92d63d02648e5d7abd2095dc3cf4e4ab3fbc492ec5",
       "use_cases": [
         "UC-34"
       ]
@@ -435,6 +446,27 @@
         "UC-43"
       ]
     },
+    "src/basisbook/domain/it_finops/engine.py::audit_it_subscriptions": {
+      "signature": "def audit_it_subscriptions(items: Sequence[SubscriptionLineInput]) -> FinopsSubscriptionAuditReport",
+      "ast_sha256": "7242e607334b110a8e4e721aba9613da4e3da7177c3c668ed4a01667111638db",
+      "use_cases": [
+        "UC-38"
+      ]
+    },
+    "src/basisbook/domain/it_finops/engine.py::evaluate_security_and_training_baseline": {
+      "signature": "def evaluate_security_and_training_baseline(items: Sequence[SecurityBaselineItem], reference_date: date, *, warning_window_days: int=30) -> SecurityBaselineReport",
+      "ast_sha256": "91ada4ba002e332f1a6975f754a11cda55b2752eda33fe448568b4840986985a",
+      "use_cases": [
+        "UC-40"
+      ]
+    },
+    "src/basisbook/domain/partner_packages/engine.py::compare_partner_suppliers": {
+      "signature": "def compare_partner_suppliers(package_title: str, participant_count: int, options: Sequence[PartnerSupplierOption], *, is_rain_or_adverse_weather: bool=False) -> PartnerSupplierComparisonReport",
+      "ast_sha256": "bea8be5674c79bd6fc9e1ed1ce4ea7579a76390247e2a448d7eb7e33f0b6c3e5",
+      "use_cases": [
+        "UC-37"
+      ]
+    },
     "src/basisbook/domain/policies/claim_verification_policy.py::verify_numeric_claims": {
       "signature": "def verify_numeric_claims(run_id: str, draft_claims: Sequence[DraftNumericClaim], available_facts: Sequence[NumericFactRecord], available_calculations: Sequence[CalculationRecord], decimal_tolerance: Decimal=Decimal('0.0001')) -> ClaimVerificationReport",
       "ast_sha256": "9ab3354d2a4e8ed5c6437c561fdb551aa3ec7166434ebe300c840ef82d605145",
@@ -459,7 +491,6 @@
         "UC-01",
         "UC-22",
         "UC-26",
-        "UC-30",
         "UC-50"
       ]
     },
@@ -534,6 +565,13 @@
       "ast_sha256": "3eefed6c9b1ebe31ec3d232956bc7de019018de9820a81954a88d1a56da6be56",
       "use_cases": [
         "UC-24"
+      ]
+    },
+    "src/basisbook/domain/variance_analytics/engine.py::analyze_budget_vs_actual_variance": {
+      "signature": "def analyze_budget_vs_actual_variance(analysis_id: str, line_inputs: Sequence[VarianceLineInput]) -> VarianceAnalysisReport",
+      "ast_sha256": "035e430d902d2a0561f97a696689f198ad278753a0c53293588c34a3c11272cb",
+      "use_cases": [
+        "UC-31"
       ]
     }
   },
@@ -626,6 +664,14 @@
         "UC-65"
       ]
     },
+    "POST /api/v1/estimates/expiry-audit": {
+      "handler": "post_estimates_expiry_audit",
+      "signature": "def post_estimates_expiry_audit(payload: QuoteExpiryAuditApiRequest) -> dict[str, Any]",
+      "ast_sha256": "67a0518248471af799a07f02aafb4d5c0cd851dbc17121949906c4115882025d",
+      "use_cases": [
+        "UC-30"
+      ]
+    },
     "POST /api/v1/estimates/from-file": {
       "handler": "post_estimate_from_file",
       "signature": "def post_estimate_from_file(payload: EstimateFromFileRequest) -> dict[str, Any]",
@@ -644,12 +690,52 @@
         "UC-55"
       ]
     },
+    "POST /api/v1/estimates/variance": {
+      "handler": "post_estimates_variance",
+      "signature": "def post_estimates_variance(payload: VarianceAnalysisApiRequest) -> dict[str, Any]",
+      "ast_sha256": "28e2d21db234f1634c0359900e81ebbe81bf7750346f88f19d2c067119375439",
+      "use_cases": [
+        "UC-31"
+      ]
+    },
+    "POST /api/v1/finops/security-baseline": {
+      "handler": "post_finops_security_baseline",
+      "signature": "def post_finops_security_baseline(payload: SecurityBaselineApiRequest) -> dict[str, Any]",
+      "ast_sha256": "bd2bb72460829ed2ea5e9f8f3e7a1992609831d6ea57f53775c1c55f21e7eb11",
+      "use_cases": [
+        "UC-40"
+      ]
+    },
+    "POST /api/v1/finops/subscription-audit": {
+      "handler": "post_finops_subscription_audit",
+      "signature": "def post_finops_subscription_audit(payload: FinopsSubscriptionAuditApiRequest) -> dict[str, Any]",
+      "ast_sha256": "bf5e8dd12002ecf652fbc91f573e5db7f9dd2d0b79489d9004472128ca554a0f",
+      "use_cases": [
+        "UC-38"
+      ]
+    },
     "POST /api/v1/formats/validate": {
       "handler": "post_validate_format",
       "signature": "def post_validate_format(payload: FormatValidationRequest) -> dict[str, Any]",
       "ast_sha256": "eabe6646a6b6929544c114e23514dcba9a9d4643059960e2afc6627e69f60455",
       "use_cases": [
         "UC-15"
+      ]
+    },
+    "POST /api/v1/hotel/channels/net-revpar": {
+      "handler": "post_hotel_channels_net_revpar",
+      "signature": "def post_hotel_channels_net_revpar(payload: ChannelComparisonApiRequest) -> dict[str, Any]",
+      "ast_sha256": "652e57f73f428c7ac085902318865489aab1aa0cc7f6cbf2cb4edfbf88ba44ba",
+      "use_cases": [
+        "UC-36"
+      ]
+    },
+    "POST /api/v1/hotel/fnb/estimate": {
+      "handler": "post_hotel_fnb_estimate",
+      "signature": "def post_hotel_fnb_estimate(payload: FnbBanquetApiRequest) -> dict[str, Any]",
+      "ast_sha256": "98a79ca497dac8be7fba493a83b5d94b40bc86a693321d926017b8fbb4ee70b3",
+      "use_cases": [
+        "UC-35"
       ]
     },
     "POST /api/v1/hotel/operations/estimate": {
@@ -664,15 +750,32 @@
         "UC-53"
       ]
     },
+    "POST /api/v1/hotel/operations/stabilized-noi": {
+      "handler": "post_hotel_stabilized_noi",
+      "signature": "def post_hotel_stabilized_noi(payload: StabilizedNoiApiRequest) -> dict[str, Any]",
+      "ast_sha256": "e1dca3c43ee6c7b570c3e40dbba722172c3e691ab9366ecbf84b81fa10e86985",
+      "use_cases": [
+        "UC-34"
+      ]
+    },
+    "POST /api/v1/partners/supplier-compare": {
+      "handler": "post_partners_supplier_compare",
+      "signature": "def post_partners_supplier_compare(payload: PartnerSupplierCompareApiRequest) -> dict[str, Any]",
+      "ast_sha256": "a982113868de711842aa7e13e83f3399c5f652c9496762a040cd56d95b86e250",
+      "use_cases": [
+        "UC-37"
+      ]
+    },
     "POST /api/v1/procurement/classify": {
       "handler": "post_classify_procurement",
       "signature": "def post_classify_procurement(payload: ProcurementClassifyBatchRequest) -> dict[str, Any]",
-      "ast_sha256": "9fd2a15c10fe5282537376c0b100da9bb34c99e850452998b27c3dc0585b8ea1",
+      "ast_sha256": "ec6d86ed1b1d66c3384aad890154d2c664f326aebf631b3637668e4aae67aca4",
       "use_cases": [
         "UC-16",
         "UC-17",
         "UC-27",
         "UC-28",
+        "UC-33",
         "UC-39",
         "UC-53"
       ]
@@ -681,8 +784,8 @@
   "operations": {
     "actor_count": 2,
     "use_case_count": 8,
-    "implemented_use_case_count": 6,
-    "planned_use_case_count": 2,
+    "implemented_use_case_count": 8,
+    "planned_use_case_count": 0,
     "tracked_symbol_count": 18,
     "symbols": {
       "infra/terraform/check_cost_guardrails.py::evaluate_terraform_cost_guardrails": {
@@ -756,6 +859,20 @@
           "OPS-06"
         ]
       },
+      "scripts/pre_staging_gate.py::create_signed_pre_staging_envelope": {
+        "signature": "def create_signed_pre_staging_envelope(*, envelope_id: str, raw_source_filename: str, raw_source_bytes: bytes, staged_filename: str, staged_bytes: bytes, human_reviewer_id: str, signing_secret: str, review_notes: str='', reviewed_at_utc: str | None=None) -> PreStagingEnvelope",
+        "ast_sha256": "13fbcbd743fac227f62c0a19eafd8ad66a3bc8a53e45157cb3ae0acc292d775b",
+        "use_cases": [
+          "OPS-01"
+        ]
+      },
+      "scripts/pre_staging_gate.py::verify_pre_staging_envelope": {
+        "signature": "def verify_pre_staging_envelope(envelope: PreStagingEnvelope, staged_bytes: bytes, signing_secret: str) -> PreStagingGateDecision",
+        "ast_sha256": "18b81bdf2807315809fc627d3ff3bd30fb37baa1080f6d50d5fe74274901b374",
+        "use_cases": [
+          "OPS-01"
+        ]
+      },
       "scripts/report_workflow_incident.py::build_issue_body": {
         "signature": "def build_issue_body(*, repo: str, dedup_key: str, severity: str, run_url: str, runbook_section: str, summary_text: str, timestamp_utc: str) -> str",
         "ast_sha256": "18e79f1471a3c14c448049f9a7944de99357d097a9c787b2873893c3829a1884",
@@ -784,30 +901,16 @@
           "OPS-06"
         ]
       },
-      "src/basisbook/domain/hotel_operations/standards_2026.py::get_star_tier_standard": {
-        "signature": "def get_star_tier_standard(star_tier: HotelStarTier) -> StarTierOperatingStandard",
-        "ast_sha256": "7515f617df0257cc38d80b870c3165460fdb8e820d194f04d2812a0c80ce568c",
+      "src/basisbook/ref_packs/registry.py::audit_all_reference_packs": {
+        "signature": "def audit_all_reference_packs(reference_date: date, *, packs: Sequence[ReferencePackEntry]=DEFAULT_REFERENCE_PACKS, warning_window_days: int=30) -> ReferencePackAuditSummary",
+        "ast_sha256": "8d38773573740bbc57e98d66269a5f835a22a5b318deb4219eaa7a1abdba3840",
         "use_cases": [
           "OPS-02"
         ]
       },
-      "src/basisbook/domain/ingestion/deterministic_parsers.py::parse_unit_price_candidates_from_bytes": {
-        "signature": "def parse_unit_price_candidates_from_bytes(filename_or_path: str, raw_bytes: bytes, document_id: str | None=None) -> ParsedUnitPriceBundle",
-        "ast_sha256": "036be57dadec9dfb4e5002618136e3e00c3132fc6b1a1f811049acba9839dca4",
-        "use_cases": [
-          "OPS-01"
-        ]
-      },
-      "src/basisbook/domain/policies/input_format_policy.py::validate_supported_document_format": {
-        "signature": "def validate_supported_document_format(filename_or_path: str) -> DocumentFormatPolicyDecision",
-        "ast_sha256": "1ad7d9efc5c19040fbff49025c7d9920eee252b5115a49c10d7630cdb0bbce40",
-        "use_cases": [
-          "OPS-01"
-        ]
-      },
-      "src/basisbook/domain/remodeling/korea_public_rates.py::PublicLaborRateEntry": {
-        "signature": "class PublicLaborRateEntry",
-        "ast_sha256": "3eefed6c9b1ebe31ec3d232956bc7de019018de9820a81954a88d1a56da6be56",
+      "src/basisbook/ref_packs/registry.py::resolve_reference_pack": {
+        "signature": "def resolve_reference_pack(pack_id: str, reference_date: date, *, packs: Sequence[ReferencePackEntry]=DEFAULT_REFERENCE_PACKS, allow_expired_with_human_approval: bool=False, warning_window_days: int=30) -> ReferencePackLookupResult",
+        "ast_sha256": "d512cb86c64c0318ece60dc3c99c526e8dbc8faca537bd2fccb9beb7af87237c",
         "use_cases": [
           "OPS-02"
         ]

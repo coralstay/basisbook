@@ -16,7 +16,7 @@ updated_date: '2027-01-01'
 <!-- [한계] 내부 기준 데이터·플랫폼/SRE 운영 유즈케이스(A13~A14 · OPS-01~OPS-08)는 의도적으로 분리해 docs/runbooks/ops-actor-use-case-diagrams.md에서 별도 관리한다. -->
 
 > 비즈니스 정본: [`catalog.json`](catalog.json) · 요약 지도: [`README.md`](README.md) · 상세 명세서: [`00-complete-user-use-case-specification.md`](00-complete-user-use-case-specification.md) · 분리된 운영 다이어그램(`A13`~`A14`): [`ops-actor-use-case-diagrams.md`](../runbooks/ops-actor-use-case-diagrams.md)
-> 현황 요약: 비즈니스 액터 **`15`명** · 총 유즈케이스 **`69`건** (구현·검증 완료 `38`건 · 명세 확정 예정 `31`건) · 색상 범례: 초록(`구현 완료`) · 빨강(`P0 최우선 예정`) · 노랑(`2차/3차 예정`)
+> 현황 요약: 비즈니스 액터 **`15`명** · 총 유즈케이스 **`69`건** (구현·검증 완료 `47`건 · 명세 확정 예정 `22`건) · 색상 범례: 초록(`구현 완료`) · 빨강(`P0 최우선 예정`) · 노랑(`2차/3차 예정`)
 
 ---
 
@@ -27,19 +27,19 @@ flowchart LR
     ROOT["basisbook 비즈니스 영역 (15대 액터 · 69건)"]
     subgraph GRP_daily_operations["집단 1. 일상 운영 · 조달 · 매출"]
         ACT_A01["A01 호텔 구매 · 객실 · 자재 담당자<br/>총 9건"]
-        SUM_A01["UC-01 ~ UC-31 (9건)<br/>구현 7 · 예정 2"]
+        SUM_A01["UC-01 ~ UC-31 (9건)<br/>구현 9 · 예정 0"]
         ACT_A01 --> SUM_A01
         ACT_A02["A02 총지배인 · 전사 예산 결재자<br/>총 9건"]
-        SUM_A02["UC-05 ~ UC-34 (9건)<br/>구현 7 · 예정 2"]
+        SUM_A02["UC-05 ~ UC-34 (9건)<br/>구현 9 · 예정 0"]
         ACT_A02 --> SUM_A02
         ACT_A03["A03 식음료(F&B) · 연회 · 세일즈(OTA) 담당자<br/>총 2건"]
-        SUM_A03["UC-35, UC-36<br/>구현 0 · 예정 2"]
+        SUM_A03["UC-35, UC-36<br/>구현 2 · 예정 0"]
         ACT_A03 --> SUM_A03
         ACT_A04["A04 컨시어지 · 제휴 상품 기획자<br/>총 3건"]
-        SUM_A04["UC-12, UC-17, UC-37<br/>구현 2 · 예정 1"]
+        SUM_A04["UC-12, UC-17, UC-37<br/>구현 3 · 예정 0"]
         ACT_A04 --> SUM_A04
         ACT_A05["A05 사무 · 경영지원 · IT · FinOps 담당자<br/>총 3건"]
-        SUM_A05["UC-38, UC-39, UC-40<br/>구현 1 · 예정 2"]
+        SUM_A05["UC-38, UC-39, UC-40<br/>구현 3 · 예정 0"]
         ACT_A05 --> SUM_A05
     end
     ROOT --> GRP_daily_operations
@@ -94,15 +94,15 @@ flowchart LR
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ROOT moduleNode;
     class ACT_A01,ACT_A02,ACT_A03,ACT_A04,ACT_A05,ACT_A06,ACT_A07,ACT_A08,ACT_A09,ACT_A10,ACT_A11,ACT_A12,ACT_A15,ACT_A16,ACT_A17 actorNode;
-    class SUM_A12,SUM_A15,SUM_A16,SUM_A17 implemented;
-    class SUM_A01,SUM_A02,SUM_A03,SUM_A04,SUM_A05,SUM_A06,SUM_A07,SUM_A08,SUM_A09,SUM_A10,SUM_A11 planned;
+    class SUM_A01,SUM_A02,SUM_A03,SUM_A04,SUM_A05,SUM_A12,SUM_A15,SUM_A16,SUM_A17 implemented;
+    class SUM_A06,SUM_A07,SUM_A08,SUM_A09,SUM_A10,SUM_A11 planned;
 ```
 
 ---
 
 ## 2. 액터별 상세 유즈케이스 다이어그램 (`A01` ~ `A12`)
 
-### A01. 호텔 구매 · 객실 · 자재 담당자 (`9`건 · 구현 `7` / 예정 `2`)
+### A01. 호텔 구매 · 객실 · 자재 담당자 (`9`건 · 구현 `9` / 예정 `0`)
 
 - **소속 집단**: 집단 1. 일상 운영 · 조달 · 매출
 - **역할 요약**: 거래처 견적 정규화, 4종 단가 비교, 손실률·MOQ 가견적, 7종 파일 파싱, 실적 차이 분석
@@ -123,12 +123,11 @@ flowchart LR
     MOD_A01_3["모듈<br/>domain/ingestion"]
     EP_A01_3["POST /api/v1/formats/validate"]
     ITEM_UC_29["UC-29: 가견적서 다중 포맷(Markdown · JSON) 내보내기 및 10회 결정론 해시 재…<br/>[구현 완료]"]
-    ITEM_UC_30["UC-30: 거래처 단가 유효기간 만료 임박·경과 추적 및 재견적 경보<br/>[2차 예정]"]
-    MOD_A01_4["목표 모듈<br/>domain/estimation"]
-    EP_A01_4["POST /api/v1/estimates/expiry-audit (예정)"]
-    ITEM_UC_31["UC-31: 가견적 대 실제 발주·집행 실적 차이 분석 (Budget-vs-Actual Varia…<br/>[2차 예정]"]
-    MOD_A01_5["목표 모듈<br/>domain/variance_analytics"]
-    EP_A01_5["POST /api/v1/estimates/variance (예정)"]
+    ITEM_UC_30["UC-30: 거래처 단가 유효기간 만료 임박·경과 추적 및 재견적 경보<br/>[구현 완료]"]
+    EP_A01_4["POST /api/v1/estimates/expiry-audit"]
+    ITEM_UC_31["UC-31: 가견적 대 실제 발주·집행 실적 차이 분석 (Budget-vs-Actual Varia…<br/>[구현 완료]"]
+    MOD_A01_4["모듈<br/>domain/variance_analytics"]
+    EP_A01_5["POST /api/v1/estimates/variance"]
     ACT_A01 --> ITEM_UC_01
     ITEM_UC_01 --> MOD_A01_1
     MOD_A01_1 --> EP_A01_1
@@ -148,11 +147,11 @@ flowchart LR
     ACT_A01 --> ITEM_UC_29
     ITEM_UC_29 --> MOD_A01_1
     ACT_A01 --> ITEM_UC_30
-    ITEM_UC_30 --> MOD_A01_4
-    MOD_A01_4 --> EP_A01_4
+    ITEM_UC_30 --> MOD_A01_1
+    MOD_A01_1 --> EP_A01_4
     ACT_A01 --> ITEM_UC_31
-    ITEM_UC_31 --> MOD_A01_5
-    MOD_A01_5 --> EP_A01_5
+    ITEM_UC_31 --> MOD_A01_4
+    MOD_A01_4 --> EP_A01_5
     classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
     classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
     classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
@@ -161,9 +160,8 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A01 actorNode;
-    class ITEM_UC_01,ITEM_UC_02,ITEM_UC_03,ITEM_UC_04,ITEM_UC_06,ITEM_UC_15,ITEM_UC_29 implemented;
-    class ITEM_UC_30,ITEM_UC_31 planned;
-    class MOD_A01_1,MOD_A01_2,MOD_A01_3,MOD_A01_4,MOD_A01_5 moduleNode;
+    class ITEM_UC_01,ITEM_UC_02,ITEM_UC_03,ITEM_UC_04,ITEM_UC_06,ITEM_UC_15,ITEM_UC_29,ITEM_UC_30,ITEM_UC_31 implemented;
+    class MOD_A01_1,MOD_A01_2,MOD_A01_3,MOD_A01_4 moduleNode;
     class EP_A01_1,EP_A01_2,EP_A01_3,EP_A01_4,EP_A01_5 routeNode;
 ```
 
@@ -176,10 +174,10 @@ flowchart LR
 | `UC-06` | 타월 500장 요청을 '최소 필수 200장(P0)'과 '여유분 300장(P1)'으로 쪼개 배정하기 | 구현·검증 완료 | `src/basisbook/domain/budget_optimizer` | `POST /api/v1/budget/optimize` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |
 | `UC-15` | 변환 오차가 나는 PDF·XML·HTML을 차단하고 정형(CSV/TSV)·반정형 3종(JSON/JSONL/YAML)·비정형 2종(MD/TXT)만 파싱하기 | 구현·검증 완료 | `src/basisbook/domain/ingestion` | `POST /api/v1/formats/validate`<br>`POST /api/v1/estimates/from-file` | [`test_input_format_and_parsers.py`](../../tests/unit/test_input_format_and_parsers.py) |
 | `UC-29` | 가견적서 다중 포맷(Markdown · JSON) 내보내기 및 10회 결정론 해시 재현 검증 | 구현·검증 완료 | `src/basisbook/domain/estimation` | `POST /api/v1/estimates/from-file` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
-| `UC-30` | 거래처 단가 유효기간 만료 임박·경과 추적 및 재견적 경보 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/estimation`<br>(기점: `src/basisbook/domain/estimation`) | `POST /api/v1/estimates/expiry-audit (예정)` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
-| `UC-31` | 가견적 대 실제 발주·집행 실적 차이 분석 (Budget-vs-Actual Variance) | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/variance_analytics`<br>(기점: `src/basisbook/domain/estimation`) | `POST /api/v1/estimates/variance (예정)` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
+| `UC-30` | 거래처 단가 유효기간 만료 임박·경과 추적 및 재견적 경보 | 구현·검증 완료 | `src/basisbook/domain/estimation` | `POST /api/v1/estimates/expiry-audit` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
+| `UC-31` | 가견적 대 실제 발주·집행 실적 차이 분석 (Budget-vs-Actual Variance) | 구현·검증 완료 | `src/basisbook/domain/variance_analytics` | `POST /api/v1/estimates/variance` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
 
-### A02. 총지배인 · 전사 예산 결재자 (`9`건 · 구현 `7` / 예정 `2`)
+### A02. 총지배인 · 전사 예산 결재자 (`9`건 · 구현 `9` / 예정 `0`)
 
 - **소속 집단**: 집단 1. 일상 운영 · 조달 · 매출
 - **역할 요약**: 무증빙 P0 차단, P0 적자 비상 통제, 다중 선택 배낭 최적화, USALI 12판 월간 운영·3트랙 자본화
@@ -203,12 +201,9 @@ flowchart LR
     ITEM_UC_32["UC-32: 근거 누락·유효기간 경과·임계 초과 가견적 사람 승인 대기 및 테넌트 제어<br/>[구현 완료]"]
     MOD_A02_4["모듈<br/>domain/estimation"]
     EP_A02_5["POST /api/v1/estimates/from-file"]
-    ITEM_UC_33["UC-33: OPEX · FF&E Reserve · CAPEX 3트랙 자본화 분리 및 구조화 P0…<br/>[2차 예정]"]
-    MOD_A02_5["목표 모듈<br/>domain/expenditure_taxonomy"]
-    EP_A02_6["POST /api/v1/procurement/classify (예정)"]
-    ITEM_UC_34["UC-34: USALI 12판 Schedule 10·11·1-1·15·16 완전 반영 및 안정화…<br/>[2차 예정]"]
-    MOD_A02_6["목표 모듈<br/>domain/hotel_operations"]
-    EP_A02_7["POST /api/v1/hotel/operations/stabilized-noi…"]
+    ITEM_UC_33["UC-33: OPEX · FF&E Reserve · CAPEX 3트랙 자본화 분리 및 구조화 P0…<br/>[구현 완료]"]
+    ITEM_UC_34["UC-34: USALI 12판 Schedule 10·11·1-1·15·16 완전 반영 및 안정화…<br/>[구현 완료]"]
+    EP_A02_6["POST /api/v1/hotel/operations/stabilized-noi"]
     ACT_A02 --> ITEM_UC_05
     ITEM_UC_05 --> MOD_A02_1
     MOD_A02_1 --> EP_A02_1
@@ -230,11 +225,10 @@ flowchart LR
     MOD_A02_4 --> EP_A02_5
     MOD_A02_4 --> EP_A02_1
     ACT_A02 --> ITEM_UC_33
-    ITEM_UC_33 --> MOD_A02_5
-    MOD_A02_5 --> EP_A02_6
+    ITEM_UC_33 --> MOD_A02_3
     ACT_A02 --> ITEM_UC_34
-    ITEM_UC_34 --> MOD_A02_6
-    MOD_A02_6 --> EP_A02_7
+    ITEM_UC_34 --> MOD_A02_2
+    MOD_A02_2 --> EP_A02_6
     classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
     classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
     classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
@@ -243,10 +237,9 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A02 actorNode;
-    class ITEM_UC_05,ITEM_UC_07,ITEM_UC_08,ITEM_UC_13,ITEM_UC_14,ITEM_UC_16,ITEM_UC_32 implemented;
-    class ITEM_UC_33,ITEM_UC_34 planned;
-    class MOD_A02_1,MOD_A02_2,MOD_A02_3,MOD_A02_4,MOD_A02_5,MOD_A02_6 moduleNode;
-    class EP_A02_1,EP_A02_2,EP_A02_3,EP_A02_4,EP_A02_5,EP_A02_6,EP_A02_7 routeNode;
+    class ITEM_UC_05,ITEM_UC_07,ITEM_UC_08,ITEM_UC_13,ITEM_UC_14,ITEM_UC_16,ITEM_UC_32,ITEM_UC_33,ITEM_UC_34 implemented;
+    class MOD_A02_1,MOD_A02_2,MOD_A02_3,MOD_A02_4 moduleNode;
+    class EP_A02_1,EP_A02_2,EP_A02_3,EP_A02_4,EP_A02_5,EP_A02_6 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
@@ -258,10 +251,10 @@ flowchart LR
 | `UC-14` | 2026 관광호텔업 등급보류 필수 항목·레지오넬라 수온·공정위 내용연수 자동 감사 및 배낭 예산 연계 | 구현·검증 완료 | `src/basisbook/domain/hotel_operations` | `POST /api/v1/hotel/operations/estimate` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
 | `UC-16` | 일상 운영(호텔·사무/IT·주변 액티비티·금융상품 OPEX)과 실내건축 10대 공종(CAPEX) 자동 분리 및 P0/P1 증빙 판정 | 구현·검증 완료 | `src/basisbook/domain/expenditure_taxonomy` | `GET /api/v1/taxonomy/catalog`<br>`POST /api/v1/procurement/classify` | [`test_expenditure_taxonomy.py`](../../tests/unit/test_expenditure_taxonomy.py) |
 | `UC-32` | 근거 누락·유효기간 경과·임계 초과 가견적 사람 승인 대기 및 테넌트 제어 | 구현·검증 완료 | `src/basisbook/domain/estimation` | `POST /api/v1/estimates/from-file`<br>`POST /api/v1/budget/optimize` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
-| `UC-33` | OPEX · FF&E Reserve · CAPEX 3트랙 자본화 분리 및 구조화 P0 증빙 검증 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/expenditure_taxonomy`<br>(기점: `src/basisbook/domain/expenditure_taxonomy`) | `POST /api/v1/procurement/classify (예정)` | [`test_expenditure_taxonomy.py`](../../tests/unit/test_expenditure_taxonomy.py) |
-| `UC-34` | USALI 12판 Schedule 10·11·1-1·15·16 완전 반영 및 안정화 연간 NOI 변환 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/hotel_operations`<br>(기점: `src/basisbook/domain/hotel_operations`) | `POST /api/v1/hotel/operations/stabilized-noi (예정)` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
+| `UC-33` | OPEX · FF&E Reserve · CAPEX 3트랙 자본화 분리 및 구조화 P0 증빙 검증 | 구현·검증 완료 | `src/basisbook/domain/expenditure_taxonomy` | `POST /api/v1/procurement/classify` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
+| `UC-34` | USALI 12판 Schedule 10·11·1-1·15·16 완전 반영 및 안정화 연간 NOI 변환 | 구현·검증 완료 | `src/basisbook/domain/hotel_operations` | `POST /api/v1/hotel/operations/stabilized-noi` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
 
-### A03. 식음료(F&B) · 연회 · 세일즈(OTA) 담당자 (`2`건 · 구현 `0` / 예정 `2`)
+### A03. 식음료(F&B) · 연회 · 세일즈(OTA) 담당자 (`2`건 · 구현 `2` / 예정 `0`)
 
 - **소속 집단**: 집단 1. 일상 운영 · 조달 · 매출
 - **역할 요약**: 식자재·음료 원가율·연회 가견적, OTA 수수료·채널별 순기여 객실수익(Net RevPAR) 비교
@@ -269,12 +262,12 @@ flowchart LR
 ```mermaid
 flowchart LR
     ACT_A03["A03: 식음료(F&B) · 연회 · 세일즈(OTA) 담당자"]
-    ITEM_UC_35["UC-35: 식자재·음료 원가율(F&B Cost %)·연회 행사 가견적 및 면세농산물 의제매입 연계<br/>[2차 예정]"]
-    MOD_A03_1["목표 모듈<br/>domain/fnb_banquet"]
-    EP_A03_1["POST /api/v1/hotel/fnb/estimate (예정)"]
-    ITEM_UC_36["UC-36: OTA 수수료·마케팅 채널 원가 및 순기여 객실수익(Net RevPAR) 비교<br/>[2차 예정]"]
-    MOD_A03_2["목표 모듈<br/>domain/channel_revenue"]
-    EP_A03_2["POST /api/v1/hotel/channels/net-revpar (예정)"]
+    ITEM_UC_35["UC-35: 식자재·음료 원가율(F&B Cost %)·연회 행사 가견적 및 면세농산물 의제매입 연계<br/>[구현 완료]"]
+    MOD_A03_1["모듈<br/>domain/fnb_banquet"]
+    EP_A03_1["POST /api/v1/hotel/fnb/estimate"]
+    ITEM_UC_36["UC-36: OTA 수수료·마케팅 채널 원가 및 순기여 객실수익(Net RevPAR) 비교<br/>[구현 완료]"]
+    MOD_A03_2["모듈<br/>domain/channel_revenue"]
+    EP_A03_2["POST /api/v1/hotel/channels/net-revpar"]
     ACT_A03 --> ITEM_UC_35
     ITEM_UC_35 --> MOD_A03_1
     MOD_A03_1 --> EP_A03_1
@@ -289,17 +282,17 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A03 actorNode;
-    class ITEM_UC_35,ITEM_UC_36 planned;
+    class ITEM_UC_35,ITEM_UC_36 implemented;
     class MOD_A03_1,MOD_A03_2 moduleNode;
     class EP_A03_1,EP_A03_2 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| `UC-35` | 식자재·음료 원가율(F&B Cost %)·연회 행사 가견적 및 면세농산물 의제매입 연계 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/fnb_banquet`<br>(기점: `src/basisbook/domain/hotel_operations`) | `POST /api/v1/hotel/fnb/estimate (예정)` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
-| `UC-36` | OTA 수수료·마케팅 채널 원가 및 순기여 객실수익(Net RevPAR) 비교 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/channel_revenue`<br>(기점: `src/basisbook/domain/hotel_operations`) | `POST /api/v1/hotel/channels/net-revpar (예정)` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
+| `UC-35` | 식자재·음료 원가율(F&B Cost %)·연회 행사 가견적 및 면세농산물 의제매입 연계 | 구현·검증 완료 | `src/basisbook/domain/fnb_banquet` | `POST /api/v1/hotel/fnb/estimate` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
+| `UC-36` | OTA 수수료·마케팅 채널 원가 및 순기여 객실수익(Net RevPAR) 비교 | 구현·검증 완료 | `src/basisbook/domain/channel_revenue` | `POST /api/v1/hotel/channels/net-revpar` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
 
-### A04. 컨시어지 · 제휴 상품 기획자 (`3`건 · 구현 `2` / 예정 `1`)
+### A04. 컨시어지 · 제휴 상품 기획자 (`3`건 · 구현 `3` / 예정 `0`)
 
 - **소속 집단**: 집단 1. 일상 운영 · 조달 · 매출
 - **역할 요약**: 주변 식당·액티비티 제휴 패키지 원가·마진, 대체 공급자 비교, 비정형 웹 수집 경계 라우팅
@@ -313,9 +306,9 @@ flowchart LR
     ITEM_UC_17["UC-17: 비정형 웹 가격 출처(주변 상점·액티비티 URL)를 격리 크롤링 경계로 분리 라우팅하기<br/>[구현 완료]"]
     MOD_A04_2["모듈<br/>domain/expenditure_taxonomy"]
     EP_A04_2["POST /api/v1/procurement/classify"]
-    ITEM_UC_37["UC-37: 주변 상점·액티비티 거리·시즌·날씨 조건별 대체 공급자 비교 및 수수료 정산<br/>[2차 예정]"]
-    MOD_A04_3["목표 모듈<br/>domain/partner_packages"]
-    EP_A04_3["POST /api/v1/partners/supplier-compare (예정)"]
+    ITEM_UC_37["UC-37: 주변 상점·액티비티 거리·시즌·날씨 조건별 대체 공급자 비교 및 수수료 정산<br/>[구현 완료]"]
+    MOD_A04_3["모듈<br/>domain/partner_packages"]
+    EP_A04_3["POST /api/v1/partners/supplier-compare"]
     ACT_A04 --> ITEM_UC_12
     ITEM_UC_12 --> MOD_A04_1
     MOD_A04_1 --> EP_A04_1
@@ -333,8 +326,7 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A04 actorNode;
-    class ITEM_UC_12,ITEM_UC_17 implemented;
-    class ITEM_UC_37 planned;
+    class ITEM_UC_12,ITEM_UC_17,ITEM_UC_37 implemented;
     class MOD_A04_1,MOD_A04_2,MOD_A04_3 moduleNode;
     class EP_A04_1,EP_A04_2,EP_A04_3 routeNode;
 ```
@@ -343,9 +335,9 @@ flowchart LR
 | :---: | :--- | :---: | :--- | :--- | :--- |
 | `UC-12` | 고객군별(일반 소비자·투숙·기업·특수) 상품·연계 장소 8대 기능군 번들 원가·마진·K-IFRS 1115 가견적 | 구현·검증 완료 | `src/basisbook/domain/commerce` | `POST /api/v1/commerce/bundle/estimate` | [`test_commerce_and_venue_engine.py`](../../tests/unit/test_commerce_and_venue_engine.py) |
 | `UC-17` | 비정형 웹 가격 출처(주변 상점·액티비티 URL)를 격리 크롤링 경계로 분리 라우팅하기 | 구현·검증 완료 | `src/basisbook/domain/expenditure_taxonomy` | `POST /api/v1/procurement/classify` | [`test_expenditure_taxonomy.py`](../../tests/unit/test_expenditure_taxonomy.py) |
-| `UC-37` | 주변 상점·액티비티 거리·시즌·날씨 조건별 대체 공급자 비교 및 수수료 정산 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/partner_packages`<br>(기점: `src/basisbook/domain/expenditure_taxonomy`) | `POST /api/v1/partners/supplier-compare (예정)` | [`test_expenditure_taxonomy.py`](../../tests/unit/test_expenditure_taxonomy.py) |
+| `UC-37` | 주변 상점·액티비티 거리·시즌·날씨 조건별 대체 공급자 비교 및 수수료 정산 | 구현·검증 완료 | `src/basisbook/domain/partner_packages` | `POST /api/v1/partners/supplier-compare` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
 
-### A05. 사무 · 경영지원 · IT · FinOps 담당자 (`3`건 · 구현 `1` / 예정 `2`)
+### A05. 사무 · 경영지원 · IT · FinOps 담당자 (`3`건 · 구현 `3` / 예정 `0`)
 
 - **소속 집단**: 집단 1. 일상 운영 · 조달 · 매출
 - **역할 요약**: 클라우드·AI 토큰·SaaS 구독 FinOps, 전산장비·사무용품 OPEX 분류, ISMS-P·도메인·SSL P0 관리
@@ -353,15 +345,15 @@ flowchart LR
 ```mermaid
 flowchart LR
     ACT_A05["A05: 사무 · 경영지원 · IT · FinOps 담당자"]
-    ITEM_UC_38["UC-38: 클라우드·AI API 토큰·SaaS/ERP 구독 FinOps 가견적 및 중복·유휴 절…<br/>[2차 예정]"]
-    MOD_A05_1["목표 모듈<br/>domain/it_finops"]
-    EP_A05_1["POST /api/v1/finops/subscription-audit (예정)"]
+    ITEM_UC_38["UC-38: 클라우드·AI API 토큰·SaaS/ERP 구독 FinOps 가견적 및 중복·유휴 절…<br/>[구현 완료]"]
+    MOD_A05_1["모듈<br/>domain/it_finops"]
+    EP_A05_1["POST /api/v1/finops/subscription-audit"]
     ITEM_UC_39["UC-39: 전산장비·사무용품·복리후생·법무/세무 자문 OPEX 7종 자동 분류 및 결재선 편성<br/>[구현 완료]"]
     MOD_A05_2["모듈<br/>domain/expenditure_taxonomy"]
     EP_A05_2["GET /api/v1/taxonomy/catalog"]
     EP_A05_3["POST /api/v1/procurement/classify"]
-    ITEM_UC_40["UC-40: ISMS-P·도메인·SSL 인증서·법정 필수교육 P0 유지 원가 관리<br/>[2차 예정]"]
-    EP_A05_4["POST /api/v1/finops/security-baseline (예정)"]
+    ITEM_UC_40["UC-40: ISMS-P·도메인·SSL 인증서·법정 필수교육 P0 유지 원가 관리<br/>[구현 완료]"]
+    EP_A05_4["POST /api/v1/finops/security-baseline"]
     ACT_A05 --> ITEM_UC_38
     ITEM_UC_38 --> MOD_A05_1
     MOD_A05_1 --> EP_A05_1
@@ -380,17 +372,16 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A05 actorNode;
-    class ITEM_UC_39 implemented;
-    class ITEM_UC_38,ITEM_UC_40 planned;
+    class ITEM_UC_38,ITEM_UC_39,ITEM_UC_40 implemented;
     class MOD_A05_1,MOD_A05_2 moduleNode;
     class EP_A05_1,EP_A05_2,EP_A05_3,EP_A05_4 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| `UC-38` | 클라우드·AI API 토큰·SaaS/ERP 구독 FinOps 가견적 및 중복·유휴 절감 비교 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/it_finops`<br>(기점: `src/basisbook/domain/expenditure_taxonomy`) | `POST /api/v1/finops/subscription-audit (예정)` | [`test_expenditure_taxonomy.py`](../../tests/unit/test_expenditure_taxonomy.py) |
+| `UC-38` | 클라우드·AI API 토큰·SaaS/ERP 구독 FinOps 가견적 및 중복·유휴 절감 비교 | 구현·검증 완료 | `src/basisbook/domain/it_finops` | `POST /api/v1/finops/subscription-audit` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
 | `UC-39` | 전산장비·사무용품·복리후생·법무/세무 자문 OPEX 7종 자동 분류 및 결재선 편성 | 구현·검증 완료 | `src/basisbook/domain/expenditure_taxonomy` | `GET /api/v1/taxonomy/catalog`<br>`POST /api/v1/procurement/classify` | [`test_expenditure_taxonomy.py`](../../tests/unit/test_expenditure_taxonomy.py) |
-| `UC-40` | ISMS-P·도메인·SSL 인증서·법정 필수교육 P0 유지 원가 관리 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/it_finops`<br>(기점: `src/basisbook/domain/expenditure_taxonomy`) | `POST /api/v1/finops/security-baseline (예정)` | [`test_expenditure_taxonomy.py`](../../tests/unit/test_expenditure_taxonomy.py) |
+| `UC-40` | ISMS-P·도메인·SSL 인증서·법정 필수교육 P0 유지 원가 관리 | 구현·검증 완료 | `src/basisbook/domain/it_finops` | `POST /api/v1/finops/security-baseline` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
 
 ### A06. 인사 · 노무 · 현장 인력 관리자 (`4`건 · 구현 `0` / 예정 `4`)
 
