@@ -165,7 +165,7 @@
       "svg_sha256": "083f906310431072444bd2276c518baf1bb92f66a478a2192e00f1fba9f3bcf7"
     },
     {
-      "source_doc": "docs/DEPLOYMENT_STRATEGY.md",
+      "source_doc": "docs/specs/DEPLOYMENT_STRATEGY.md",
       "block_index": 1,
       "source_sha256": "a2f6119fc080147089c1f7928e7a931ed557e8b0a0f8ec12e7908071c4c88001",
       "svg_path": "diagrams/mmd-a2f6119fc0801470.svg",
@@ -174,9 +174,9 @@
     {
       "source_doc": "docs/runbooks/incident-response.md",
       "block_index": 1,
-      "source_sha256": "4a02578bc39cb40028c64bac989715cfe67d7ff04c82d4f52c451a72ebf9e76b",
-      "svg_path": "diagrams/mmd-4a02578bc39cb400.svg",
-      "svg_sha256": "f5ded073cab73df97952037cb5d0d2f43a7221fc4ab4a4f8f62c7ae61ba42205"
+      "source_sha256": "cec662c614c6c59d878320a01c1d61da45cacd2f5a0122f041fe64e82bc8fd2a",
+      "svg_path": "diagrams/mmd-cec662c614c6c59d.svg",
+      "svg_sha256": "30396df0cf80b3f4334aa7f3a45f1017f3b9d6d4cf34594beddf1039e7895277"
     }
   ]
 }

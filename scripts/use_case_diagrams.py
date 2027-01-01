@@ -366,7 +366,7 @@ def render_ops_actor_diagrams_markdown(ops_catalog: Mapping[str, Any]) -> str:
         "<!-- [확인] make check-use-cases-and-ast (ops-use-cases.json과 본 문서·스크립트 AST 지문 불일치 0건 검증). -->",
         "<!-- [한계] 비즈니스 이용자 유즈케이스(A01~A12 · UC-01~UC-55)는 docs/use-cases/01-actor-use-case-diagrams.md에서 별도 관리한다. -->",
         "",
-        "> 운영 정본: [`ops-use-cases.json`](ops-use-cases.json) · 배포 전략: [`DEPLOYMENT_STRATEGY.md`](../DEPLOYMENT_STRATEGY.md) · SRE 기준: [`SRE_OPERATIONS_STANDARD.md`](../SRE_OPERATIONS_STANDARD.md) · 분리된 비즈니스 다이어그램(`A01`~`A12`): [`01-actor-use-case-diagrams.md`](../use-cases/01-actor-use-case-diagrams.md)",
+        "> 운영 정본: [`ops-use-cases.json`](ops-use-cases.json) · 배포 전략: [`DEPLOYMENT_STRATEGY.md`](../specs/DEPLOYMENT_STRATEGY.md) · SRE 기준: [`SRE_OPERATIONS_STANDARD.md`](../reference/SRE_OPERATIONS_STANDARD.md) · 분리된 비즈니스 다이어그램(`A01`~`A12`): [`01-actor-use-case-diagrams.md`](../use-cases/01-actor-use-case-diagrams.md)",
         f"> 현황 요약: 운영 액터 **`{len(actors)}`명** · 총 운영 유즈케이스 **`{len(use_cases)}`건** (구현·검증 완료 `{implemented_count}`건 · 명세 확정 예정 `{planned_count}`건) · 색상 범례: 초록(`구현 완료`) · 빨강(`P0 보강 예정`) · 노랑(`2차 예정`)",
         "",
         "---",
