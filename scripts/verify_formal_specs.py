@@ -85,6 +85,50 @@ Z3_SMT_CONSTRAINTS = """
 (assert (not (= (/ price_incl 1.1) price_excl)))
 (check-sat)
 (pop)
+
+; Property 4: Refinancing Triple Constraint Safety (UC-50)
+; binding_loan = min(ltv_max, dscr_max, debt_yield_max) must never exceed any limit and stays positive
+(push)
+(declare-const ltv_max Real)
+(declare-const dscr_max Real)
+(declare-const dy_max Real)
+(declare-const binding Real)
+(assert (> ltv_max 0.0))
+(assert (> dscr_max 0.0))
+(assert (> dy_max 0.0))
+(assert (= binding (ite (<= ltv_max dscr_max) (ite (<= ltv_max dy_max) ltv_max dy_max) (ite (<= dscr_max dy_max) dscr_max dy_max))))
+(assert (not (and (> binding 0.0) (<= binding ltv_max) (<= binding dscr_max) (<= binding dy_max))))
+(check-sat)
+(pop)
+
+; Property 5: Acquisition Tax 85% Minimum Tax Gate (UC-51)
+; When base_tax > 2,000,000 KRW and reduction <= 0.85 * base_tax, net_tax >= 0.15 * base_tax > 0
+(push)
+(declare-const base_tax Real)
+(declare-const reduction Real)
+(declare-const net_tax Real)
+(assert (> base_tax 2000000.0))
+(assert (>= reduction 0.0))
+(assert (<= reduction (* 0.85 base_tax)))
+(assert (= net_tax (- base_tax reduction)))
+(assert (not (and (>= net_tax (* 0.15 base_tax)) (> net_tax 0.0))))
+(check-sat)
+(pop)
+
+; Property 6: Tourism Fund Statutory Cap Split Conservation (UC-49)
+; eligible = min(requested, cap), overflow = max(0, requested - cap) => eligible + overflow = requested
+(push)
+(declare-const requested Real)
+(declare-const fund_cap Real)
+(declare-const eligible Real)
+(declare-const overflow Real)
+(assert (> requested 0.0))
+(assert (> fund_cap 0.0))
+(assert (= eligible (ite (<= requested fund_cap) requested fund_cap)))
+(assert (= overflow (ite (> requested fund_cap) (- requested fund_cap) 0.0)))
+(assert (not (and (= (+ eligible overflow) requested) (<= eligible fund_cap) (>= overflow 0.0))))
+(check-sat)
+(pop)
 """.strip()
 
 
@@ -212,7 +256,7 @@ def verify_z3_invariants() -> dict[str, Any]:
         smt_file.write_text(Z3_SMT_CONSTRAINTS + "\n", encoding="utf-8")
         proc = subprocess.run([z3_bin, "-smt2", str(smt_file)], capture_output=True, text=True, check=False, timeout=30)
         verdicts = [line.strip() for line in proc.stdout.splitlines() if line.strip()]
-        passed = proc.returncode == 0 and len(verdicts) == 3 and all(verdict == "unsat" for verdict in verdicts)
+        passed = proc.returncode == 0 and len(verdicts) == 6 and all(verdict == "unsat" for verdict in verdicts)
         return {
             "tool": "z3",
             "status": "PASS" if passed else "FAIL",

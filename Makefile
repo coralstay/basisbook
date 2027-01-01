@@ -34,7 +34,7 @@ lint-headers-code-srs: ## 소스 헤더(source-header --strict) · 파이썬 린
 	$(SOURCE_HEADER_BIN) lint --strict .
 	$(RUFF_BIN) check src tests scripts references infra/terraform/check_cost_guardrails.py .githooks/pre-commit .githooks/pre-push
 	@if command -v $(ACTIONLINT_BIN) >/dev/null 2>&1; then $(ACTIONLINT_BIN); fi
-	@if command -v $(REQ_LINT_BIN) >/dev/null 2>&1; then $(REQ_LINT_BIN) check --strict docs/requirements/preliminary-estimation-srs.md docs/requirements/hotel-ops-and-remodeling-srs.md docs/requirements/commerce-and-venue-srs.md; fi
+	@if command -v $(REQ_LINT_BIN) >/dev/null 2>&1; then $(REQ_LINT_BIN) check --strict docs/requirements/preliminary-estimation-srs.md docs/requirements/hotel-ops-and-remodeling-srs.md docs/requirements/commerce-and-venue-srs.md docs/requirements/operations-and-enterprise-srs.md; fi
 
 scan-secrets-gitleaks: ## 비밀 키 유출 감사(gitleaks) 로컬 실행
 	$(GITLEAKS_BIN) detect --source . --no-git --redact

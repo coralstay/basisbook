@@ -25,9 +25,10 @@ updated_date: '2027-01-01'
 
 | 문서 | 다루는 범위 |
 | :--- | :--- |
-| [코드 연동 명세 · 정형 검증 허브 (`specs/README.md`)](specs/README.md) | EARS 요구사항 3종, 수직 슬라이스 허브, Alloy·TLA+·Z3 정형검증, 배포 전략 통합 진입점 |
-| [액터 · 관점 · 수직 슬라이스 온보딩 허브 (`specs/slices/README.md`)](specs/slices/README.md) | 17대 액터(비즈니스 15 · 운영 2), 5대 독자 5분 진입 경로, 4대 관점 11개 수직 슬라이스(`/shop`·`/ops`·`/partner`·`/audit` 포함), 역방향 커버리지 100% 지도 |
-| [정형명세 허브 — Alloy 6 · TLA+ TLC · Z3 (`formal/README.md`)](../formal/README.md) | 상품 10군(반려동물·웰니스 포함) × 장소 8군 × 4속성 관계 불변식 9건(`Alloy`), 승인·정산·우천 대체 상태 머신(`TLA+`), 회계·산술 보존식(`Z3`) |
+| [코드 연동 명세 · 정형 검증 허브 (`specs/README.md`)](specs/README.md) | EARS 요구사항 4종, 수직 슬라이스 허브, Alloy·TLA+·Z3 정형검증, 배포 전략 통합 진입점 |
+| [액터 · 관점 · 수직 슬라이스 온보딩 허브 (`specs/slices/README.md`)](specs/slices/README.md) | 17대 액터(비즈니스 15 · 운영 2), 5대 독자 5분 진입 경로, 4대 관점 11개 수직 슬라이스(`/shop`·`/ops`·`/partner`·`/audit` 포함), 22개 도메인·43개 라우트 역방향 커버리지 100% 지도 |
+| [정형명세 허브 — Alloy 6 · TLA+ TLC · Z3 (`formal/README.md`)](../formal/README.md) | 상품 10군(반려동물·웰니스 포함) × 장소 8군 × 4속성 관계 불변식 9건(`Alloy`), 승인·정산·우천 대체 상태 머신(`TLA+`), 회계·리파이낸싱·세무·기금 보존식 6건(`Z3`) |
+| [운영 분석·노무/시설/인허가·자금/가치평가/세무/K-IFRS/실사/감사원장 EARS 요구사항 명세서](requirements/operations-and-enterprise-srs.md) | 운영 게이트(`OPS-01`~`02`), 1~3단계 13개 도메인 패키지, 비식별 해시 원장(`UC-54`), `FR-301`~`312` · `NFR-301`~`302` |
 | [전 품목 커머스·반려동물·웰니스·연계 장소·역할 웹 UI EARS 요구사항 명세서](requirements/commerce-and-venue-srs.md) | `CM-01`~`10`, `VN-01`~`08` × 4속성, `K-IFRS 1115`, 주류·동물용 의약품·웰니스 질병치료·우천 대체 Fail-Closed 규칙, 역할 분리 워크스페이스 (`FR-201`~`212`, `NFR-201`~`202`) |
 | [가견적 엔진 유저 스토리(US-01~08) 및 EARS 요구사항 명세서](requirements/preliminary-estimation-srs.md) | 재료비·노무비·경비 가격 결정 기준 5축, 8개 유저 스토리, `FR-001`~`008`, `NFR-001`~`003` |
 | [호텔 운영 조달 및 호텔 리모델링 예산 최적화 EARS 요구사항 명세서](requirements/hotel-ops-and-remodeling-srs.md) | `USALI 12판`, 2026 등급·레지오넬라 감사, `P0`/`P1` 배낭 최적화, 2026 노임·제비율 (`FR-101`~`110`, `NFR-101`~`102`) |

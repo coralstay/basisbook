@@ -27,8 +27,11 @@
       "tool": "z3",
       "status": "PASS",
       "passed": true,
-      "properties_checked": 3,
+      "properties_checked": 6,
       "verdicts": [
+        "unsat",
+        "unsat",
+        "unsat",
         "unsat",
         "unsat",
         "unsat"

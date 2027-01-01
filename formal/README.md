@@ -23,7 +23,7 @@ updated_date: '2027-01-01'
 | :--- | :--- | :--- | :--- |
 | **Alloy 6** | [`alloy/CommerceAndVenueModel.als`](alloy/CommerceAndVenueModel.als) | 상품 `CM-01~10`(반려동물 `CM-09`·웰니스 `CM-10` 포함) × 장소 `VN-01~08` × 4대 직교 속성 관계·규제 조합 | 내부 `OPEX`/판매 재고 이중 계상 금지, 비전통주 온라인 배송 차단, **반려동물 동물용 의약품 차단**, **웰니스 질병치료·미허가 의료기기 차단**, 스파 의료행위 경계 차단, 실외 장소 우천 대체/환불 정책 강제, `K-IFRS 1115` 대리인 순액 인식, `BenchmarkOnly` 결제 차단, 일반 소비자 펫·웰니스 번들 충족성 증인 |
 | **TLA+ (`tlc`)** | [`tla/CommerceApprovalAndSettlement.tla`](tla/CommerceApprovalAndSettlement.tla) · [`.cfg`](tla/CommerceApprovalAndSettlement.cfg) | 다중 액터 견적 -> 개인정보/면책 게이트 -> 승인 -> 확정/우천 대체 -> 정산/환불 상태 머신 | 개인정보 게이트 우회 불가, 규제 게이트 우회 불가, 미승인 정산 불가, 이중 정산·이중 환불 불가, 우천 대체 시 단일 예약 보존, 데드락 `0`건 |
-| **Z3 (SMT)** | [`scripts/verify_formal_specs.py`](../scripts/verify_formal_specs.py) 내장 제약 검증 | `K-IFRS 1115` 본인 총액 대 대리인 순액 회계 보존, 로스율 단조성, 부가세 포함/별도 역산 오차 경계 | `gross >= commission >= 0`, `net_payout + commission == gross`, `loss_rate > 0 => landed_cost > base_cost`, `UNSAT` (반례 `0`건) |
+| **Z3 (SMT)** | [`scripts/verify_formal_specs.py`](../scripts/verify_formal_specs.py) 내장 제약 검증 | `K-IFRS 1115` 본인 총액 대 대리인 순액 회계 보존, 로스율 단조성, 부가세 역산, **리파이낸싱 3중 제약 안전성(UC-50)**, **취득세 85% 최소납부세제 게이트(UC-51)**, **관광기금 한도 분할 보존(UC-49)** | `6/6 UNSAT` (반례 `0`건: `net_payout + commission == gross`, `binding <= min(LTV, DSCR, DebtYield)`, `net_tax >= 0.15 * base_tax > 0`, `eligible + overflow == requested`) |
 
 ## 2. 실행 명령
 
