@@ -255,3 +255,97 @@ class ReferencePackUpsertApiRequest(BaseModel):
     authority_name: str = Field(..., min_length=2, max_length=160)
     source_reference: str = Field(..., min_length=2, max_length=400)
     payload: dict[str, Any] = Field(default_factory=dict)
+
+
+class HistoryCompareApiRequest(BaseModel):
+    """Request payload comparing two saved SQLite calculation runs side-by-side."""
+
+    model_config = ConfigDict(extra="forbid")
+    baseline_run_id: str = Field(..., min_length=3, max_length=64)
+    target_run_id: str = Field(..., min_length=3, max_length=64)
+
+
+class MultiFileQuoteItemSchema(BaseModel):
+    """Single uploaded vendor quote document (one of the 7 allowed non-PDF formats)."""
+
+    model_config = ConfigDict(extra="forbid")
+    filename: str = Field(..., min_length=1, max_length=255)
+    raw_text: str = Field(..., min_length=1, max_length=512_000)
+
+
+class MultiFileEstimateCompareApiRequest(BaseModel):
+    """Cross-compare unit prices across multiple uploaded quote files (CSV/TSV/JSON/JSONL/YAML/MD/TXT)."""
+
+    model_config = ConfigDict(extra="forbid")
+    estimate_id: str = Field(default="EST-MULTI-001", min_length=1, max_length=64)
+    estimate_title: str = Field(default="복수 견적 파일 교차 비교 가견적", min_length=1, max_length=160)
+    item_name: str = Field(default="비교 대상 품목", min_length=1, max_length=160)
+    requested_quantity: Decimal = Field(default=Decimal("100"), gt=Decimal("0"))
+    unit_name: str = Field(default="EA", min_length=1, max_length=32)
+    quote_reference_date: date = Field(default_factory=date.today)
+    exchange_rates_to_target: dict[str, Decimal] = Field(
+        default_factory=lambda: {"KRW": Decimal("1"), "USD": Decimal("1380")}
+    )
+    files: list[MultiFileQuoteItemSchema] = Field(..., min_length=2, max_length=20)
+
+
+class NumericFactApiSchema(BaseModel):
+    """Structured numeric fact payload for compatibility and claim-verification endpoints."""
+
+    model_config = ConfigDict(extra="forbid")
+    fact_id: str = Field(..., min_length=1, max_length=64)
+    tenant_id: str = Field(default="local-workspace", min_length=1, max_length=64)
+    metric_name: str = Field(..., min_length=1, max_length=120)
+    entity_name: str = Field(..., min_length=1, max_length=120)
+    exact_decimal_value: Decimal
+    unit_name: str = Field(default="KRW", min_length=1, max_length=32)
+    currency_code: str | None = Field(default="KRW", max_length=16)
+    scale_multiplier: Decimal = Field(default=Decimal("1"), gt=Decimal("0"))
+    period_start_date: date | None = None
+    period_end_date: date | None = None
+    accounting_basis: str | None = Field(default=None, max_length=64)
+    document_id: str = Field(default="DOC-LOCAL", min_length=1, max_length=64)
+    exact_quote_text: str = Field(default="", max_length=400)
+
+
+class FactComparisonApiRequest(BaseModel):
+    """Check unit/currency/period/basis comparability and detect value conflicts across facts."""
+
+    model_config = ConfigDict(extra="forbid")
+    baseline_fact: NumericFactApiSchema
+    target_fact: NumericFactApiSchema
+    additional_facts: list[NumericFactApiSchema] = Field(default_factory=list, max_length=50)
+    explicit_currency_exchange_rate: Decimal | None = Field(default=None, gt=Decimal("0"))
+
+
+class DraftClaimApiSchema(BaseModel):
+    """Single numeric claim from a draft report to verify against grounded facts or calculations."""
+
+    model_config = ConfigDict(extra="forbid")
+    claim_text: str = Field(..., min_length=1, max_length=400)
+    claimed_decimal_value: Decimal
+    claimed_unit_name: str = Field(default="KRW", min_length=1, max_length=32)
+    referenced_fact_ids: list[str] = Field(default_factory=list, max_length=20)
+    referenced_calculation_id: str | None = Field(default=None, max_length=64)
+    referenced_metric_key: str | None = Field(default=None, max_length=64)
+
+
+class CalculationRecordApiSchema(BaseModel):
+    """Deterministic calculation record supporting claim verification."""
+
+    model_config = ConfigDict(extra="forbid")
+    calculation_id: str = Field(..., min_length=1, max_length=64)
+    description: str = Field(default="deterministic calculation", min_length=1, max_length=200)
+    input_fact_ids: list[str] = Field(default_factory=list, max_length=50)
+    output_metrics: dict[str, Decimal] = Field(default_factory=dict)
+
+
+class ClaimVerificationApiRequest(BaseModel):
+    """Verify draft numeric claims 1:1 against structured facts and deterministic calculation records."""
+
+    model_config = ConfigDict(extra="forbid")
+    run_id: str = Field(default="VERIFY-LOCAL-001", min_length=1, max_length=64)
+    draft_claims: list[DraftClaimApiSchema] = Field(..., min_length=1, max_length=100)
+    numeric_facts: list[NumericFactApiSchema] = Field(default_factory=list, max_length=100)
+    calculation_records: list[CalculationRecordApiSchema] = Field(default_factory=list, max_length=50)
+    decimal_tolerance: Decimal = Field(default=Decimal("0"), ge=Decimal("0"))

@@ -28,10 +28,11 @@ import os
 import time
 import uuid
 from dataclasses import asdict
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -45,10 +46,15 @@ from basisbook.api.privacy_guard import (
 )
 from basisbook.api.schemas import (
     BudgetOptimizeRequest,
+    ClaimVerificationApiRequest,
     EstimateFromFileRequest,
+    FactComparisonApiRequest,
     FormatValidationRequest,
+    HistoryCompareApiRequest,
     HotelOperationsEstimateRequest,
     MerchandiseQuoteApiRequest,
+    MultiFileEstimateCompareApiRequest,
+    NumericFactApiSchema,
     ProcurementClassifyBatchRequest,
     ProcurementOptionSchema,
     ReferencePackUpsertApiRequest,
@@ -146,10 +152,15 @@ from basisbook.domain.compliance import (
     verify_notice_acknowledgment,
     wrap_compliance_guarded_artifact,
 )
-from basisbook.domain.estimation.engine import compute_preliminary_estimate
+from basisbook.domain.estimation.engine import compare_estimates, compute_preliminary_estimate
 from basisbook.domain.estimation.expiry import QuoteExpiryCandidate, audit_candidate_quote_expiry
 from basisbook.domain.estimation.formatter import render_estimate_markdown
-from basisbook.domain.estimation.models import EstimateLineRequest, PricingPolicy
+from basisbook.domain.estimation.models import (
+    CostCategory,
+    EstimateLineRequest,
+    PricingPolicy,
+    UnitPriceSelectionStrategy,
+)
 from basisbook.domain.expenditure_taxonomy import (
     STANDARD_EXPENDITURE_CATALOG,
     RawPurchaseRequest,
@@ -199,9 +210,20 @@ from basisbook.domain.labor_hr_kr import (
     evaluate_headcount_thresholds_and_levy,
     project_korea_payroll_2026_to_2033,
 )
+from basisbook.domain.models import (
+    CalculationRecord,
+    DraftNumericClaim,
+    NumericFactRecord,
+    SourceLocation,
+)
 from basisbook.domain.partner_packages import (
     PartnerSupplierOption,
     compare_partner_suppliers,
+)
+from basisbook.domain.policies.claim_verification_policy import verify_numeric_claims
+from basisbook.domain.policies.comparison_policy import (
+    detect_conflicting_facts,
+    evaluate_comparison_compatibility,
 )
 from basisbook.domain.policies.input_format_policy import (
     ALLOWED_EXTENSION_REGISTRY,
@@ -246,6 +268,7 @@ from basisbook.domain.variance_analytics import (
 )
 from basisbook.ref_packs import (
     ReferencePackEntry,
+    ReferencePackStatus,
     audit_all_reference_packs,
     resolve_reference_pack,
 )
@@ -259,8 +282,11 @@ DEFAULT_DATA_EFFECTIVE_DATE = "2026-09-01"
 WEB_ASSETS_DIR = Path(__file__).resolve().parent.parent / "web"
 COMPUTE_COMPLIANCE_PATHS: frozenset[str] = frozenset({
     "/api/v1/estimates/from-file",
+    "/api/v1/estimates/compare-files",
     "/api/v1/estimates/expiry-audit",
     "/api/v1/estimates/variance",
+    "/api/v1/facts/compare",
+    "/api/v1/claims/verify",
     "/api/v1/hotel/operations/estimate",
     "/api/v1/hotel/operations/stabilized-noi",
     "/api/v1/hotel/fnb/estimate",
@@ -297,8 +323,94 @@ COMPUTE_COMPLIANCE_PATHS: frozenset[str] = frozenset({
 _logger = logging.getLogger("basisbook.api")
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 _active_audit_context: contextvars.ContextVar[
-    tuple[str, str, DeidentifiedAuditHashLedger, LocalSqliteDatabase] | None
+    tuple[str, str, DeidentifiedAuditHashLedger, LocalSqliteDatabase, str, dict[str, Any]] | None
 ] = contextvars.ContextVar("_active_audit_context", default=None)
+
+
+def _extract_active_social_pack_overrides(
+    local_database: LocalSqliteDatabase,
+    reference_date: date,
+) -> tuple[dict[str, Decimal], list[dict[str, str]]]:
+    overrides: dict[str, Decimal] = {}
+    applied: list[dict[str, str]] = []
+    packs = local_database.list_reference_packs()
+    for pack in packs:
+        if pack.domain_key != "labor_hr_kr":
+            continue
+        lookup = resolve_reference_pack(pack.pack_id, reference_date, packs=packs)
+        if lookup.status not in {ReferencePackStatus.ACTIVE, ReferencePackStatus.EXPIRING_SOON}:
+            continue
+        for key in (
+            "national_pension_employer_rate",
+            "health_insurance_employer_rate",
+            "long_term_care_ratio_of_health",
+        ):
+            raw_val = pack.payload.get(key)
+            if raw_val is not None:
+                overrides[key] = Decimal(str(raw_val))
+        applied.append({
+            "pack_id": pack.pack_id,
+            "version": pack.version,
+            "pack_sha256_hex": lookup.pack_sha256_hex,
+        })
+    return overrides, applied
+
+
+def _extract_active_municipal_pack_overrides(
+    local_database: LocalSqliteDatabase,
+    reference_date: date,
+) -> tuple[dict[str, dict[str, Decimal | str]], list[dict[str, str]]]:
+    custom_packs: dict[str, dict[str, Decimal | str]] = {}
+    applied: list[dict[str, str]] = []
+    packs = local_database.list_reference_packs()
+    for pack in packs:
+        if not pack.pack_id.startswith("kr_municipal_ordinance_"):
+            continue
+        lookup = resolve_reference_pack(pack.pack_id, reference_date, packs=packs)
+        if lookup.status not in {ReferencePackStatus.ACTIVE, ReferencePackStatus.EXPIRING_SOON}:
+            continue
+        municipality_token = pack.pack_id.removeprefix("kr_municipal_ordinance_").split("_", 1)[0].upper()
+        sewerage_raw = pack.payload.get("sewerage_unit_fee_krw_per_ton") or pack.payload.get("sewerage_krw_per_ton")
+        parking_raw = pack.payload.get("parking_sqm_per_slot")
+        if sewerage_raw is None or parking_raw is None:
+            continue
+        cap_raw = pack.payload.get("converted_deposit_protection_cap_krw", "540000000")
+        custom_packs[municipality_token] = {
+            "name_ko": f"{pack.authority_name} ({pack.version} SQLite 팩)",
+            "sewerage_krw_per_ton": Decimal(str(sewerage_raw)),
+            "parking_sqm_per_slot": Decimal(str(parking_raw)),
+            "converted_deposit_protection_cap_krw": Decimal(str(cap_raw)),
+        }
+        applied.append({
+            "pack_id": pack.pack_id,
+            "version": pack.version,
+            "pack_sha256_hex": lookup.pack_sha256_hex,
+        })
+    return custom_packs, applied
+
+
+def _to_domain_numeric_fact(schema: NumericFactApiSchema) -> NumericFactRecord:
+    return NumericFactRecord(
+        fact_id=schema.fact_id,
+        tenant_id=schema.tenant_id,
+        metric_name=schema.metric_name,
+        entity_name=schema.entity_name,
+        exact_decimal_value=schema.exact_decimal_value,
+        raw_value_text=str(schema.exact_decimal_value),
+        unit_name=schema.unit_name,
+        currency_code=schema.currency_code,
+        scale_multiplier=schema.scale_multiplier,
+        period_start_date=schema.period_start_date,
+        period_end_date=schema.period_end_date,
+        accounting_basis=schema.accounting_basis,
+        source_location=SourceLocation(
+            document_id=schema.document_id,
+            document_sha256_hex="0" * 64,
+            exact_quote_text=schema.exact_quote_text or f"{schema.metric_name}={schema.exact_decimal_value}",
+        ),
+        extraction_method="api_structured_input",
+        extraction_confidence_ratio=1.0,
+    )
 
 
 def _serialize_json_safe(value: Any) -> Any:
@@ -489,7 +601,7 @@ def _wrap_compute_response(
         ) from compliance_error
     audit_context = _active_audit_context.get()
     if audit_context is not None:
-        request_id, route_path, audit_ledger, local_database = audit_context
+        request_id, route_path, audit_ledger, local_database, scenario_name, parsed_input_payload = audit_context
         record_audit_evidence_entry(
             audit_ledger,
             request_id=request_id,
@@ -507,8 +619,23 @@ def _wrap_compute_response(
             data_effective_date=artifact.compliance.data_effective_date,
             artifact_sha256_hex=artifact.compliance.artifact_sha256_hex,
             payload_summary=artifact.payload,
+            scenario_name=scenario_name,
+            input_payload=parsed_input_payload,
         )
     return {**artifact.payload, "compliance": _serialize_json_safe(asdict(artifact.compliance))}
+
+
+async def _read_json_input_payload(request: Request) -> dict[str, Any]:
+    if request.method not in {"POST", "PUT", "PATCH"}:
+        return {}
+    raw_request_body = await request.body()
+    if not raw_request_body:
+        return {}
+    try:
+        loaded_json = json.loads(raw_request_body.decode("utf-8", errors="ignore"))
+        return loaded_json if isinstance(loaded_json, dict) else {}
+    except ValueError:
+        return {}
 
 
 def _register_defense_middleware(
@@ -557,7 +684,12 @@ def _register_defense_middleware(
         if notice_blocked is not None:
             return notice_blocked
 
-        context_token = _active_audit_context.set((request_id, request.url.path, audit_ledger, local_database))
+        parsed_input_payload = await _read_json_input_payload(request)
+        scenario_name = unquote(request.headers.get("x-basisbook-scenario-name", "").strip())[:120]
+
+        context_token = _active_audit_context.set(
+            (request_id, request.url.path, audit_ledger, local_database, scenario_name, parsed_input_payload)
+        )
         try:
             response: Response = await call_next(request)
         finally:
@@ -637,7 +769,7 @@ def _register_system_routes(application: FastAPI, local_database: LocalSqliteDat
         }
 
 
-def _register_domain_routes(application: FastAPI) -> None:
+def _register_domain_routes(application: FastAPI, local_database: LocalSqliteDatabase) -> None:
     @application.post("/api/v1/formats/validate")
     def post_validate_format(payload: FormatValidationRequest) -> dict[str, Any]:
         decision = evaluate_document_format(payload.filename)
@@ -697,11 +829,13 @@ def _register_domain_routes(application: FastAPI) -> None:
     def post_hotel_operations_estimate(payload: HotelOperationsEstimateRequest) -> dict[str, Any]:
         try:
             profile = HotelPropertyProfile(**payload.model_dump())
-            estimate = estimate_hotel_monthly_operations(profile)
+            rate_overrides, applied_packs = _extract_active_social_pack_overrides(local_database, date.today())
+            estimate = estimate_hotel_monthly_operations(profile, payroll_rate_overrides=rate_overrides)
             return _wrap_compute_response(
                 "hotel_operations",
                 {
                     "estimate": _serialize_json_safe(asdict(estimate)),
+                    "applied_reference_packs": applied_packs,
                     "markdown": format_hotel_operations_markdown(estimate),
                 },
             )
@@ -936,15 +1070,25 @@ def _register_stage1_partner_and_finops_routes(application: FastAPI) -> None:
             raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
 
 
-def _register_stage2_labor_routes(application: FastAPI) -> None:
+def _register_stage2_labor_routes(application: FastAPI, local_database: LocalSqliteDatabase) -> None:
     @application.post("/api/v1/labor/payroll-projection")
     def post_labor_payroll_projection(payload: PayrollProjectionApiRequest) -> dict[str, Any]:
         try:
             groups = tuple(AnonymousWageGroupInput(**item.model_dump()) for item in payload.groups)
+            rate_overrides, applied_packs = _extract_active_social_pack_overrides(local_database, date.today())
             result = project_korea_payroll_2026_to_2033(
-                groups, start_year=payload.start_year, end_year=payload.end_year
+                groups,
+                start_year=payload.start_year,
+                end_year=payload.end_year,
+                social_rate_overrides=rate_overrides,
             )
-            return _wrap_compute_response("labor_hr_kr", {"payroll_projection": _serialize_json_safe(asdict(result))})
+            return _wrap_compute_response(
+                "labor_hr_kr",
+                {
+                    "payroll_projection": _serialize_json_safe(asdict(result)),
+                    "applied_reference_packs": applied_packs,
+                },
+            )
         except ValueError as validation_error:
             raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
 
@@ -1017,7 +1161,7 @@ def _register_stage2_facility_routes(application: FastAPI) -> None:
             raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
 
 
-def _register_stage2_permitting_routes(application: FastAPI) -> None:
+def _register_stage2_permitting_routes(application: FastAPI, local_database: LocalSqliteDatabase) -> None:
     @application.post("/api/v1/permitting/total-project-cost")
     def post_permitting_total_project_cost(payload: TotalProjectCostApiRequest) -> dict[str, Any]:
         try:
@@ -1029,8 +1173,18 @@ def _register_stage2_permitting_routes(application: FastAPI) -> None:
     @application.post("/api/v1/permitting/regional-ordinance")
     def post_permitting_regional_ordinance(payload: RegionalOrdinanceApiRequest) -> dict[str, Any]:
         try:
-            result = evaluate_regional_ordinance_and_site_risks(RegionalOrdinanceInput(**payload.model_dump()))
-            return _wrap_compute_response("remodeling_permit", {"ordinance_audit": _serialize_json_safe(asdict(result))})
+            custom_packs, applied_packs = _extract_active_municipal_pack_overrides(local_database, date.today())
+            result = evaluate_regional_ordinance_and_site_risks(
+                RegionalOrdinanceInput(**payload.model_dump()),
+                custom_ordinance_packs=custom_packs,
+            )
+            return _wrap_compute_response(
+                "remodeling_permit",
+                {
+                    "ordinance_audit": _serialize_json_safe(asdict(result)),
+                    "applied_reference_packs": applied_packs,
+                },
+            )
         except ValueError as validation_error:
             raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
 
@@ -1234,6 +1388,151 @@ def _register_local_database_routes(
         except ValueError as validation_error:
             raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
 
+    @application.post("/api/v1/history/compare")
+    def post_compare_calculation_history(payload: HistoryCompareApiRequest) -> dict[str, Any]:
+        try:
+            return local_database.compare_calculation_runs(payload.baseline_run_id, payload.target_run_id)
+        except KeyError as missing_error:
+            raise HTTPException(status_code=404, detail=str(missing_error)) from missing_error
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+
+def _register_comparison_and_verification_routes(application: FastAPI) -> None:
+    @application.post("/api/v1/estimates/compare-files")
+    def post_compare_multi_file_estimates(payload: MultiFileEstimateCompareApiRequest) -> dict[str, Any]:
+        try:
+            all_candidates = []
+            parsed_files_meta = []
+            for file_item in payload.files:
+                bundle = parse_unit_price_candidates_from_bytes(file_item.filename, file_item.raw_text.encode("utf-8"))
+                all_candidates.extend(bundle.candidates)
+                parsed_files_meta.append({
+                    "filename": file_item.filename,
+                    "document_format": bundle.document_format.value,
+                    "document_sha256_hex": bundle.document_sha256_hex,
+                    "candidate_count": len(bundle.candidates),
+                })
+            if not all_candidates:
+                raise HTTPException(status_code=422, detail="No unit price candidate rows extracted from uploaded files")
+            line_request = EstimateLineRequest(
+                line_id="MULTI-01",
+                category=CostCategory.MATERIAL,
+                item_name=payload.item_name,
+                specification="복수 견적 파일 교차 비교",
+                requested_quantity=payload.requested_quantity,
+                unit_name=payload.unit_name,
+                candidates=tuple(all_candidates),
+            )
+            lowest_policy = PricingPolicy(
+                policy_id="POL-LOWEST",
+                policy_name="최저가 기준",
+                price_selection_strategy=UnitPriceSelectionStrategy.LOWEST_PRICE,
+                quote_reference_date=payload.quote_reference_date,
+                exchange_rates_to_target=payload.exchange_rates_to_target,
+            )
+            median_policy = PricingPolicy(
+                policy_id="POL-MEDIAN",
+                policy_name="중앙값 기준",
+                price_selection_strategy=UnitPriceSelectionStrategy.MEDIAN_PRICE,
+                quote_reference_date=payload.quote_reference_date,
+                exchange_rates_to_target=payload.exchange_rates_to_target,
+            )
+            baseline_estimate = compute_preliminary_estimate(
+                estimate_id=f"{payload.estimate_id}-LOW",
+                estimate_title=f"{payload.estimate_title} (최저가)",
+                line_requests=(line_request,),
+                pricing_policy=lowest_policy,
+            )
+            target_estimate = compute_preliminary_estimate(
+                estimate_id=f"{payload.estimate_id}-MED",
+                estimate_title=f"{payload.estimate_title} (중앙값)",
+                line_requests=(line_request,),
+                pricing_policy=median_policy,
+            )
+            comparison = compare_estimates(baseline_estimate, target_estimate)
+            return _wrap_compute_response(
+                "estimation",
+                {
+                    "files": parsed_files_meta,
+                    "total_candidate_count": len(all_candidates),
+                    "lowest_estimate": _serialize_json_safe(asdict(baseline_estimate)),
+                    "median_estimate": _serialize_json_safe(asdict(target_estimate)),
+                    "comparison": _serialize_json_safe(asdict(comparison)),
+                    "markdown": render_estimate_markdown(baseline_estimate, comparison=comparison),
+                },
+                data_effective_date=payload.quote_reference_date.isoformat(),
+            )
+        except UnsupportedDocumentFormatError as format_error:
+            raise HTTPException(status_code=415, detail=str(format_error)) from format_error
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/facts/compare")
+    def post_compare_numeric_facts(payload: FactComparisonApiRequest) -> dict[str, Any]:
+        try:
+            baseline = _to_domain_numeric_fact(payload.baseline_fact)
+            target = _to_domain_numeric_fact(payload.target_fact)
+            verdict = evaluate_comparison_compatibility(
+                baseline,
+                target,
+                explicit_currency_exchange_rate=payload.explicit_currency_exchange_rate,
+            )
+            all_facts = (baseline, target, *(_to_domain_numeric_fact(item) for item in payload.additional_facts))
+            conflicts = detect_conflicting_facts(all_facts)
+            return _wrap_compute_response(
+                "policies",
+                {
+                    "compatibility": _serialize_json_safe(asdict(verdict)),
+                    "conflicts": [_serialize_json_safe(asdict(entry)) for entry in conflicts],
+                },
+            )
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/claims/verify")
+    def post_verify_numeric_claims(payload: ClaimVerificationApiRequest) -> dict[str, Any]:
+        try:
+            facts = tuple(_to_domain_numeric_fact(item) for item in payload.numeric_facts)
+            calculations = tuple(
+                CalculationRecord(
+                    calculation_id=calc.calculation_id,
+                    run_id=payload.run_id,
+                    description=calc.description,
+                    input_fact_ids=tuple(calc.input_fact_ids),
+                    executed_python_code="deterministic_decimal_engine",
+                    code_sha256_hex="0" * 64,
+                    output_metrics=dict(calc.output_metrics),
+                    output_sha256_hex="0" * 64,
+                    executed_at_utc=datetime.now(tz=UTC),
+                )
+                for calc in payload.calculation_records
+            )
+            claims = tuple(
+                DraftNumericClaim(
+                    claim_text=claim.claim_text,
+                    claimed_decimal_value=claim.claimed_decimal_value,
+                    claimed_unit_name=claim.claimed_unit_name,
+                    referenced_fact_ids=tuple(claim.referenced_fact_ids),
+                    referenced_calculation_id=claim.referenced_calculation_id,
+                    referenced_metric_key=claim.referenced_metric_key,
+                )
+                for claim in payload.draft_claims
+            )
+            report = verify_numeric_claims(
+                payload.run_id,
+                claims,
+                facts,
+                calculations,
+                decimal_tolerance=payload.decimal_tolerance,
+            )
+            return _wrap_compute_response(
+                "policies",
+                {"verification_report": _serialize_json_safe(asdict(report))},
+            )
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
 
 def _register_non_echo_validation_handler(application: FastAPI) -> None:
     @application.exception_handler(RequestValidationError)
@@ -1284,18 +1583,19 @@ def create_app(
     _register_defense_middleware(application, limiter, audit_ledger, local_database)
     _register_system_routes(application, local_database)
     _register_workspace_routes(application)
-    _register_domain_routes(application)
+    _register_domain_routes(application, local_database)
     _register_taxonomy_routes(application)
     _register_commerce_routes(application)
     _register_stage1_estimation_and_hotel_routes(application)
     _register_stage1_partner_and_finops_routes(application)
-    _register_stage2_labor_routes(application)
+    _register_stage2_labor_routes(application, local_database)
     _register_stage2_facility_routes(application)
-    _register_stage2_permitting_routes(application)
+    _register_stage2_permitting_routes(application, local_database)
     _register_stage3_treasury_routes(application)
     _register_stage3_valuation_and_tax_routes(application)
     _register_stage3_accounting_dd_and_audit_routes(application, audit_ledger)
     _register_local_database_routes(application, local_database)
+    _register_comparison_and_verification_routes(application)
     return application
 
 

@@ -181,7 +181,8 @@
       "primary_module": "src/basisbook/domain/estimation",
       "target_module": "src/basisbook/domain/estimation",
       "api_routes": [
-        "POST /api/v1/estimates/from-file"
+        "POST /api/v1/estimates/from-file",
+        "POST /api/v1/facts/compare"
       ],
       "target_api_routes": []
     },
@@ -225,7 +226,8 @@
       "primary_module": "src/basisbook/domain/estimation",
       "target_module": "src/basisbook/domain/estimation",
       "api_routes": [
-        "POST /api/v1/estimates/from-file"
+        "POST /api/v1/estimates/from-file",
+        "POST /api/v1/estimates/compare-files"
       ],
       "target_api_routes": []
     },
@@ -592,7 +594,9 @@
       "implementation_state": "IMPLEMENTED",
       "primary_module": "src/basisbook/domain/policies",
       "target_module": "src/basisbook/domain/policies",
-      "api_routes": [],
+      "api_routes": [
+        "POST /api/v1/claims/verify"
+      ],
       "target_api_routes": []
     },
     {
@@ -2038,7 +2042,8 @@
       "target_module": "src/basisbook/domain/audit_ledger",
       "api_routes": [
         "GET /api/v1/audit/evidence-hashes",
-        "GET /api/v1/history/calculations"
+        "GET /api/v1/history/calculations",
+        "POST /api/v1/history/compare"
       ],
       "target_api_routes": []
     },
