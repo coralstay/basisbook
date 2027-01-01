@@ -122,4 +122,9 @@ variable "alert_webhook_url" {
   type        = string
   default     = ""
   sensitive   = true
+
+  validation {
+    condition     = var.alert_webhook_url == "" || can(regex("^https://[^\\s/]+", var.alert_webhook_url))
+    error_message = "alert_webhook_url must be empty or use strict https:// transport."
+  }
 }
