@@ -14,7 +14,7 @@
 # [확인] docker build, trivy image --severity HIGH,CRITICAL --exit-code 1, checkov -d . --framework dockerfile.
 # [한계] 1단계 런타임 의존성만 포함하며 2~4단계 LangGraph/Temporal 워커는 별도 워커 이미지로 분리한다.
 
-FROM python:3.14-slim-bookworm AS builder
+FROM python:3.15-slim-bookworm AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -38,7 +38,7 @@ RUN pip install --upgrade "pip>=25.0" "setuptools>=78.1.1" "wheel>=0.45.1" \
        /opt/venv/lib/python3.14/site-packages/pkg_resources*
 
 
-FROM python:3.14-slim-bookworm AS runtime
+FROM python:3.15-slim-bookworm AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
