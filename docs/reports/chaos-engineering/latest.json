@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "repository": "coralstay/basisbook",
+  "mode": "fast",
+  "environment": "ci-ephemeral",
+  "catalog_sha256": "541ff0ff1551fc4c63ec73bc9b308b014e5445c3ab57cb90b7485d6e04c9c527",
+  "overall_status": "PASS",
+  "validation_errors": [],
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "experiments": [
+    {
+      "id": "CHAOS-DB-01",
+      "domain": "storage-dr",
+      "title": "Corrupted SQLite backup and tampered audit hash chain fail-closed rejection",
+      "target": "tests/unit/test_local_sqlite_storage.py",
+      "status": "PASS",
+      "detail": "fast-contract-verified"
+    },
+    {
+      "id": "CHAOS-DB-02",
+      "domain": "storage-dr",
+      "title": "Legacy v1 SQLite database idempotent upgrade to v2 without data loss",
+      "target": "tests/unit/test_local_sqlite_storage.py",
+      "status": "PASS",
+      "detail": "fast-contract-verified"
+    },
+    {
+      "id": "CHAOS-DB-03",
+      "domain": "storage-dr",
+      "title": "Expired reference pack detection and fail-closed audit alert",
+      "target": "tests/unit/test_stage1_ops_and_analytics.py",
+      "status": "PASS",
+      "detail": "fast-contract-verified"
+    },
+    {
+      "id": "CHAOS-DOM-01",
+      "domain": "domain-determinism",
+      "title": "Cross-currency, period mismatch, and hallucinated claim rejection",
+      "target": "tests/unit/test_domain_policies.py",
+      "status": "PASS",
+      "detail": "fast-contract-verified"
+    },
+    {
+      "id": "CHAOS-DOM-02",
+      "domain": "domain-determinism",
+      "title": "Exhaustive 4,096 venue combination and formal Alloy/TLA+/Z3 counterexample search",
+      "target": "tests/unit/test_commerce_and_venue_engine.py",
+      "status": "PASS",
+      "detail": "fast-contract-verified"
+    },
+    {
+      "id": "CHAOS-DOM-03",
+      "domain": "domain-determinism",
+      "title": "Forbidden PDF, XML, HTML, and binary format upload rejection",
+      "target": "tests/unit/test_input_format_and_parsers.py",
+      "status": "PASS",
+      "detail": "fast-contract-verified"
+    },
+    {
+      "id": "CHAOS-SEC-01",
+      "domain": "security-overload",
+      "title": "Non-echoing HTTP 422 block on PII, credit data, and high-impact AI inputs",
+      "target": "tests/unit/test_privacy_and_compliance.py",
+      "status": "PASS",
+      "detail": "fast-contract-verified"
+    },
+    {
+      "id": "CHAOS-SEC-02",
+      "domain": "security-overload",
+      "title": "Token-bucket rate limit burst exhaustion (429) and LRU IP memory DoS bound",
+      "target": "tests/unit/test_api_security.py",
+      "status": "PASS",
+      "detail": "fast-contract-verified"
+    },
+    {
+      "id": "CHAOS-SEC-03",
+      "domain": "security-overload",
+      "title": "Static web XSS sink, external CDN, and Mermaid SVG foreignObject rejection",
+      "target": "scripts/test_web_bundle_budget.py",
+      "status": "PASS",
+      "detail": "fast-contract-verified"
+    },
+    {
+      "id": "CHAOS-OPS-01",
+      "domain": "ops-supply-chain",
+      "title": "OpenAPI 3.1 breaking contract regression detection",
+      "target": "scripts/test_openapi_contracts.py",
+      "status": "PASS",
+      "detail": "fast-contract-verified"
+    },
+    {
+      "id": "CHAOS-OPS-02",
+      "domain": "ops-supply-chain",
+      "title": "Terraform $10 cost guardrail breach and protected resource deletion rejection",
+      "target": "scripts/test_ops_and_rollback.py",
+      "status": "PASS",
+      "detail": "fast-contract-verified"
+    },
+    {
+      "id": "CHAOS-OPS-03",
+      "domain": "ops-supply-chain",
+      "title": "MIT LICENSE tamper, copyleft runtime dependency, and cross-tag rollback rejection",
+      "target": "scripts/test_ops_and_rollback.py",
+      "status": "PASS",
+      "detail": "fast-contract-verified"
+    }
+  ],
+  "seal_sha256": "2bc6a9ec716aa6d25a43f548037f980335825318cc7b05dfc2001daf7d279d45"
+}
