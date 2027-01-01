@@ -6,7 +6,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] basisbook 온보딩 정적 페이지와 코드 동기화 엔진이 OWASP ASVS 정적 보안, 경로·비밀키 비유출,
 #   AST 포트 추출 정확도, 해부 상대 링크 실존, HTML 정적 폴백 1:1 일치를 지속적으로 만족하는지 검증한다.
@@ -32,6 +32,10 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from build_site import render_data_js  # noqa: E402
+from render_mermaid_diagrams import (  # noqa: E402
+    find_unsafe_diagram_svg_issues,
+    verify_rendered_diagrams,
+)
 from site_data import (  # noqa: E402
     build_showcase_dataset,
     extract_port_contracts,
@@ -130,6 +134,22 @@ class TestOnboardingSite(unittest.TestCase):
         envelope = json.loads(cli_result.stdout)
         self.assertEqual(envelope["verdict"], "PASS")
         self.assertEqual(envelope["summary"]["findings"], 0)
+
+    def test_mermaid_svg_security_guard_and_manifest_parity(self) -> None:
+        self.assertTrue(find_unsafe_diagram_svg_issues("<svg><foreignObject><div/></foreignObject></svg>"))
+        self.assertTrue(find_unsafe_diagram_svg_issues("<svg><script>alert(1)</script></svg>"))
+        self.assertTrue(find_unsafe_diagram_svg_issues('<svg><path marker-end="url(https://evil.example/a)"/></svg>'))
+        self.assertEqual(
+            find_unsafe_diagram_svg_issues('<svg xmlns="http://www.w3.org/2000/svg"><path marker-end="url(#arrow-1)"/></svg>'),
+            [],
+        )
+        self.assertEqual(verify_rendered_diagrams(REPOSITORY_ROOT), [])
+
+        expected_dataset = build_showcase_dataset(REPOSITORY_ROOT)
+        pillars_by_id = {entry["id"]: entry for entry in expected_dataset["reference_pillars"]}
+        self.assertEqual(len(pillars_by_id["business-actor-mermaid-diagrams"]["mermaid_svg_paths"]), 16)
+        self.assertEqual(len(pillars_by_id["ops-actor-mermaid-diagrams"]["mermaid_svg_paths"]), 3)
+        self.assertEqual(len(pillars_by_id["expenditure-taxonomy-diagrams"]["mermaid_svg_paths"]), 4)
 
 
 if __name__ == "__main__":

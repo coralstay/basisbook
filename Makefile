@@ -22,7 +22,7 @@ DOCSYNC_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/docsync,docsync)
 ACTIONLINT_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/actionlint,actionlint)
 REQ_LINT_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/req-lint,req-lint)
 
-.PHONY: help install-git-hooks lint-headers-code-srs scan-secrets-gitleaks test-unit-all test-unit-domain test-unit-scripts capture-evidence-snapshots sync-docsync-ledger check-docsync-ledger build-tech-stack-docs check-tech-stack-docs sync-use-cases-and-diagrams check-use-cases-and-ast check-references-copyright verify-formal-specs check-terraform-cost check-spdx-licenses check-terraform-format build-onboarding-site check-onboarding-site sync-docs-and-evidence demo-preliminary-estimate demo-hotel-budget-knapsack demo-hotel-usali-ops serve-onboarding-site verify-gates-and-tests
+.PHONY: help install-git-hooks lint-headers-code-srs scan-secrets-gitleaks test-unit-all test-unit-domain test-unit-scripts capture-evidence-snapshots sync-docsync-ledger check-docsync-ledger build-tech-stack-docs check-tech-stack-docs sync-use-cases-and-diagrams check-use-cases-and-ast render-mermaid-diagrams check-mermaid-diagrams check-references-copyright verify-formal-specs check-terraform-cost check-spdx-licenses check-terraform-format build-onboarding-site check-onboarding-site sync-docs-and-evidence demo-preliminary-estimate demo-hotel-budget-knapsack demo-hotel-usali-ops serve-onboarding-site verify-gates-and-tests
 
 help: ## 사용 가능한 타깃 목록 출력
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-30s %s\n", $$1, $$2}'
@@ -69,6 +69,12 @@ sync-use-cases-and-diagrams: ## 코드 AST 지문 잠금(code-sync.lock.json) �
 check-use-cases-and-ast: ## 코드-유즈케이스 양방향 커버리지·정규화 AST 지문·문서 드리프트 엄격 검증
 	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync_use_cases.py --check
 
+render-mermaid-diagrams: ## docs/ 전체 Mermaid 블록을 엄격 CSP 호환 정적 SVG(docs/diagrams/)로 사전 렌더링
+	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/render_mermaid_diagrams.py
+
+check-mermaid-diagrams: ## 사전 렌더링된 정적 Mermaid SVG 보안(무-foreignObject/script) 및 manifest 해시 일치 오프라인 검증
+	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/render_mermaid_diagrams.py --check
+
 check-references-copyright: ## 참고 도서·공표 기준·공식 문서 매니페스트(references/) 저작권 4등급·정합성·경로 비유출 검증
 	PYTHONDONTWRITEBYTECODE=1 python3 -B references/sync_references.py --check
 
@@ -105,4 +111,4 @@ demo-hotel-usali-ops: ## USALI 12판·2026 관광호텔업 등급지표·노무/
 serve-onboarding-site: ## 로컬 브라우저에서 온보딩·학습 페이지 미리보기 (http://127.0.0.1:8787)
 	python3 -m http.server 8787 --bind 127.0.0.1 --directory docs
 
-verify-gates-and-tests: lint-headers-code-srs check-tech-stack-docs check-use-cases-and-ast check-references-copyright check-terraform-cost check-spdx-licenses check-terraform-format check-docsync-ledger check-onboarding-site test-unit-all ## 린트·기술스택·유즈케이스·레퍼런스·비용·라이선스·Terraform·docsync·온보딩·테스트 일괄 검증
+verify-gates-and-tests: lint-headers-code-srs check-tech-stack-docs check-use-cases-and-ast check-mermaid-diagrams check-references-copyright check-terraform-cost check-spdx-licenses check-terraform-format check-docsync-ledger check-onboarding-site test-unit-all ## 린트·기술스택·유즈케이스·다이어그램·레퍼런스·비용·라이선스·Terraform·docsync·온보딩·테스트 일괄 검증
