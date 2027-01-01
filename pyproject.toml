@@ -48,7 +48,7 @@ storage = [
     "pgvector>=0.3.6,<1.0.0",
     "alembic>=1.14.0,<2.0.0",
     "redis>=5.2.0,<6.0.0",
-    "minio>=7.2.0,<8.0.0",
+    "google-cloud-storage>=2.18.0,<4.0.0",
 ]
 channels = [
     "typer>=0.15.0,<1.0.0",
