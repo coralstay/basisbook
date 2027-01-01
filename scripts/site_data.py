@@ -6,7 +6,7 @@
 # license: Apache-2.0
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 실제 파이썬 코드(도메인 모델·정책·AST 포트 계약)·기술 스택 정본·해부 장에서 온보딩 웹 허브 데이터를
 #   자동 파생하고, OWASP ASVS 정적 웹 보안·경로 비유출·상대 링크 실존·정적 HTML 폴백 일치를 결정론적으로 감사한다.
@@ -31,6 +31,10 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+from render_mermaid_diagrams import (
+    extract_mermaid_blocks_from_markdown,
+    verify_rendered_diagrams,
+)
 from showcase_catalog import (
     BLOB_BASE,
     CONTROL_LAYER_DEFINITIONS,
@@ -494,6 +498,10 @@ def _load_anatomy_chapters(repository_root: Path) -> list[dict[str, Any]]:
             "path": relative_path,
             "github_url": f"{BLOB_BASE}/{relative_path}",
             "markdown": raw_text,
+            "mermaid_svg_paths": [
+                f"diagrams/{block.svg_filename}"
+                for block in extract_mermaid_blocks_from_markdown(raw_text, relative_path)
+            ],
         })
     return chapters
 
@@ -505,7 +513,12 @@ def _build_reference_pillar(repository_root: Path, pillar: Mapping[str, Any]) ->
         source_path = repository_root / str(pillar["path"])
         if source_path.is_file():
             raw_markdown = sanitize_public_text(source_path.read_text(encoding="utf-8"))
-            entry["markdown"] = _strip_yaml_frontmatter(raw_markdown).strip()
+            cleaned_markdown = _strip_yaml_frontmatter(raw_markdown).strip()
+            entry["markdown"] = cleaned_markdown
+            entry["mermaid_svg_paths"] = [
+                f"diagrams/{block.svg_filename}"
+                for block in extract_mermaid_blocks_from_markdown(cleaned_markdown, str(pillar["path"]))
+            ]
     return entry
 
 
@@ -939,6 +952,7 @@ def _check_strict_content_gates(
                 })
     findings.extend(_check_use_case_code_symbols(repository_root, loaded))
     findings.extend(_check_relative_markdown_links(repository_root))
+    findings.extend(verify_rendered_diagrams(repository_root))
     return findings
 
 
