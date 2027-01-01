@@ -13,9 +13,9 @@
     {
       "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
       "block_index": 2,
-      "source_sha256": "24038b09adf532292a857f34576a15746e89cba4e24873bb8a0ed720ef3a9ca0",
-      "svg_path": "diagrams/mmd-24038b09adf53229.svg",
-      "svg_sha256": "454e4ab9c685e4a27dcb4a395e7acb1965d958998bb944ce56d4699acb502bc8"
+      "source_sha256": "8b0230c898da348c56b920a396a94ceece273fee1c19f6875ced84dae96e6ae3",
+      "svg_path": "diagrams/mmd-8b0230c898da348c.svg",
+      "svg_sha256": "1fd35953ea035090f03cb3a1085ef14f652676ac0cc2f1dfd1c81d127ab644b2"
     },
     {
       "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
@@ -83,9 +83,9 @@
     {
       "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
       "block_index": 12,
-      "source_sha256": "ace3bb5c1534e373ff33c8f7652e76aaba9f31a94a57a5944f137a70c94d822d",
-      "svg_path": "diagrams/mmd-ace3bb5c1534e373.svg",
-      "svg_sha256": "b74c62ef7cfbd78ec327be281631946f3116deb007c5da2dae82dad0de31a77e"
+      "source_sha256": "4f544d9aa6d616e4f757c15309848c3f9ccc48136f8138e6581dbee6b14b53d7",
+      "svg_path": "diagrams/mmd-4f544d9aa6d616e4.svg",
+      "svg_sha256": "6818b335ace2bedb45f53587d0abed438385d75df3f6c9c4c4b45ebf5923ced9"
     },
     {
       "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
