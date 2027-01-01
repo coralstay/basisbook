@@ -112,49 +112,53 @@ flowchart LR
     ITEM_UC_01["UC-01: 서로 다른 조건의 거래처 견적서(박스 · 부가세 포함 · 외화)를 한 기준으로 통일하기<br/>[구현 완료]"]
     MOD_A01_1["모듈<br/>domain/estimation"]
     EP_A01_1["POST /api/v1/estimates/from-file"]
+    EP_A01_2["POST /api/v1/facts/compare"]
     ITEM_UC_02["UC-02: 4가지 가격 결정 기준(최저가 · 절사평균 · 최근 실거래가 · 표준단가표)으로 가견…<br/>[구현 완료]"]
+    EP_A01_3["POST /api/v1/estimates/compare-files"]
     ITEM_UC_03["UC-03: 자재 손실률과 최소 발주 수량(MOQ)을 반영해 3구간(하한·기준·상한) 가견적 뽑기<br/>[구현 완료]"]
     ITEM_UC_04["UC-04: 성수기 객실 점유율에 맞춘 하우스키핑 외주 인력과 운영 경비 산출하기<br/>[구현 완료]"]
     ITEM_UC_06["UC-06: 타월 500장 요청을 '최소 필수 200장(P0)'과 '여유분 300장(P1)'으로…<br/>[구현 완료]"]
     MOD_A01_2["모듈<br/>domain/budget_optimizer"]
-    EP_A01_2["POST /api/v1/budget/optimize"]
+    EP_A01_4["POST /api/v1/budget/optimize"]
     ITEM_UC_15["UC-15: 변환 오차가 나는 PDF·XML·HTML을 차단하고 정형(CSV/TSV)·반정형 3종…<br/>[구현 완료]"]
     MOD_A01_3["모듈<br/>domain/ingestion"]
-    EP_A01_3["POST /api/v1/formats/validate"]
+    EP_A01_5["POST /api/v1/formats/validate"]
     ITEM_UC_29["UC-29: 가견적서 다중 포맷(Markdown · JSON) 내보내기 및 10회 결정론 해시 재…<br/>[구현 완료]"]
     ITEM_UC_30["UC-30: 거래처 단가 유효기간 만료 임박·경과 추적 및 재견적 경보<br/>[구현 완료]"]
-    EP_A01_4["POST /api/v1/estimates/expiry-audit"]
-    EP_A01_5["GET /api/v1/ref-packs"]
-    EP_A01_6["POST /api/v1/ref-packs"]
+    EP_A01_6["POST /api/v1/estimates/expiry-audit"]
+    EP_A01_7["GET /api/v1/ref-packs"]
+    EP_A01_8["POST /api/v1/ref-packs"]
     ITEM_UC_31["UC-31: 가견적 대 실제 발주·집행 실적 차이 분석 (Budget-vs-Actual Varia…<br/>[구현 완료]"]
     MOD_A01_4["모듈<br/>domain/variance_analytics"]
-    EP_A01_7["POST /api/v1/estimates/variance"]
+    EP_A01_9["POST /api/v1/estimates/variance"]
     ACT_A01 --> ITEM_UC_01
     ITEM_UC_01 --> MOD_A01_1
     MOD_A01_1 --> EP_A01_1
+    MOD_A01_1 --> EP_A01_2
     ACT_A01 --> ITEM_UC_02
     ITEM_UC_02 --> MOD_A01_1
+    MOD_A01_1 --> EP_A01_3
     ACT_A01 --> ITEM_UC_03
     ITEM_UC_03 --> MOD_A01_1
     ACT_A01 --> ITEM_UC_04
     ITEM_UC_04 --> MOD_A01_1
     ACT_A01 --> ITEM_UC_06
     ITEM_UC_06 --> MOD_A01_2
-    MOD_A01_2 --> EP_A01_2
+    MOD_A01_2 --> EP_A01_4
     ACT_A01 --> ITEM_UC_15
     ITEM_UC_15 --> MOD_A01_3
-    MOD_A01_3 --> EP_A01_3
+    MOD_A01_3 --> EP_A01_5
     MOD_A01_3 --> EP_A01_1
     ACT_A01 --> ITEM_UC_29
     ITEM_UC_29 --> MOD_A01_1
     ACT_A01 --> ITEM_UC_30
     ITEM_UC_30 --> MOD_A01_1
-    MOD_A01_1 --> EP_A01_4
-    MOD_A01_1 --> EP_A01_5
     MOD_A01_1 --> EP_A01_6
+    MOD_A01_1 --> EP_A01_7
+    MOD_A01_1 --> EP_A01_8
     ACT_A01 --> ITEM_UC_31
     ITEM_UC_31 --> MOD_A01_4
-    MOD_A01_4 --> EP_A01_7
+    MOD_A01_4 --> EP_A01_9
     classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
     classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
     classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
@@ -165,13 +169,13 @@ flowchart LR
     class ACT_A01 actorNode;
     class ITEM_UC_01,ITEM_UC_02,ITEM_UC_03,ITEM_UC_04,ITEM_UC_06,ITEM_UC_15,ITEM_UC_29,ITEM_UC_30,ITEM_UC_31 implemented;
     class MOD_A01_1,MOD_A01_2,MOD_A01_3,MOD_A01_4 moduleNode;
-    class EP_A01_1,EP_A01_2,EP_A01_3,EP_A01_4,EP_A01_5,EP_A01_6,EP_A01_7 routeNode;
+    class EP_A01_1,EP_A01_2,EP_A01_3,EP_A01_4,EP_A01_5,EP_A01_6,EP_A01_7,EP_A01_8,EP_A01_9 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| `UC-01` | 서로 다른 조건의 거래처 견적서(박스 · 부가세 포함 · 외화)를 한 기준으로 통일하기 | 구현·검증 완료 | `src/basisbook/domain/estimation` | `POST /api/v1/estimates/from-file` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
-| `UC-02` | 4가지 가격 결정 기준(최저가 · 절사평균 · 최근 실거래가 · 표준단가표)으로 가견적 비교하기 | 구현·검증 완료 | `src/basisbook/domain/estimation` | `POST /api/v1/estimates/from-file` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
+| `UC-01` | 서로 다른 조건의 거래처 견적서(박스 · 부가세 포함 · 외화)를 한 기준으로 통일하기 | 구현·검증 완료 | `src/basisbook/domain/estimation` | `POST /api/v1/estimates/from-file`<br>`POST /api/v1/facts/compare` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
+| `UC-02` | 4가지 가격 결정 기준(최저가 · 절사평균 · 최근 실거래가 · 표준단가표)으로 가견적 비교하기 | 구현·검증 완료 | `src/basisbook/domain/estimation` | `POST /api/v1/estimates/from-file`<br>`POST /api/v1/estimates/compare-files` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
 | `UC-03` | 자재 손실률과 최소 발주 수량(MOQ)을 반영해 3구간(하한·기준·상한) 가견적 뽑기 | 구현·검증 완료 | `src/basisbook/domain/estimation` | `POST /api/v1/estimates/from-file` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
 | `UC-04` | 성수기 객실 점유율에 맞춘 하우스키핑 외주 인력과 운영 경비 산출하기 | 구현·검증 완료 | `src/basisbook/domain/estimation` | `POST /api/v1/estimates/from-file` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
 | `UC-06` | 타월 500장 요청을 '최소 필수 200장(P0)'과 '여유분 300장(P1)'으로 쪼개 배정하기 | 구현·검증 완료 | `src/basisbook/domain/budget_optimizer` | `POST /api/v1/budget/optimize` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |
@@ -660,7 +664,7 @@ flowchart LR
     ACT_A11["A11: 보안 · 개인정보 보호 책임자 · 내부 감사자"]
     ITEM_UC_11["UC-11: 환각 수치 · 만료 견적 · 예산 폭주 · 타 테넌트 무단 승인 차단하기<br/>[구현 완료]"]
     MOD_A11_1["모듈<br/>domain/policies"]
-    EP_A11_1["도메인 · CLI 전용"]
+    EP_A11_1["POST /api/v1/claims/verify"]
     ITEM_UC_27["UC-27: 개인정보 보호법·신용정보법 입구 HTTP 422 차단, 원문 비반사 및 국외이전(제2…<br/>[구현 완료]"]
     MOD_A11_2["모듈<br/>api/privacy_guard.py"]
     EP_A11_2["POST /api/v1/estimates/from-file"]
@@ -674,6 +678,7 @@ flowchart LR
     MOD_A11_4["모듈<br/>domain/audit_ledger"]
     EP_A11_7["GET /api/v1/audit/evidence-hashes"]
     EP_A11_8["GET /api/v1/history/calculations"]
+    EP_A11_9["POST /api/v1/history/compare"]
     ACT_A11 --> ITEM_UC_11
     ITEM_UC_11 --> MOD_A11_1
     MOD_A11_1 --> EP_A11_1
@@ -694,6 +699,7 @@ flowchart LR
     ITEM_UC_54 --> MOD_A11_4
     MOD_A11_4 --> EP_A11_7
     MOD_A11_4 --> EP_A11_8
+    MOD_A11_4 --> EP_A11_9
     classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
     classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
     classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
@@ -704,15 +710,15 @@ flowchart LR
     class ACT_A11 actorNode;
     class ITEM_UC_11,ITEM_UC_27,ITEM_UC_53,ITEM_UC_54 implemented;
     class MOD_A11_1,MOD_A11_2,MOD_A11_3,MOD_A11_4 moduleNode;
-    class EP_A11_1,EP_A11_2,EP_A11_3,EP_A11_4,EP_A11_5,EP_A11_6,EP_A11_7,EP_A11_8 routeNode;
+    class EP_A11_1,EP_A11_2,EP_A11_3,EP_A11_4,EP_A11_5,EP_A11_6,EP_A11_7,EP_A11_8,EP_A11_9 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| `UC-11` | 환각 수치 · 만료 견적 · 예산 폭주 · 타 테넌트 무단 승인 차단하기 | 구현·검증 완료 | `src/basisbook/domain/policies` | `도메인 · CLI 전용` | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |
+| `UC-11` | 환각 수치 · 만료 견적 · 예산 폭주 · 타 테넌트 무단 승인 차단하기 | 구현·검증 완료 | `src/basisbook/domain/policies` | `POST /api/v1/claims/verify` | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |
 | `UC-27` | 개인정보 보호법·신용정보법 입구 HTTP 422 차단, 원문 비반사 및 국외이전(제28조의8) 게이트 | 구현·검증 완료 | `src/basisbook/api/privacy_guard.py` | `POST /api/v1/estimates/from-file`<br>`POST /api/v1/hotel/operations/estimate`<br>`POST /api/v1/budget/optimize`<br>`POST /api/v1/procurement/classify` | [`test_privacy_and_compliance.py`](../../tests/unit/test_privacy_and_compliance.py) |
 | `UC-53` | 이용자 사전 고지 확인(HTTP 428) 및 인공지능 기본법 제31조 표시·고영향 AI 차단 통제 | 구현·검증 완료 | `src/basisbook/domain/compliance` | `GET /api/v1/compliance/notice`<br>`POST /api/v1/estimates/from-file`<br>`POST /api/v1/hotel/operations/estimate`<br>`POST /api/v1/budget/optimize`<br>`POST /api/v1/procurement/classify` | [`test_privacy_and_compliance.py`](../../tests/unit/test_privacy_and_compliance.py) |
-| `UC-54` | GCS Bucket Lock(3~5년) 비식별 검토·승인 증적 해시 원장 조회 및 감사 추적 | 구현·검증 완료 | `src/basisbook/domain/audit_ledger` | `GET /api/v1/audit/evidence-hashes`<br>`GET /api/v1/history/calculations` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
+| `UC-54` | GCS Bucket Lock(3~5년) 비식별 검토·승인 증적 해시 원장 조회 및 감사 추적 | 구현·검증 완료 | `src/basisbook/domain/audit_ledger` | `GET /api/v1/audit/evidence-hashes`<br>`GET /api/v1/history/calculations`<br>`POST /api/v1/history/compare` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
 
 ### A12. 외부 협업 15개 국가 전문자격사 (`3`건 · 구현 `3` / 예정 `0`)
 

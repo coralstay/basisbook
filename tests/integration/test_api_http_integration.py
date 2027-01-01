@@ -31,7 +31,7 @@ import unittest
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 SRC_ROOT = REPOSITORY_ROOT / "src"
@@ -356,6 +356,138 @@ class TestFastApiHttpIntegration(unittest.TestCase):
         wired_web_routes = set(re.findall(r"/api/v1/[a-zA-Z0-9_/-]+", workspace_js))
         unwired = [route for route in declared_api_routes if route not in wired_web_routes]
         self.assertEqual(unwired, [], f"API routes missing from src/basisbook/web/workspace.js: {unwired}")
+
+    def test_dynamic_sqlite_pack_override_multi_file_facts_claims_and_scenario_diff(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            db_file = Path(tmp_dir) / "option_a_integration.db"
+            app = create_app(db_path=db_file)
+            try:
+                # Register a brand-new municipality pack (INCHEON) in SQLite and verify immediate calculation impact
+                upsert = invoke_asgi(
+                    app,
+                    "POST",
+                    "/api/v1/ref-packs",
+                    json_payload={
+                        "pack_id": "kr_municipal_ordinance_incheon_2027",
+                        "domain_key": "remodeling_permit",
+                        "version": "2027.INCHEON",
+                        "effective_from": "2027-01-01",
+                        "effective_to": "2027-12-31",
+                        "authority_name": "인천광역시",
+                        "source_reference": "2027 인천 하수도·주차 조례 로컬 등록",
+                        "payload": {"sewerage_unit_fee_krw_per_ton": "2000000", "parking_sqm_per_slot": "120"},
+                    },
+                )
+                self.assertEqual(upsert.status_code, 200)
+
+                ordinance_resp = invoke_asgi(
+                    app,
+                    "POST",
+                    "/api/v1/permitting/regional-ordinance",
+                    headers={"X-Basisbook-Scenario-Name": quote("인천 2027 신규 조례안")},
+                    json_payload={
+                        "municipality_code": "INCHEON",
+                        "gross_floor_area_sqm": "2400",
+                        "estimated_daily_sewage_tons": "30",
+                        "distance_to_nearest_school_meters": 300,
+                    },
+                )
+                self.assertEqual(ordinance_resp.status_code, 200)
+                ord_body = ordinance_resp.json_body()
+                self.assertTrue(ord_body["ordinance_audit"]["is_verified_municipality"])
+                self.assertEqual(ord_body["ordinance_audit"]["estimated_sewerage_levy_krw"], "60000000")
+                self.assertEqual(ord_body["ordinance_audit"]["required_parking_slots"], 20)
+                self.assertTrue(any(p["pack_id"] == "kr_municipal_ordinance_incheon_2027" for p in ord_body["applied_reference_packs"]))
+
+                # Scenario A vs B comparison via SQLite v2 calculation_runs
+                run_a = invoke_asgi(
+                    app,
+                    "POST",
+                    "/api/v1/valuation/simulate",
+                    headers={"X-Basisbook-Scenario-Name": quote("A안 기준")},
+                    json_payload={"property_name": "호텔A", "room_count": 100, "stabilized_annual_noi_krw": "1800000000"},
+                )
+                run_b = invoke_asgi(
+                    app,
+                    "POST",
+                    "/api/v1/valuation/simulate",
+                    headers={"X-Basisbook-Scenario-Name": quote("B안 증액")},
+                    json_payload={"property_name": "호텔A", "room_count": 100, "stabilized_annual_noi_krw": "2400000000"},
+                )
+                self.assertEqual(run_a.status_code, 200)
+                self.assertEqual(run_b.status_code, 200)
+
+                hist = invoke_asgi(app, "GET", "/api/v1/history/calculations?domain_key=valuation").json_body()
+                self.assertEqual(hist["returned_count"], 2)
+                self.assertEqual(hist["runs"][0]["scenario_name"], "B안 증액")
+                self.assertEqual(hist["runs"][1]["input_payload"]["stabilized_annual_noi_krw"], "1800000000")
+
+                diff_resp = invoke_asgi(
+                    app,
+                    "POST",
+                    "/api/v1/history/compare",
+                    json_payload={
+                        "baseline_run_id": hist["runs"][1]["run_id"],
+                        "target_run_id": hist["runs"][0]["run_id"],
+                    },
+                )
+                self.assertEqual(diff_resp.status_code, 200)
+                self.assertGreater(diff_resp.json_body()["changed_field_count"], 0)
+
+                # Multi-file quote comparison (CSV + JSON)
+                multi_resp = invoke_asgi(
+                    app,
+                    "POST",
+                    "/api/v1/estimates/compare-files",
+                    json_payload={
+                        "item_name": "객실 타월",
+                        "requested_quantity": "100",
+                        "files": [
+                            {
+                                "filename": "a.csv",
+                                "raw_text": "vendor,unit_price,currency,unit,tax_mode,package_quantity,quoted_on_date,valid_until_date\nA,5000,KRW,EA,tax_excluded,1,2026-12-20,2027-06-30\n",
+                            },
+                            {
+                                "filename": "b.json",
+                                "raw_text": json.dumps([{"vendor": "B", "unit_price": "6600", "currency": "KRW", "unit": "EA", "tax_mode": "tax_included", "package_quantity": 1}]),
+                            },
+                        ],
+                    },
+                )
+                self.assertEqual(multi_resp.status_code, 200)
+                self.assertEqual(multi_resp.json_body()["total_candidate_count"], 2)
+
+                # Fact compatibility & Claim verification endpoints
+                fact_resp = invoke_asgi(
+                    app,
+                    "POST",
+                    "/api/v1/facts/compare",
+                    json_payload={
+                        "baseline_fact": {"fact_id": "F1", "metric_name": "rev", "entity_name": "H1", "exact_decimal_value": "1380", "unit_name": "KRW", "currency_code": "KRW"},
+                        "target_fact": {"fact_id": "F2", "metric_name": "rev", "entity_name": "H1", "exact_decimal_value": "1", "unit_name": "KRW", "currency_code": "USD"},
+                        "explicit_currency_exchange_rate": "1380",
+                    },
+                )
+                self.assertEqual(fact_resp.status_code, 200)
+                self.assertTrue(fact_resp.json_body()["compatibility"]["is_directly_comparable"])
+
+                claim_resp = invoke_asgi(
+                    app,
+                    "POST",
+                    "/api/v1/claims/verify",
+                    json_payload={
+                        "numeric_facts": [{"fact_id": "F1", "metric_name": "rev", "entity_name": "H1", "exact_decimal_value": "100", "unit_name": "KRW"}],
+                        "draft_claims": [
+                            {"claim_text": "grounded", "claimed_decimal_value": "100", "claimed_unit_name": "KRW", "referenced_fact_ids": ["F1"]},
+                            {"claim_text": "hallucinated", "claimed_decimal_value": "999", "claimed_unit_name": "KRW", "referenced_fact_ids": []},
+                        ],
+                    },
+                )
+                self.assertEqual(claim_resp.status_code, 200)
+                self.assertFalse(claim_resp.json_body()["verification_report"]["is_all_claims_verified"])
+                self.assertEqual(claim_resp.json_body()["verification_report"]["unverified_claim_count"], 1)
+            finally:
+                app.state.local_database.close()
 
 
 if __name__ == "__main__":

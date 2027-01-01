@@ -19,7 +19,7 @@ updated_date: '2027-01-01'
 [![단위 테스트](docs/badges/tests.svg)](docs/docsync/VERIFICATION.md)
 
 <!-- docsync:start id="verification.summary" -->
-> **표준 문서일치 요약 (`docsync v2`)**: 종합 판정 **`PASS`** · `단위 테스트 89/89` (`3 스위트`) · `ruff 위반 0건` · `gitleaks 유출 0건` · `source-header 종료 코드 0` — [표준 실측 리포트](docs/docsync/VERIFICATION.md)
+> **표준 문서일치 요약 (`docsync v2`)**: 종합 판정 **`PASS`** · `단위 테스트 90/90` (`3 스위트`) · `ruff 위반 0건` · `gitleaks 유출 0건` · `source-header 종료 코드 0` — [표준 실측 리포트](docs/docsync/VERIFICATION.md)
 <!-- docsync:end id="verification.summary" -->
 
 - **진행 상황 (로컬 전용 운영 기준 완성)**: 구현·검증 완료 — 15대 비즈니스 액터 69개 유즈케이스(`UC-01`~`69`, `PLANNED 0`건) 및 2대 운영 액터 8개 유즈케이스(`OPS-01`~`08`, `PLANNED 0`건) 전량 구현, 로컬 `SQLite 3` 영속 데이터베이스(WAL 모드·버전 마이그레이션·비식별 SHA-256 해시 체인 원장·계산 이력·2027 기준 팩), 로컬 전용 `127.0.0.1` 워크스페이스(`/hub`·`/shop`·`/ops`·`/partner`·`/audit`), 개인정보·고영향 AI HTTP 422 비반사 차단 및 HTTP 428 사전 고지 게이트, 3계층 정형명세(`Alloy 6` 9/9 + `TLA+ TLC` 1,600상태 + `Z3` 6/6 `unsat`), 정적 Mermaid SVG 25장, GitHub Pages 자동 동기화. Google Cloud Platform 배포는 유휴(`$0`) 상태로 두고 로컬(`127.0.0.1:8000`)에서만 실행.

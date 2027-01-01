@@ -29,7 +29,7 @@
     "src/basisbook/domain/variance_analytics"
   ],
   "tracked_symbol_count": 87,
-  "tracked_route_count": 48,
+  "tracked_route_count": 52,
   "symbols": {
     "scripts/run_estimate_demo.py::build_sample_requests": {
       "signature": "def build_sample_requests() -> tuple[EstimateLineRequest, ...]",
@@ -416,8 +416,8 @@
       ]
     },
     "src/basisbook/domain/hotel_operations/engine.py::calculate_employer_payroll_breakdown": {
-      "signature": "def calculate_employer_payroll_breakdown(company_size_tier: CompanySizeTier=CompanySizeTier.UNDER_150, include_severance_accrual: bool=True) -> EmployerPayrollBreakdown",
-      "ast_sha256": "5ccb0dde3acb0e67e9dd2e306de77a085144c19a319309d5b29af3e86eab9595",
+      "signature": "def calculate_employer_payroll_breakdown(company_size_tier: CompanySizeTier=CompanySizeTier.UNDER_150, include_severance_accrual: bool=True, payroll_rate_overrides: Mapping[str, Decimal] | None=None) -> EmployerPayrollBreakdown",
+      "ast_sha256": "7d8a6f077201bd3acc52f0d50a7c051d733daacc8941b9df412d54ec40b77616",
       "use_cases": [
         "UC-13"
       ]
@@ -437,8 +437,8 @@
       ]
     },
     "src/basisbook/domain/hotel_operations/engine.py::estimate_hotel_monthly_operations": {
-      "signature": "def estimate_hotel_monthly_operations(profile: HotelPropertyProfile) -> HotelMonthlyBudgetEstimate",
-      "ast_sha256": "3ed5169092840b763ee7c1c6f9b19b4ee6945b6d92f2e318ece313599a8345f0",
+      "signature": "def estimate_hotel_monthly_operations(profile: HotelPropertyProfile, *, payroll_rate_overrides: Mapping[str, Decimal] | None=None) -> HotelMonthlyBudgetEstimate",
+      "ast_sha256": "779ace0c7f4f4d0a3b20cdde07e275bb3c37734b981a0b0f4cd4ca7d0ab12e1d",
       "use_cases": [
         "UC-13"
       ]
@@ -487,8 +487,8 @@
       ]
     },
     "src/basisbook/domain/labor_hr_kr/payroll.py::project_korea_payroll_2026_to_2033": {
-      "signature": "def project_korea_payroll_2026_to_2033(groups: Sequence[AnonymousWageGroupInput], *, start_year: int=2026, end_year: int=2033) -> PayrollProjectionReport",
-      "ast_sha256": "2427318b02fd597390b275c53cf5c2847a6ae5a046f39a6f356f6abd78644bec",
+      "signature": "def project_korea_payroll_2026_to_2033(groups: Sequence[AnonymousWageGroupInput], *, start_year: int=2026, end_year: int=2033, social_rate_overrides: Mapping[str, Decimal] | None=None) -> PayrollProjectionReport",
+      "ast_sha256": "d104aab04f045818aa0a088a88714d7e6eb87fc178e468e682d40ba0a81af53f",
       "use_cases": [
         "UC-23"
       ]
@@ -580,8 +580,8 @@
       ]
     },
     "src/basisbook/domain/remodeling_permit/ordinance_and_audit.py::evaluate_regional_ordinance_and_site_risks": {
-      "signature": "def evaluate_regional_ordinance_and_site_risks(input_data: RegionalOrdinanceInput) -> RegionalOrdinanceReport",
-      "ast_sha256": "f4745aeb2720437ffea1fec4a96b273150376e7d6938ae9ebe316aba81e1ec3a",
+      "signature": "def evaluate_regional_ordinance_and_site_risks(input_data: RegionalOrdinanceInput, *, custom_ordinance_packs: Mapping[str, Mapping[str, Decimal | str]] | None=None) -> RegionalOrdinanceReport",
+      "ast_sha256": "db8699b8744b59ef42ec641eccf3d07fd94285ceb8e6137e9dc50a58a46afe4a",
       "use_cases": [
         "UC-21"
       ]
@@ -785,6 +785,14 @@
         "UC-53"
       ]
     },
+    "POST /api/v1/claims/verify": {
+      "handler": "post_verify_numeric_claims",
+      "signature": "def post_verify_numeric_claims(payload: ClaimVerificationApiRequest) -> dict[str, Any]",
+      "ast_sha256": "b4a92fc2581fa4a6fadc0e672c636b412f17e071be0060c8c8553e3b67dcbe7e",
+      "use_cases": [
+        "UC-11"
+      ]
+    },
     "POST /api/v1/commerce/bundle/estimate": {
       "handler": "post_commerce_bundle_estimate",
       "signature": "def post_commerce_bundle_estimate(payload: VenueBundleEstimateApiRequest) -> dict[str, Any]",
@@ -807,6 +815,14 @@
         "UC-59",
         "UC-63",
         "UC-65"
+      ]
+    },
+    "POST /api/v1/estimates/compare-files": {
+      "handler": "post_compare_multi_file_estimates",
+      "signature": "def post_compare_multi_file_estimates(payload: MultiFileEstimateCompareApiRequest) -> dict[str, Any]",
+      "ast_sha256": "3a5e388390e9c1ec0510d4c807a82dc8abca395f6497395acd171eafcea27183",
+      "use_cases": [
+        "UC-02"
       ]
     },
     "POST /api/v1/estimates/expiry-audit": {
@@ -875,6 +891,14 @@
         "UC-18"
       ]
     },
+    "POST /api/v1/facts/compare": {
+      "handler": "post_compare_numeric_facts",
+      "signature": "def post_compare_numeric_facts(payload: FactComparisonApiRequest) -> dict[str, Any]",
+      "ast_sha256": "b5539b7ed21d751f5521864e58ec4be9a3e6cf8442ca3200697c7b8e199f6944",
+      "use_cases": [
+        "UC-01"
+      ]
+    },
     "POST /api/v1/finops/security-baseline": {
       "handler": "post_finops_security_baseline",
       "signature": "def post_finops_security_baseline(payload: SecurityBaselineApiRequest) -> dict[str, Any]",
@@ -899,6 +923,14 @@
         "UC-15"
       ]
     },
+    "POST /api/v1/history/compare": {
+      "handler": "post_compare_calculation_history",
+      "signature": "def post_compare_calculation_history(payload: HistoryCompareApiRequest) -> dict[str, Any]",
+      "ast_sha256": "1c726c1102d624bd39f9d64ca643633989183d8707d4172640e00715a7103971",
+      "use_cases": [
+        "UC-54"
+      ]
+    },
     "POST /api/v1/hotel/channels/net-revpar": {
       "handler": "post_hotel_channels_net_revpar",
       "signature": "def post_hotel_channels_net_revpar(payload: ChannelComparisonApiRequest) -> dict[str, Any]",
@@ -918,7 +950,7 @@
     "POST /api/v1/hotel/operations/estimate": {
       "handler": "post_hotel_operations_estimate",
       "signature": "def post_hotel_operations_estimate(payload: HotelOperationsEstimateRequest) -> dict[str, Any]",
-      "ast_sha256": "7b0cf81af53743c1879e5fd4a739d5fb5e4da7938502df1724404318c43d733f",
+      "ast_sha256": "cb7ed5d55cf7ca88f61bd170daa24ec9d05b36c3349883ead98a4564c006afa5",
       "use_cases": [
         "UC-13",
         "UC-14",
@@ -954,7 +986,7 @@
     "POST /api/v1/labor/payroll-projection": {
       "handler": "post_labor_payroll_projection",
       "signature": "def post_labor_payroll_projection(payload: PayrollProjectionApiRequest) -> dict[str, Any]",
-      "ast_sha256": "edc1255a9a5be74ef3b8db3c6574bac8ce434f300b46d3cf4d255d0cf8e41d19",
+      "ast_sha256": "8f22e40650132f8a21fcb082345577fd6775944cb82a658c93a10ba36da6f000",
       "use_cases": [
         "UC-23"
       ]
@@ -978,7 +1010,7 @@
     "POST /api/v1/permitting/regional-ordinance": {
       "handler": "post_permitting_regional_ordinance",
       "signature": "def post_permitting_regional_ordinance(payload: RegionalOrdinanceApiRequest) -> dict[str, Any]",
-      "ast_sha256": "a72d5e1524bbae0513e7071c998eb778ad0fb81f2144d794ff196e78477991a3",
+      "ast_sha256": "eff72dc8c447affe69a46e10b0201038d7a4fd7df5208b3e3bda75e4f488386b",
       "use_cases": [
         "UC-21"
       ]

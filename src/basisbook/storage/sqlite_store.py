@@ -31,9 +31,10 @@ import tempfile
 import threading
 import uuid
 import weakref
-from collections.abc import Mapping
-from dataclasses import dataclass
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
@@ -50,12 +51,13 @@ from basisbook.ref_packs.registry import (
     compute_reference_pack_sha256,
 )
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 DEFAULT_DB_RELATIVE_PATH = Path(".local") / "share" / "basisbook" / "basisbook.db"
 _SHA256_HEX_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 _HOME_PATH_RE = re.compile(r"^/(?:Users|home)/[^/]+")
 _MAX_HISTORY_QUERY_LIMIT = 500
 _MAX_SUMMARY_JSON_CHARS = 8_000
+_MAX_INPUT_JSON_CHARS = 16_000
 
 _MIGRATION_V1_STATEMENTS: tuple[str, ...] = (
     """
@@ -124,7 +126,7 @@ _MIGRATION_V1_STATEMENTS: tuple[str, ...] = (
 
 @dataclass(frozen=True, slots=True)
 class CalculationRunRecord:
-    """Single persisted de-identified calculation history record."""
+    """Single persisted de-identified calculation history record with replayable input and scenario metadata."""
 
     run_id: str
     request_id: str
@@ -135,6 +137,9 @@ class CalculationRunRecord:
     artifact_sha256_hex: str
     payload_summary: dict[str, Any]
     created_at_utc: str
+    scenario_name: str = ""
+    tags: tuple[str, ...] = ()
+    input_payload: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True, slots=True)
@@ -229,6 +234,66 @@ def _summarize_payload_safely(payload: Mapping[str, Any]) -> str:
     return json.dumps(trimmed, ensure_ascii=False, sort_keys=True)
 
 
+def _serialize_input_safely(input_payload: Mapping[str, Any] | None) -> str:
+    if not input_payload:
+        return "{}"
+    serialized = json.dumps(dict(input_payload), ensure_ascii=False, sort_keys=True, default=str)
+    if len(serialized) <= _MAX_INPUT_JSON_CHARS:
+        return serialized
+    trimmed = {"truncated": True, "top_level_keys": sorted(str(key) for key in input_payload)}
+    return json.dumps(trimmed, ensure_ascii=False, sort_keys=True)
+
+
+def _try_parse_decimal(raw_value: Any) -> Decimal | None:
+    if isinstance(raw_value, bool) or raw_value is None:
+        return None
+    if isinstance(raw_value, (int, float, Decimal)):
+        return Decimal(str(raw_value))
+    if isinstance(raw_value, str):
+        candidate = raw_value.strip()
+        if not candidate or len(candidate) > 40:
+            return None
+        try:
+            parsed = Decimal(candidate)
+            return parsed if parsed.is_finite() else None
+        except InvalidOperation:
+            return None
+    return None
+
+
+def _flatten_metrics(prefix: str, value: Any, out: dict[str, Any]) -> None:
+    if isinstance(value, Mapping):
+        for key, child in value.items():
+            key_str = str(key)
+            if key_str in {"deterministic_hash_sha256", "artifact_sha256_hex", "markdown"}:
+                continue
+            next_prefix = f"{prefix}.{key_str}" if prefix else key_str
+            _flatten_metrics(next_prefix, child, out)
+    elif isinstance(value, list):
+        out[f"{prefix}._count"] = len(value)
+    else:
+        out[prefix] = value
+
+
+def _build_run_record_from_row(row: sqlite3.Row) -> CalculationRunRecord:
+    raw_tags = json.loads(str(row["tags_json"])) if row["tags_json"] else []
+    raw_input = json.loads(str(row["input_payload_json"])) if row["input_payload_json"] else {}
+    return CalculationRunRecord(
+        run_id=str(row["run_id"]),
+        request_id=str(row["request_id"]),
+        domain_key=str(row["domain_key"]),
+        route_path=str(row["route_path"]),
+        notice_version=str(row["notice_version"]),
+        data_effective_date=str(row["data_effective_date"]),
+        artifact_sha256_hex=str(row["artifact_sha256_hex"]),
+        payload_summary=json.loads(str(row["payload_summary_json"])),
+        created_at_utc=str(row["created_at_utc"]),
+        scenario_name=str(row["scenario_name"] or ""),
+        tags=tuple(str(tag) for tag in raw_tags),
+        input_payload=raw_input if isinstance(raw_input, dict) else {},
+    )
+
+
 class LocalSqliteDatabase:
     """Thread-safe local SQLite 3 database with WAL mode, versioned migrations, and ACID persistence."""
 
@@ -307,7 +372,25 @@ class LocalSqliteDatabase:
                 INSERT OR IGNORE INTO schema_migrations (version, applied_at_utc, description)
                 VALUES (?, ?, ?)
                 """,
-                (SCHEMA_VERSION, now_utc, "Initial audit_evidence_entries, calculation_runs, reference_packs schema"),
+                (1, now_utc, "Initial audit_evidence_entries, calculation_runs, reference_packs schema"),
+            )
+            existing_columns = {
+                str(row["name"])
+                for row in self._connection.execute("PRAGMA table_info(calculation_runs)").fetchall()
+            }
+            for col_name, col_ddl in (
+                ("scenario_name", "TEXT NOT NULL DEFAULT ''"),
+                ("tags_json", "TEXT NOT NULL DEFAULT '[]'"),
+                ("input_payload_json", "TEXT NOT NULL DEFAULT '{}'"),
+            ):
+                if col_name not in existing_columns:
+                    self._connection.execute(f"ALTER TABLE calculation_runs ADD COLUMN {col_name} {col_ddl}")
+            self._connection.execute(
+                """
+                INSERT OR IGNORE INTO schema_migrations (version, applied_at_utc, description)
+                VALUES (?, ?, ?)
+                """,
+                (SCHEMA_VERSION, now_utc, "Add scenario_name, tags_json, and input_payload_json to calculation_runs"),
             )
             self._connection.execute("COMMIT")
         except Exception:
@@ -470,11 +553,18 @@ class LocalSqliteDatabase:
         artifact_sha256_hex: str,
         payload_summary: Mapping[str, Any],
         created_at_utc: str | None = None,
+        scenario_name: str = "",
+        tags: Sequence[str] = (),
+        input_payload: Mapping[str, Any] | None = None,
     ) -> CalculationRunRecord:
-        """Persist a de-identified calculation summary record into calculation_runs."""
+        """Persist a de-identified calculation summary and replayable input into calculation_runs."""
         run_id = f"run-{uuid.uuid4().hex[:16]}"
         timestamp_utc = created_at_utc or datetime.now(tz=UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
         summary_json = _summarize_payload_safely(payload_summary)
+        cleaned_scenario = scenario_name.strip()[:120]
+        cleaned_tags = tuple(tag.strip()[:40] for tag in tags if tag.strip())[:10]
+        tags_json = json.dumps(list(cleaned_tags), ensure_ascii=False)
+        input_json = _serialize_input_safely(input_payload)
         with self._lock:
             self._connection.execute("BEGIN IMMEDIATE")
             try:
@@ -482,8 +572,9 @@ class LocalSqliteDatabase:
                     """
                     INSERT INTO calculation_runs (
                         run_id, request_id, domain_key, route_path, notice_version,
-                        data_effective_date, artifact_sha256_hex, payload_summary_json, created_at_utc
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        data_effective_date, artifact_sha256_hex, payload_summary_json,
+                        created_at_utc, scenario_name, tags_json, input_payload_json
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         run_id,
@@ -495,6 +586,9 @@ class LocalSqliteDatabase:
                         artifact_sha256_hex.strip().lower(),
                         summary_json,
                         timestamp_utc,
+                        cleaned_scenario,
+                        tags_json,
+                        input_json,
                     ),
                 )
                 self._connection.execute("COMMIT")
@@ -511,7 +605,25 @@ class LocalSqliteDatabase:
             artifact_sha256_hex=artifact_sha256_hex.strip().lower(),
             payload_summary=json.loads(summary_json),
             created_at_utc=timestamp_utc,
+            scenario_name=cleaned_scenario,
+            tags=cleaned_tags,
+            input_payload=json.loads(input_json),
         )
+
+    def get_calculation_run(self, run_id: str) -> CalculationRunRecord | None:
+        """Fetch a single persisted calculation run by run_id."""
+        with self._lock:
+            row = self._connection.execute(
+                """
+                SELECT run_id, request_id, domain_key, route_path, notice_version,
+                       data_effective_date, artifact_sha256_hex, payload_summary_json,
+                       created_at_utc, scenario_name, tags_json, input_payload_json
+                FROM calculation_runs
+                WHERE run_id = ?
+                """,
+                (run_id.strip(),),
+            ).fetchone()
+        return _build_run_record_from_row(row) if row else None
 
     def query_calculation_runs(
         self,
@@ -527,7 +639,8 @@ class LocalSqliteDatabase:
                 rows = self._connection.execute(
                     """
                     SELECT run_id, request_id, domain_key, route_path, notice_version,
-                           data_effective_date, artifact_sha256_hex, payload_summary_json, created_at_utc
+                           data_effective_date, artifact_sha256_hex, payload_summary_json,
+                           created_at_utc, scenario_name, tags_json, input_payload_json
                     FROM calculation_runs
                     WHERE LOWER(domain_key) = LOWER(?)
                     ORDER BY rowid DESC
@@ -539,27 +652,129 @@ class LocalSqliteDatabase:
                 rows = self._connection.execute(
                     """
                     SELECT run_id, request_id, domain_key, route_path, notice_version,
-                           data_effective_date, artifact_sha256_hex, payload_summary_json, created_at_utc
+                           data_effective_date, artifact_sha256_hex, payload_summary_json,
+                           created_at_utc, scenario_name, tags_json, input_payload_json
                     FROM calculation_runs
                     ORDER BY rowid DESC
                     LIMIT ?
                     """,
                     (limit,),
                 ).fetchall()
-        return tuple(
-            CalculationRunRecord(
-                run_id=str(row["run_id"]),
-                request_id=str(row["request_id"]),
-                domain_key=str(row["domain_key"]),
-                route_path=str(row["route_path"]),
-                notice_version=str(row["notice_version"]),
-                data_effective_date=str(row["data_effective_date"]),
-                artifact_sha256_hex=str(row["artifact_sha256_hex"]),
-                payload_summary=json.loads(str(row["payload_summary_json"])),
-                created_at_utc=str(row["created_at_utc"]),
+        return tuple(_build_run_record_from_row(row) for row in rows)
+
+    def compare_calculation_runs(self, baseline_run_id: str, target_run_id: str) -> dict[str, Any]:
+        """Compute deterministic field-by-field and Decimal numeric deltas between two saved runs."""
+        baseline = self.get_calculation_run(baseline_run_id)
+        if baseline is None:
+            raise KeyError(f"Unknown baseline run_id: {baseline_run_id}")
+        target = self.get_calculation_run(target_run_id)
+        if target is None:
+            raise KeyError(f"Unknown target run_id: {target_run_id}")
+
+        base_flat: dict[str, Any] = {}
+        target_flat: dict[str, Any] = {}
+        _flatten_metrics("", baseline.payload_summary, base_flat)
+        _flatten_metrics("", target.payload_summary, target_flat)
+
+        diffs: list[dict[str, Any]] = []
+        for field_key in sorted(set(base_flat.keys()) | set(target_flat.keys())):
+            left_val = base_flat.get(field_key)
+            right_val = target_flat.get(field_key)
+            if left_val == right_val:
+                continue
+            entry: dict[str, Any] = {
+                "field": field_key,
+                "baseline_value": left_val,
+                "target_value": right_val,
+            }
+            left_dec = _try_parse_decimal(left_val)
+            right_dec = _try_parse_decimal(right_val)
+            if left_dec is not None and right_dec is not None:
+                entry["numeric_delta"] = str(right_dec - left_dec)
+            diffs.append(entry)
+
+        return {
+            "baseline_run_id": baseline.run_id,
+            "baseline_scenario_name": baseline.scenario_name,
+            "baseline_route": baseline.route_path,
+            "target_run_id": target.run_id,
+            "target_scenario_name": target.scenario_name,
+            "target_route": target.route_path,
+            "same_route": baseline.route_path == target.route_path,
+            "changed_field_count": len(diffs),
+            "differences": diffs[:200],
+        }
+
+    def backup_to_file(self, destination_path: str | Path) -> dict[str, Any]:
+        """Create an ACID WAL-consistent SQLite backup snapshot with 0600 permissions and SHA-256 digest."""
+        dest_file = Path(destination_path).expanduser().resolve()
+        dest_file.parent.mkdir(parents=True, exist_ok=True)
+        with contextlib.suppress(OSError):
+            os.chmod(dest_file.parent, 0o700)
+        with self._lock:
+            backup_conn = sqlite3.connect(str(dest_file))
+            try:
+                self._connection.backup(backup_conn)
+            finally:
+                backup_conn.close()
+        with contextlib.suppress(OSError):
+            os.chmod(dest_file, 0o600)
+        digest = hashlib.sha256(dest_file.read_bytes()).hexdigest()
+        return {
+            "status": "BACKED_UP",
+            "source_display_path": self.display_path,
+            "backup_display_path": _sanitize_display_path(str(dest_file)),
+            "bytes": dest_file.stat().st_size,
+            "sha256_hex": digest,
+        }
+
+    def restore_from_backup(self, backup_path: str | Path) -> DatabaseStatusSummary:
+        """Verify backup SQLite integrity and SHA-256 hash chain before atomically restoring into this DB."""
+        source_file = Path(backup_path).expanduser().resolve()
+        if not source_file.is_file():
+            raise FileNotFoundError(f"Backup SQLite file not found: {source_file}")
+        probe_conn = sqlite3.connect(str(source_file))
+        probe_conn.row_factory = sqlite3.Row
+        try:
+            integrity = probe_conn.execute("PRAGMA integrity_check").fetchone()
+            if not integrity or str(integrity[0]).lower() != "ok":
+                raise ValueError(f"Backup SQLite failed PRAGMA integrity_check: {integrity}")
+            probe_rows = probe_conn.execute(
+                """
+                SELECT sequence_number, request_id, domain_key, route_path, notice_version,
+                       data_effective_date, artifact_sha256_hex, recorded_at_utc,
+                       retention_policy_years, previous_chain_sha256, entry_chain_sha256
+                FROM audit_evidence_entries
+                ORDER BY sequence_number ASC
+                """
+            ).fetchall()
+            probe_entries = tuple(
+                AuditEvidenceEntry(
+                    sequence_number=int(row["sequence_number"]),
+                    request_id=str(row["request_id"]),
+                    domain_key=str(row["domain_key"]),
+                    route_path=str(row["route_path"]),
+                    notice_version=str(row["notice_version"]),
+                    data_effective_date=str(row["data_effective_date"]),
+                    artifact_sha256_hex=str(row["artifact_sha256_hex"]),
+                    recorded_at_utc=str(row["recorded_at_utc"]),
+                    retention_policy_years=int(row["retention_policy_years"]),
+                    previous_chain_sha256=str(row["previous_chain_sha256"]),
+                    entry_chain_sha256=str(row["entry_chain_sha256"]),
+                )
+                for row in probe_rows
             )
-            for row in rows
-        )
+            chain_check = verify_audit_hash_chain(probe_entries)
+            if not chain_check.is_chain_valid:
+                raise ValueError(
+                    f"Refusing to restore tampered backup: broken sequences {chain_check.broken_sequence_numbers}"
+                )
+            with self._lock:
+                probe_conn.backup(self._connection)
+                self._apply_migrations()
+        finally:
+            probe_conn.close()
+        return self.get_database_status()
 
     def list_reference_packs(self) -> tuple[ReferencePackEntry, ...]:
         """Load all persisted effective-date versioned reference packs from SQLite."""

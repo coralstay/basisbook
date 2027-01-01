@@ -89,6 +89,37 @@ def _run_db_status(parsed_args: argparse.Namespace) -> int:
     return 0 if status.is_audit_chain_valid else 1
 
 
+def _run_db_backup(parsed_args: argparse.Namespace) -> int:
+    database = LocalSqliteDatabase(parsed_args.db or None)
+    try:
+        report = database.backup_to_file(parsed_args.destination)
+    finally:
+        database.close()
+    if parsed_args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        print(f"[PASS] sqlite3 backup written: {report['backup_display_path']} ({report['bytes']} bytes)")
+    return 0
+
+
+def _run_db_restore(parsed_args: argparse.Namespace) -> int:
+    database = LocalSqliteDatabase(parsed_args.db or None)
+    try:
+        status = database.restore_from_backup(parsed_args.source)
+    finally:
+        database.close()
+    payload = asdict(status)
+    if parsed_args.json:
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+    else:
+        print(
+            f"[PASS] sqlite3 restored: path={status.display_path} "
+            f"audit_entries={status.audit_entry_count} runs={status.calculation_run_count} "
+            f"chain_valid={status.is_audit_chain_valid}"
+        )
+    return 0 if status.is_audit_chain_valid else 1
+
+
 def _run_ref_packs_audit(parsed_args: argparse.Namespace) -> int:
     target_date = date.fromisoformat(parsed_args.date) if parsed_args.date else date.today()
     database = LocalSqliteDatabase(parsed_args.db or None)
@@ -134,6 +165,18 @@ def build_argument_parser() -> argparse.ArgumentParser:
     db_status_parser.add_argument("--db", default="")
     db_status_parser.add_argument("--json", action="store_true")
     db_status_parser.set_defaults(handler=_run_db_status)
+
+    db_backup_parser = db_subparsers.add_parser("backup", help="Create a WAL-consistent SQLite backup snapshot.")
+    db_backup_parser.add_argument("destination", help="Destination backup .db file path.")
+    db_backup_parser.add_argument("--db", default="")
+    db_backup_parser.add_argument("--json", action="store_true")
+    db_backup_parser.set_defaults(handler=_run_db_backup)
+
+    db_restore_parser = db_subparsers.add_parser("restore", help="Verify hash chain and restore a SQLite backup.")
+    db_restore_parser.add_argument("source", help="Source backup .db file path to restore.")
+    db_restore_parser.add_argument("--db", default="")
+    db_restore_parser.add_argument("--json", action="store_true")
+    db_restore_parser.set_defaults(handler=_run_db_restore)
 
     packs_parser = subparsers.add_parser("ref-packs", help="Audit SQLite-persisted statutory reference packs.")
     packs_subparsers = packs_parser.add_subparsers(dest="packs_command", required=True)

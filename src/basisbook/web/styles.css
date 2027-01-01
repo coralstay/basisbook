@@ -591,3 +591,71 @@ body {
   justify-content: space-between;
   gap: 8px;
 }
+
+.details-json {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.details-json > summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin-top: 10px;
+}
+
+.diff-table th,
+.diff-table td {
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.diff-table th {
+  background: var(--surface-alt);
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #111827;
+  }
+
+  .topbar,
+  .token-bar,
+  .subtab-bar,
+  .preset-grid,
+  .actions-row,
+  form,
+  details,
+  .workspace-grid > div {
+    display: none !important;
+  }
+
+  .workspace-grid {
+    display: block !important;
+  }
+
+  .card,
+  .compliance-box {
+    border: 1px solid #9ca3af;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .code-block {
+    max-height: none;
+    background: #f9fafb;
+    color: #111827;
+    border: 1px solid #d1d5db;
+  }
+}
