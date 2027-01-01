@@ -9,7 +9,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
   "counts": {
     "domain_python_files": 71,
     "src_python_files": 86,
-    "test_python_files": 13,
+    "test_python_files": 14,
     "script_python_files": 25,
     "adr_files": 2,
     "use_cases": 69,
@@ -3276,7 +3276,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "tests/unit/test_domain_policies.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_domain_policies.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 24,
+      "captured_duration_millis": 33,
       "captured_output": "test_comparison_blocks_currency_period_and_basis_mismatch (tests.unit.test_domain_policies.TestDomainPolicies.test_comparison_blocks_currency_period_and_basis_mismatch) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3297,7 +3297,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/policies/claim_verification_policy.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/claim_verification_policy.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 0,
+      "captured_duration_millis": 1,
       "captured_output": "test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers (tests.unit.test_domain_policies.TestDomainPolicies.test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3339,8 +3339,8 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/ports/control_ports.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 78,
-      "captured_output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.077s\n\nOK"
+      "captured_duration_millis": 132,
+      "captured_output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.132s\n\nOK"
     },
     {
       "id": "05-onboarding-ssot-security-gate",
@@ -3360,7 +3360,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "scripts/build_site.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/scripts/build_site.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 6,
+      "captured_duration_millis": 8,
       "captured_output": "test_real_catalog_passes_validation_and_cli_check (scripts.test_tech_stack_docs.TestTechStackDocs.test_real_catalog_passes_validation_and_cli_check) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK"
     },
     {
@@ -3402,7 +3402,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "tests/unit/test_estimation_engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_estimation_engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 1,
+      "captured_duration_millis": 0,
       "captured_output": "test_007_triggers_human_approval_on_ungrounded_expired_or_threshold (tests.unit.test_estimation_engine.TestEstimationEngine.test_007_triggers_human_approval_on_ungrounded_expired_or_threshold) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3423,7 +3423,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 2,
+      "captured_duration_millis": 3,
       "captured_output": "test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3486,7 +3486,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "tests/unit/test_hotel_operations_engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_operations_engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 0,
+      "captured_duration_millis": 1,
       "captured_output": "test_112_star_rating_and_legionella_compliance_audit (tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_112_star_rating_and_legionella_compliance_audit) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3507,7 +3507,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ingestion/deterministic_parsers.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 1,
+      "captured_duration_millis": 2,
       "captured_output": "test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance (tests.unit.test_input_format_and_parsers.TestInputFormatAndParsers.test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
