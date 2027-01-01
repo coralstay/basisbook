@@ -6,6 +6,22 @@
   "schema_version": 1,
   "snapshots": [
     {
+      "id": "coverage",
+      "kind": "coverage.v1",
+      "metrics": {
+        "branch_percent": 73.42,
+        "branches_covered": 859,
+        "branches_total": 1170,
+        "combined_percent": 88.91,
+        "line_percent": 91.48,
+        "lines_covered": 6452,
+        "lines_total": 7053,
+        "min_score_percent": 80.0
+      },
+      "status": "PASS",
+      "title": "파이썬 줄·분기 커버리지 (coverage.py)"
+    },
+    {
       "id": "gitleaks",
       "kind": "security_findings.v1",
       "metrics": {
@@ -48,10 +64,10 @@
       "metrics": {
         "errors": 0,
         "failures": 0,
-        "passed": 90,
+        "passed": 100,
         "skipped": 0,
         "suites": 3,
-        "tests": 90
+        "tests": 100
       },
       "status": "PASS",
       "title": "도메인 코어 및 동기화 스크립트 단위 테스트 (JUnit XML)"
