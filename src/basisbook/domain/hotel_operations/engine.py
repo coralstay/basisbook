@@ -5,7 +5,7 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 호텔 성급·객실 수·점유율·세탁 방식·설비 현황을 넣으면 보유 도서(USALI 12판·2026 관광호텔 등급평가지표·
 #   질병관리청 2026 레지오넬라 지침·공정위 내용연수)와 2026 공표 노무·4대보험 기준으로 월간 운영 가견적과
@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Mapping
 from decimal import ROUND_CEILING, ROUND_HALF_UP, Decimal
 
 from basisbook.domain.budget_optimizer.models import (
@@ -87,18 +88,23 @@ def _percent_of(numerator: Decimal, denominator: Decimal) -> Decimal:
 def calculate_employer_payroll_breakdown(
     company_size_tier: CompanySizeTier = CompanySizeTier.UNDER_150,
     include_severance_accrual: bool = True,
+    payroll_rate_overrides: Mapping[str, Decimal] | None = None,
 ) -> EmployerPayrollBreakdown:
-    """Compute exact 2026 South Korea employer statutory payroll burden multiplier for hospitality."""
+    """Compute exact South Korea employer statutory payroll burden multiplier (with optional SQLite pack overrides)."""
     rates = KOREA_2026_HOTEL_PAYROLL_RATES
-    long_term_care_rate = (rates.employer_health_insurance_rate * rates.long_term_care_ratio_of_health).quantize(
+    overrides = payroll_rate_overrides or {}
+    pension_rate = overrides.get("national_pension_employer_rate", rates.employer_national_pension_rate)
+    health_rate = overrides.get("health_insurance_employer_rate", rates.employer_health_insurance_rate)
+    ltc_ratio = overrides.get("long_term_care_ratio_of_health", rates.long_term_care_ratio_of_health)
+    long_term_care_rate = (health_rate * ltc_ratio).quantize(
         Decimal("0.000001"),
         rounding=ROUND_HALF_UP,
     )
     employment_rate = rates.employer_unemployment_insurance_rate + EMPLOYMENT_STABILITY_RATE_BY_SIZE[company_size_tier]
     severance_rate = rates.statutory_severance_accrual_rate if include_severance_accrual else Decimal("0")
     total_burden_rate = (
-        rates.employer_national_pension_rate
-        + rates.employer_health_insurance_rate
+        pension_rate
+        + health_rate
         + long_term_care_rate
         + employment_rate
         + rates.employer_industrial_accident_hospitality_rate
@@ -106,8 +112,8 @@ def calculate_employer_payroll_breakdown(
     )
     return EmployerPayrollBreakdown(
         company_size_tier=company_size_tier,
-        national_pension_rate=rates.employer_national_pension_rate,
-        health_insurance_rate=rates.employer_health_insurance_rate,
+        national_pension_rate=pension_rate,
+        health_insurance_rate=health_rate,
         long_term_care_rate=long_term_care_rate,
         employment_insurance_rate=employment_rate,
         industrial_accident_rate=rates.employer_industrial_accident_hospitality_rate,
@@ -755,13 +761,18 @@ def _compute_kpi_snapshot(
     )
 
 
-def estimate_hotel_monthly_operations(profile: HotelPropertyProfile) -> HotelMonthlyBudgetEstimate:
-    """Compute full USALI 12th monthly operating estimate, STR KPIs, and 2026 compliance audit."""
+def estimate_hotel_monthly_operations(
+    profile: HotelPropertyProfile,
+    *,
+    payroll_rate_overrides: Mapping[str, Decimal] | None = None,
+) -> HotelMonthlyBudgetEstimate:
+    """Compute full USALI 12th monthly operating estimate, STR KPIs, and compliance audit."""
     _validate_property_profile(profile)
     standard = get_star_tier_standard(profile.star_tier)
     payroll = calculate_employer_payroll_breakdown(
         company_size_tier=profile.company_size_tier,
         include_severance_accrual=profile.include_severance_accrual,
+        payroll_rate_overrides=payroll_rate_overrides,
     )
     rooms_available_nights = profile.available_rooms_count * profile.period_days
     occupied_room_nights = _round_won(Decimal(rooms_available_nights) * (profile.expected_occupancy_percent / _HUNDRED))

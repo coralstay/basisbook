@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from decimal import ROUND_CEILING, ROUND_HALF_UP, Decimal
 
@@ -121,10 +121,16 @@ class ShiftAndDailyWorkerReport:
 def _project_single_year(
     year: int,
     groups: Sequence[AnonymousWageGroupInput],
+    social_rate_overrides: Mapping[str, Decimal] | None = None,
 ) -> tuple[AnnualPayrollProjectionRow, Decimal]:
+    overrides = social_rate_overrides or {}
     pension_rate, pension_cap = _pension_rate_and_cap_for_year(year)
-    ltc_rate = (_HEALTH_EMPLOYER_RATE * _LTC_RATIO_OF_HEALTH).quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP)
-    other_burden_rate = _HEALTH_EMPLOYER_RATE + ltc_rate + _EMPLOYMENT_EMPLOYER_RATE + _INDUSTRIAL_ACCIDENT_RATE + _SEVERANCE_RATE
+    if "national_pension_employer_rate" in overrides and year == 2027:
+        pension_rate = overrides["national_pension_employer_rate"]
+    health_rate = overrides.get("health_insurance_employer_rate", _HEALTH_EMPLOYER_RATE)
+    ltc_ratio = overrides.get("long_term_care_ratio_of_health", _LTC_RATIO_OF_HEALTH)
+    ltc_rate = (health_rate * ltc_ratio).quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP)
+    other_burden_rate = health_rate + ltc_rate + _EMPLOYMENT_EMPLOYER_RATE + _INDUSTRIAL_ACCIDENT_RATE + _SEVERANCE_RATE
 
     annual_wages = Decimal("0")
     annual_pension = Decimal("0")
@@ -168,6 +174,7 @@ def project_korea_payroll_2026_to_2033(
     *,
     start_year: int = 2026,
     end_year: int = 2033,
+    social_rate_overrides: Mapping[str, Decimal] | None = None,
 ) -> PayrollProjectionReport:
     """Project anonymous aggregate employer labor cost under 2026-2033 National Pension step-ups."""
     if not groups:
@@ -178,7 +185,7 @@ def project_korea_payroll_2026_to_2033(
     rows: list[AnnualPayrollProjectionRow] = []
     first_year_ordinary_impact = Decimal("0")
     for idx, year in enumerate(range(start_year, end_year + 1)):
-        row, ordinary_impact = _project_single_year(year, groups)
+        row, ordinary_impact = _project_single_year(year, groups, social_rate_overrides=social_rate_overrides)
         rows.append(row)
         if idx == 0:
             first_year_ordinary_impact = ordinary_impact

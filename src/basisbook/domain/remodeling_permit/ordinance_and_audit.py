@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Mapping
 from dataclasses import dataclass
 from decimal import ROUND_CEILING, ROUND_HALF_UP, Decimal
 
@@ -150,10 +151,18 @@ def _compute_2025_osha_safety_cost(material_and_labor_base_krw: Decimal) -> tupl
     return True, _round_won(material_and_labor_base_krw * Decimal("0.0237"))
 
 
-def evaluate_regional_ordinance_and_site_risks(input_data: RegionalOrdinanceInput) -> RegionalOrdinanceReport:
-    """Apply registered municipal ordinance pack or fail closed on unregistered municipalities."""
+def evaluate_regional_ordinance_and_site_risks(
+    input_data: RegionalOrdinanceInput,
+    *,
+    custom_ordinance_packs: Mapping[str, Mapping[str, Decimal | str]] | None = None,
+) -> RegionalOrdinanceReport:
+    """Apply registered municipal ordinance pack (including SQLite overrides) or fail closed."""
     normalized_code = input_data.municipality_code.strip().upper()
-    pack = _MUNICIPAL_ORDINANCE_PACKS.get(normalized_code)
+    merged_packs: dict[str, Mapping[str, Decimal | str]] = dict(_MUNICIPAL_ORDINANCE_PACKS)
+    if custom_ordinance_packs:
+        for custom_code, custom_pack in custom_ordinance_packs.items():
+            merged_packs[custom_code.strip().upper()] = custom_pack
+    pack = merged_packs.get(normalized_code)
     converted_deposit = _round_won(input_data.lease_deposit_krw + (input_data.monthly_rent_krw * Decimal("100")))
     school_status = _classify_school_zone(input_data.distance_to_nearest_school_meters)
     zeb_required = input_data.is_new_build_or_extension and input_data.gross_floor_area_sqm >= Decimal("1000")
