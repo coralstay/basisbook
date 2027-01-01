@@ -8,8 +8,8 @@
   "counts": {
     "domain_python_files": 71,
     "src_python_files": 86,
-    "test_python_files": 14,
-    "script_python_files": 25,
+    "test_python_files": 15,
+    "script_python_files": 34,
     "adr_files": 2,
     "use_cases": 69,
     "references_official_docs": 15,
@@ -23,8 +23,8 @@
   },
   "verification_summary": {
     "overall_status": "PASS",
-    "tests_passed": 90,
-    "tests_total": 90,
+    "tests_passed": 100,
+    "tests_total": 100,
     "test_suites": 3,
     "ruff_violations": 0,
     "gitleaks_findings": 0,
@@ -806,8 +806,8 @@
           "plain_explanation": "일상 운영 4대 영역(26종)과 실내건축·리모델링 10대 공종(10종)을 회계·단가·결재선 기준으로 완벽히 분리한다.",
           "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
           "symbol_name": "classify_purchase_request",
-          "line_number": 164,
-          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py#L164"
+          "line_number": 165,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py#L165"
         },
         {
           "step": 2,
@@ -815,8 +815,8 @@
           "plain_explanation": "혼합 요청 목록을 OPEX와 CAPEX로 나누어 합계, 강등 건수, 외부 크롤링 선행 건수를 결정론적으로 집계한다.",
           "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
           "symbol_name": "classify_and_split_requests",
-          "line_number": 204,
-          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py#L204"
+          "line_number": 205,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py#L205"
         },
         {
           "step": 3,
@@ -824,8 +824,8 @@
           "plain_explanation": "분류 완료 항목을 BudgetRequestItem으로 변환해 트랙별 예산 배낭 최적화와 마크다운 보고서로 바로 연결한다.",
           "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
           "symbol_name": "classified_request_to_budget_item",
-          "line_number": 230,
-          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py#L230"
+          "line_number": 231,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py#L231"
         }
       ],
       "implementation_state": "IMPLEMENTED",
@@ -1665,8 +1665,8 @@
           "plain_explanation": "자유 텍스트 구매 요청을 사무/IT 표준 코드로 분류하고 무증빙 P0 요청은 자동 P1 강등한다.",
           "code_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
           "symbol_name": "classify_purchase_request",
-          "line_number": 164,
-          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py#L164"
+          "line_number": 165,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py#L165"
         },
         {
           "step": 3,
@@ -1674,8 +1674,8 @@
           "plain_explanation": "부서·IT FinOps 결재선과 강등 사유 체크리스트가 포함된 분류 리포트를 렌더링한다.",
           "code_path": "src/basisbook/domain/expenditure_taxonomy/formatter.py",
           "symbol_name": "render_classification_report_markdown",
-          "line_number": 46,
-          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/formatter.py#L46"
+          "line_number": 48,
+          "github_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/formatter.py#L48"
         }
       ],
       "implementation_state": "IMPLEMENTED",
@@ -3280,7 +3280,7 @@
       "evidence_path": "tests/unit/test_domain_policies.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_domain_policies.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 37,
+      "captured_duration_millis": 73,
       "captured_output": "test_comparison_blocks_currency_period_and_basis_mismatch (tests.unit.test_domain_policies.TestDomainPolicies.test_comparison_blocks_currency_period_and_basis_mismatch) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3301,8 +3301,8 @@
       "evidence_path": "src/basisbook/domain/policies/claim_verification_policy.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/claim_verification_policy.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 1,
-      "captured_output": "test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers (tests.unit.test_domain_policies.TestDomainPolicies.test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+      "captured_duration_millis": 4,
+      "captured_output": "test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers (tests.unit.test_domain_policies.TestDomainPolicies.test_claim_verifier_passes_grounded_facts_and_blocks_hallucinated_numbers) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
     },
     {
       "id": "03-budget-and-tenant-guard",
@@ -3322,7 +3322,7 @@
       "evidence_path": "src/basisbook/domain/policies/control_guard_policy.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/policies/control_guard_policy.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 1,
+      "captured_duration_millis": 2,
       "captured_output": "test_budget_circuit_breaker_and_ownership_authorization (tests.unit.test_domain_policies.TestDomainPolicies.test_budget_circuit_breaker_and_ownership_authorization) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3343,8 +3343,8 @@
       "evidence_path": "src/basisbook/domain/ports/control_ports.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 127,
-      "captured_output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.126s\n\nOK"
+      "captured_duration_millis": 359,
+      "captured_output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.357s\n\nOK"
     },
     {
       "id": "05-onboarding-ssot-security-gate",
@@ -3364,8 +3364,8 @@
       "evidence_path": "scripts/build_site.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/scripts/build_site.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 12,
-      "captured_output": "test_real_catalog_passes_validation_and_cli_check (scripts.test_tech_stack_docs.TestTechStackDocs.test_real_catalog_passes_validation_and_cli_check) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.008s\n\nOK"
+      "captured_duration_millis": 31,
+      "captured_output": "test_real_catalog_passes_validation_and_cli_check (scripts.test_tech_stack_docs.TestTechStackDocs.test_real_catalog_passes_validation_and_cli_check) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.028s\n\nOK"
     },
     {
       "id": "06-estimation-four-strategies",
@@ -3385,7 +3385,7 @@
       "evidence_path": "src/basisbook/domain/estimation/engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/estimation/engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 5,
+      "captured_duration_millis": 24,
       "captured_output": "test_003_supports_all_four_unit_price_selection_strategies (tests.unit.test_estimation_engine.TestEstimationEngine.test_003_supports_all_four_unit_price_selection_strategies) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
     },
     {
@@ -3406,7 +3406,7 @@
       "evidence_path": "tests/unit/test_estimation_engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_estimation_engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 1,
+      "captured_duration_millis": 2,
       "captured_output": "test_007_triggers_human_approval_on_ungrounded_expired_or_threshold (tests.unit.test_estimation_engine.TestEstimationEngine.test_007_triggers_human_approval_on_ungrounded_expired_or_threshold) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3427,8 +3427,8 @@
       "evidence_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 4,
-      "captured_output": "test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+      "captured_duration_millis": 9,
+      "captured_output": "test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK"
     },
     {
       "id": "09-hotel-remodeling-2026-rates",
@@ -3448,8 +3448,8 @@
       "evidence_path": "src/basisbook/domain/remodeling/composite_unit_price.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/remodeling/composite_unit_price.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 1,
-      "captured_output": "test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+      "captured_duration_millis": 5,
+      "captured_output": "test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
     },
     {
       "id": "10-hotel-ops-usali-payroll-par",
@@ -3469,8 +3469,8 @@
       "evidence_path": "src/basisbook/domain/hotel_operations/engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 2,
-      "captured_output": "test_110_housekeeping_and_front_desk_night_shift_50pct_premium (tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_110_housekeeping_and_front_desk_night_shift_50pct_premium) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+      "captured_duration_millis": 6,
+      "captured_output": "test_110_housekeeping_and_front_desk_night_shift_50pct_premium (tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_110_housekeeping_and_front_desk_night_shift_50pct_premium) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK"
     },
     {
       "id": "11-hotel-star-rating-compliance-audit",
@@ -3490,7 +3490,7 @@
       "evidence_path": "tests/unit/test_hotel_operations_engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_hotel_operations_engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 1,
+      "captured_duration_millis": 2,
       "captured_output": "test_112_star_rating_and_legionella_compliance_audit (tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_112_star_rating_and_legionella_compliance_audit) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -3511,8 +3511,8 @@
       "evidence_path": "src/basisbook/domain/ingestion/deterministic_parsers.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ingestion/deterministic_parsers.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 2,
-      "captured_output": "test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance (tests.unit.test_input_format_and_parsers.TestInputFormatAndParsers.test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+      "captured_duration_millis": 42,
+      "captured_output": "test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance (tests.unit.test_input_format_and_parsers.TestInputFormatAndParsers.test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.014s\n\nOK"
     },
     {
       "id": "13-expenditure-taxonomy-opex-capex-split",
@@ -3533,8 +3533,8 @@
       "evidence_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 2,
-      "captured_output": "test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex (tests.unit.test_expenditure_taxonomy.TestExpenditureTaxonomy.test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+      "captured_duration_millis": 44,
+      "captured_output": "test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex (tests.unit.test_expenditure_taxonomy.TestExpenditureTaxonomy.test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK"
     }
   ],
   "anatomy_chapters": [
@@ -3943,10 +3943,10 @@
       "id": "pytest-deepeval-ruff-pyright",
       "domain": "05-observability-and-quality",
       "domain_title": "05. 관측성 · 감사 · 회귀 평가 · 품질 게이트",
-      "name": "pytest · DeepEval · ruff · pyright · source-header",
-      "version": "pytest>=8.3 / deepeval>=2.1 / ruff>=0.8 / pyright>=1.1.390",
-      "category": "평가 · 정적 품질 · 헤더 게이트",
-      "role": "단위/통합/보안 테스트, 골든 수치 비교 회귀 평가, 정적 린트·타입·4절 헤더 검증",
+      "name": "pytest · DeepEval · ruff · pyright · coverage · source-header",
+      "version": "pytest>=8.3 / deepeval>=2.1 / ruff>=0.8 / pyright>=1.1.390 / coverage>=7.6",
+      "category": "평가 · 정적 품질 · 커버리지 · 헤더 게이트",
+      "role": "단위/통합/보안 테스트, 줄·분기 커버리지 측정, 골든 수치 비교 회귀 평가, 정적 린트·타입·4절 헤더 검증",
       "primary_path": "pyproject.toml",
       "primary_github_url": "https://github.com/coralstay/basisbook/blob/main/pyproject.toml"
     }
