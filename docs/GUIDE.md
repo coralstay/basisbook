@@ -23,7 +23,7 @@ updated_date: '2027-01-01'
 
 기술 스택 전체 버전·역할·채택 이유(`Why`)·원리(`How`)·한계(`Limit`)·코드 경로(`Where`) 4축 추적은 [기술 스택 추적 허브 (`docs/tech-stack/README.md`)](tech-stack/README.md)([`catalog.json`](tech-stack/catalog.json)), 수직 슬라이스 진입 경로는 [액터·관점·11슬라이스 허브 (`docs/specs/slices/README.md`)](specs/slices/README.md)를 단일 정본으로 유지한다.
 
-- **기계 실측 스냅샷 (`docsync v2` 자동 바인딩)**: 단위 테스트 <!-- ds:guide.tests_snapshot -->`100/100` 통과<!-- /ds:guide.tests_snapshot --> · 파이썬 커버리지 <!-- ds:guide.coverage_snapshot -->줄 `91.48%`·분기 `73.42%` (`>= 80%`)<!-- /ds:guide.coverage_snapshot --> · 정적 린트 <!-- ds:guide.ruff_snapshot -->`ruff 0건`<!-- /ds:guide.ruff_snapshot --> — 상세 근거는 [표준 실측 리포트](docsync/VERIFICATION.md).
+- **기계 실측 스냅샷 (`docsync v2` 자동 바인딩)**: 단위 테스트 <!-- ds:guide.tests_snapshot -->`116/116` 통과<!-- /ds:guide.tests_snapshot --> · 파이썬 커버리지 <!-- ds:guide.coverage_snapshot -->줄 `91.48%`·분기 `73.42%` (`>= 80%`)<!-- /ds:guide.coverage_snapshot --> · 정적 린트 <!-- ds:guide.ruff_snapshot -->`ruff 0건`<!-- /ds:guide.ruff_snapshot --> — 상세 근거는 [표준 실측 리포트](docsync/VERIFICATION.md).
 - **현행 런타임 요약**: `Python 3.14` (`Decimal` 순수 코어 `0` 외부 의존성 · `22` 도메인 패키지 · `14` `Protocol` 포트), `FastAPI` + `Pydantic 2` (`55` OpenAPI 경로 · `52` 비즈니스 매핑), 로컬 `SQLite 3` (`WAL` 모드 · 스키마 `v2` · `0700/0600` · 비식별 `SHA-256` 해시 체인 원장 · 2027 기준 팩), 제로-인라인 5개 로컬 워크스페이스(`/hub`, `/shop`, `/ops`, `/partner`, `/audit`), 3계층 정형명세(`Alloy 6` + `TLA+ TLC` + `Z3 SMT`).
 
 ---
