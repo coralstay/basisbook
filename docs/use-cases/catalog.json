@@ -1274,7 +1274,9 @@
       "primary_module": "src/basisbook/domain/estimation",
       "target_module": "src/basisbook/domain/estimation",
       "api_routes": [
-        "POST /api/v1/estimates/expiry-audit"
+        "POST /api/v1/estimates/expiry-audit",
+        "GET /api/v1/ref-packs",
+        "POST /api/v1/ref-packs"
       ],
       "target_api_routes": []
     },
@@ -2035,7 +2037,8 @@
       "primary_module": "src/basisbook/domain/audit_ledger",
       "target_module": "src/basisbook/domain/audit_ledger",
       "api_routes": [
-        "GET /api/v1/audit/evidence-hashes"
+        "GET /api/v1/audit/evidence-hashes",
+        "GET /api/v1/history/calculations"
       ],
       "target_api_routes": []
     },
@@ -2453,7 +2456,8 @@
       "primary_module": "src/basisbook/api",
       "target_module": "src/basisbook/web",
       "api_routes": [
-        "GET /ops"
+        "GET /ops",
+        "GET /hub"
       ],
       "target_api_routes": []
     },

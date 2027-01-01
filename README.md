@@ -19,15 +19,15 @@ updated_date: '2027-01-01'
 [![단위 테스트](docs/badges/tests.svg)](docs/docsync/VERIFICATION.md)
 
 <!-- docsync:start id="verification.summary" -->
-> **표준 문서일치 요약 (`docsync v2`)**: 종합 판정 **`PASS`** · `단위 테스트 85/85` (`3 스위트`) · `ruff 위반 0건` · `gitleaks 유출 0건` · `source-header 종료 코드 0` — [표준 실측 리포트](docs/docsync/VERIFICATION.md)
+> **표준 문서일치 요약 (`docsync v2`)**: 종합 판정 **`PASS`** · `단위 테스트 89/89` (`3 스위트`) · `ruff 위반 0건` · `gitleaks 유출 0건` · `source-header 종료 코드 0` — [표준 실측 리포트](docs/docsync/VERIFICATION.md)
 <!-- docsync:end id="verification.summary" -->
 
-- **진행 상황 (진행중)**: 구현·검증 완료 — GitHub 공개 저장소·Pages·무우회 `main` 보호, 12대 비즈니스 액터 55개 유즈케이스(`UC-01~55`) 및 2대 운영 액터 8개 운영 유즈케이스(`OPS-01~08`) 물리 분리·`Mermaid` 액터 다이어그램 자동 생성·`ADR-0002`(`O1`~`O4`) 정합, 7종 파일 파서, `USALI 12판` 호텔 운영 가견적, `P0`/`P1` 배낭 최적화, 실내건축 일위대가, 전사 지출 36종 분류, `FastAPI` 보안 서버·비루트 컨테이너(취약점 `HIGH/CRITICAL` `0`건, 라이선스 `129`종 `PASS`), Terraform·이중 태그 롤백 도구 · 다음 단계 — P0 봉합(`privacy_guard`·`ComplianceGuardedArtifact`·인증/프로브 정합·드리프트 수정·저작권 4등급) -> `Tier 0` Cloud Run 실배포·이중 태그 롤백 실증 -> 2·3차 플러그인.
+- **진행 상황 (로컬 전용 운영 기준 완성)**: 구현·검증 완료 — 15대 비즈니스 액터 69개 유즈케이스(`UC-01`~`69`, `PLANNED 0`건) 및 2대 운영 액터 8개 유즈케이스(`OPS-01`~`08`, `PLANNED 0`건) 전량 구현, 로컬 `SQLite 3` 영속 데이터베이스(WAL 모드·버전 마이그레이션·비식별 SHA-256 해시 체인 원장·계산 이력·2027 기준 팩), 로컬 전용 `127.0.0.1` 워크스페이스(`/hub`·`/shop`·`/ops`·`/partner`·`/audit`), 개인정보·고영향 AI HTTP 422 비반사 차단 및 HTTP 428 사전 고지 게이트, 3계층 정형명세(`Alloy 6` 9/9 + `TLA+ TLC` 1,600상태 + `Z3` 6/6 `unsat`), 정적 Mermaid SVG 25장, GitHub Pages 자동 동기화. Google Cloud Platform 배포는 유휴(`$0`) 상태로 두고 로컬(`127.0.0.1:8000`)에서만 실행.
 - **법적 지위**: 본 프로그램의 모든 산출물은 입력 가정과 공표 기준일 데이터 팩에 기반한 참고용 시뮬레이션이며, 감정평가서·세무조정계산서·회계감사보고서·노무진단서·건축설계도서·법률의견서·금융상품 자문이 아닙니다. 최종 의사결정과 대외 제출은 반드시 해당 분야 국가 전문자격사 및 법정 등록업종(15개 업역: 감정평가사·공인회계사·세무사·공인노무사·건축사·기술사·행정사·변호사·공인중개사·보험/금융자문·소방시설관리·안전진단전문기관·전기/기계/승강기 법정관리자·특수건강진단기관 등)과 함께 검토·확정합니다.
 - **소개**: `PDF` 변환 오차를 원천 배제하고 정형 2종(`CSV`·`TSV`)·반정형 3종(`JSON`·`JSONL`·`YAML`)·비정형 2종(`Markdown`·`TXT`) 파일에서 수치를 결정론적으로 추출해, 대규모 언어 모델 암산 대신 `Decimal`·`pint`·`pandas` 코드로 비교·가견적·예산 최적화를 수행하고 모든 수치를 원본 좌표에 강제 연결하는 파이썬 엔진이다.
 - **실측 · 특징**: 외부 의존성 `0`개 순수 도메인 코어(`14`개 `Protocol` 포트 계약 · 호텔 운영 `USALI 12판` · `P0`/`P1` 배낭 최적화 · 리모델링 일위대가 · 전사 36종 분류 · 7종 파일 파서)와 `scripts/capture_evidence.py` · `docsync` · `scripts/build_site.py` 동기화 파이프라인을 갖추고, 매 푸시마다 GitHub Pages 온보딩 페이지가 코드 정본과 자동 동기화된다.
-- **웹 · API**: [GitHub Pages 정적 온보딩·학습 허브](https://coralstay.github.io/basisbook/) · 로컬 미리보기 [`docs/index.html`](docs/index.html) (`make serve-onboarding-site`) · `FastAPI` Cloud Run v2 API (`src/basisbook/api/app.py`, `/`, `/health`, `/ready`, `/api/v1/capabilities`, `/api/v1/formats/validate`, `/api/v1/estimates/from-file`, `/api/v1/hotel/operations/estimate`, `/api/v1/budget/optimize`, `/api/v1/taxonomy/catalog`, `/api/v1/procurement/classify`)
-- **설계 · 운영 문서**: [비즈니스 액터별 Mermaid 다이어그램 (`A01`~`A12` · `UC-01`~`55`)](docs/use-cases/01-actor-use-case-diagrams.md) · [운영 액터별 Mermaid 다이어그램 (`A13`~`A14` · `OPS-01`~`08`)](docs/runbooks/ops-actor-use-case-diagrams.md) · [비즈니스 유즈케이스 명세서](docs/use-cases/00-complete-user-use-case-specification.md) · [유즈케이스 요약 지도](docs/use-cases/README.md) · [마스터 의사결정 정본 (`ADR-0002`)](docs/adr/0002-master-decisions-and-v3-architecture.md) · [전사 지출 분류·크롤링 경계 다이어그램](docs/use-cases/16-full-expenditure-taxonomy-and-crawl-boundary.md) · [배포·이중 태그 롤백 전략](docs/DEPLOYMENT_STRATEGY.md) · [SRE 운영 표준](docs/SRE_OPERATIONS_STANDARD.md) · [SLA·SLO 계약](docs/SLA_SLO_CONTRACT.md) · [OWASP ASVS 감사](docs/security/owasp-audit-report.md) · [장애 대응 런북](docs/runbooks/incident-response.md) · [전체 문서 색인](docs/README.md)
+- **웹 · API**: [GitHub Pages 정적 온보딩·학습 허브](https://coralstay.github.io/basisbook/) · 로컬 미리보기 [`docs/index.html`](docs/index.html) (`make serve-onboarding-site`) · 로컬 전용 `FastAPI` + `SQLite 3` 워크스페이스(`make serve-local-app` -> `http://127.0.0.1:8000/hub`, `/shop`, `/ops`, `/partner`, `/audit`, `/docs`)
+- **설계 · 운영 문서**: [비즈니스 액터별 Mermaid 다이어그램 (`A01`~`A12`, `A15`~`A17` · `UC-01`~`69`)](docs/use-cases/01-actor-use-case-diagrams.md) · [운영 액터별 Mermaid 다이어그램 (`A13`~`A14` · `OPS-01`~`08`)](docs/runbooks/ops-actor-use-case-diagrams.md) · [비즈니스 유즈케이스 명세서](docs/use-cases/00-complete-user-use-case-specification.md) · [유즈케이스 요약 지도](docs/use-cases/README.md) · [마스터 의사결정 정본 (`ADR-0002`)](docs/adr/0002-master-decisions-and-v3-architecture.md) · [컴플라이언스·법규 검토 허브](docs/legal/README.md) · [정형명세 허브](formal/README.md) · [OWASP ASVS 감사](docs/security/owasp-audit-report.md) · [전체 문서 색인](docs/README.md)
 - **주간 실측 · 근거**: [표준 실측 리포트 (`docsync v2`)](docs/docsync/VERIFICATION.md) · [통합 레퍼런스·도서 허브 (`references/`)](references/README.md) · [반증 실험 원시 로그 (`experiments.json`)](docs/reports/raw/experiments.json)
 
 ---
@@ -40,7 +40,7 @@ flowchart LR
     Guardrails --> Temporal["계층 10: Temporal 제어 평면"]
     Temporal --> LangGraph["계층 4: LangGraph 상태 그래프"]
     LangGraph --> Gemini["계층 3: LiteLLM · Gemini 계층화"]
-    LangGraph --> Ingestion["계층 6~7: PDF 제외 7종 파일 파싱 · MinIO · PostgreSQL 수치 원장"]
+    LangGraph --> Ingestion["계층 6~7: PDF 제외 7종 파일 파싱 · SQLite 3 로컬 원장 · 선택 GCS 불변 저장"]
     LangGraph --> Sandbox["계층 8: Docker · gVisor 결정적 계산 샌드박스"]
     Sandbox --> Verifier["계층 9: 주장-근거 강제 검증기"]
     Verifier --> Channels
@@ -65,6 +65,8 @@ flowchart LR
 | 커밋·푸시 전 훅 연결 | `make install-git-hooks` |
 | 코드 -> 실측 캡처 -> `docsync` -> 온보딩 페이지 일괄 동기화 | `make sync-docs-and-evidence` |
 | 전체 린트·정본·보안·단위 테스트 검증 | `make verify-gates-and-tests` |
+| 로컬 전용 FastAPI + SQLite 3 워크스페이스 실행 | `make serve-local-app` (`http://127.0.0.1:8000/hub`) |
+| 로컬 SQLite 3 데이터베이스 · 2027 기준 팩 상태 점검 | `make check-local-db` |
 | 로컬 브라우저에서 온보딩·학습 페이지 열기 | `make serve-onboarding-site` (`http://127.0.0.1:8787`) |
 
 ## 4. 문서 지도
@@ -79,7 +81,7 @@ flowchart LR
 
 ## 5. 적용 경계 및 라이선스
 
-- **구현 완료 (0~1단계 + 클라우드 배포/롤백 기준선)**: 순수 도메인 코어·정책·14개 포트 계약, 7종 결정론적 파일 파서, `FastAPI` 보안 서버·하드닝 멀티스테이지 컨테이너, Google Cloud Run v2 Terraform·3-SA WIF·비용/라이선스/브랜치 보호/고아 자원 게이트, 이중 태그 롤백(`app-prod-*` · `infra-prod-*`), `docsync` 원장 및 GitHub Pages 자동 배포 파이프라인.
-- **미구현 (2~4단계 예정)**: `Docker Compose` 인프라·`Alembic` 스키마·`MinIO`·`PostgreSQL` 수치 원장·`Docker`/`gVisor` 샌드박스·`LiteLLM`/`Gemini`(2단계), `LangGraph`·`Temporal`·`Redis Streams`·`FastAPI`·명령줄 인터페이스·관측성(3단계), 메신저 3종·외부 도구·`DeepEval` 평가셋(4단계).
+- **구현 완료 (로컬 전용 운영 완성)**: 순수 도메인 22개 패키지·69개 비즈니스 유즈케이스·8개 운영 유즈케이스 전량 구현, 7종 결정론적 파일 파서, 로컬 `SQLite 3` 영속 데이터베이스(`audit_evidence_entries`·`calculation_runs`·`reference_packs`), `FastAPI` 보안 서버 및 역할별 워크스페이스(`/hub`·`/shop`·`/ops`·`/partner`·`/audit`), `Alloy 6`·`TLA+ TLC`·`Z3` 정형 검증, `docsync` 원장 및 GitHub Pages 자동 배포 파이프라인.
+- **선택 확장 (로컬 전용 모드에서는 미사용)**: 외부 원격 `PostgreSQL`/`Google Cloud Storage`/`Redis Streams`/`Temporal` 어댑터, 메신저 봇 3종 및 Google Cloud Run 원격 배포(유휴 `$0`).
 - **의도적 제외**: `PDF`·바이너리 오피스 변환, `XML`·`HTML` 웹 스크래핑, 실시간 양방향 음성·영상 스트리밍.
 - **라이선스**: `MIT`

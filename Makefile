@@ -22,7 +22,7 @@ DOCSYNC_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/docsync,docsync)
 ACTIONLINT_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/actionlint,actionlint)
 REQ_LINT_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/req-lint,req-lint)
 
-.PHONY: help install-git-hooks lint-headers-code-srs scan-secrets-gitleaks test-unit-all test-unit-domain test-unit-scripts capture-evidence-snapshots sync-docsync-ledger check-docsync-ledger build-tech-stack-docs check-tech-stack-docs sync-use-cases-and-diagrams check-use-cases-and-ast render-mermaid-diagrams check-mermaid-diagrams check-references-copyright verify-formal-specs check-terraform-cost check-spdx-licenses check-terraform-format build-onboarding-site check-onboarding-site sync-docs-and-evidence demo-preliminary-estimate demo-hotel-budget-knapsack demo-hotel-usali-ops serve-onboarding-site verify-gates-and-tests
+.PHONY: help install-git-hooks lint-headers-code-srs scan-secrets-gitleaks test-unit-all test-unit-domain test-unit-scripts test-integration-api capture-evidence-snapshots sync-docsync-ledger check-docsync-ledger build-tech-stack-docs check-tech-stack-docs sync-use-cases-and-diagrams check-use-cases-and-ast render-mermaid-diagrams check-mermaid-diagrams check-references-copyright verify-formal-specs check-terraform-cost check-spdx-licenses check-terraform-format build-onboarding-site check-onboarding-site sync-docs-and-evidence demo-preliminary-estimate demo-hotel-budget-knapsack demo-hotel-usali-ops serve-onboarding-site serve-local-app check-local-db verify-gates-and-tests
 
 help: ## 사용 가능한 타깃 목록 출력
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-30s %s\n", $$1, $$2}'
@@ -47,6 +47,9 @@ test-unit-scripts: ## 온보딩 쇼케이스·기술 스택·캡처·레퍼런�
 	PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s references -p "test_*.py" -v
 
 test-unit-all: test-unit-domain test-unit-scripts ## 도메인 및 동기화 스크립트 전체 단위 테스트 실행
+
+test-integration-api: ## FastAPI ASGI 미들웨어·SQLite 3 재기동 영속성·전 경로 통합 테스트 실행 (.venv)
+	PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 $(if $(wildcard .venv/bin/python3),.venv/bin/python3,python3) -B -m unittest discover -s tests/integration -p "test_*.py" -v
 
 capture-evidence-snapshots: ## 단위 테스트 JUnit XML · 반증 실험 로그 · ruff · source-header · gitleaks 원시 결과 캡처
 	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/capture_evidence.py
@@ -110,5 +113,12 @@ demo-hotel-usali-ops: ## USALI 12판·2026 관광호텔업 등급지표·노무/
 
 serve-onboarding-site: ## 로컬 브라우저에서 온보딩·학습 페이지 미리보기 (http://127.0.0.1:8787)
 	python3 -m http.server 8787 --bind 127.0.0.1 --directory docs
+
+serve-local-app: ## 로컬 전용 FastAPI + SQLite 3 워크스페이스 실행 (http://127.0.0.1:8000/hub)
+	PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 $(if $(wildcard .venv/bin/python3),.venv/bin/python3,python3) -B -m basisbook.cli serve --host 127.0.0.1 --port 8000
+
+check-local-db: ## 로컬 SQLite 3 데이터베이스 스키마·해시 체인 무결성 및 2027 기준 팩 만료 감사
+	PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B -m basisbook.cli db status --json
+	PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B -m basisbook.cli ref-packs audit --json
 
 verify-gates-and-tests: lint-headers-code-srs check-tech-stack-docs check-use-cases-and-ast check-mermaid-diagrams check-references-copyright check-terraform-cost check-spdx-licenses check-terraform-format check-docsync-ledger check-onboarding-site test-unit-all ## 린트·기술스택·유즈케이스·다이어그램·레퍼런스·비용·라이선스·Terraform·docsync·온보딩·테스트 일괄 검증
