@@ -453,10 +453,10 @@
     {
       "id": "pytest-deepeval-ruff-pyright",
       "domain": "05-observability-and-quality",
-      "name": "pytest · DeepEval · ruff · pyright · source-header",
-      "version": "pytest>=8.3 / deepeval>=2.1 / ruff>=0.8 / pyright>=1.1.390",
-      "category": "평가 · 정적 품질 · 헤더 게이트",
-      "role": "단위/통합/보안 테스트, 골든 수치 비교 회귀 평가, 정적 린트·타입·4절 헤더 검증",
+      "name": "pytest · DeepEval · ruff · pyright · coverage · source-header",
+      "version": "pytest>=8.3 / deepeval>=2.1 / ruff>=0.8 / pyright>=1.1.390 / coverage>=7.6",
+      "category": "평가 · 정적 품질 · 커버리지 · 헤더 게이트",
+      "role": "단위/통합/보안 테스트, 줄·분기 커버리지 측정, 골든 수치 비교 회귀 평가, 정적 린트·타입·4절 헤더 검증",
       "official_doc_root": "https://docs.confident-ai.com/",
       "oss_repo": "https://github.com/confident-ai/deepeval",
       "manifest_packages": [
@@ -464,7 +464,8 @@
         "pytest-asyncio",
         "deepeval",
         "ruff",
-        "pyright"
+        "pyright",
+        "coverage"
       ],
       "used_in": [
         {

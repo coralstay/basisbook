@@ -22,7 +22,7 @@ DOCSYNC_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/docsync,docsync)
 ACTIONLINT_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/actionlint,actionlint)
 REQ_LINT_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/req-lint,req-lint)
 
-.PHONY: help install-git-hooks lint-headers-code-srs scan-secrets-gitleaks test-unit-all test-unit-domain test-unit-scripts test-integration-api capture-evidence-snapshots sync-docsync-ledger check-docsync-ledger build-tech-stack-docs check-tech-stack-docs sync-use-cases-and-diagrams check-use-cases-and-ast render-mermaid-diagrams check-mermaid-diagrams check-references-copyright verify-formal-specs check-terraform-cost check-spdx-licenses check-terraform-format build-onboarding-site check-onboarding-site sync-docs-and-evidence demo-preliminary-estimate demo-hotel-budget-knapsack demo-hotel-usali-ops serve-onboarding-site serve-local-app check-local-db verify-gates-and-tests
+.PHONY: help install-git-hooks lint-headers-code-srs lint-typecheck-pyright scan-secrets-gitleaks test-unit-all test-unit-domain test-unit-scripts test-integration-api test-e2e-browser measure-test-coverage update-openapi-contract check-openapi-compat check-web-bundle-budget capture-evidence-snapshots sync-docsync-ledger check-docsync-ledger build-tech-stack-docs check-tech-stack-docs sync-use-cases-and-diagrams check-use-cases-and-ast render-mermaid-diagrams check-mermaid-diagrams check-references-copyright verify-formal-specs check-terraform-cost check-spdx-licenses check-terraform-format build-onboarding-site check-onboarding-site sync-docs-and-evidence demo-preliminary-estimate demo-hotel-budget-knapsack demo-hotel-usali-ops serve-onboarding-site serve-local-app check-local-db verify-gates-and-tests
 
 help: ## 사용 가능한 타깃 목록 출력
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-30s %s\n", $$1, $$2}'
@@ -50,6 +50,24 @@ test-unit-all: test-unit-domain test-unit-scripts ## 도메인 및 동기화 스
 
 test-integration-api: ## FastAPI ASGI 미들웨어·SQLite 3 재기동 영속성·전 경로 통합 테스트 실행 (.venv)
 	PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 $(if $(wildcard .venv/bin/python3),.venv/bin/python3,python3) -B -m unittest discover -s tests/integration -p "test_*.py" -v
+
+test-e2e-browser: ## 실제 Headless Chrome(CDP) 기반 5대 워크스페이스(/hub·/shop·/ops·/partner·/audit) 종단간 테스트 실행
+	PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 $(if $(wildcard .venv/bin/python3),.venv/bin/python3,python3) -B -m unittest discover -s tests/e2e -p "test_*.py" -v
+
+lint-typecheck-pyright: ## pyright 표준 모드 정적 타입 검사 실행 (0 오류 강제)
+	$(if $(wildcard .venv/bin/pyright),.venv/bin/pyright --pythonpath .venv/bin/python3,pyright)
+
+measure-test-coverage: ## src/basisbook 줄·분기 커버리지 측정 및 docs/reports/raw/coverage.json 갱신 (>= 80%)
+	PYTHONDONTWRITEBYTECODE=1 $(if $(wildcard .venv/bin/python3),.venv/bin/python3,python3) -B scripts/measure_coverage.py --min-score 80.0
+
+update-openapi-contract: ## FastAPI 라이브 스키마로 contracts/openapi/basisbook-v1.openapi.json 결정론적 갱신
+	PYTHONDONTWRITEBYTECODE=1 $(if $(wildcard .venv/bin/python3),.venv/bin/python3,python3) -B scripts/update_openapi_contract.py
+
+check-openapi-compat: ## OpenAPI 3.1 계약 하위 호환성 Diff(check_openapi_compat) 검증
+	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_openapi_compat.py
+
+check-web-bundle-budget: ## 로컬 워크스페이스 및 GitHub Pages 정적 자산 gzip 예산·외부 CDN 금지 검증
+	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_web_bundle_budget.py
 
 capture-evidence-snapshots: ## 단위 테스트 JUnit XML · 반증 실험 로그 · ruff · source-header · gitleaks 원시 결과 캡처
 	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/capture_evidence.py
@@ -121,4 +139,4 @@ check-local-db: ## 로컬 SQLite 3 데이터베이스 스키마·해시 체인 �
 	PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B -m basisbook.cli db status --json
 	PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B -m basisbook.cli ref-packs audit --json
 
-verify-gates-and-tests: lint-headers-code-srs check-tech-stack-docs check-use-cases-and-ast check-mermaid-diagrams check-references-copyright check-terraform-cost check-spdx-licenses check-terraform-format check-docsync-ledger check-onboarding-site test-unit-all ## 린트·기술스택·유즈케이스·다이어그램·레퍼런스·비용·라이선스·Terraform·docsync·온보딩·테스트 일괄 검증
+verify-gates-and-tests: lint-headers-code-srs check-tech-stack-docs check-use-cases-and-ast check-mermaid-diagrams check-references-copyright check-openapi-compat check-web-bundle-budget check-terraform-cost check-spdx-licenses check-terraform-format check-docsync-ledger check-onboarding-site test-unit-all ## 린트·기술스택·유즈케이스·다이어그램·레퍼런스·OpenAPI·번들예산·비용·라이선스·Terraform·docsync·온보딩·테스트 일괄 검증
