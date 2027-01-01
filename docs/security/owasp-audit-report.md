@@ -21,7 +21,7 @@ updated_date: '2027-01-01'
 
 1. **왜 (`Why`)**: 문서·견적·재무 계산 도구는 비허용 바이너리 파서 취약점(`PDF`/오피스), 개인정보 유입·로그 반사, XSS/외부 CDN 주입, 무제한 요청 폭주, 오픈소스 라이선스 오염에 취약하므로 입구부터 저장소·프론트엔드·공급망까지 다층 방어(Defense-in-Depth)가 필요하다.
 2. **어떻게 (`How`)**: `413(2 MiB) -> 429(3등급 토큰 버킷·10,000 IP LRU) -> 401(선택 Bearer 상수 시간 비교) -> 428(사전 고지) -> 422(PDF·개인정보·고영향 AI 비반사 차단)` 5단계 입구 필터, 로컬 `SQLite 3` `0700/0600` + `SHA-256` 체인, 제로-인라인 `CSP(script-src 'self')`, 비루트 컨테이너 및 `CodeQL`/`Trivy`/`Checkov`/`Gitleaks`/`SPDX` 파이프라인으로 방어한다.
-3. **무엇으로 확인 (`Verify`)**: `tests/unit/test_api_security.py`, `tests/unit/test_compliance_legal_gates.py`, `tests/integration/test_api_http_integration.py`, `tests/e2e/test_workspaces_browser_e2e.py`, `scripts/build_site.py --check --strict`, `security.yml`, `codeql.yml`.
+3. **무엇으로 확인 (`Verify`)**: `tests/unit/test_api_security.py`, `tests/unit/test_privacy_and_compliance.py`, `tests/integration/test_api_http_integration.py`, `tests/e2e/test_workspaces_browser_e2e.py`, `scripts/build_site.py --check --strict`, `security.yml`, `codeql.yml`.
 4. **한계 (`Limit`)**: 로컬 단일 사용자 기준이므로 다중 테넌트 원격 서비스로 확장할 경우 `Cloud Armor WAF`, `RS256` 다중 키 회전, `PostgreSQL FORCE RLS`가 추가로 필요하다.
 
 ## 2. OWASP Top 10 (2021) & OWASP API Security Top 10 (2023) 매핑

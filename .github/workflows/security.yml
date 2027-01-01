@@ -1,6 +1,6 @@
 # ---
 # title: .github/workflows/security
-# description: '비밀 유출(Gitleaks)·Checkov 하드 게이트·컨테이너 이미지 Trivy CVE(HIGH/CRITICAL)·SARIF·CycloneDX SBOM·SPDX 라이선스 감사 워크플로'
+# description: '비밀 유출(Gitleaks)·Checkov 하드 게이트·Python 의존성(pip-audit)·컨테이너 이미지 Trivy CVE(HIGH/CRITICAL)·SARIF·CycloneDX SBOM·SPDX 라이선스 감사 워크플로'
 # authors: [coralstay, ai-antigravity]
 # license: MIT
 # status: draft
@@ -8,10 +8,10 @@
 # updated_date: '2027-01-01'
 # ---
 # [왜] settlebook 보안·공급망 게이트 수준을 파이썬 컨테이너에 그대로 적용해
-#   비밀 키 유출, Dockerfile/Workflow 취약 구성, 컨테이너 HIGH/CRITICAL CVE, 금지 라이선스 유입을 병합 전에 차단한다.
-# [동작] Gitleaks -> Checkov(dockerfile, github_actions) -> Docker 빌드 + 컨테이너 API 통합 테스트 ->
+#   비밀 키 유출, Dockerfile/Workflow 취약 구성, 파이썬 패키지 취약점, 컨테이너 HIGH/CRITICAL CVE, 금지 라이선스 유입을 병합 전에 차단한다.
+# [동작] Gitleaks -> Checkov(dockerfile, github_actions) -> pip-audit -> Docker 빌드 + 컨테이너 API 통합 테스트 ->
 #   Trivy CVE + SARIF + CycloneDX SBOM -> check_license_policy.py 실행.
-# [확인] ~/githubs/bin/actionlint 및 GitHub Actions PR/일간 스케줄 실행.
+# [확인] ~/githubs/bin/actionlint .github/workflows/security.yml 및 GitHub Actions PR/일간 스케줄 실행.
 # [한계] SARIF 보안 탭 업로드는 저장소가 공개(public)이거나 GHAS가 활성화된 환경에서 동작한다.
 
 name: Security & Supply Chain
@@ -61,6 +61,12 @@ jobs:
           framework: dockerfile,github_actions
           skip_check: CKV_GHA_7
           soft_fail: false
+
+      - name: Audit Python runtime dependencies with pip-audit
+        run: |
+          python3 -m venv "$RUNNER_TEMP/audit-venv"
+          "$RUNNER_TEMP/audit-venv/bin/pip" install --quiet --no-cache-dir . "pip-audit>=2.9.0,<3.0.0"
+          "$RUNNER_TEMP/audit-venv/bin/pip-audit" --progress-spinner off
 
       - name: Build basisbook-api container image and run in-container HTTP smoke tests
         run: |

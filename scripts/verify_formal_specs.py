@@ -245,11 +245,37 @@ def verify_tla_model(spec_path: Path, cfg_path: Path) -> dict[str, Any]:
         }
 
 
+def _run_z3_via_python_api() -> dict[str, Any] | None:
+    try:
+        import z3  # type: ignore[import-not-found]
+    except ImportError:
+        return None
+    blocks = [segment.strip() for segment in Z3_SMT_CONSTRAINTS.split("(push)") if "(check-sat)" in segment]
+    verdicts: list[str] = []
+    for block in blocks:
+        snippet = "(set-logic QF_NRA)\n" + block.replace("(pop)", "").strip()
+        solver = z3.Solver()
+        solver.from_string(snippet)
+        verdicts.append(str(solver.check()))
+    passed = len(verdicts) == 6 and all(verdict == "unsat" for verdict in verdicts)
+    return {
+        "tool": "z3-python",
+        "status": "PASS" if passed else "FAIL",
+        "passed": passed,
+        "properties_checked": len(verdicts),
+        "verdicts": verdicts,
+        "stderr": "",
+    }
+
+
 def verify_z3_invariants() -> dict[str, Any]:
     """Run Z3 SMT solver over K-IFRS 1115 and landed-cost arithmetic invariants (all MUST be unsat)."""
     z3_bin = _resolve_binary(("z3", "/opt/homebrew/bin/z3"))
     if not z3_bin:
-        return {"tool": "z3", "status": "MISSING_TOOL", "passed": False, "details": "z3 binary not found"}
+        py_result = _run_z3_via_python_api()
+        if py_result is not None:
+            return py_result
+        return {"tool": "z3", "status": "MISSING_TOOL", "passed": False, "details": "z3 binary or z3-solver not found"}
 
     with tempfile.TemporaryDirectory(prefix="basisbook-z3-") as temp_dir:
         smt_file = Path(temp_dir) / "commerce_invariants.smt2"
@@ -289,8 +315,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point for Alloy, TLA+ TLC, and Z3 formal verification."""
     parser = argparse.ArgumentParser(description="Verify basisbook Alloy, TLA+ TLC, and Z3 formal specs.")
     parser.add_argument("--write-evidence", action="store_true", help="Write evidence JSON to docs/reports/raw/")
+    parser.add_argument("--z3-only", action="store_true", help="Run only Z3 SMT invariant solver (for CI runners)")
     parser.add_argument("--json", action="store_true", help="Emit JSON output")
     parsed_args = parser.parse_args(argv)
+
+    if parsed_args.z3_only:
+        z3_result = verify_z3_invariants()
+        if parsed_args.json:
+            print(json.dumps(z3_result, ensure_ascii=False, indent=2))
+        else:
+            print(
+                f"[{z3_result['status']}] formal_verify_z3: "
+                f"properties={z3_result.get('properties_checked', 0)} verdicts={z3_result.get('verdicts', [])}"
+            )
+        return 0 if z3_result["passed"] else 1
 
     report = run_all_formal_checks()
     if parsed_args.write_evidence and report["verdict"] == "PASS":

@@ -1,12 +1,17 @@
 # ---
 # title: .github/dependabot
-# description: 'pip·docker·terraform·github-actions 4개 생태계 주간 자동 보안·의존성 업데이트 설정'
+# description: 'pip·docker·terraform·github-actions 4개 생태계 주간 자동 보안·의존성 업데이트 설정 (Asia/Seoul · PR 상한 · 그룹화)'
 # authors: [coralstay, ai-antigravity]
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
+# [왜] 파이썬·도커·Terraform·GitHub Actions 의존성 취약점을 매주 월요일 서울 시간 기준으로 자동 추적하되
+#   PR 폭주를 막기 위해 그룹화와 open-pull-requests-limit 상한을 적용한다.
+# [동작] 4개 생태계별 주간 스케줄(Asia/Seoul), 그룹 규칙, PR 개수 상한을 선언한다.
+# [확인] GitHub Dependabot 설정 유효성 검사 및 scripts/test_pipeline_and_reports.py.
+# [한계] 자동 PR은 필수 CI(CI · Cost Policy · Security & Supply Chain) 통과 후에만 병합된다.
 
 version: 2
 updates:
@@ -15,7 +20,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
-      time: "00:00"
+      time: "09:00"
+      timezone: "Asia/Seoul"
+    open-pull-requests-limit: 5
     groups:
       python-deps:
         patterns:
@@ -26,21 +33,35 @@ updates:
     schedule:
       interval: "weekly"
       day: "monday"
-      time: "00:00"
+      time: "09:00"
+      timezone: "Asia/Seoul"
+    open-pull-requests-limit: 3
+    groups:
+      docker-base:
+        patterns:
+          - "*"
 
   - package-ecosystem: "terraform"
     directory: "/infra/terraform"
     schedule:
       interval: "weekly"
       day: "monday"
-      time: "00:00"
+      time: "09:00"
+      timezone: "Asia/Seoul"
+    open-pull-requests-limit: 3
+    groups:
+      terraform-providers:
+        patterns:
+          - "*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
       day: "monday"
-      time: "00:00"
+      time: "09:00"
+      timezone: "Asia/Seoul"
+    open-pull-requests-limit: 5
     groups:
       actions:
         patterns:

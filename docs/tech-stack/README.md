@@ -10,12 +10,12 @@ updated_date: '2027-01-01'
 
 # basisbook 기술 스택 · 공식 문서 · 코드 역추적 허브
 
-<!-- [왜] 프로젝트 전체 기술 스택과 공식 문서·실제 코드 사용처를 catalog.json 단일 정본에서 자동 생성해 드리프트를 차단한다. -->
-<!-- [동작] scripts/generate_tech_stack_docs.py가 docs/tech-stack/catalog.json을 파싱해 영역별 요약 표를 렌더링한다. -->
+<!-- [왜] 프로젝트 전체 기술 스택과 4축 근거(Why·Where·How·Limit)·공식 문서·실제 코드 사용처를 catalog.json 단일 정본에서 자동 생성해 드리프트를 차단한다. -->
+<!-- [동작] scripts/generate_tech_stack_docs.py가 docs/tech-stack/catalog.json을 파싱해 영역별 요약 표와 4축 상세 문서를 렌더링한다. -->
 <!-- [확인] python3 -B scripts/generate_tech_stack_docs.py --check 및 make verify-gates-and-tests. -->
 <!-- [한계] 본 문서는 자동 생성 산출물이므로 직접 수정하지 않고 docs/tech-stack/catalog.json을 갱신한다. -->
 
-> 단일 정본: [`catalog.json`](catalog.json) · 총 영역 `5`개 · 총 기술 `18`항목
+> 단일 정본: [`catalog.json`](catalog.json) · 총 영역 `5`개 · 총 기술 `18`항목 (4축 `Why/Where/How/Limit` 100% 구비)
 
 | 영역 | 기술 수 | 핵심 범위 |
 | :--- | :---: | :--- |

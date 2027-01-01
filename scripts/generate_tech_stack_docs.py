@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
 # ---
 # title: scripts.generate_tech_stack_docs
-# description: 'docs/tech-stack/catalog.json 정본에서 마크다운 허브를 결정론적으로 생성하고 pyproject.toml 역방향 커버리지와 파일 실존을 검증하는 CLI'
+# description: 'docs/tech-stack/catalog.json 정본에서 4축(Why·Where·How·Limit) 마크다운 허브를 결정론적으로 생성하고 pyproject.toml 역방향 커버리지와 외부 공식 문서 링크(--verify-links)를 검증하는 CLI'
 # authors: [coralstay, ai-antigravity]
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] pyproject.toml에 새 의존성을 추가하거나 코드 경로가 바뀔 때 기술 스택 문서가 뒤처지는 드리프트를
-#   기계적 역방향 커버리지와 1:1 생성물 대조(--check)로 즉시 차단한다.
+#   기계적 역방향 커버리지·4축 근거 필수 검사·1:1 생성물 대조(--check) 및 주간 외부 링크 실측(--verify-links)으로 차단한다.
 # [동작] 입력: docs/tech-stack/catalog.json, pyproject.toml ->
-#   처리: 스키마·경로 탈출 차단·로컬 파일 실존·pyproject.toml 패키지 역방향 커버리지 검증 및 영역별 마크다운 생성 ->
+#   처리: 스키마·4축(why/how/limit)·경로 탈출 차단·로컬 파일 실존·pyproject.toml 패키지 역방향 커버리지 검증 및 영역별 마크다운 생성,
+#   선택적 --verify-links 시 공식 문서·오픈소스 URL HTTP 200 확인 ->
 #   출력: docs/tech-stack/README.md 및 영역별 마크다운 파일(또는 --check 시 1:1 일치 판정과 종료 코드 0/1).
 # [확인] python3 -B scripts/generate_tech_stack_docs.py --check, scripts/test_tech_stack_docs.py, ~/githubs/bin/source-header lint --strict ..
-# [한계] 오프라인 정본·매니페스트 커버리지·로컬 파일 실존만 검사하며 외부 공식 문서 HTTP 응답 상태는 검증하지 않는다.
+# [한계] 기본 --check는 오프라인 정본·매니페스트 커버리지·로컬 파일 실존만 검사하며 외부 URL 실측은 --verify-links 주간 워크플로에서 수행한다.
 
-"""Deterministic generator and pyproject reverse-coverage verifier for basisbook tech stack docs."""
+"""Deterministic 4-axis generator, pyproject reverse-coverage verifier, and link checker for basisbook tech stack docs."""
 
 from __future__ import annotations
 
@@ -25,7 +26,11 @@ import json
 import os
 import re
 import tempfile
+import time
 import tomllib
+import urllib.error
+import urllib.parse
+import urllib.request
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
@@ -45,6 +50,9 @@ _REQUIRED_TECH_FIELDS: tuple[str, ...] = (
     "official_doc_root",
     "oss_repo",
     "used_in",
+    "why",
+    "how",
+    "limit",
 )
 
 
@@ -156,7 +164,7 @@ def _validate_manifest_reverse_coverage(
 
 
 def validate_catalog(repository_root: Path, catalog: Mapping[str, Any]) -> list[str]:
-    """Validate catalog schema, local file paths, and pyproject reverse package coverage."""
+    """Validate catalog schema, 4-axis rationale fields, local paths, and pyproject reverse coverage."""
     domain_ids, validation_errors = _validate_domains_section(catalog.get("domains", []))
     technologies = catalog.get("technologies", [])
     if not isinstance(technologies, list) or not technologies:
@@ -181,12 +189,129 @@ def validate_catalog(repository_root: Path, catalog: Mapping[str, Any]) -> list[
     return validation_errors
 
 
+def _probe_external_url(url: str, *, github_token: str = "") -> tuple[int, str]:
+    headers = {"User-Agent": "basisbook-tech-stack-link-check/1.0"}
+    parsed_host = (urllib.parse.urlparse(url).hostname or "").lower()
+    if github_token and parsed_host in {"github.com", "api.github.com"}:
+        headers["Authorization"] = f"Bearer {github_token}"
+    for attempt in range(2):
+        request = urllib.request.Request(url, headers=headers, method="HEAD")
+        try:
+            with urllib.request.urlopen(request, timeout=15) as response:
+                return int(response.status), "OK"
+        except urllib.error.HTTPError as http_error:
+            if http_error.code == 405:
+                get_request = urllib.request.Request(url, headers=headers, method="GET")
+                try:
+                    with urllib.request.urlopen(get_request, timeout=15) as get_response:
+                        return int(get_response.status), "OK"
+                except urllib.error.HTTPError as get_error:
+                    return int(get_error.code), str(get_error.reason)
+            if http_error.code == 429 and attempt == 0:
+                time.sleep(1.5)
+                continue
+            return int(http_error.code), str(http_error.reason)
+        except OSError as os_error:
+            return 0, str(os_error)
+    return 429, "Too Many Requests"
+
+
+def verify_external_links(
+    catalog: Mapping[str, Any],
+    *,
+    warn_on_rate_limit: bool = False,
+) -> tuple[list[str], list[str]]:
+    """Verify HTTP reachability of official_doc_root and oss_repo URLs across the tech stack catalog."""
+    github_token = os.environ.get("GITHUB_TOKEN", "").strip()
+    seen_urls: set[str] = set()
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    for tech_entry in catalog.get("technologies", []):
+        for field_name in ("official_doc_root", "oss_repo"):
+            target_url = str(tech_entry.get(field_name) or "").strip()
+            if not target_url.startswith("https://") or target_url in seen_urls:
+                continue
+            seen_urls.add(target_url)
+            status_code, reason = _probe_external_url(target_url, github_token=github_token)
+            if 200 <= status_code < 400:
+                continue
+            message = f"External link check failed ({status_code} {reason}): {target_url}"
+            if status_code in (403, 429) and warn_on_rate_limit:
+                warnings.append(message)
+            else:
+                errors.append(message)
+    return errors, warnings
+
+
 def _escape_markdown_cell(raw_text: str) -> str:
     return raw_text.replace("|", "\\|").replace("\n", " ").strip()
 
 
+def _render_domain_page(
+    domain_entry: Mapping[str, Any],
+    domain_items: list[Mapping[str, Any]],
+    *,
+    license_name: str,
+    created_date: str,
+    updated_date: str,
+) -> str:
+    domain_title = str(domain_entry["title"])
+    domain_summary = str(domain_entry["summary"])
+    page_lines = [
+        "---",
+        f"title: {domain_title}",
+        f"description: '{_escape_markdown_cell(domain_summary)}'",
+        "authors: [coralstay, ai-antigravity]",
+        f"license: {license_name}",
+        "status: draft",
+        f"created_date: '{created_date}'",
+        f"updated_date: '{updated_date}'",
+        "---",
+        "",
+        f"# {domain_title}",
+        "",
+        f"<!-- [왜] {domain_title} 영역의 기술 선택 근거(Why·Where·How·Limit)와 실제 코드 사용처를 단일 정본(catalog.json)과 1:1로 동기화한다. -->",
+        "<!-- [동작] scripts/generate_tech_stack_docs.py가 catalog.json에서 버전·역할·4축 근거·공식 문서·코드 경로를 렌더링한다. -->",
+        "<!-- [확인] python3 -B scripts/generate_tech_stack_docs.py --check. -->",
+        "<!-- [한계] 직접 편집 시 --check에서 불일치로 거부되므로 catalog.json 수정 후 재생성한다. -->",
+        "",
+        "> 상위 허브: [`README.md`](README.md) · 정본: [`catalog.json`](catalog.json)",
+        "",
+        "| 기술 | 버전 범위 | 분류 | 역할 | 주요 코드 경로 |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for tech_item in domain_items:
+        primary_path = str(tech_item["used_in"][0]["path"])
+        page_lines.append(
+            f"| {_escape_markdown_cell(str(tech_item['name']))} "
+            f"| `{_escape_markdown_cell(str(tech_item['version']))}` "
+            f"| {_escape_markdown_cell(str(tech_item['category']))} "
+            f"| {_escape_markdown_cell(str(tech_item['role']))} "
+            f"| [`{primary_path}`](../../{primary_path}) |"
+        )
+    page_lines.append("")
+    for tech_item in domain_items:
+        page_lines.extend([
+            f"## {tech_item['name']} (`{tech_item['version']}`)",
+            "",
+            f"- **역할**: {tech_item['role']}",
+            f"- **왜 채택했는가 (Why)**: {tech_item['why']}",
+            f"- **어떻게 동작하는가 (How)**: {tech_item['how']}",
+            f"- **경계와 한계 (Limit)**: {tech_item['limit']}",
+            f"- **공식 문서**: {tech_item['official_doc_root']}",
+            f"- **오픈소스 저장소**: {tech_item['oss_repo']}",
+        ])
+        for usage_entry in tech_item["used_in"]:
+            usage_path = str(usage_entry["path"])
+            usage_note = str(usage_entry["note"])
+            page_lines.append(f"- **사용처 (Where)**: [`{usage_path}`](../../{usage_path}) — {usage_note}")
+        page_lines.append("")
+    return "\n".join(page_lines).rstrip() + "\n"
+
+
 def render_tech_stack_documents(catalog: Mapping[str, Any]) -> dict[str, str]:
-    """Deterministically render README.md and per-domain Markdown pages from catalog.json."""
+    """Deterministically render README.md and per-domain 4-axis Markdown pages from catalog.json."""
     created_date = str(catalog.get("created_date", "2026-12-28"))
     updated_date = str(catalog.get("updated_date", created_date))
     license_name = str(catalog.get("license", "MIT"))
@@ -207,12 +332,12 @@ def render_tech_stack_documents(catalog: Mapping[str, Any]) -> dict[str, str]:
         "",
         f"# {catalog.get('overview_title', '기술 스택 허브')}",
         "",
-        "<!-- [왜] 프로젝트 전체 기술 스택과 공식 문서·실제 코드 사용처를 catalog.json 단일 정본에서 자동 생성해 드리프트를 차단한다. -->",
-        "<!-- [동작] scripts/generate_tech_stack_docs.py가 docs/tech-stack/catalog.json을 파싱해 영역별 요약 표를 렌더링한다. -->",
+        "<!-- [왜] 프로젝트 전체 기술 스택과 4축 근거(Why·Where·How·Limit)·공식 문서·실제 코드 사용처를 catalog.json 단일 정본에서 자동 생성해 드리프트를 차단한다. -->",
+        "<!-- [동작] scripts/generate_tech_stack_docs.py가 docs/tech-stack/catalog.json을 파싱해 영역별 요약 표와 4축 상세 문서를 렌더링한다. -->",
         "<!-- [확인] python3 -B scripts/generate_tech_stack_docs.py --check 및 make verify-gates-and-tests. -->",
         "<!-- [한계] 본 문서는 자동 생성 산출물이므로 직접 수정하지 않고 docs/tech-stack/catalog.json을 갱신한다. -->",
         "",
-        f"> 단일 정본: [`catalog.json`](catalog.json) · 총 영역 `{len(domains)}`개 · 총 기술 `{len(technologies)}`항목",
+        f"> 단일 정본: [`catalog.json`](catalog.json) · 총 영역 `{len(domains)}`개 · 총 기술 `{len(technologies)}`항목 (4축 `Why/Where/How/Limit` 100% 구비)",
         "",
         "| 영역 | 기술 수 | 핵심 범위 |",
         "| :--- | :---: | :--- |",
@@ -227,54 +352,13 @@ def render_tech_stack_documents(catalog: Mapping[str, Any]) -> dict[str, str]:
         index_lines.append(
             f"| [{_escape_markdown_cell(domain_title)}]({filename}) | `{len(domain_items)}` | {_escape_markdown_cell(domain_summary)} |"
         )
-
-        page_lines = [
-            "---",
-            f"title: {domain_title}",
-            f"description: '{_escape_markdown_cell(domain_summary)}'",
-            "authors: [coralstay, ai-antigravity]",
-            f"license: {license_name}",
-            "status: draft",
-            f"created_date: '{created_date}'",
-            f"updated_date: '{updated_date}'",
-            "---",
-            "",
-            f"# {domain_title}",
-            "",
-            f"<!-- [왜] {domain_title} 영역의 기술 선택 근거와 실제 코드 사용처를 단일 정본(catalog.json)과 1:1로 동기화한다. -->",
-            "<!-- [동작] scripts/generate_tech_stack_docs.py가 catalog.json에서 버전·역할·공식 문서·코드 경로를 렌더링한다. -->",
-            "<!-- [확인] python3 -B scripts/generate_tech_stack_docs.py --check. -->",
-            "<!-- [한계] 직접 편집 시 --check에서 불일치로 거부되므로 catalog.json 수정 후 재생성한다. -->",
-            "",
-            "> 상위 허브: [`README.md`](README.md) · 정본: [`catalog.json`](catalog.json)",
-            "",
-            "| 기술 | 버전 범위 | 분류 | 역할 | 주요 코드 경로 |",
-            "| :--- | :--- | :--- | :--- | :--- |",
-        ]
-        for tech_item in domain_items:
-            primary_path = str(tech_item["used_in"][0]["path"])
-            page_lines.append(
-                f"| {_escape_markdown_cell(str(tech_item['name']))} "
-                f"| `{_escape_markdown_cell(str(tech_item['version']))}` "
-                f"| {_escape_markdown_cell(str(tech_item['category']))} "
-                f"| {_escape_markdown_cell(str(tech_item['role']))} "
-                f"| [`{primary_path}`](../../{primary_path}) |"
-            )
-        page_lines.append("")
-        for tech_item in domain_items:
-            page_lines.extend([
-                f"## {tech_item['name']} (`{tech_item['version']}`)",
-                "",
-                f"- **역할**: {tech_item['role']}",
-                f"- **공식 문서**: {tech_item['official_doc_root']}",
-                f"- **오픈소스 저장소**: {tech_item['oss_repo']}",
-            ])
-            for usage_entry in tech_item["used_in"]:
-                usage_path = str(usage_entry["path"])
-                usage_note = str(usage_entry["note"])
-                page_lines.append(f"- **사용처**: [`{usage_path}`](../../{usage_path}) — {usage_note}")
-            page_lines.append("")
-        rendered_files[filename] = "\n".join(page_lines).rstrip() + "\n"
+        rendered_files[filename] = _render_domain_page(
+            domain_entry,
+            domain_items,
+            license_name=license_name,
+            created_date=created_date,
+            updated_date=updated_date,
+        )
 
     index_lines.append("")
     rendered_files["README.md"] = "\n".join(index_lines)
@@ -295,31 +379,43 @@ def _atomic_write_text(target_path: Path, content: str) -> None:
         raise
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    """Generate or verify docs/tech-stack Markdown files from catalog.json."""
-    parser = argparse.ArgumentParser(description="Generate or verify basisbook tech stack docs.")
-    parser.add_argument("--check", action="store_true", help="Verify catalog and generated Markdown parity")
-    parser.add_argument("--json", action="store_true", help="Emit JSON report")
-    parsed_args = parser.parse_args(argv)
-
-    catalog = json.loads(DEFAULT_CATALOG_PATH.read_text(encoding="utf-8"))
-    errors = validate_catalog(REPOSITORY_ROOT, catalog)
-    rendered_files = render_tech_stack_documents(catalog) if not errors else {}
-
-    if parsed_args.check:
+def _check_or_write_docs(rendered_files: dict[str, str], *, check_only: bool) -> list[str]:
+    errors: list[str] = []
+    if check_only:
         for filename, expected_content in rendered_files.items():
             target_path = DEFAULT_TECH_DIR / filename
             if not target_path.is_file():
                 errors.append(f"Missing generated tech-stack doc: docs/tech-stack/{filename}")
             elif target_path.read_text(encoding="utf-8") != expected_content:
                 errors.append(f"Drifted tech-stack doc: docs/tech-stack/{filename}")
-        verdict = "PASS" if not errors else "FAIL"
-    else:
-        if not errors:
-            for filename, expected_content in rendered_files.items():
-                _atomic_write_text(DEFAULT_TECH_DIR / filename, expected_content)
-        verdict = "PASS" if not errors else "FAIL"
+        return errors
+    for filename, expected_content in rendered_files.items():
+        _atomic_write_text(DEFAULT_TECH_DIR / filename, expected_content)
+    return errors
 
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Generate or verify docs/tech-stack Markdown files from catalog.json."""
+    parser = argparse.ArgumentParser(description="Generate or verify basisbook tech stack docs.")
+    parser.add_argument("--check", action="store_true", help="Verify catalog and generated Markdown parity")
+    parser.add_argument("--verify-links", action="store_true", help="Probe external official docs and OSS repos")
+    parser.add_argument("--warn-on-rate-limit", action="store_true", help="Treat HTTP 403/429 as warnings during link check")
+    parser.add_argument("--json", action="store_true", help="Emit JSON report")
+    parsed_args = parser.parse_args(argv)
+
+    catalog = json.loads(DEFAULT_CATALOG_PATH.read_text(encoding="utf-8"))
+    errors = validate_catalog(REPOSITORY_ROOT, catalog)
+    warnings: list[str] = []
+    rendered_files = render_tech_stack_documents(catalog) if not errors else {}
+
+    if not errors:
+        errors.extend(_check_or_write_docs(rendered_files, check_only=parsed_args.check))
+    if parsed_args.verify_links:
+        link_errors, link_warnings = verify_external_links(catalog, warn_on_rate_limit=parsed_args.warn_on_rate_limit)
+        errors.extend(link_errors)
+        warnings.extend(link_warnings)
+
+    verdict = "PASS" if not errors else "FAIL"
     if parsed_args.json:
         print(
             json.dumps(
@@ -332,7 +428,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                         "domains": len(catalog.get("domains", [])),
                         "technologies": len(catalog.get("technologies", [])),
                         "errors": len(errors),
+                        "warnings": len(warnings),
                     },
+                    "warnings": warnings,
                     "items": [{"code": "TECH_STACK_ERROR", "message": message} for message in errors],
                 },
                 ensure_ascii=False,
@@ -340,7 +438,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         )
     else:
-        print(f"[{verdict}] generate_tech_stack_docs: errors={len(errors)}, files={len(rendered_files)}")
+        print(f"[{verdict}] generate_tech_stack_docs: errors={len(errors)}, warnings={len(warnings)}, files={len(rendered_files)}")
+        for warning_message in warnings:
+            print(f"  [WARN] {warning_message}")
         for message in errors:
             print(f"  - {message}")
     return 0 if not errors else 1

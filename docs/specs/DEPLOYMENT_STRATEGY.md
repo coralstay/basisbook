@@ -59,8 +59,10 @@ flowchart TD
 ## 3. 무엇으로 확인하는가 (`Verify`)
 
 ```bash
-# 1. 오프라인 롤백·비용·라이선스·브랜치 보호 단위 테스트
+# 1. 오프라인 롤백·비용·라이선스·브랜치 보호·Terraform 목(mock) 단위 테스트 10종·TFLint
 PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_ops_and_rollback.py -v
+make test-terraform-unit && make lint-terraform-tflint
+python3 -B scripts/check_prod_cutover_readiness.py --json && python3 -B scripts/live_pricing.py --mode tier0 --markdown
 
 # 2. 라이브 Cloud Run 상태·고아 과금 자원·보안 헤더 감사
 python3 scripts/check_deploy_status.py --project basisbook-coralstay --region asia-northeast3

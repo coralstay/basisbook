@@ -36,12 +36,12 @@ updated_date: '2027-01-01'
 ## 3. 핵심 진입 코드 파일
 
 - [`src/basisbook/domain/labor_hr_kr/payroll.py`](../../../src/basisbook/domain/labor_hr_kr/payroll.py)
-- [`src/basisbook/domain/facility_mgmt/engine.py`](../../../src/basisbook/domain/facility_mgmt/engine.py)
+- [`src/basisbook/domain/facility_mgmt/statutory_and_energy.py`](../../../src/basisbook/domain/facility_mgmt/statutory_and_energy.py)
 - [`src/basisbook/domain/remodeling_permit/ordinance_and_audit.py`](../../../src/basisbook/domain/remodeling_permit/ordinance_and_audit.py)
 - [`src/basisbook/domain/valuation/engine.py`](../../../src/basisbook/domain/valuation/engine.py)
 - [`src/basisbook/domain/tax_accounting_kr/taxes.py`](../../../src/basisbook/domain/tax_accounting_kr/taxes.py)
 - [`src/basisbook/domain/acquisition_dd/engine.py`](../../../src/basisbook/domain/acquisition_dd/engine.py)
-- [`src/basisbook/domain/audit_ledger/ledger.py`](../../../src/basisbook/domain/audit_ledger/ledger.py)
+- [`src/basisbook/domain/audit_ledger/engine.py`](../../../src/basisbook/domain/audit_ledger/engine.py)
 
 ## 4. 정형 검증 · 테스트 근거 및 재현 명령
 

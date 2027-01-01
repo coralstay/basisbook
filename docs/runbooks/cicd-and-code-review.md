@@ -40,7 +40,7 @@ updated_date: '2027-01-01'
 | [`canary-watchdog.yml`](../../.github/workflows/canary-watchdog.yml) | 30분, 수동 | 활성 카나리 감시·자동 롤백 + 분리 잡 인시던트 이슈 |
 | [`drift-check.yml`](../../.github/workflows/drift-check.yml) | 일간, 수동 | 읽기 전용 Terraform 드리프트 + 고아 과금 자원 감사 + 인시던트 이슈 |
 | [`terraform-ref-rollback.yml`](../../.github/workflows/terraform-ref-rollback.yml) | 수동 | `infra-prod-*` 읽기 전용 롤백 플랜 및 보호 자원 파괴 차단 |
-| `weekly-*.yml` · `synthetic-traffic.yml` | 주간, 수동 | 주간 기계 검증·운영 스냅샷·기술 스택 링크·Copilot 리뷰·적대적 LLM 카오스·통합 메일 요약·합성 프로브 |
+| [`weekly-report.yml`](../../.github/workflows/weekly-report.yml) · [`weekly-ops-report.yml`](../../.github/workflows/weekly-ops-report.yml) · [`weekly-tech-stack-link-check.yml`](../../.github/workflows/weekly-tech-stack-link-check.yml) · [`weekly-copilot-review.yml`](../../.github/workflows/weekly-copilot-review.yml) · [`weekly-adversarial-llm-chaos.yml`](../../.github/workflows/weekly-adversarial-llm-chaos.yml) · [`weekly-email-digest.yml`](../../.github/workflows/weekly-email-digest.yml) · [`synthetic-traffic.yml`](../../.github/workflows/synthetic-traffic.yml) | 주간, 수동 | 주간 기계 검증·운영 스냅샷·기술 스택 링크·읽기 전용 리뷰·적대적 근거 검증·통합 메일 요약·SSRF 차단 합성 프로브 |
 
 ## 3. 실패 CI 로그 자동 아카이브 및 로컬 재현 규칙
 

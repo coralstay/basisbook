@@ -12,7 +12,7 @@ updated_date: '2027-01-01'
 
 <!-- [왜] 정상 경로 단위 테스트만으로는 손상된 SQLite 백업, 변조된 감사 해시 체인, 만료 기준 팩, 비허용 바이너리·개인정보 폭주, 속도 제한·본문 상한 초과, Terraform 비용 가드 이탈 같은 부분 장애를 상시 검증할 수 없으므로 표준화된 카오스 실험 체계가 필요하다. -->
 <!-- [동작] Chaos Toolkit 오픈 API 스키마(docs/specs/chaos/experiments.json 4대 영역 12종)와 scripts/run_chaos_suite.py 실행기를 연결해 위험 범위 가드(blast_radius_guard) 아래 사전/사후 정상 상태 검증과 SHA-256 봉인 리포트를 생성한다. -->
-<!-- [확인] python3 -B scripts/run_chaos_suite.py --check, python3 -B scripts/run_chaos_suite.py --mode fast --environment ci-ephemeral, scripts/test_chaos_suite.py. -->
+<!-- [확인] python3 -B scripts/run_chaos_suite.py --check, python3 -B scripts/run_chaos_suite.py --mode fast --environment ci-ephemeral, scripts/test_pipeline_and_reports.py. -->
 <!-- [한계] 실제 상용 트래픽 쓰기 장애 주입은 prod_write_forbidden=true로 차단하며, 모든 파괴적 주입은 임시 디렉터리·에뮬레이터·CI 격리 환경에서만 실행한다. -->
 
 > 상위 색인: [`docs/specs/README.md`](README.md) · 개념·사례·도구 가이드: [`../reference/CHAOS_ENGINEERING_CONCEPTS_CASES_AND_TOOLS.md`](../reference/CHAOS_ENGINEERING_CONCEPTS_CASES_AND_TOOLS.md) · 실험 정본: [`chaos/experiments.json`](chaos/experiments.json)

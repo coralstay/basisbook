@@ -1,0 +1,121 @@
+# ---
+# title: .github/workflows/weekly-email-digest.yml
+# description: '매주 월요일 오전 09:45 KST(00:45 UTC)에 검증·운영·카오스·피트니스·리뷰 스냅샷을 단일 통합 다이제스트로 생성하고 TLS SMTP로 선택 발송하는 워크플로'
+# authors: [coralstay, ai-antigravity]
+# license: MIT
+# status: draft
+# created_date: '2027-01-01'
+# updated_date: '2027-01-01'
+# ---
+# [왜] 주간 검증·운영·카오스·피트니스 결과를 단일 Markdown/HTML 파일로 모아 Step Summary와 아티팩트에 발행하고,
+#   SMTP 비밀값이 구성된 경우에만 안전하게 TLS 이메일을 발송한다.
+# [동작] run_chaos_suite.py(fast) -> build_weekly_digest_report.py -> 아티팩트 업로드 -> send_weekly_report_email.py(--skip-if-unconfigured).
+# [확인] ~/githubs/bin/actionlint .github/workflows/weekly-email-digest.yml 및 scripts/test_pipeline_and_reports.py.
+# [한계] SMTP 비밀값이 미설정된 저장소에서는 오류 없이 SKIPPED_MISSING_SECRETS로 정상 종료한다.
+
+name: Weekly Consolidated Email Digest
+
+on:
+  schedule:
+    - cron: "45 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      send_email:
+        description: "SMTP 비밀값이 설정된 경우 실제 이메일 발송 여부"
+        type: boolean
+        required: false
+        default: false
+      recipient_override:
+        description: "선택 테스트 수신자 이메일 주소"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-email-digest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-send-weekly-digest:
+    name: Build & Send Weekly Ops, Chaos & Verification Digest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Run 4-domain 12-scenario Chaos Engineering suite (fast mode)
+        run: |
+          mkdir -p "$RUNNER_TEMP/weekly-digest/chaos"
+          python3 -B scripts/run_chaos_suite.py \
+            --mode fast \
+            --environment ci-ephemeral \
+            --output-dir "$RUNNER_TEMP/weekly-digest/chaos"
+
+      - name: Build single consolidated weekly report (Markdown + HTML + JSON)
+        id: build-digest
+        env:
+          REPO_SLUG: ${{ github.repository }}
+        run: |
+          REPORT_DATE="$(TZ=Asia/Seoul date +%Y-%m-%d)"
+          echo "report_date=$REPORT_DATE" >> "$GITHUB_OUTPUT"
+          python3 -B scripts/build_weekly_digest_report.py \
+            --repo-slug "$REPO_SLUG" \
+            --report-date "$REPORT_DATE" \
+            --chaos-json "$RUNNER_TEMP/weekly-digest/chaos/latest.json" \
+            --output-md "$RUNNER_TEMP/weekly-digest/basisbook-weekly-report-${REPORT_DATE}.md" \
+            --output-html "$RUNNER_TEMP/weekly-digest/basisbook-weekly-report-${REPORT_DATE}.html" \
+            --output-json "$RUNNER_TEMP/weekly-digest/weekly-digest-${REPORT_DATE}.json" \
+            --step-summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload single consolidated weekly report artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: basisbook-weekly-digest
+          path: |
+            ${{ runner.temp }}/weekly-digest/basisbook-weekly-report-*.md
+            ${{ runner.temp }}/weekly-digest/basisbook-weekly-report-*.html
+            ${{ runner.temp }}/weekly-digest/weekly-digest-*.json
+
+      - name: Send consolidated weekly email via TLS SMTP (graceful skip if secrets unset)
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.send_email == true }}
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          REPORT_MAIL_TO: ${{ secrets.REPORT_MAIL_TO }}
+          RECIPIENT_OVERRIDE: ${{ inputs.recipient_override }}
+          REPORT_DATE: ${{ steps.build-digest.outputs.report_date }}
+        run: |
+          MD_FILE="$RUNNER_TEMP/weekly-digest/basisbook-weekly-report-${REPORT_DATE}.md"
+          HTML_FILE="$RUNNER_TEMP/weekly-digest/basisbook-weekly-report-${REPORT_DATE}.html"
+          if [ -n "$RECIPIENT_OVERRIDE" ]; then
+            python3 -B scripts/send_weekly_report_email.py \
+              --markdown "$MD_FILE" \
+              --html "$HTML_FILE" \
+              --subject "basisbook 주간 운영 리포트 및 이슈" \
+              --attachment-name "basisbook-weekly-report-${REPORT_DATE}.md" \
+              --recipient-override "$RECIPIENT_OVERRIDE" \
+              --skip-if-unconfigured
+          else
+            python3 -B scripts/send_weekly_report_email.py \
+              --markdown "$MD_FILE" \
+              --html "$HTML_FILE" \
+              --subject "basisbook 주간 운영 리포트 및 이슈" \
+              --attachment-name "basisbook-weekly-report-${REPORT_DATE}.md" \
+              --skip-if-unconfigured
+          fi

@@ -1,0 +1,66 @@
+# ---
+# title: .github/workflows/codeql.yml
+# description: 'Python · JavaScript · GitHub Actions 3개 언어 대상 CodeQL security-extended 정적 애플리케이션 보안 분석(SAST) 워크플로'
+# authors: [coralstay, ai-antigravity]
+# license: MIT
+# status: draft
+# created_date: '2027-01-01'
+# updated_date: '2027-01-01'
+# ---
+# [왜] Trivy·Checkov·ruff만으로는 함수 경계를 넘나드는 오염 흐름(Taint Tracking — 경로 탐색·인젝션·DOM XSS·
+#   GitHub Actions 스크립트 인젝션)을 추적하기 어려우므로 CodeQL SAST를 상시 실행한다.
+# [동작] PR·main 푸시·주간 스케줄마다 python, javascript-typescript, actions 3개 언어 행렬을
+#   security-extended 쿼리로 분석해 GitHub Code Scanning SARIF로 업로드한다.
+# [확인] ~/githubs/bin/actionlint .github/workflows/codeql.yml 및 GitHub Actions PR 실행.
+# [한계] 정적 오염 분석은 런타임 권한·업무 정책을 대체하지 않으므로 통합 테스트·정형 검증과 병행한다.
+
+name: CodeQL SAST
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "30 19 * * 1"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  analyze:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: python
+            build-mode: none
+          - language: javascript-typescript
+            build-mode: none
+          - language: actions
+            build-mode: none
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          config-file: ./.github/codeql/codeql-config.yml
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        with:
+          category: "/language:${{ matrix.language }}"

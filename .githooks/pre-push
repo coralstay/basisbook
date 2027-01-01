@@ -1,37 +1,191 @@
 #!/usr/bin/env python3
 # ---
 # title: .githooks/pre-push
-# description: '원격 푸시 직전에 린트·기술스택·docsync·온보딩 동기화·단위 테스트(make verify-gates-and-tests)를 fail-closed로 강제하는 git pre-push 훅'
+# description: '공개 저장소 푸시 직전에 SSH 전용 전송·main 직접 푸시 차단·금지 경로 반출 차단·발신 커밋 Gitleaks 비밀 스캔·전 로컬 게이트(make verify-gates-and-tests)를 fail-closed로 강제하는 git pre-push 훅'
 # authors: [coralstay, ai-antigravity]
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
-# [왜] 코드만 수정하고 make sync-docs-and-evidence를 실행하지 않아 온보딩 페이지·docsync·기술 스택 정본이 어긋난 상태로
-#   원격 저장소에 푸시되는 드리프트를 로컬 푸시 단계에서 선제 차단한다.
-# [동작] 입력: git pre-push 훅 실행 -> 처리: 저장소 루트에서 make verify-gates-and-tests 실행 ->
-#   출력: 전 게이트 통과 시 종료 코드 0, 하나라도 실패하면 종료 코드 1(fail-closed).
-# [확인] python3 -m py_compile .githooks/pre-push, ~/githubs/bin/source-header lint --strict .githooks/pre-push.
-# [한계] git push --no-verify로 우회할 수 있으므로 원격 ci.yml 및 pages.yml 게이트와 함께 운용한다.
+# [왜] 공개 GitHub 저장소로 푸시하는 순간 코드가 외부에 노출되므로 HTTPS 우회 푸시, main 직접 푸시,
+#   금지 파일(*.bak·*.pem·*.pdf·*.tfstate·.env·references/books) 반출, 비밀 유출, 문서 드리프트를 푸시 전 단계에서 차단한다.
+# [동작] 입력: git pre-push 인자(remote_name, remote_url)와 stdin ref 목록 ->
+#   처리: SSH 원격 검사 -> main 직접 푸시 차단 -> 발신 커밋 경로 금지 목록 검사 -> gitleaks git 스캔 -> make verify-gates-and-tests ->
+#   출력: 전 항목 통과 시 종료 코드 0, 하나라도 실패하면 종료 코드 1(fail-closed).
+# [확인] python3 -B -m unittest scripts/test_guard_source_header_edit.py -v 및 ~/githubs/bin/source-header lint --strict .githooks/pre-push.
+# [한계] git push --no-verify 우회는 .agents/hooks.json(PreToolUse)과 GitHub 원격 규칙셋·ci.yml·security.yml이 이중 보완한다.
 
-"""Git pre-push hook enforcing make verify-gates-and-tests before pushing."""
+"""Fail-closed Git pre-push hook enforcing SSH-only transport, path hygiene, gitleaks, and verify-gates-and-tests."""
 
 from __future__ import annotations
 
+import os
+import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
+ZERO_COMMIT_SHA = "0" * 40
+GITLEAKS_FALLBACK_PATH = Path.home() / "githubs" / "bin" / "gitleaks"
+FORBIDDEN_PATH_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"^references/(?:books|official-docs|oss-src)/"),
+    re.compile(r"(?:^|/)\.env(?:\.(?!example$).+)?$"),
+    re.compile(r"\.(?:bak|pem|key|p12|pfx|pdf|epub|tfstate|tfstate\.backup)$", re.IGNORECASE),
+    re.compile(r"(?:^|/)[^/]+\.tfvars$"),
+)
+ALLOWED_PUBLIC_INDEX_PATHS: frozenset[str] = frozenset(
+    {
+        "references/books/curated-book-list.md",
+    }
+)
 
 
-def main() -> int:
-    """Run make verify-gates-and-tests in repository root and fail closed on any error."""
+def is_ssh_remote_url(remote_url: str) -> bool:
+    """Allow only SSH remote URLs that route through enclave-ssh-queue click approval."""
+    cleaned_url = remote_url.strip()
+    if cleaned_url.startswith(("http://", "https://")):
+        return False
+    return cleaned_url.startswith(("git@", "ssh://"))
+
+
+def find_forbidden_paths(candidate_paths: list[str]) -> list[str]:
+    """Detect paths prohibited from being exported to a public repository."""
+    blocked_paths: list[str] = []
+    for raw_path in candidate_paths:
+        normalized_path = raw_path.strip().replace("\\", "/")
+        if not normalized_path:
+            continue
+        if normalized_path in ALLOWED_PUBLIC_INDEX_PATHS or normalized_path.endswith(".tfvars.example"):
+            continue
+        if any(pattern.search(normalized_path) for pattern in FORBIDDEN_PATH_PATTERNS):
+            blocked_paths.append(normalized_path)
+    return blocked_paths
+
+
+def find_gitleaks_binary() -> str | None:
+    """Resolve gitleaks executable from GITLEAKS_BIN, PATH, or ~/githubs/bin/gitleaks."""
+    override_path = os.environ.get("GITLEAKS_BIN")
+    if override_path:
+        candidate = Path(override_path)
+        return override_path if candidate.is_file() and os.access(candidate, os.X_OK) else None
+    discovered_binary = shutil.which("gitleaks")
+    if discovered_binary:
+        return discovered_binary
+    if GITLEAKS_FALLBACK_PATH.is_file() and os.access(GITLEAKS_FALLBACK_PATH, os.X_OK):
+        return str(GITLEAKS_FALLBACK_PATH)
+    return None
+
+
+def _collect_tree_paths(commit_sha: str) -> list[str]:
+    git_binary = shutil.which("git") or "git"
+    completed = subprocess.run(
+        [git_binary, "ls-tree", "-r", "--name-only", commit_sha],
+        cwd=str(REPOSITORY_ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if completed.returncode != 0:
+        raise RuntimeError(f"git ls-tree failed ({commit_sha}): {completed.stderr.strip()}")
+    return [line for line in completed.stdout.splitlines() if line.strip()]
+
+
+def _collect_outgoing_paths(local_sha: str, remote_sha: str) -> list[str]:
+    """Collect all file paths touched across outgoing commits plus the target tree."""
+    git_binary = shutil.which("git") or "git"
+    rev_args = [f"{remote_sha}..{local_sha}"] if remote_sha != ZERO_COMMIT_SHA else [local_sha, "--not", "--remotes"]
+    rev_result = subprocess.run(
+        [git_binary, "rev-list", *rev_args],
+        cwd=str(REPOSITORY_ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if rev_result.returncode != 0:
+        raise RuntimeError(f"git rev-list failed ({local_sha}): {rev_result.stderr.strip()}")
+
+    collected_paths: set[str] = set(_collect_tree_paths(local_sha))
+    for commit_hash in (line.strip() for line in rev_result.stdout.splitlines() if line.strip()):
+        diff_result = subprocess.run(
+            [git_binary, "diff-tree", "--no-commit-id", "--name-only", "-r", "--root", commit_hash],
+            cwd=str(REPOSITORY_ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if diff_result.returncode != 0:
+            raise RuntimeError(f"git diff-tree failed ({commit_hash}): {diff_result.stderr.strip()}")
+        for changed_path in diff_result.stdout.splitlines():
+            if changed_path.strip():
+                collected_paths.add(changed_path.strip())
+    return sorted(collected_paths)
+
+
+def _run_gitleaks_outgoing_scan(gitleaks_binary: str, local_sha: str, remote_sha: str) -> int:
+    log_range = f"{remote_sha}..{local_sha}" if remote_sha != ZERO_COMMIT_SHA else f"--not --remotes {local_sha}"
+    command = [gitleaks_binary, "git", "--no-banner", "--redact", f"--log-opts={log_range}"]
+    config_file = REPOSITORY_ROOT / ".gitleaks.toml"
+    if config_file.is_file():
+        command.extend(["--config", str(config_file)])
+    return subprocess.call(command, cwd=str(REPOSITORY_ROOT))
+
+
+def validate_push_entries(remote_url: str, push_entries: list[tuple[str, str, str, str]]) -> list[str]:
+    """Validate remote URL transport and target branch policy before pushing."""
+    errors: list[str] = []
+    if not is_ssh_remote_url(remote_url):
+        errors.append(
+            f"HTTPS/non-SSH push blocked: '{remote_url}' bypasses enclave-ssh-queue click approval. "
+            "Use an SSH remote (git@github.com:...)."
+        )
+    for _local_ref, _local_sha, remote_ref, _remote_sha in push_entries:
+        if remote_ref == "refs/heads/main":
+            errors.append("Direct push to refs/heads/main is forbidden. Push to a feature branch and open a Pull Request.")
+    return errors
+
+
+def _parse_stdin_push_entries(stdin_lines: list[str]) -> list[tuple[str, str, str, str]]:
+    parsed_entries: list[tuple[str, str, str, str]] = []
+    for raw_line in stdin_lines:
+        parts = raw_line.split()
+        if len(parts) == 4:
+            parsed_entries.append((parts[0], parts[1], parts[2], parts[3]))
+    return parsed_entries
+
+
+def _scan_outgoing_entries(
+    gitleaks_binary: str,
+    push_entries: list[tuple[str, str, str, str]],
+) -> int:
+    for _local_ref, local_sha, _remote_ref, remote_sha in push_entries:
+        if local_sha == ZERO_COMMIT_SHA:
+            continue
+        try:
+            outgoing_paths = _collect_outgoing_paths(local_sha, remote_sha)
+        except RuntimeError as error:
+            sys.stderr.write(f"[pre-push] BLOCKED: {error}\n")
+            return 1
+        forbidden_paths = find_forbidden_paths(outgoing_paths)
+        if forbidden_paths:
+            sys.stderr.write(
+                f"[pre-push] BLOCKED: forbidden public export paths ({len(forbidden_paths)}): "
+                f"{', '.join(forbidden_paths[:5])}\n"
+            )
+            return 1
+        gitleaks_exit_code = _run_gitleaks_outgoing_scan(gitleaks_binary, local_sha, remote_sha)
+        if gitleaks_exit_code != 0:
+            sys.stderr.write("[pre-push] BLOCKED: gitleaks detected potential secrets in outgoing commits.\n")
+            return 1
+    return 0
+
+
+def _run_local_verify_gates() -> int:
     make_binary = shutil.which("make")
     if make_binary is None:
-        sys.stderr.write("pre-push: make binary not found; blocking push (fail-closed).\n")
+        sys.stderr.write("[pre-push] BLOCKED: make binary not found (fail-closed).\n")
         return 1
     completed = subprocess.run(
         [make_binary, "verify-gates-and-tests"],
@@ -39,6 +193,41 @@ def main() -> int:
         check=False,
     )
     return completed.returncode
+
+
+def main(
+    argv: list[str] | None = None,
+    stdin_lines: list[str] | None = None,
+    *,
+    skip_make_verify: bool = False,
+) -> int:
+    """Enforce SSH-only remote, no-main-push, forbidden-path block, gitleaks, and verify-gates-and-tests."""
+    argument_list = sys.argv[1:] if argv is None else argv
+    remote_url = argument_list[1] if len(argument_list) >= 2 else ""
+    raw_lines = sys.stdin.read().splitlines() if stdin_lines is None else stdin_lines
+    push_entries = _parse_stdin_push_entries(raw_lines)
+
+    validation_errors = validate_push_entries(remote_url, push_entries)
+    if validation_errors:
+        for error_message in validation_errors:
+            sys.stderr.write(f"[pre-push] BLOCKED: {error_message}\n")
+        return 1
+
+    gitleaks_binary = find_gitleaks_binary()
+    if gitleaks_binary is None:
+        sys.stderr.write(
+            "[pre-push] BLOCKED: gitleaks binary not found (fail-closed). "
+            "Put ~/githubs/bin on PATH or set GITLEAKS_BIN.\n"
+        )
+        return 1
+
+    outgoing_exit_code = _scan_outgoing_entries(gitleaks_binary, push_entries)
+    if outgoing_exit_code != 0:
+        return outgoing_exit_code
+
+    if skip_make_verify:
+        return 0
+    return _run_local_verify_gates()
 
 
 if __name__ == "__main__":

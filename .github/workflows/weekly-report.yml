@@ -1,0 +1,150 @@
+# ---
+# title: .github/workflows/weekly-report.yml
+# description: '매주 월요일 오전 09:00 KST(00:00 UTC)에 기계 실측 검증 리포트·SHA-256 봉인·docsync·온보딩 허브를 갱신하고 변경 시 서명 커밋 PR을 여는 워크플로'
+# authors: [coralstay, ai-antigravity]
+# license: MIT
+# status: draft
+# created_date: '2027-01-01'
+# updated_date: '2027-01-01'
+# ---
+# [왜] 주간 단위로 전체 검증 실측치와 SHA-256 봉인 리포트·docsync 원장·GitHub Pages 데이터를 자동 갱신해
+#   장기 드리프트를 방지하고 서명 커밋(Verified) PR로 안전하게 검토·병합한다.
+# [동작] 매주 월요일 00:00 UTC 및 수동 실행 -> 원시 실측 갱신 -> SHA-256 봉인 및 docsync/온보딩 동기화 -> 변경 시 Verified PR 생성.
+# [확인] ~/githubs/bin/actionlint .github/workflows/weekly-report.yml 및 workflow_dispatch dry_run.
+# [한계] PR_APP_CLIENT_ID / PR_APP_PRIVATE_KEY 미설정 시 아티팩트와 Step Summary만 보존하고 기본 토큰으로 안전하게 처리한다.
+
+name: Weekly Verification Report
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "리포트 생성·SHA-256 검증·아티팩트 업로드만 실행하고 PR은 생략"
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-report-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate-weekly-report:
+    name: Weekly Machine-Generated Verification Report
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Install runtime and verification dependencies
+        run: |
+          python3 -m pip install --break-system-packages --no-cache-dir "ruff>=0.8.0,<1.0.0" "coverage>=7.6.0,<8.0.0"
+          python3 -m pip install --break-system-packages --no-cache-dir .
+
+      - name: Capture coverage and regenerate SHA-256 sealed verification report
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/measure_coverage.py --min-score 80.0
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/generate_verification_reports.py --write --step-summary "$GITHUB_STEP_SUMMARY"
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/generate_verification_reports.py --check
+
+      - name: Sync and verify docsync v2 ledger and badges
+        uses: coralstay/docsync/actions/sync@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
+        with:
+          commit_sha: ${{ github.sha }}
+
+      - name: Verify offline docsync v2 strict consistency
+        uses: coralstay/docsync/actions/check@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
+        with:
+          strict: "true"
+
+      - name: Rebuild and verify GitHub Pages showcase data
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/build_site.py
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/build_site.py --check --strict --json
+
+      - name: Upload weekly verification report artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: weekly-verification-reports
+          path: |
+            docs/reports/
+            docs/docsync/
+            docs/badges/
+            docs/GUIDE.md
+            docs/data.json
+            docs/data.js
+            docs/index.html
+            README.md
+
+      - name: Check GitHub App PR automation credentials
+        id: check-pr-app
+        if: inputs.dry_run != true
+        env:
+          HAS_CLIENT_ID: ${{ vars.PR_APP_CLIENT_ID != '' }}
+          HAS_PRIVATE_KEY: ${{ secrets.PR_APP_PRIVATE_KEY != '' }}
+        run: |
+          if [ "$HAS_CLIENT_ID" = "true" ] && [ "$HAS_PRIVATE_KEY" = "true" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Mint ephemeral GitHub App installation token
+        id: pr-app-token
+        if: inputs.dry_run != true && steps.check-pr-app.outputs.enabled == 'true'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.PR_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PR_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Open or update weekly verification report Pull Request
+        if: inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ steps.pr-app-token.outputs.token || github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          if git diff --quiet docs/reports/ docs/docsync/ docs/badges/ docs/GUIDE.md docs/data.json docs/data.js docs/index.html README.md \
+            && [ -z "$(git ls-files --others --exclude-standard docs/reports/ docs/docsync/ docs/badges/ docs/GUIDE.md docs/data.json docs/data.js docs/index.html README.md)" ]; then
+            echo "No verification report changes detected."
+            exit 0
+          fi
+          BRANCH="chore/weekly-verification-report"
+          DATE_TAG="$(date -u +%Y-%m-%d)"
+          PR_TITLE="chore(reports): 주간 기계 생성 실측 검증 리포트 (${DATE_TAG})"
+          PR_BODY="매주 월요일 오전 09:00 KST 자동 실행으로 갱신된 SHA-256 봉인 검증 리포트입니다."
+          python3 scripts/create_verified_pr_commit.py \
+            --branch "$BRANCH" \
+            --headline "$PR_TITLE" \
+            --allowed-prefix "docs/reports/" \
+            --allowed-prefix "docs/docsync/" \
+            --allowed-prefix "docs/badges/" \
+            --allowed-prefix "docs/GUIDE.md" \
+            --allowed-prefix "docs/data.json" \
+            --allowed-prefix "docs/data.js" \
+            --allowed-prefix "docs/index.html" \
+            --allowed-prefix "README.md"
+          EXISTING="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$EXISTING" ]; then
+            gh pr create --base main --head "$BRANCH" --title "$PR_TITLE" --body "$PR_BODY"
+          else
+            gh pr edit "$EXISTING" --title "$PR_TITLE" --body "$PR_BODY"
+          fi
