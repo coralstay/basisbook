@@ -618,6 +618,33 @@
         ],
       },
     },
+    {
+      title: "정보보안·법정교육 바닥선 (UC-40)",
+      description: "ISMS-P·SSL·법정의무교육 P0 바닥원가 및 갱신 만료 경보",
+      endpoint: "/api/v1/finops/security-baseline",
+      payload: {
+        reference_date: "2027-01-01",
+        warning_window_days: 30,
+        items: [
+          {
+            item_id: "SEC-SSL-01",
+            obligation_name: "TLS 인증서 및 도메인 갱신",
+            category: "SECURITY",
+            annual_cost_krw: "480000",
+            renewal_due_date: "2027-01-20",
+            statutory_cycle_months: 12,
+          },
+          {
+            item_id: "EDU-PRIVACY-01",
+            obligation_name: "개인정보보호·성희롱예방 법정 의무교육",
+            category: "STATUTORY_TRAINING",
+            annual_cost_krw: "1800000",
+            renewal_due_date: "2027-06-30",
+            statutory_cycle_months: 12,
+          },
+        ],
+      },
+    },
   ];
 
   const STAGE2_OPS_PRESETS = [
@@ -706,6 +733,98 @@
         distance_to_nearest_school_meters: 45,
       },
     },
+    {
+      title: "4조3교대·E-9·일용직 감사 (UC-24)",
+      description: "24시간 교대 정원·E-9 부대비용·일용직 8일 기준 판정",
+      endpoint: "/api/v1/labor/shift-and-contractor-audit",
+      payload: {
+        posts_requiring_24h_coverage: 4,
+        e9_foreign_worker_count: 3,
+        e9_monthly_overhead_per_worker_krw: "420000",
+        daily_worker_count: 6,
+        daily_worker_days_per_month: 10,
+        daily_wage_krw: "185000",
+        construction_contract_amount_krw: "120000000",
+        is_public_construction: false,
+      },
+    },
+    {
+      title: "외주 파견·도급 적법성 (UC-42)",
+      description: "직접 업무지시·혼재근무 불법파견 징표 및 직접고용 전환 비용",
+      endpoint: "/api/v1/labor/contractor-compliance",
+      payload: {
+        vendor_scope_name: "객실 하우스키핑 외주 도급",
+        outsourced_headcount: 18,
+        current_annual_contract_fee_krw: "680000000",
+        estimated_direct_hire_annual_cost_per_person_krw: "41000000",
+        principal_gives_direct_task_orders: true,
+        principal_controls_shift_and_attendance: false,
+        mixed_team_with_direct_employees: true,
+        principal_supplies_all_tools_and_consumables: false,
+        vendor_lacks_onsite_supervisor: false,
+      },
+    },
+    {
+      title: "에너지 계절 기준선·이상치 (UC-43)",
+      description: "USALI EWW 전기·가스·수도 계절 소비 및 이상치 탐지",
+      endpoint: "/api/v1/facility/energy-baseline",
+      payload: {
+        building_name: "코랄스테이 본관",
+        readings: [
+          { month_number: 1, occupancy_percent: "68", electricity_cost_krw: "24000000", gas_heating_cost_krw: "14000000", water_sewer_cost_krw: "5200000" },
+          { month_number: 7, occupancy_percent: "86", electricity_cost_krw: "39000000", gas_heating_cost_krw: "4500000", water_sewer_cost_krw: "7400000" },
+          { month_number: 8, occupancy_percent: "89", electricity_cost_krw: "56000000", gas_heating_cost_krw: "4600000", water_sewer_cost_krw: "7900000" },
+        ],
+      },
+    },
+    {
+      title: "다년 CAPEX NPV/IRR 순위 (UC-44)",
+      description: "객실 리노베이션 대 냉동기 교체 투자 수익률·순현재가치 비교",
+      endpoint: "/api/v1/facility/capex-ranking",
+      payload: {
+        discount_rate_percent: "7.0",
+        projects: [
+          {
+            project_id: "CAPEX-CHILLER",
+            project_name: "고효율 인버터 냉동기 교체",
+            initial_capex_krw: "220000000",
+            annual_net_cash_inflows_krw: ["55000000", "55000000", "55000000", "55000000", "55000000", "55000000"],
+          },
+          {
+            project_id: "CAPEX-ROOMS",
+            project_name: "스위트 10실 부분 리노베이션",
+            initial_capex_krw: "480000000",
+            annual_net_cash_inflows_krw: ["110000000", "115000000", "120000000", "120000000", "120000000"],
+          },
+        ],
+      },
+    },
+    {
+      title: "건설업 면허·쪼개기·산안비 (UC-45)",
+      description: "경미한 공사 면허 예외·분할발주 위험·2025 산안비 검증",
+      endpoint: "/api/v1/remodeling/overhead-and-license-audit",
+      payload: {
+        contract_name: "로비 실내건축 마감 및 도장 공사",
+        is_general_construction: false,
+        material_and_direct_labor_base_krw: "35000000",
+        direct_labor_cost_krw: "14000000",
+        linked_split_contracts_total_krw: "48000000",
+        trade_code: "interior_finish",
+      },
+    },
+    {
+      title: "리모델링 5대 인허가 분기 (UC-46)",
+      description: "대수선·증축·용도변경·해체허가 인허가 트랙 자동 분류",
+      endpoint: "/api/v1/permitting/remodeling-branch",
+      payload: {
+        project_name: "객실층 방화구획 및 용도변경 리모델링",
+        changes_bearing_wall_or_fire_compartment: true,
+        increases_floor_area_or_floors: false,
+        changes_use_upward_to_lodging: true,
+        requires_structural_demolition_permit: false,
+        estimated_construction_krw: "1800000000",
+      },
+    },
   ];
 
   const STAGE3_OPS_PRESETS = [
@@ -744,6 +863,27 @@
         requested_principal_krw: "10000000000",
         grace_period_years: 3,
         repayment_years: 5,
+      },
+    },
+    {
+      title: "대출·K-IFRS 1116 리스·PG 수수료 (UC-48)",
+      description: "매입 대 리스 현재가치·원리금·국내외 카드/PG 총비용 비교",
+      endpoint: "/api/v1/treasury/financing-and-pg-compare",
+      payload: {
+        scenario_name: "객실 키오스크·PMS 장비 도입 및 PG 수수료",
+        asset_purchase_price_krw: "180000000",
+        asset_salvage_value_krw: "15000000",
+        lease_term_months: 36,
+        monthly_lease_payment_krw: "5400000",
+        incremental_borrowing_rate_percent: "5.50",
+        loan_principal_krw: "180000000",
+        loan_annual_interest_percent: "5.80",
+        loan_term_months: 48,
+        annual_domestic_card_volume_krw: "4200000000",
+        domestic_card_fee_percent: "2.10",
+        annual_foreign_card_volume_krw: "1100000000",
+        foreign_card_and_fx_spread_percent: "3.40",
+        annual_pg_fixed_fee_krw: "3600000",
       },
     },
     {
@@ -998,6 +1138,50 @@
     container.appendChild(createEl("pre", "code-block", JSON.stringify(dataObject, null, 2)));
   }
 
+  function triggerLocalDownload(filename, contentText, mimeType) {
+    const blob = new Blob([contentText], { type: mimeType });
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () {
+      URL.revokeObjectURL(objectUrl);
+    }, 500);
+  }
+
+  function appendExportButtons(container, filenamePrefix, responseBody) {
+    if (!responseBody) {
+      return;
+    }
+    const row = createEl("div", "actions-row");
+    const jsonBtn = createEl("button", "btn-secondary", "JSON 결과 저장");
+    jsonBtn.type = "button";
+    jsonBtn.addEventListener("click", function () {
+      triggerLocalDownload(
+        filenamePrefix + ".json",
+        JSON.stringify(responseBody, null, 2) + "\n",
+        "application/json;charset=utf-8"
+      );
+    });
+    row.appendChild(jsonBtn);
+    if (typeof responseBody.markdown === "string" && responseBody.markdown.trim()) {
+      const mdBtn = createEl("button", "btn-secondary", "Markdown 보고서 저장");
+      mdBtn.type = "button";
+      mdBtn.addEventListener("click", function () {
+        triggerLocalDownload(
+          filenamePrefix + ".md",
+          responseBody.markdown,
+          "text/markdown;charset=utf-8"
+        );
+      });
+      row.appendChild(mdBtn);
+    }
+    container.appendChild(row);
+  }
+
   function renderShopBundleResult(container, responseWrap) {
     clearNode(container);
     if (!responseWrap.ok || !responseWrap.body || !responseWrap.body.bundle) {
@@ -1025,6 +1209,7 @@
 
     appendStringList(container, "Fail-Closed 규제 차단 사유", bundle.all_compliance_blocks, "block-list");
     appendStringList(container, "사전 확인 · 법규 고지 사항", bundle.all_advisory_warnings, "warn-list");
+    appendExportButtons(container, "basisbook-shop-bundle", responseWrap.body);
     appendComplianceBox(container, responseWrap.body.compliance);
   }
 
@@ -1202,12 +1387,14 @@
       ]);
       appendStringList(container, "Fail-Closed 차단 코드", quote.compliance_blocks, "block-list");
       appendStringList(container, "법규 · 회계 경고", quote.advisory_warnings, "warn-list");
+      appendExportButtons(container, "basisbook-ops-md", responseWrap.body);
       appendComplianceBox(container, responseWrap.body.compliance);
       appendRawJsonPreview(container, "원시 JSON 응답", quote);
       return;
     }
 
     container.appendChild(createEl("span", "status-badge pass", "HTTP " + responseWrap.status + " · 계산 완료"));
+    appendExportButtons(container, "basisbook-ops-result", responseWrap.body);
     if (responseWrap.body.markdown) {
       container.appendChild(createEl("h3", "", "생성 마크다운 보고서"));
       container.appendChild(createEl("pre", "code-block", responseWrap.body.markdown));
@@ -1303,6 +1490,62 @@
       renderOpsResponse(resultPanel, reply, "json");
     });
 
+    const loadTaxonomyBtn = document.getElementById("ops-load-taxonomy-btn");
+    if (loadTaxonomyBtn) {
+      loadTaxonomyBtn.addEventListener("click", async function () {
+        const reply = await getJson("/api/v1/taxonomy/catalog");
+        renderOpsResponse(resultPanel, reply, "json");
+      });
+    }
+
+    const budgetForm = document.getElementById("ops-budget-form");
+    if (budgetForm) {
+      budgetForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        let parsedBudget = null;
+        try {
+          parsedBudget = JSON.parse(document.getElementById("budget-optimize-json").value);
+        } catch (syntaxError) {
+          renderOpsResponse(resultPanel, { ok: false, status: 400, body: { error: String(syntaxError) } }, "json");
+          return;
+        }
+        const reply = await postJson("/api/v1/budget/optimize", parsedBudget);
+        renderOpsResponse(resultPanel, reply, "json");
+      });
+    }
+
+    const fileUploadInput = document.getElementById("file-upload-input");
+    if (fileUploadInput) {
+      fileUploadInput.addEventListener("change", function () {
+        const selectedFile = fileUploadInput.files && fileUploadInput.files[0];
+        if (!selectedFile) {
+          return;
+        }
+        document.getElementById("file-name").value = selectedFile.name;
+        if (selectedFile.name.toLowerCase().endsWith(".pdf")) {
+          document.getElementById("file-raw-text").value = "";
+          renderOpsResponse(
+            resultPanel,
+            {
+              ok: false,
+              status: 415,
+              body: {
+                error: "pdf_blocked_client_notice",
+                message: "PDF는 비결정 파싱 오차 방지를 위해 원천 차단됩니다. CSV/TSV/JSON/JSONL/YAML/MD/TXT 파일만 허용합니다.",
+              },
+            },
+            "json"
+          );
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          document.getElementById("file-raw-text").value = String(reader.result || "");
+        };
+        reader.readAsText(selectedFile, "utf-8");
+      });
+    }
+
     document.getElementById("ops-file-form").addEventListener("submit", async function (event) {
       event.preventDefault();
       const payload = {
@@ -1316,6 +1559,46 @@
       const reply = await postJson("/api/v1/estimates/from-file", payload);
       renderOpsResponse(resultPanel, reply, "json");
     });
+
+    const expiryAuditBtn = document.getElementById("ops-expiry-audit-btn");
+    if (expiryAuditBtn) {
+      expiryAuditBtn.addEventListener("click", async function () {
+        const reply = await postJson("/api/v1/estimates/expiry-audit", {
+          reference_date: "2027-01-01",
+          warning_window_days: 14,
+          candidates: [
+            {
+              candidate_id: "Q-EXPIRED-01",
+              vendor_name: "거래처A",
+              item_name: "객실 40수 면 타월",
+              unit_price_krw: "4800",
+              unit_name: "EA",
+              quoted_on_date: "2026-11-01",
+              valid_until_date: "2026-12-20",
+            },
+            {
+              candidate_id: "Q-SOON-02",
+              vendor_name: "거래처B",
+              item_name: "객실 40수 면 타월",
+              unit_price_krw: "5100",
+              unit_name: "EA",
+              quoted_on_date: "2026-12-10",
+              valid_until_date: "2027-01-10",
+            },
+            {
+              candidate_id: "Q-VALID-03",
+              vendor_name: "거래처C",
+              item_name: "객실 40수 면 타월",
+              unit_price_krw: "5250",
+              unit_name: "EA",
+              quoted_on_date: "2026-12-20",
+              valid_until_date: "2027-03-31",
+            },
+          ],
+        });
+        renderOpsResponse(resultPanel, reply, "json");
+      });
+    }
 
     document.getElementById("ops-hotel-form").addEventListener("submit", async function (event) {
       event.preventDefault();
@@ -1378,6 +1661,61 @@
     wireStageJsonRunner(STAGE1_OPS_PRESETS, "ops-stage1-presets", "ops-stage1-form", "stage1-endpoint", "stage1-payload");
     wireStageJsonRunner(STAGE2_OPS_PRESETS, "ops-stage2-presets", "ops-stage2-form", "stage2-endpoint", "stage2-payload");
     wireStageJsonRunner(STAGE3_OPS_PRESETS, "ops-stage3-presets", "ops-stage3-form", "stage3-endpoint", "stage3-payload");
+
+    const historyForm = document.getElementById("ops-history-form");
+    if (historyForm) {
+      historyForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const params = new URLSearchParams();
+        const domainFilter = document.getElementById("history-domain-filter").value.trim();
+        const limitValue = document.getElementById("history-limit").value.trim();
+        if (domainFilter) {
+          params.set("domain_key", domainFilter);
+        }
+        if (limitValue) {
+          params.set("limit", limitValue);
+        }
+        const querySuffix = params.toString() ? "?" + params.toString() : "";
+        const reply = await getJson("/api/v1/history/calculations" + querySuffix);
+        renderOpsResponse(resultPanel, reply, "json");
+      });
+    }
+
+    const refpacksAuditForm = document.getElementById("ops-refpacks-audit-form");
+    if (refpacksAuditForm) {
+      refpacksAuditForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const targetDate = document.getElementById("refpacks-audit-date").value.trim();
+        const querySuffix = targetDate ? "?reference_date=" + encodeURIComponent(targetDate) : "";
+        const reply = await getJson("/api/v1/ref-packs" + querySuffix);
+        renderOpsResponse(resultPanel, reply, "json");
+      });
+    }
+
+    const refpackUpsertForm = document.getElementById("ops-refpack-upsert-form");
+    if (refpackUpsertForm) {
+      refpackUpsertForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        let parsedPackPayload = {};
+        try {
+          parsedPackPayload = JSON.parse(document.getElementById("refpack-payload-json").value);
+        } catch (syntaxError) {
+          renderOpsResponse(resultPanel, { ok: false, status: 400, body: { error: String(syntaxError) } }, "json");
+          return;
+        }
+        const reply = await postJson("/api/v1/ref-packs", {
+          pack_id: document.getElementById("refpack-id").value.trim(),
+          domain_key: document.getElementById("refpack-domain").value.trim(),
+          version: document.getElementById("refpack-version").value.trim(),
+          effective_from: document.getElementById("refpack-effective-from").value,
+          effective_to: document.getElementById("refpack-effective-to").value,
+          authority_name: document.getElementById("refpack-authority").value.trim(),
+          source_reference: document.getElementById("refpack-source-ref").value.trim(),
+          payload: parsedPackPayload,
+        });
+        renderOpsResponse(resultPanel, reply, "json");
+      });
+    }
   }
 
   function renderPartnerResult(container, responseWrap) {
@@ -1408,6 +1746,7 @@
     ]);
     appendStringList(container, "Fail-Closed 차단 코드", bundle.all_compliance_blocks, "block-list");
     appendStringList(container, "운영 · 기상 경고", bundle.all_advisory_warnings, "warn-list");
+    appendExportButtons(container, "basisbook-partner-settlement", responseWrap.body);
     appendComplianceBox(container, responseWrap.body.compliance);
     appendRawJsonPreview(container, "장소 정산 상세 JSON", venueQuote || bundle);
   }
@@ -1567,6 +1906,7 @@
       if (responseWrap.body && responseWrap.body.compliance) {
         appendComplianceBox(resultPanel, responseWrap.body.compliance);
       }
+      appendExportButtons(resultPanel, "basisbook-audit-evidence", responseWrap.body);
       appendRawJsonPreview(resultPanel, "감사 응답 원문", responseWrap.body);
     }
 

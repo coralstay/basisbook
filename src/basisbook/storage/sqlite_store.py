@@ -20,6 +20,7 @@
 
 from __future__ import annotations
 
+import atexit
 import contextlib
 import hashlib
 import json
@@ -29,6 +30,7 @@ import sqlite3
 import tempfile
 import threading
 import uuid
+import weakref
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
@@ -256,7 +258,16 @@ class LocalSqliteDatabase:
             timeout=15.0,
         )
         self._connection.row_factory = sqlite3.Row
+        self._is_closed = False
         self._initialize_database()
+        db_weak_ref = weakref.ref(self)
+
+        def _close_on_exit() -> None:
+            instance = db_weak_ref()
+            if instance is not None:
+                instance.close()
+
+        atexit.register(_close_on_exit)
 
     @property
     def db_path(self) -> str:
@@ -646,9 +657,11 @@ class LocalSqliteDatabase:
         )
 
     def close(self) -> None:
-        """Close the underlying SQLite connection safely."""
+        """Close the underlying SQLite connection safely and idempotently."""
         with self._lock:
-            self._connection.close()
+            if not self._is_closed:
+                self._connection.close()
+                self._is_closed = True
 
 
 class SqliteAuditHashLedger(DeidentifiedAuditHashLedger):
