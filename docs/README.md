@@ -28,12 +28,13 @@ updated_date: '2027-01-02'
 | [코드 연동 명세 · 정형 검증 허브 (`specs/README.md`)](specs/README.md) | 5대 시스템 전략 명세, 피트니스 함수, 카오스 정본, EARS 요구사항 4종, 수직 슬라이스 허브, Alloy·TLA+·Z3 통합 진입점 |
 | [액터 · 관점 · 수직 슬라이스 온보딩 허브 (`specs/slices/README.md`)](specs/slices/README.md) | 17대 액터, 5대 독자 5분 진입 경로, 4대 관점 11개 개별 슬라이스 문서(`b1`~`p2`), 역방향 커버리지 100% 지도 |
 | [아키텍처 피트니스 함수 정본 (`specs/fitness-functions/README.md`)](specs/fitness-functions/README.md) | 6대 영역 15종 아키텍처 피트니스 함수 5중 근거 계보 매트릭스([`catalog.json`](specs/fitness-functions/catalog.json)) |
+| [API 설계 · VPC mTLS/JWT · RFC 9457/9745 · 멱등성 · 커서/ETag 정책 (`specs/API_POLICY.md`)](specs/API_POLICY.md) | VPC mTLS + RFC 8725 비대칭 JWT, TLA+ 선행 검증 2모델, RFC 9457 오류, IETF `Idempotency-Key`(400/409/422), 커서·`ETag`, RFC 9745 폐기 정본 |
 | [서버리스 배포 전략 · 이중 서명 태그 롤백 (`specs/DEPLOYMENT_STRATEGY.md`)](specs/DEPLOYMENT_STRATEGY.md) | Cloud Run v2 카나리·블루-그린, `app-prod-*`/`infra-prod-*` 이중 태그 롤백, WIF 3계정 최소 권한 |
 | [로컬 SQLite 3 영속 저장·마이그레이션·백업 전략 (`specs/LOCAL_PERSISTENCE_AND_STORAGE_STRATEGY.md`)](specs/LOCAL_PERSISTENCE_AND_STORAGE_STRATEGY.md) | WAL 모드, `0700/0600` 권한, `v1->v2` 확장, 비식별 해시 체인, 무결성 백업/복원 |
 | [동시성 제어 · 수치 결정론 전략 (`specs/CONCURRENCY_AND_DETERMINISM_STRATEGY.md`)](specs/CONCURRENCY_AND_DETERMINISM_STRATEGY.md) | 부동소수점 `0`건 `Decimal`, 10회 `SHA-256` 재현성, 로컬 동시성 락 경계 |
 | [과부하 차단 · 속도 제한 · 회복 탄력성 전략 (`specs/OVERLOAD_AND_RESILIENCE_STRATEGY.md`)](specs/OVERLOAD_AND_RESILIENCE_STRATEGY.md) | `413`·`429`(`10,000 IP` LRU)·`401`·`428`·`422` 5단계 방어선 및 예산 회로 차단기 |
 | [재해 복구 · 4대 영역 카오스 엔지니어링 전략 (`specs/DR_AND_CHAOS_ENGINEERING_STRATEGY.md`)](specs/DR_AND_CHAOS_ENGINEERING_STRATEGY.md) | `Chaos Toolkit` 4대 영역 12종 실험 정본([`experiments.json`](specs/chaos/experiments.json)) 및 위험 범위 가드 |
-| [정형명세 허브 — Alloy 6 · TLA+ TLC · Z3 (`formal/README.md`)](../formal/README.md) | 상품 10군 × 장소 8군 불변식 9건(`Alloy`), 상태 머신 1,600상태(`TLA+`), 산술 보존식 6건(`Z3`) |
+| [정형명세 허브 — Alloy 6 · TLA+ TLC 3종 · Z3 (`formal/README.md`)](../formal/README.md) | 상품 10군 × 장소 8군 불변식 9건(`Alloy`), 상태 머신 3종 `31,277`상태(`TLA+`), 산술 보존식 6건(`Z3`) |
 | [EARS 요구사항 명세서 4종 (`requirements/`)](requirements/operations-and-enterprise-srs.md) | [`preliminary-estimation-srs.md`](requirements/preliminary-estimation-srs.md) · [`hotel-ops-and-remodeling-srs.md`](requirements/hotel-ops-and-remodeling-srs.md) · [`commerce-and-venue-srs.md`](requirements/commerce-and-venue-srs.md) · [`operations-and-enterprise-srs.md`](requirements/operations-and-enterprise-srs.md) |
 | [비즈니스 유즈케이스 · 액터 다이어그램 (`use-cases/README.md`)](use-cases/README.md) | 15대 액터 · `UC-01`~`69` [완전 명세서](use-cases/00-complete-user-use-case-specification.md) · [Mermaid 16장](use-cases/01-actor-use-case-diagrams.md) · [지출 36종](use-cases/16-full-expenditure-taxonomy-and-crawl-boundary.md) |
 
@@ -44,6 +45,7 @@ updated_date: '2027-01-02'
 | [ADR 색인 및 작성 규약 (`adr/README.md`)](adr/README.md) | `Why · How · Verify · Limit` 작성 규약 및 전체 결정 기록 색인 |
 | [ADR-0001: 12계층 아키텍처 · 수치 비교 3단계](adr/0001-architecture-and-control-layers.md) | 함수형 코어·명령형 셸, 14개 `Protocol` 포트 계약 (`ADR-0002`로 일부 대체) |
 | [ADR-0002: 마스터 의사결정 정본 (`D01~D32` · `O1~O4`)](adr/0002-master-decisions-and-v3-architecture.md) | 11개 적대적 반증 감사, 15개 국가 전문자격사 경계, 개인정보·저작권 4등급 확정표 |
+| [ADR-0003: VPC mTLS·비대칭 JWT · TLA+ 검증 · RFC 9457/9745 · 멱등성 · 커서/ETag (`D33~D38`)](adr/0003-api-design-and-vpc-jwt-policy.md) | 로컬 API 도서 7종·RFC 12종·TLA+ TLC 2모델(`29,677` 신규 상태·8단계 Dirty-Read 반례 교정) 기반 API 정책 확정 |
 
 ### 1-3. 해부 교안 6장 · 기술 스택 · 운영 런북 · 보안 · 사후 회고
 

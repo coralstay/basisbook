@@ -1,11 +1,11 @@
 ---
 title: basisbook 아키텍처 결정 기록(ADR) 색인 및 작성 규약
-description: 'basisbook 핵심 아키텍처·법규·데이터·로컬 저장소 의사결정 기록(ADR-0001~0002) 색인 및 Why·How·Verify·Limit 작성 규약'
+description: 'basisbook 핵심 아키텍처·법규·데이터·로컬 저장소·API 정책 의사결정 기록(ADR-0001~0003) 색인 및 Why·How·Verify·Limit 작성 규약'
 authors: [coralstay, ai-antigravity]
 license: MIT
 status: draft
 created_date: '2027-01-01'
-updated_date: '2027-01-01'
+updated_date: '2027-01-02'
 ---
 
 # 아키텍처 결정 기록 색인 (`docs/adr/`)
@@ -23,6 +23,7 @@ updated_date: '2027-01-01'
 | :---: | :--- | :---: | :--- |
 | [`ADR-0001`](0001-architecture-and-control-layers.md) | 12계층 아키텍처 · Temporal/LangGraph 경계 · 수치 비교 3단계 분리 | 일부 대체(`ADR-0002`) | 함수형 코어·명령형 셸, 14개 `Protocol` 포트, `Decimal` 수치 계산 분리 |
 | [`ADR-0002`](0002-master-decisions-and-v3-architecture.md) | 마스터 의사결정 정본(`D01~D32` · `O1~O4`) 및 v3.0 비순환 아키텍처 | **확정** | 11개 적대적 감사 결과, 15개 국가 전문자격사 경계, 개인정보 422 차단, 저작권 4등급, 로컬 우선 아키텍처 |
+| [`ADR-0003`](0003-api-design-and-vpc-jwt-policy.md) | VPC mTLS·비대칭 JWT · TLA+ 선행 검증 · RFC 9457/9745 · 멱등성 · 커서/ETag · OpenAPI 3.1 정책(`D33~D38`) | **확정** | VPC mTLS + RFC 8725 JWT(`EdDSA`/`RS256`, 5분 TTL), TLA+ TLC 2모델 선행 반증(`29,677` 신규 상태), RFC 9457·9745·`Idempotency-Key` 400/409/422·커서·`ETag`/`412`·IETF `RateLimit` |
 
 ## 2. 신규 ADR 작성 규약
 

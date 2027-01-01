@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: MIT
 status: draft
 created_date: '2027-01-01'
-updated_date: '2027-01-01'
+updated_date: '2027-01-02'
 ---
 
 # 코드 연동 명세 · 피트니스 함수 · 정형 검증 허브 (`docs/specs/`)
@@ -23,6 +23,7 @@ updated_date: '2027-01-01'
 | :--- | :--- | :--- | :--- |
 | [액터 · 관점 · 수직 슬라이스 온보딩 허브 (`slices/README.md`)](slices/README.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | 17대 액터, 5대 독자 5분 진입 경로, 4대 관점 11개 개별 수직 슬라이스(`b1`~`p2`), 100% 역방향 커버리지 | `scripts/sync_use_cases.py --check` (`69/69` + `8/8`, `PLANNED 0`) |
 | [아키텍처 피트니스 함수 정본 (`fitness-functions/README.md`)](fitness-functions/README.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | 6대 영역 15종 자동 검증 게이트의 코드·워크플로·표준·명령·증거 5중 계보 | `scripts/sync_fitness_functions.py --check --strict` |
+| [API 설계 · VPC mTLS/JWT · RFC 9457/9745 · 멱등성 · 커서/ETag 정책 (`API_POLICY.md`)](API_POLICY.md) | [ADR-0003](../adr/0003-api-design-and-vpc-jwt-policy.md) | VPC mTLS + RFC 8725 비대칭 JWT(5분 TTL), 5역할 RBAC, RFC 9457 오류, IETF `Idempotency-Key`(400/409/422), `AIP-158` 커서, `AIP-154` `ETag`/`412`, RFC 9745 `@timestamp` 폐기, IETF `RateLimit` | `make verify-formal-specs`, `make check-openapi-compat`, `make test-integration-api` |
 | [서버리스 배포 전략 · 이중 서명 태그 롤백 (`DEPLOYMENT_STRATEGY.md`)](DEPLOYMENT_STRATEGY.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | Cloud Run v2 카나리·블루-그린, `app-prod-*`/`infra-prod-*` 이중 태그 롤백, WIF 3계정 최소 권한 | `test_ops_and_rollback.py`, `check_cost_guardrails.py` |
 | [로컬 SQLite 3 영속 저장·마이그레이션·백업 전략](LOCAL_PERSISTENCE_AND_STORAGE_STRATEGY.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | WAL 모드, `0700/0600` 권한, `v1->v2` 무파괴 확장, 시나리오 A/B 비교, 무결성 백업/복원 | `test_local_sqlite_storage.py`, `make check-local-db` |
 | [동시성 제어 · 수치 결정론 전략](CONCURRENCY_AND_DETERMINISM_STRATEGY.md) | [ADR-0001](../adr/0001-architecture-and-control-layers.md) | 부동소수점 `0`건 `Decimal`, 10회 `SHA-256` 재현성, 로컬 `threading.Lock`·`SQLite WAL` 동시성 | `test_domain_policies.py`, `test_estimation_engine.py` |
