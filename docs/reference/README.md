@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: MIT
 status: draft
 created_date: '2027-01-01'
-updated_date: '2027-01-01'
+updated_date: '2027-01-02'
 ---
 
 # 프로젝트 표준 · 계약 · 규제 · 로드맵 참고 문서 (`docs/reference/`)
@@ -34,3 +34,4 @@ updated_date: '2027-01-01'
 | [규제·법령·납품·개인정보보호·전문업역 준수 표준 명세서](SAAS_COMPLIANCE_AND_DELIVERY_STANDARD.md) | 15개 국가 전문자격사 업역법 경계, 개인정보 보호법·인공지능 기본법·저작권법 4등급·MIT 라이선스 1:1 추적표 | [컴플라이언스 허브](../legal/README.md) · [OWASP 보안 감사](../security/owasp-audit-report.md) |
 | [전 계층 시스템 아키텍처 전략 로드맵](SYSTEM_STRATEGIES_ROADMAP.md) | `L1~L6` 횡단 15대 시스템 전략(수치 결정론·영속성·동시성·과부하·보안·OpenAPI·번들예산·정형검증·카오스·FinOps·문서 SSOT) 현황 및 확장 기준 | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) · [피트니스 함수](../specs/fitness-functions/README.md) |
 | [카오스 엔지니어링 개념 · 산업 사례 · 도구 생태계 참고 가이드](CHAOS_ENGINEERING_CONCEPTS_CASES_AND_TOOLS.md) | `Principles of Chaos Engineering` 본래 개념, 결함 주입 회귀 안전망과의 구분, 6대 산업 사례, 10종 도구 분류 및 `basisbook` 로컬·CI 적용 경계 | [재해 복구·카오스 전략 명세](../specs/DR_AND_CHAOS_ENGINEERING_STRATEGY.md) |
+| [settlebook 대비 basisbook 전수 이식 총람](SETTLEBOOK_PARITY_INVENTORY.md) | A·B안 구현 및 `settlebook` 문서·자동화·GitHub Pages 5단계 전수 이식 요소, 고유 자산, 의도적 제외·대체 경계 단일 정본 | [전체 문서 색인](../README.md) · [업무 플레이북](../../START_HERE.md) |
