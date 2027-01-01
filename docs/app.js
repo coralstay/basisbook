@@ -170,7 +170,8 @@
     const candidates = []
       .concat(uiState.dataset.anatomy_chapters || [])
       .concat(uiState.dataset.reference_pillars || [])
-      .concat((uiState.dataset.onboarding && uiState.dataset.onboarding.slices) || []);
+      .concat((uiState.dataset.onboarding && uiState.dataset.onboarding.slices) || [])
+      .concat((uiState.dataset.onboarding && uiState.dataset.onboarding.actor_handbooks) || []);
     for (let idx = 0; idx < candidates.length; idx += 1) {
       if (candidates[idx] && candidates[idx].path === repoPath && candidates[idx].markdown) {
         return candidates[idx];
@@ -751,7 +752,57 @@
       });
     }
 
+    renderActorHandbooks(onboarding);
     renderSlicesGrid(onboarding);
+  }
+
+  function renderActorHandbooks(onboarding) {
+    const grid = document.getElementById("actor-handbooks-grid");
+    if (!grid) {
+      return;
+    }
+    const allHandbooks = Array.isArray(onboarding.actor_handbooks) ? onboarding.actor_handbooks : [];
+    const filtered = uiState.activeActorCode
+      ? allHandbooks.filter(function (entry) { return entry.cluster_code === uiState.activeActorCode; })
+      : allHandbooks;
+
+    setText(
+      "actor-handbooks-status",
+      "표시 액터 핸드북: " + String(filtered.length) + " / 전체 " + String(allHandbooks.length) + "개"
+    );
+    clearChildren(grid);
+
+    filtered.forEach(function (actorDoc) {
+      const card = createElement("article", "actor-handbook-card");
+      const head = createElement("div", "card-head");
+      head.appendChild(createElement("span", "badge", actorDoc.id));
+      head.appendChild(createElement("span", "chip chip-pass", "JWT: " + actorDoc.jwt_role));
+      card.appendChild(head);
+      card.appendChild(createElement("strong", "", actorDoc.label));
+      card.appendChild(createElement("p", "table-footnote", actorDoc.role_summary));
+      card.appendChild(
+        createElement(
+          "div",
+          "actor-handbook-meta",
+          "워크스페이스 " + actorDoc.workspace_path +
+          " · 유즈케이스 " + String(actorDoc.use_case_count) + "건" +
+          " · API " + String(actorDoc.api_route_count) + "건"
+        )
+      );
+
+      const actions = createElement("div", "actor-handbook-actions");
+      if (actorDoc.markdown) {
+        const readBtn = createElement("button", "btn-primary-link", "액터 핸드북 읽기");
+        readBtn.type = "button";
+        readBtn.addEventListener("click", function () {
+          openDocumentModal(allHandbooks, allHandbooks.indexOf(actorDoc));
+        });
+        actions.appendChild(readBtn);
+      }
+      actions.appendChild(createSafeExternalLink(actorDoc.github_url, "GitHub", "btn-ghost"));
+      card.appendChild(actions);
+      grid.appendChild(card);
+    });
   }
 
   function renderSlicesGrid(onboarding) {
@@ -1554,6 +1605,16 @@
       techNext.addEventListener("click", function () {
         uiState.techPage += 1;
         renderTechStack(dataset);
+      });
+    }
+
+    const actorsIndexBtn = document.getElementById("open-actors-index-btn");
+    if (actorsIndexBtn) {
+      actorsIndexBtn.addEventListener("click", function () {
+        const doc = findReadableDocumentByPath("docs/specs/actors/README.md");
+        if (doc) {
+          openDocumentModal([doc], 0);
+        }
       });
     }
 
