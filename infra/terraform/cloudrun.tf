@@ -59,6 +59,14 @@ resource "google_cloud_run_v2_service" "api" {
         value = "prod"
       }
       env {
+        name  = "BASISBOOK_REQUIRE_NOTICE_ACK"
+        value = "true"
+      }
+      env {
+        name  = "BASISBOOK_ALLOW_OVERSEAS_LLM"
+        value = "false"
+      }
+      env {
         name  = "BASISBOOK_PUBLIC_DOCS_ENABLED"
         value = tostring(var.enable_public_docs)
       }

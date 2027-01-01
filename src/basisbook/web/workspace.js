@@ -882,13 +882,44 @@
     return new Intl.NumberFormat("ko-KR").format(Math.round(numeric)) + "원";
   }
 
+  let activeNoticeVersion = "2027.01-v1";
+
   function readBearerHeaders() {
     const headers = { "Content-Type": "application/json" };
     const tokenInput = document.getElementById("api-bearer-token");
     if (tokenInput && tokenInput.value.trim()) {
       headers.Authorization = "Bearer " + tokenInput.value.trim();
     }
+    const noticeAckCheckbox = document.getElementById("compliance-notice-ack");
+    if (noticeAckCheckbox && noticeAckCheckbox.checked) {
+      headers["X-Basisbook-Notice-Ack"] = "true";
+      headers["X-Basisbook-Notice-Version"] = activeNoticeVersion;
+    }
     return headers;
+  }
+
+  function initNoticeBanner() {
+    const badgeEl = document.getElementById("notice-version-badge");
+    const metaEl = document.getElementById("notice-enforcement-meta");
+    if (!badgeEl && !metaEl) {
+      return;
+    }
+    fetch("/api/v1/compliance/notice")
+      .then(function (resp) { return resp.json(); })
+      .then(function (info) {
+        if (info && info.notice_version) {
+          activeNoticeVersion = String(info.notice_version);
+          if (badgeEl) {
+            badgeEl.textContent = activeNoticeVersion;
+          }
+        }
+        if (metaEl && info) {
+          metaEl.textContent = info.notice_ack_enforced
+            ? "서버 강제 모드 활성 (미동의 시 HTTP 428 차단)"
+            : "로컬 모드 (운영 prod 환경에서 HTTP 428 자동 강제)";
+        }
+      })
+      .catch(function () {});
   }
 
   async function postJson(urlPath, payload) {
@@ -1579,6 +1610,24 @@
       renderAuditResult("ComplianceGuardedArtifact 15개 업역 면책 봉투", reply, null);
     });
 
+    const noticeBtn = document.getElementById("audit-notice-btn");
+    if (noticeBtn) {
+      noticeBtn.addEventListener("click", async function () {
+        const reply = await getJson("/api/v1/compliance/notice");
+        renderAuditResult("사전 고지 · 15개 국가 전문자격사 정본 (UC-53)", reply, null);
+      });
+    }
+
+    const highImpactBtn = document.getElementById("audit-high-impact-btn");
+    if (highImpactBtn) {
+      highImpactBtn.addEventListener("click", async function () {
+        const reply = await postJson("/api/v1/formats/validate", {
+          filename: "개인 대출 심사 자동 판정 요청.csv",
+        });
+        renderAuditResult("고영향 AI 입구 차단 (인공지능 기본법 제2조·제31조)", reply, null);
+      });
+    }
+
     const ledgerForm = document.getElementById("audit-ledger-form");
     const ledgerSummary = document.getElementById("audit-ledger-summary");
 
@@ -1648,6 +1697,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    initNoticeBanner();
     const workspaceName = document.body.dataset.workspace;
     if (workspaceName === "shop") {
       initShopWorkspace();

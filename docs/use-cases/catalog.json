@@ -1994,6 +1994,7 @@
       "primary_module": "src/basisbook/domain/compliance",
       "target_module": "src/basisbook/domain/compliance",
       "api_routes": [
+        "GET /api/v1/compliance/notice",
         "POST /api/v1/estimates/from-file",
         "POST /api/v1/hotel/operations/estimate",
         "POST /api/v1/budget/optimize",

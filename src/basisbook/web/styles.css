@@ -561,6 +561,25 @@ body {
   display: none;
 }
 
+.notice-ack-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  border: 1px solid #f59e0b;
+  background: var(--audit-soft);
+  font-size: 13px;
+}
+
+.notice-ack-bar .notice-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .footer-note {
   margin-top: 24px;
   padding-top: 14px;

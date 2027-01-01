@@ -38,6 +38,14 @@
       <input id="api-bearer-token" type="password" autocomplete="off" placeholder="로컬 무인증 모드에서는 비워 두세요">
     </div>
 
+    <section class="notice-ack-bar" id="notice-ack-banner" aria-label="참고 시뮬레이션 사전 고지 동의">
+      <label class="checkbox-label">
+        <input id="compliance-notice-ack" type="checkbox" checked>
+        <span>[사전 고지 확인 · <span id="notice-version-badge">2027.01-v1</span>] 본 정산 시뮬레이션은 참고용이며 최종 계약·세무 신고는 전문가 검토를 전제함을 확인합니다.</span>
+      </label>
+      <span class="notice-meta" id="notice-enforcement-meta">HTTP 428 사전 고지 헤더 자동 연동</span>
+    </section>
+
     <div class="workspace-grid">
       <div>
         <section class="card">

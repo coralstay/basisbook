@@ -665,9 +665,10 @@ flowchart LR
     EP_A11_5["POST /api/v1/procurement/classify"]
     ITEM_UC_53["UC-53: 이용자 사전 고지 확인(HTTP 428) 및 인공지능 기본법 제31조 표시·고영향 A…<br/>[구현 완료]"]
     MOD_A11_3["모듈<br/>domain/compliance"]
+    EP_A11_6["GET /api/v1/compliance/notice"]
     ITEM_UC_54["UC-54: GCS Bucket Lock(3~5년) 비식별 검토·승인 증적 해시 원장 조회 및 감…<br/>[구현 완료]"]
     MOD_A11_4["모듈<br/>domain/audit_ledger"]
-    EP_A11_6["GET /api/v1/audit/evidence-hashes"]
+    EP_A11_7["GET /api/v1/audit/evidence-hashes"]
     ACT_A11 --> ITEM_UC_11
     ITEM_UC_11 --> MOD_A11_1
     MOD_A11_1 --> EP_A11_1
@@ -679,13 +680,14 @@ flowchart LR
     MOD_A11_2 --> EP_A11_5
     ACT_A11 --> ITEM_UC_53
     ITEM_UC_53 --> MOD_A11_3
+    MOD_A11_3 --> EP_A11_6
     MOD_A11_3 --> EP_A11_2
     MOD_A11_3 --> EP_A11_3
     MOD_A11_3 --> EP_A11_4
     MOD_A11_3 --> EP_A11_5
     ACT_A11 --> ITEM_UC_54
     ITEM_UC_54 --> MOD_A11_4
-    MOD_A11_4 --> EP_A11_6
+    MOD_A11_4 --> EP_A11_7
     classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
     classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
     classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
@@ -696,14 +698,14 @@ flowchart LR
     class ACT_A11 actorNode;
     class ITEM_UC_11,ITEM_UC_27,ITEM_UC_53,ITEM_UC_54 implemented;
     class MOD_A11_1,MOD_A11_2,MOD_A11_3,MOD_A11_4 moduleNode;
-    class EP_A11_1,EP_A11_2,EP_A11_3,EP_A11_4,EP_A11_5,EP_A11_6 routeNode;
+    class EP_A11_1,EP_A11_2,EP_A11_3,EP_A11_4,EP_A11_5,EP_A11_6,EP_A11_7 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
 | :---: | :--- | :---: | :--- | :--- | :--- |
 | `UC-11` | 환각 수치 · 만료 견적 · 예산 폭주 · 타 테넌트 무단 승인 차단하기 | 구현·검증 완료 | `src/basisbook/domain/policies` | `도메인 · CLI 전용` | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |
 | `UC-27` | 개인정보 보호법·신용정보법 입구 HTTP 422 차단, 원문 비반사 및 국외이전(제28조의8) 게이트 | 구현·검증 완료 | `src/basisbook/api/privacy_guard.py` | `POST /api/v1/estimates/from-file`<br>`POST /api/v1/hotel/operations/estimate`<br>`POST /api/v1/budget/optimize`<br>`POST /api/v1/procurement/classify` | [`test_privacy_and_compliance.py`](../../tests/unit/test_privacy_and_compliance.py) |
-| `UC-53` | 이용자 사전 고지 확인(HTTP 428) 및 인공지능 기본법 제31조 표시·고영향 AI 차단 통제 | 구현·검증 완료 | `src/basisbook/domain/compliance` | `POST /api/v1/estimates/from-file`<br>`POST /api/v1/hotel/operations/estimate`<br>`POST /api/v1/budget/optimize`<br>`POST /api/v1/procurement/classify` | [`test_privacy_and_compliance.py`](../../tests/unit/test_privacy_and_compliance.py) |
+| `UC-53` | 이용자 사전 고지 확인(HTTP 428) 및 인공지능 기본법 제31조 표시·고영향 AI 차단 통제 | 구현·검증 완료 | `src/basisbook/domain/compliance` | `GET /api/v1/compliance/notice`<br>`POST /api/v1/estimates/from-file`<br>`POST /api/v1/hotel/operations/estimate`<br>`POST /api/v1/budget/optimize`<br>`POST /api/v1/procurement/classify` | [`test_privacy_and_compliance.py`](../../tests/unit/test_privacy_and_compliance.py) |
 | `UC-54` | GCS Bucket Lock(3~5년) 비식별 검토·승인 증적 해시 원장 조회 및 감사 추적 | 구현·검증 완료 | `src/basisbook/domain/audit_ledger` | `GET /api/v1/audit/evidence-hashes` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
 
 ### A12. 외부 협업 15개 국가 전문자격사 (`3`건 · 구현 `3` / 예정 `0`)

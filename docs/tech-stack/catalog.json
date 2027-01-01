@@ -258,21 +258,21 @@
       ]
     },
     {
-      "id": "minio-object-store",
+      "id": "gcs-object-store",
       "domain": "02-ingestion-and-numeric-storage",
-      "name": "MinIO (S3 호환 오브젝트 저장소)",
-      "version": ">=7.2.0,<8.0.0",
+      "name": "Google Cloud Storage (불변 WORM Bucket Lock 오브젝트 저장소)",
+      "version": ">=2.18.0,<4.0.0",
       "category": "불변 원본 저장소",
-      "role": "원본 CSV·TSV·JSON·JSONL·YAML·Markdown·TXT 파일 및 비교 산출물의 SHA-256 내용 주소 불변 저장 및 다중 워커 공유",
-      "official_doc_root": "https://min.io/docs/minio/linux/developers/python/API.html",
-      "oss_repo": "https://github.com/minio/minio-py",
+      "role": "원본 7종 파일 및 비식별 감사 해시 증적의 SHA-256 내용 주소 불변 저장과 3~5년 Bucket Lock WORM 보존(Apache-2.0, AGPL-3.0 MinIO 서버 비사용)",
+      "official_doc_root": "https://cloud.google.com/python/docs/reference/storage/latest",
+      "oss_repo": "https://github.com/googleapis/python-storage",
       "manifest_packages": [
-        "minio"
+        "google-cloud-storage"
       ],
       "used_in": [
         {
           "path": "pyproject.toml",
-          "note": "minio 파이썬 클라이언트 선언"
+          "note": "google-cloud-storage Apache-2.0 파이썬 클라이언트 선언"
         },
         {
           "path": "src/basisbook/domain/ports/control_ports.py",

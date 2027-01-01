@@ -34,6 +34,7 @@ PUBLIC_UNAUTHENTICATED_PATHS: frozenset[str] = frozenset({
     "/health",
     "/ready",
     "/api/v1/capabilities",
+    "/api/v1/compliance/notice",
     "/docs",
     "/openapi.json",
 })

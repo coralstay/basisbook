@@ -211,6 +211,10 @@ def validate_non_high_impact_ai_usage(
     prohibited_values = {member.value for member in HighImpactAiUseCase}
     if normalized_code in prohibited_values:
         raise HighImpactAiProhibitedError(normalized_code)
+    upper_context = free_text_context.upper()
+    for code in prohibited_values:
+        if code in upper_context:
+            raise HighImpactAiProhibitedError(code)
     for keyword, code in _PROHIBITED_HIGH_IMPACT_KEYWORDS:
         if keyword in free_text_context:
             raise HighImpactAiProhibitedError(code)
