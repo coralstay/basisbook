@@ -6,7 +6,7 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] drift-check.yml이나 canary-watchdog.yml이 실패하거나 자동 롤백을 실행할 때 별도 유료 SaaS 없이
 #   중복 방지 HTML 마커 기반 GitHub 인시던트 이슈와 선택적 Slack/Discord 웹훅으로 즉시 인지·추적한다.
@@ -116,7 +116,9 @@ def _github_request(method: str, url: str, token: str, payload: dict[str, Any] |
 def _send_webhook(webhook_url: str, message: str) -> bool:
     if not webhook_url:
         return False
-    payload = {"content": message[:1900]} if "discord.com" in webhook_url else {"text": message[:2500]}
+    webhook_host = (urllib.parse.urlparse(webhook_url).hostname or "").lower()
+    is_discord_host = webhook_host in {"discord.com", "discordapp.com"} or webhook_host.endswith(".discord.com")
+    payload = {"content": message[:1900]} if is_discord_host else {"text": message[:2500]}
     req = urllib.request.Request(
         webhook_url,
         data=json.dumps(payload).encode(),

@@ -5,7 +5,7 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-02'
 # ---
 
 name: Infrastructure Drift & Live Guardrail Check
@@ -110,7 +110,7 @@ jobs:
           AUDIT_RC=$?
           set -e
           echo "audit_rc=${AUDIT_RC}" >> "${GITHUB_OUTPUT}"
-          cat live-audit.md | tee -a "${GITHUB_STEP_SUMMARY}"
+          tee -a "${GITHUB_STEP_SUMMARY}" < live-audit.md
 
       - name: Enforce zero-drift and live guardrail gates
         if: steps.check_gcp.outputs.configured == 'true'

@@ -6,7 +6,7 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] pyproject.toml에 새 의존성을 추가하거나 코드 경로가 바뀔 때 기술 스택 문서가 뒤처지는 드리프트를
 #   기계적 역방향 커버리지·4축 근거 필수 검사·1:1 생성물 대조(--check) 및 주간 외부 링크 실측(--verify-links)으로 차단한다.
@@ -29,6 +29,7 @@ import tempfile
 import time
 import tomllib
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -190,7 +191,8 @@ def validate_catalog(repository_root: Path, catalog: Mapping[str, Any]) -> list[
 
 def _probe_external_url(url: str, *, github_token: str = "") -> tuple[int, str]:
     headers = {"User-Agent": "basisbook-tech-stack-link-check/1.0"}
-    if github_token and "github.com" in url:
+    parsed_host = (urllib.parse.urlparse(url).hostname or "").lower()
+    if github_token and parsed_host in {"github.com", "api.github.com"}:
         headers["Authorization"] = f"Bearer {github_token}"
     for attempt in range(2):
         request = urllib.request.Request(url, headers=headers, method="HEAD")
