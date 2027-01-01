@@ -2,8 +2,8 @@
   "schema_version": 2,
   "actor_count": 15,
   "use_case_count": 69,
-  "implemented_use_case_count": 47,
-  "planned_use_case_count": 22,
+  "implemented_use_case_count": 59,
+  "planned_use_case_count": 10,
   "covered_domain_modules": [
     "src/basisbook/domain/budget_optimizer",
     "src/basisbook/domain/channel_revenue",
@@ -11,17 +11,20 @@
     "src/basisbook/domain/compliance",
     "src/basisbook/domain/estimation",
     "src/basisbook/domain/expenditure_taxonomy",
+    "src/basisbook/domain/facility_mgmt",
     "src/basisbook/domain/fnb_banquet",
     "src/basisbook/domain/hotel_operations",
     "src/basisbook/domain/ingestion",
     "src/basisbook/domain/it_finops",
+    "src/basisbook/domain/labor_hr_kr",
     "src/basisbook/domain/partner_packages",
     "src/basisbook/domain/policies",
     "src/basisbook/domain/remodeling",
+    "src/basisbook/domain/remodeling_permit",
     "src/basisbook/domain/variance_analytics"
   ],
-  "tracked_symbol_count": 70,
-  "tracked_route_count": 21,
+  "tracked_symbol_count": 78,
+  "tracked_route_count": 33,
   "symbols": {
     "scripts/run_estimate_demo.py::build_sample_requests": {
       "signature": "def build_sample_requests() -> tuple[EstimateLineRequest, ...]",
@@ -116,9 +119,7 @@
       "ast_sha256": "f298549b632065e832ece039bbdcc0a8d1219ea251ba42124f51bdf48da304e0",
       "use_cases": [
         "UC-06",
-        "UC-07",
-        "UC-19",
-        "UC-44"
+        "UC-07"
       ]
     },
     "src/basisbook/domain/budget_optimizer/optimizer.py::render_budget_plan_markdown": {
@@ -349,6 +350,34 @@
         "UC-33"
       ]
     },
+    "src/basisbook/domain/facility_mgmt/lcc_and_capex.py::compare_equipment_lifecycle_cost": {
+      "signature": "def compare_equipment_lifecycle_cost(input_data: EquipmentLccInput) -> EquipmentLccComparisonReport",
+      "ast_sha256": "fafd67c54fc0bd1ead1f61533ac91480b9b2d1f0bcadf666093765fa19299acb",
+      "use_cases": [
+        "UC-19"
+      ]
+    },
+    "src/basisbook/domain/facility_mgmt/lcc_and_capex.py::rank_multiyear_capex_projects": {
+      "signature": "def rank_multiyear_capex_projects(projects: Sequence[CapexCandidateProject], *, discount_rate_percent: Decimal=Decimal('7.0')) -> CapexRankingReport",
+      "ast_sha256": "ba5bb8c26ece456e9ab6025c31ff148670190cac1915ad95778f4a8fa8c8a4f6",
+      "use_cases": [
+        "UC-44"
+      ]
+    },
+    "src/basisbook/domain/facility_mgmt/statutory_and_energy.py::audit_statutory_facility_obligations": {
+      "signature": "def audit_statutory_facility_obligations(profile: BuildingFacilityProfile) -> FacilityStatutoryAuditReport",
+      "ast_sha256": "d6d71356abcaf35eb322263a7f28577eda65870794462a708251c3dad3f389d4",
+      "use_cases": [
+        "UC-18"
+      ]
+    },
+    "src/basisbook/domain/facility_mgmt/statutory_and_energy.py::forecast_seasonal_energy_baseline": {
+      "signature": "def forecast_seasonal_energy_baseline(building_name: str, readings: Sequence[EnergyMonthlyReading]) -> FacilityEnergyBaselineReport",
+      "ast_sha256": "0aac3d37eb84f24ca1e2faaef1cf1b0083f434df8d1aa08e8ae4bcccbc996ad2",
+      "use_cases": [
+        "UC-43"
+      ]
+    },
     "src/basisbook/domain/fnb_banquet/engine.py::evaluate_fnb_and_banquet_estimate": {
       "signature": "def evaluate_fnb_and_banquet_estimate(request: FnbBanquetEstimateRequest) -> FnbBanquetEstimateResult",
       "ast_sha256": "1a2b33c2ef5c09790fe8304c3ab2337a0cdc7463c8a1f89d40b74d7a5d8464ce",
@@ -361,8 +390,6 @@
       "ast_sha256": "30ebf54811e63e7adbc4453871baa79b66ee74ce3d04afbd2aee77d5566c4201",
       "use_cases": [
         "UC-14",
-        "UC-18",
-        "UC-42",
         "UC-52"
       ]
     },
@@ -377,20 +404,14 @@
       "signature": "def calculate_employer_payroll_breakdown(company_size_tier: CompanySizeTier=CompanySizeTier.UNDER_150, include_severance_accrual: bool=True) -> EmployerPayrollBreakdown",
       "ast_sha256": "5ccb0dde3acb0e67e9dd2e306de77a085144c19a319309d5b29af3e86eab9595",
       "use_cases": [
-        "UC-13",
-        "UC-23",
-        "UC-24",
-        "UC-41",
-        "UC-42"
+        "UC-13"
       ]
     },
     "src/basisbook/domain/hotel_operations/engine.py::calculate_ffe_annual_depreciation_krw": {
       "signature": "def calculate_ffe_annual_depreciation_krw(asset_category_key: str, purchase_price_krw: Decimal) -> tuple[int, Decimal]",
       "ast_sha256": "c474db877856a411a0d940c63d437162c1f7f533adcd6b3c077a728a541f3f94",
       "use_cases": [
-        "UC-14",
-        "UC-19",
-        "UC-44"
+        "UC-14"
       ]
     },
     "src/basisbook/domain/hotel_operations/engine.py::determine_target_linen_par": {
@@ -404,16 +425,7 @@
       "signature": "def estimate_hotel_monthly_operations(profile: HotelPropertyProfile) -> HotelMonthlyBudgetEstimate",
       "ast_sha256": "3ed5169092840b763ee7c1c6f9b19b4ee6945b6d92f2e318ece313599a8345f0",
       "use_cases": [
-        "UC-13",
-        "UC-23",
-        "UC-43"
-      ]
-    },
-    "src/basisbook/domain/hotel_operations/models.py::HotelPropertyProfile": {
-      "signature": "class HotelPropertyProfile",
-      "ast_sha256": "48b51cf8456e1541e7eaf7c3da007ce80ada7ca478c034dc12d3d036587e0336",
-      "use_cases": [
-        "UC-18"
+        "UC-13"
       ]
     },
     "src/basisbook/domain/hotel_operations/stabilized_noi.py::compute_annual_stabilized_noi": {
@@ -421,13 +433,6 @@
       "ast_sha256": "b3c5034467a01bf852351f92d63d02648e5d7abd2095dc3cf4e4ab3fbc492ec5",
       "use_cases": [
         "UC-34"
-      ]
-    },
-    "src/basisbook/domain/hotel_operations/standards_2026.py::CompanySizeTier": {
-      "signature": "class CompanySizeTier(StrEnum)",
-      "ast_sha256": "35f58a6ecdb59f590af5cfc1be233091d31196ae9314d3cb3d8d57dcde02be61",
-      "use_cases": [
-        "UC-41"
       ]
     },
     "src/basisbook/domain/ingestion/deterministic_parsers.py::parse_markdown_or_text_lines": {
@@ -442,8 +447,7 @@
       "ast_sha256": "036be57dadec9dfb4e5002618136e3e00c3132fc6b1a1f811049acba9839dca4",
       "use_cases": [
         "UC-15",
-        "UC-17",
-        "UC-43"
+        "UC-17"
       ]
     },
     "src/basisbook/domain/it_finops/engine.py::audit_it_subscriptions": {
@@ -458,6 +462,34 @@
       "ast_sha256": "91ada4ba002e332f1a6975f754a11cda55b2752eda33fe448568b4840986985a",
       "use_cases": [
         "UC-40"
+      ]
+    },
+    "src/basisbook/domain/labor_hr_kr/payroll.py::audit_shift_e9_and_daily_workers": {
+      "signature": "def audit_shift_e9_and_daily_workers(input_data: ShiftAndDailyWorkerInput) -> ShiftAndDailyWorkerReport",
+      "ast_sha256": "c35ceb87dfa8d193805bc3ba601ad9c59749681c91175e644c86f8061d4a956d",
+      "use_cases": [
+        "UC-24"
+      ]
+    },
+    "src/basisbook/domain/labor_hr_kr/payroll.py::project_korea_payroll_2026_to_2033": {
+      "signature": "def project_korea_payroll_2026_to_2033(groups: Sequence[AnonymousWageGroupInput], *, start_year: int=2026, end_year: int=2033) -> PayrollProjectionReport",
+      "ast_sha256": "2427318b02fd597390b275c53cf5c2847a6ae5a046f39a6f356f6abd78644bec",
+      "use_cases": [
+        "UC-23"
+      ]
+    },
+    "src/basisbook/domain/labor_hr_kr/workforce_audit.py::audit_outsourcing_dispatch_risk": {
+      "signature": "def audit_outsourcing_dispatch_risk(input_data: ContractorComplianceInput) -> ContractorComplianceReport",
+      "ast_sha256": "a1a3994295bf0d5a03b7af12f93e6c8f66ed7fbfee373cb0e7ac5155e9078c4b",
+      "use_cases": [
+        "UC-42"
+      ]
+    },
+    "src/basisbook/domain/labor_hr_kr/workforce_audit.py::evaluate_headcount_thresholds_and_levy": {
+      "signature": "def evaluate_headcount_thresholds_and_levy(input_data: HeadcountThresholdInput) -> HeadcountThresholdReport",
+      "ast_sha256": "d48af011ae7ab1b39ffd37093b33fe799b32b7faa52d84947e0c8451964a90ae",
+      "use_cases": [
+        "UC-41"
       ]
     },
     "src/basisbook/domain/partner_packages/engine.py::compare_partner_suppliers": {
@@ -528,9 +560,7 @@
       "signature": "def compute_composite_unit_price(recipe: CompositeRateRecipe, labor_rates: Mapping[str, PublicLaborRateEntry] | None=None) -> CompositeUnitPriceBreakdown",
       "ast_sha256": "19f030c62640621e05e62fd81530fec030c43c5dab4ffe6cb7d8176925154ca0",
       "use_cases": [
-        "UC-09",
-        "UC-21",
-        "UC-46"
+        "UC-09"
       ]
     },
     "src/basisbook/domain/remodeling/composite_unit_price.py::compute_remodeling_estimate": {
@@ -538,9 +568,6 @@
       "ast_sha256": "904b3abe50dec825b9a5f5b4b3126726e1be9ac1cd67fbed90bc513b0ddd06ae",
       "use_cases": [
         "UC-10",
-        "UC-20",
-        "UC-45",
-        "UC-46",
         "UC-52"
       ]
     },
@@ -548,23 +575,35 @@
       "signature": "def remodeling_summary_to_procurement_option(summary: RemodelingCostSummary, *, option_id: str, option_label: str, value_multiplier: Decimal=_ONE, include_closure_opportunity_cost: bool=False) -> ProcurementOption",
       "ast_sha256": "921d826dffe050a62916a24db8d103b65d343c6040e82b4b4baa231c440a7dbd",
       "use_cases": [
-        "UC-10",
-        "UC-20"
+        "UC-10"
       ]
     },
-    "src/basisbook/domain/remodeling/korea_public_rates.py::PpsConstructionOverheadPolicy": {
-      "signature": "class PpsConstructionOverheadPolicy",
-      "ast_sha256": "34a50cc3c4411eb52b34962708a096733b58b9cce38faf719627224324044df7",
+    "src/basisbook/domain/remodeling_permit/ordinance_and_audit.py::audit_construction_overhead_and_license": {
+      "signature": "def audit_construction_overhead_and_license(input_data: ConstructionLicenseAuditInput) -> ConstructionLicenseAuditReport",
+      "ast_sha256": "be5083ea106483248f7337bbcc69eeffcf87108a5fa5af069522ad1356926878",
       "use_cases": [
-        "UC-21",
         "UC-45"
       ]
     },
-    "src/basisbook/domain/remodeling/korea_public_rates.py::PublicLaborRateEntry": {
-      "signature": "class PublicLaborRateEntry",
-      "ast_sha256": "3eefed6c9b1ebe31ec3d232956bc7de019018de9820a81954a88d1a56da6be56",
+    "src/basisbook/domain/remodeling_permit/ordinance_and_audit.py::evaluate_regional_ordinance_and_site_risks": {
+      "signature": "def evaluate_regional_ordinance_and_site_risks(input_data: RegionalOrdinanceInput) -> RegionalOrdinanceReport",
+      "ast_sha256": "f4745aeb2720437ffea1fec4a96b273150376e7d6938ae9ebe316aba81e1ec3a",
       "use_cases": [
-        "UC-24"
+        "UC-21"
+      ]
+    },
+    "src/basisbook/domain/remodeling_permit/permitting.py::classify_remodeling_permit_branch": {
+      "signature": "def classify_remodeling_permit_branch(input_data: RemodelingBranchInput) -> RemodelingBranchReport",
+      "ast_sha256": "69aea2b3cdf203a814ecba17e366d30f10c337f9be3568eb88248fd4eae32f4d",
+      "use_cases": [
+        "UC-46"
+      ]
+    },
+    "src/basisbook/domain/remodeling_permit/permitting.py::estimate_permitting_and_total_project_cost": {
+      "signature": "def estimate_permitting_and_total_project_cost(input_data: TotalProjectCostInput) -> TotalProjectCostReport",
+      "ast_sha256": "9cfdcbe9645b10b104fdef4046f5ac75641d440c5301a5878cd2dd7d573bfabc",
+      "use_cases": [
+        "UC-20"
       ]
     },
     "src/basisbook/domain/variance_analytics/engine.py::analyze_budget_vs_actual_variance": {
@@ -698,6 +737,38 @@
         "UC-31"
       ]
     },
+    "POST /api/v1/facility/capex-ranking": {
+      "handler": "post_facility_capex_ranking",
+      "signature": "def post_facility_capex_ranking(payload: CapexRankingApiRequest) -> dict[str, Any]",
+      "ast_sha256": "ddb11227ba8d25027b851355267250be9f46b172e563483c447faf84ac5761ea",
+      "use_cases": [
+        "UC-44"
+      ]
+    },
+    "POST /api/v1/facility/energy-baseline": {
+      "handler": "post_facility_energy_baseline",
+      "signature": "def post_facility_energy_baseline(payload: FacilityEnergyBaselineApiRequest) -> dict[str, Any]",
+      "ast_sha256": "5267c3ac685e6728d2e3ebb7fae9be4c4c56714805ee673a424221c0a82f2ff6",
+      "use_cases": [
+        "UC-43"
+      ]
+    },
+    "POST /api/v1/facility/lcc-compare": {
+      "handler": "post_facility_lcc_compare",
+      "signature": "def post_facility_lcc_compare(payload: EquipmentLccApiRequest) -> dict[str, Any]",
+      "ast_sha256": "619ecf3fb7b82bda47edd3171298fe398d77f3830ccb65bd65dd857f8a2c9bb7",
+      "use_cases": [
+        "UC-19"
+      ]
+    },
+    "POST /api/v1/facility/statutory-audit": {
+      "handler": "post_facility_statutory_audit",
+      "signature": "def post_facility_statutory_audit(payload: FacilityStatutoryAuditApiRequest) -> dict[str, Any]",
+      "ast_sha256": "7309c497777a2aa598167ed6a04de1e5c8840f8f763d825f7470d74031f7aace",
+      "use_cases": [
+        "UC-18"
+      ]
+    },
     "POST /api/v1/finops/security-baseline": {
       "handler": "post_finops_security_baseline",
       "signature": "def post_finops_security_baseline(payload: SecurityBaselineApiRequest) -> dict[str, Any]",
@@ -758,12 +829,68 @@
         "UC-34"
       ]
     },
+    "POST /api/v1/labor/contractor-compliance": {
+      "handler": "post_labor_contractor_compliance",
+      "signature": "def post_labor_contractor_compliance(payload: ContractorComplianceApiRequest) -> dict[str, Any]",
+      "ast_sha256": "330b9eaa9c7503afe28e64fb7ba3af1d4ddf3e0c1cc0906591eb37b12032ab41",
+      "use_cases": [
+        "UC-42"
+      ]
+    },
+    "POST /api/v1/labor/headcount-thresholds": {
+      "handler": "post_labor_headcount_thresholds",
+      "signature": "def post_labor_headcount_thresholds(payload: HeadcountThresholdApiRequest) -> dict[str, Any]",
+      "ast_sha256": "a1a813c7117e5789f13a5aadaa073c26e768ebbac8148c9c41ac96474062b794",
+      "use_cases": [
+        "UC-41"
+      ]
+    },
+    "POST /api/v1/labor/payroll-projection": {
+      "handler": "post_labor_payroll_projection",
+      "signature": "def post_labor_payroll_projection(payload: PayrollProjectionApiRequest) -> dict[str, Any]",
+      "ast_sha256": "edc1255a9a5be74ef3b8db3c6574bac8ce434f300b46d3cf4d255d0cf8e41d19",
+      "use_cases": [
+        "UC-23"
+      ]
+    },
+    "POST /api/v1/labor/shift-and-contractor-audit": {
+      "handler": "post_labor_shift_audit",
+      "signature": "def post_labor_shift_audit(payload: ShiftAndDailyWorkerApiRequest) -> dict[str, Any]",
+      "ast_sha256": "fc7c97fee5b8789bb0c98ac61764686b151636cbc61db26bafa372def647a79d",
+      "use_cases": [
+        "UC-24"
+      ]
+    },
     "POST /api/v1/partners/supplier-compare": {
       "handler": "post_partners_supplier_compare",
       "signature": "def post_partners_supplier_compare(payload: PartnerSupplierCompareApiRequest) -> dict[str, Any]",
       "ast_sha256": "a982113868de711842aa7e13e83f3399c5f652c9496762a040cd56d95b86e250",
       "use_cases": [
         "UC-37"
+      ]
+    },
+    "POST /api/v1/permitting/regional-ordinance": {
+      "handler": "post_permitting_regional_ordinance",
+      "signature": "def post_permitting_regional_ordinance(payload: RegionalOrdinanceApiRequest) -> dict[str, Any]",
+      "ast_sha256": "a72d5e1524bbae0513e7071c998eb778ad0fb81f2144d794ff196e78477991a3",
+      "use_cases": [
+        "UC-21"
+      ]
+    },
+    "POST /api/v1/permitting/remodeling-branch": {
+      "handler": "post_permitting_remodeling_branch",
+      "signature": "def post_permitting_remodeling_branch(payload: RemodelingBranchApiRequest) -> dict[str, Any]",
+      "ast_sha256": "87fcda3d3c8218e892ba391cb4d1597c7b333b9331976e5fd67605b0a9ee4b29",
+      "use_cases": [
+        "UC-46"
+      ]
+    },
+    "POST /api/v1/permitting/total-project-cost": {
+      "handler": "post_permitting_total_project_cost",
+      "signature": "def post_permitting_total_project_cost(payload: TotalProjectCostApiRequest) -> dict[str, Any]",
+      "ast_sha256": "f65118f2f36382a96bbfb360318ccdd95b61b5de07e9553165d5fc23dab47e19",
+      "use_cases": [
+        "UC-20"
       ]
     },
     "POST /api/v1/procurement/classify": {
@@ -778,6 +905,14 @@
         "UC-33",
         "UC-39",
         "UC-53"
+      ]
+    },
+    "POST /api/v1/remodeling/overhead-and-license-audit": {
+      "handler": "post_remodeling_overhead_and_license_audit",
+      "signature": "def post_remodeling_overhead_and_license_audit(payload: ConstructionLicenseAuditApiRequest) -> dict[str, Any]",
+      "ast_sha256": "322e00b452a239b432610268583c3a35b4ac4f40875f6e5ee96e424021f66ae8",
+      "use_cases": [
+        "UC-45"
       ]
     }
   },
