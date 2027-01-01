@@ -36,3 +36,20 @@ Third-Party Reference, Public Domain, and Trademark Notices
    (licensed under AGPL-3.0-only) strictly as an external CI execution tool.
    No code from canary-rollout-lab is packaged into the basisbook Python
    package or runtime container image.
+
+5. Build-Time Diagram Renderer Boundary:
+   scripts/render_mermaid_diagrams.py invokes @mermaid-js/mermaid-cli
+   (MIT License) locally at build time solely to pre-render basisbook-authored
+   Mermaid diagrams into sanitized static SVGs under docs/diagrams/.
+   No third-party JavaScript runtime or AGPL-licensed build script is bundled
+   into basisbook or GitHub Pages.
+
+6. Optional Adapter License and Managed Storage Policy:
+   Production core runtime dependencies installed by default (Dockerfile and
+   pyproject.toml [project.dependencies]) are strictly permissive licenses
+   (MIT, BSD-3-Clause, Apache-2.0, PSF-2.0). Optional adapter groups under
+   pyproject.toml [project.optional-dependencies] declare psycopg and
+   python-telegram-bot (LGPL-3.0, NOTICE tier in license-policy.json) and
+   google-cloud-storage (Apache-2.0). Self-hosted AGPL-3.0 object storage
+   servers (such as MinIO server) are excluded in favor of managed Google
+   Cloud Storage with Bucket Lock WORM retention.
