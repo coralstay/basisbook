@@ -1,0 +1,32 @@
+# ---
+# title: .gitleaks.toml
+# description: '참조용 공식 문서 스냅샷과 결정론적 합성 테스트 픽스처 오탐만 제한 허용하고 모든 소스·인프라 비밀키 유출을 차단하는 gitleaks 설정'
+# authors: [coralstay, ai-antigravity]
+# license: MIT
+# status: draft
+# created_date: '2027-01-01'
+# updated_date: '2027-01-01'
+# ---
+# [왜] 기본 gitleaks 규칙을 유지하면서 references/docs/ 외부 문서 스냅샷과 합성 테스트 식별자 오탐만
+#   명시적으로 허용 목록에 기록해 로컬·pre-push·CI 비밀 유출 게이트의 정확도를 높인다.
+# [동작] useDefault = true로 표준 비밀 패턴 전체를 활성화하고 제한된 경로·정규식만 예외 허용한다.
+# [확인] make scan-secrets-gitleaks 및 .github/workflows/security.yml Gitleaks 전체 이력 감사로 검증한다.
+# [한계] 신규 테스트용 가짜 토큰 추가 시 이 파일에 최소 범위로만 예외를 추가하고 실제 자격 증명은 절대 허용하지 않는다.
+
+title = "basisbook gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Reference documentation snapshots and synthetic non-secret test fixture identifiers"
+paths = [
+  '''^references/docs/''',
+  '''^\.venv/''',
+  '''^docs/diagrams/'''
+]
+regexes = [
+  '''ci-smoke-token''',
+  '''900101-1234567''',
+  '''test-bearer-token-local'''
+]
