@@ -12,8 +12,8 @@ updated_date: '2027-01-01'
 
 <!-- [왜] 비즈니스 15대 액터·운영 2대 액터와 상품 10군(반려동물 CM-09·웰니스 CM-10 포함) × 연계 장소 8군 × 4속성 조합 시나리오, 역할 분리 3대 웹 워크스페이스(/shop·/ops·/partner·/audit)를 산문 목록으로만 나열하면 탐색과 유지가 불가능하므로, settlebook의 수직 슬라이스 허브 구조를 따라 독자별 5분 진입 경로·관점별 슬라이스·정형 불변식·기계 검증 명령을 한 장에 집약한다. -->
 <!-- [동작] 5대 독자 진입 경로, 17대 액터 권한·경계 지도, 4대 관점 11개 수직 슬라이스, Alloy·TLA+·Z3 정형 불변식 대조표를 제공한다. -->
-<!-- [확인] scripts/sync_use_cases.py --check(도메인 9/9 · 라우트 13/13 100% 역방향 커버리지) 및 scripts/verify_formal_specs.py. -->
-<!-- [한계] 2·3차 명세 확정 도메인(노무·시설·인허가·가치평가·세무·K-IFRS)은 순차 PR에서 구현 완료로 승격되며 슬라이스 표에 자동 반영된다. -->
+<!-- [확인] scripts/sync_use_cases.py --check(도메인 22/22 · 라우트 43/43 100% 역방향 커버리지, 비즈니스 69/69 · 운영 8/8 IMPLEMENTED) 및 scripts/verify_formal_specs.py. -->
+<!-- [한계] 모든 도메인 코어·로컬 워크스페이스 구현과 정형 검증을 완료했으며, 클라우드 배포(Google Cloud Platform)는 유휴($0) 상태로 유지하고 로컬호스트 검증으로 운영한다. -->
 
 > 상위 명세 허브: [`docs/specs/README.md`](../README.md) · 비즈니스 유즈케이스 정본: [`docs/use-cases/catalog.json`](../../use-cases/catalog.json) · 비즈니스 액터 다이어그램: [`01-actor-use-case-diagrams.md`](../../use-cases/01-actor-use-case-diagrams.md) · 운영 액터 다이어그램: [`ops-actor-use-case-diagrams.md`](../../runbooks/ops-actor-use-case-diagrams.md) · 정형명세 허브: [`formal/README.md`](../../../formal/README.md)
 
@@ -21,13 +21,13 @@ updated_date: '2027-01-01'
 
 | 검증 대상 자산 | 실측 총량 | 매핑·통과율 | 기계 검증 명령 |
 | :--- | :---: | :---: | :--- |
-| 순수 도메인 패키지 (`src/basisbook/domain/*`) | `9`개 | `100%` (`9/9`) | `python3 -B scripts/sync_use_cases.py --check` |
-| FastAPI 비즈니스 엔드포인트 · 역할 워크스페이스 (`src/basisbook/api/app.py`) | `13`개 (`API 9` · `UI 4`) | `100%` (`13/13`) | `python3 -B scripts/sync_use_cases.py --check` |
-| 비즈니스 액터 · 유즈케이스 (`A01`~`A12`, `A15`~`A17`) | `15`명 · `69`건 | `100%` | `python3 -B scripts/sync_use_cases.py --check` |
-| 운영 액터 · 유즈케이스 (`A13`~`A14`) | `2`명 · `8`건 | `100%` | `python3 -B scripts/sync_use_cases.py --check` |
+| 순수 도메인 패키지 (`src/basisbook/domain/*`) | `22`개 | `100%` (`22/22`) | `python3 -B scripts/sync_use_cases.py --check` |
+| FastAPI 비즈니스 엔드포인트 · 역할 워크스페이스 (`src/basisbook/api/app.py`) | `43`개 (`API 39` · `UI 4`) | `100%` (`43/43`) | `python3 -B scripts/sync_use_cases.py --check` |
+| 비즈니스 액터 · 유즈케이스 (`A01`~`A12`, `A15`~`A17`) | `15`명 · `69`건 (`PLANNED 0`) | `100%` (`69/69`) | `python3 -B scripts/sync_use_cases.py --check` |
+| 운영 액터 · 유즈케이스 (`A13`~`A14`) | `2`명 · `8`건 (`PLANNED 0`) | `100%` (`8/8`) | `python3 -B scripts/sync_use_cases.py --check` |
 | `Alloy 6` 관계·규제 주장 · 충족성 증인 | 주장 `9`건 · 증인 `1`건 | 반례 `0`건 | `python3 -B scripts/verify_formal_specs.py` |
 | `TLA+ TLC` 승인·정산·우천 대체 상태 머신 | 고유 상태 `1,600`건 · 불변식 `6`건 | 위반·데드락 `0`건 | `python3 -B scripts/verify_formal_specs.py` |
-| `Z3 SMT` 회계·로스·부가가치세 산술 보존식 | `3`건 | 반례 `0`건 (`unsat`) | `python3 -B scripts/verify_formal_specs.py` |
+| `Z3 SMT` 회계·로스·부가가치세·리파이낸싱·최소납부세제·기금 보존식 | `6`건 | 반례 `0`건 (`6/6 unsat`) | `python3 -B scripts/verify_formal_specs.py` |
 | 파이썬 연계 장소 직교 조합 전수 반증 매트릭스 | `4,096`조합 | 위반 `0`건 | `PYTHONPATH=src python3 -B -m unittest tests/unit/test_commerce_and_venue_engine.py -v` |
 
 ## 2. 독자 역할별 5분 진입 경로 (*Docs for Developers* · `settlebook` 계승)
@@ -76,8 +76,11 @@ updated_date: '2027-01-01'
 - **API**: `GET /api/v1/commerce/catalog`, `POST /api/v1/commerce/merchandise/estimate`, `POST /api/v1/commerce/bundle/estimate`
 - **정형 불변식**: `Alloy:CommerceAndVenueModel` (9대 주장 반례 0건 + 1건 충족성 증인), `TLA+:CommerceApprovalAndSettlement` (`1,600` 상태 위반 0건), `Z3:AgentConservation/LandedCost/VatRoundTrip` (`3/3 unsat`)
 
-#### `B5`. 2·3차 확장 도메인 (노무·시설 LCC·인허가·조례·가치평가·5대 세목·K-IFRS)
-- **유즈케이스**: `UC-18`~`UC-26`, `UC-41`~`UC-52` (명세 확정, 순차 플러그인 PR 예정)
+#### `B5`. 전사 운영 분석 · 현장 노무/시설/인허가 · 자금/가치평가/세무/K-IFRS/실사/감사원장 (구현 완료)
+- **유즈케이스**: `UC-18`~`UC-26`, `UC-30`~`UC-52`, `UC-54` (`69/69` 비즈니스 + `8/8` 운영 전체 `IMPLEMENTED`, `PLANNED 0`)
+- **핵심 코드**: [`variance_analytics/`](../../../src/basisbook/domain/variance_analytics), [`fnb_banquet/`](../../../src/basisbook/domain/fnb_banquet), [`channel_revenue/`](../../../src/basisbook/domain/channel_revenue), [`partner_packages/`](../../../src/basisbook/domain/partner_packages), [`it_finops/`](../../../src/basisbook/domain/it_finops), [`labor_hr_kr/`](../../../src/basisbook/domain/labor_hr_kr), [`facility_mgmt/`](../../../src/basisbook/domain/facility_mgmt), [`remodeling_permit/`](../../../src/basisbook/domain/remodeling_permit), [`treasury_insurance/`](../../../src/basisbook/domain/treasury_insurance), [`valuation/`](../../../src/basisbook/domain/valuation), [`tax_accounting_kr/`](../../../src/basisbook/domain/tax_accounting_kr), [`acquisition_dd/`](../../../src/basisbook/domain/acquisition_dd), [`audit_ledger/`](../../../src/basisbook/domain/audit_ledger)
+- **API**: `/api/v1/estimates/expiry-audit`, `/estimates/variance`, `/hotel/operations/stabilized-noi`, `/hotel/fnb/estimate`, `/hotel/channels/net-revpar`, `/partners/supplier-compare`, `/finops/*`, `/labor/*`, `/facility/*`, `/permitting/*`, `/remodeling/overhead-and-license-audit`, `/treasury/*`, `/valuation/*`, `/tax/*`, `/accounting/kifrs-bridge`, `/acquisition/due-diligence`, `GET /api/v1/audit/evidence-hashes`
+- **요구사항 · 정형 불변식**: [`operations-and-enterprise-srs.md`](../../requirements/operations-and-enterprise-srs.md) (`FR-301`~`312`), `Z3:RefinancingTripleConstraint/MinimumTaxGate/TourismFundCapSplit` (`6/6 unsat`)
 
 ### 관점 2. 런타임 · API 방어 경계 · 역할 웹 워크스페이스 슬라이스 (`R1` ~ `R2`)
 
