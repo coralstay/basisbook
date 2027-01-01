@@ -16,7 +16,7 @@ updated_date: '2027-01-01'
 <!-- [한계] 비즈니스 이용자 유즈케이스(A01~A12 · UC-01~UC-55)는 docs/use-cases/01-actor-use-case-diagrams.md에서 별도 관리한다. -->
 
 > 운영 정본: [`ops-use-cases.json`](ops-use-cases.json) · 배포 전략: [`DEPLOYMENT_STRATEGY.md`](../DEPLOYMENT_STRATEGY.md) · SRE 기준: [`SRE_OPERATIONS_STANDARD.md`](../SRE_OPERATIONS_STANDARD.md) · 분리된 비즈니스 다이어그램(`A01`~`A12`): [`01-actor-use-case-diagrams.md`](../use-cases/01-actor-use-case-diagrams.md)
-> 현황 요약: 운영 액터 **`2`명** · 총 운영 유즈케이스 **`8`건** (구현·검증 완료 `6`건 · 명세 확정 예정 `2`건) · 색상 범례: 초록(`구현 완료`) · 빨강(`P0 보강 예정`) · 노랑(`2차 예정`)
+> 현황 요약: 운영 액터 **`2`명** · 총 운영 유즈케이스 **`8`건** (구현·검증 완료 `8`건 · 명세 확정 예정 `0`건) · 색상 범례: 초록(`구현 완료`) · 빨강(`P0 보강 예정`) · 노랑(`2차 예정`)
 
 ---
 
@@ -27,7 +27,7 @@ flowchart LR
     ROOT["basisbook 운영 영역 (2대 액터 · 8건)"]
     subgraph GRP_data_and_reference_ops["운영 집단 1. 기준 데이터 팩 · 외곽 전처리 운영"]
         ACT_A13["A13 기준 데이터 팩 · 외곽 전처리 운영자<br/>총 3건"]
-        SUM_A13["OPS-01, OPS-02, OPS-03<br/>구현 1 · 예정 2"]
+        SUM_A13["OPS-01, OPS-02, OPS-03<br/>구현 3 · 예정 0"]
         ACT_A13 --> SUM_A13
     end
     ROOT --> GRP_data_and_reference_ops
@@ -46,15 +46,14 @@ flowchart LR
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ROOT moduleNode;
     class ACT_A13,ACT_A14 actorNode;
-    class SUM_A14 implemented;
-    class SUM_A13 planned;
+    class SUM_A13,SUM_A14 implemented;
 ```
 
 ---
 
 ## 2. 운영 액터별 상세 유즈케이스 다이어그램 (`A13` ~ `A14`)
 
-### A13. 기준 데이터 팩 · 외곽 전처리 운영자 (`3`건 · 구현 `1` / 예정 `2`)
+### A13. 기준 데이터 팩 · 외곽 전처리 운영자 (`3`건 · 구현 `3` / 예정 `0`)
 
 - **소속 집단**: 운영 집단 1. 기준 데이터 팩 · 외곽 전처리 운영
 - **역할 요약**: 외곽 사람 서명 Document Pre-Staging Gate, 시행일 버전 기준 팩 관리·만료 승인, 공공 Open API·저작권 4등급 위생 검증
@@ -62,11 +61,11 @@ flowchart LR
 ```mermaid
 flowchart LR
     ACT_A13["A13: 기준 데이터 팩 · 외곽 전처리 운영자"]
-    ITEM_OPS_01["OPS-01: 외곽 사람 서명 Document Pre-Staging Gate (PDF·비정형 → 7…<br/>[2차 예정]"]
-    MOD_A13_1["목표 모듈<br/>scripts/pre_staging_gate.py"]
+    ITEM_OPS_01["OPS-01: 외곽 사람 서명 Document Pre-Staging Gate (PDF·비정형 → 7…<br/>[구현 완료]"]
+    MOD_A13_1["모듈<br/>scripts/pre_staging_gate.py"]
     EP_A13_1["CLI / 로컬 실행"]
-    ITEM_OPS_02["OPS-02: 시행일 버전 기준 팩(effective_from/effective_to: 법령·노임·…<br/>[2차 예정]"]
-    MOD_A13_2["목표 모듈<br/>ref_packs"]
+    ITEM_OPS_02["OPS-02: 시행일 버전 기준 팩(effective_from/effective_to: 법령·노임·…<br/>[구현 완료]"]
+    MOD_A13_2["모듈<br/>ref_packs"]
     ITEM_OPS_03["OPS-03: 공공 Open API 기준 데이터 동기화 및 references/ 저작권 4등급(저작…<br/>[구현 완료]"]
     MOD_A13_3["모듈<br/>references/sync_references.py"]
     EP_A13_2["ci.yml"]
@@ -89,16 +88,15 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A13 actorNode;
-    class ITEM_OPS_03 implemented;
-    class ITEM_OPS_01,ITEM_OPS_02 planned;
+    class ITEM_OPS_01,ITEM_OPS_02,ITEM_OPS_03 implemented;
     class MOD_A13_1,MOD_A13_2,MOD_A13_3 moduleNode;
     class EP_A13_1,EP_A13_2,EP_A13_3 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | 워크플로 | 검증 테스트 |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| `OPS-01` | 외곽 사람 서명 Document Pre-Staging Gate (PDF·비정형 -> 7종 계약 파일 + SHA-256 봉투 정제 반입) | 명세 확정 (2차 구현 예정) | 목표: `scripts/pre_staging_gate.py`<br>(기점: `src/basisbook/domain/ingestion`) | `CLI / 로컬 실행` | [`test_input_format_and_parsers.py`](../../tests/unit/test_input_format_and_parsers.py) |
-| `OPS-02` | 시행일 버전 기준 팩(effective_from/effective_to: 법령·노임·제비율·세율·조례) 등록·갱신 및 만료 경고 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/ref_packs`<br>(기점: `src/basisbook/domain/hotel_operations`) | `CLI / 로컬 실행` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
+| `OPS-01` | 외곽 사람 서명 Document Pre-Staging Gate (PDF·비정형 -> 7종 계약 파일 + SHA-256 봉투 정제 반입) | 구현·검증 완료 | `scripts/pre_staging_gate.py` | `CLI / 로컬 실행` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
+| `OPS-02` | 시행일 버전 기준 팩(effective_from/effective_to: 법령·노임·제비율·세율·조례) 등록·갱신 및 만료 경고 | 구현·검증 완료 | `src/basisbook/ref_packs` | `CLI / 로컬 실행` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
 | `OPS-03` | 공공 Open API 기준 데이터 동기화 및 references/ 저작권 4등급(저작권법 제7조·공공누리 제1유형) 위생 검증 | 구현·검증 완료 | `references/sync_references.py` | `ci.yml`<br>`pages.yml` | [`test_sync_references.py`](../../references/test_sync_references.py) |
 
 ### A14. 플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영자 (`5`건 · 구현 `5` / 예정 `0`)
