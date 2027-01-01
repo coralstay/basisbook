@@ -223,6 +223,110 @@ class TestLocalSqliteStorageAndCli(unittest.TestCase):
             audit_payload = json.loads(audit_buffer.getvalue())
             self.assertIn("kr_social_insurance_2027", audit_payload["active_pack_ids"])
 
+    def test_v1_to_v2_migration_scenario_diff_and_verified_backup_restore(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            db_file = Path(tmp_dir) / "v1_upgrade.db"
+            backup_file = Path(tmp_dir) / "backup_snapshot.db"
+
+            # Create a genuine legacy v1 schema database before opening LocalSqliteDatabase
+            raw = sqlite3.connect(str(db_file))
+            try:
+                raw.execute(
+                    "CREATE TABLE schema_migrations (version INTEGER PRIMARY KEY, applied_at_utc TEXT NOT NULL, description TEXT NOT NULL)"
+                )
+                raw.execute(
+                    """CREATE TABLE calculation_runs (
+                        run_id TEXT PRIMARY KEY, request_id TEXT NOT NULL, domain_key TEXT NOT NULL,
+                        route_path TEXT NOT NULL, notice_version TEXT NOT NULL, data_effective_date TEXT NOT NULL,
+                        artifact_sha256_hex TEXT NOT NULL, payload_summary_json TEXT NOT NULL, created_at_utc TEXT NOT NULL
+                    )"""
+                )
+                raw.execute(
+                    "INSERT INTO schema_migrations VALUES (1, '2027-01-01T00:00:00Z', 'v1')"
+                )
+                raw.commit()
+            finally:
+                raw.close()
+
+            db = LocalSqliteDatabase(db_file)
+            try:
+                self.assertEqual(db.get_database_status().schema_version, SCHEMA_VERSION)
+                run_a = db.record_calculation_run(
+                    request_id="req-a",
+                    domain_key="valuation",
+                    route_path="/api/v1/valuation/simulate",
+                    notice_version="2027.01-v1",
+                    data_effective_date="2027-01-01",
+                    artifact_sha256_hex="1" * 64,
+                    payload_summary={"direct_cap_krw": "30000000000"},
+                    scenario_name="A안 기준",
+                    tags=("baseline",),
+                    input_payload={"room_count": 100},
+                )
+                run_b = db.record_calculation_run(
+                    request_id="req-b",
+                    domain_key="valuation",
+                    route_path="/api/v1/valuation/simulate",
+                    notice_version="2027.01-v1",
+                    data_effective_date="2027-01-01",
+                    artifact_sha256_hex="2" * 64,
+                    payload_summary={"direct_cap_krw": "36000000000"},
+                    scenario_name="B안 증축",
+                    tags=("expansion",),
+                    input_payload={"room_count": 120},
+                )
+                diff = db.compare_calculation_runs(run_a.run_id, run_b.run_id)
+                self.assertTrue(diff["same_route"])
+                self.assertEqual(diff["changed_field_count"], 1)
+                self.assertEqual(diff["differences"][0]["numeric_delta"], "6000000000")
+
+                ledger = SqliteAuditHashLedger(db)
+                record_audit_evidence_entry(
+                    ledger,
+                    request_id="req-a",
+                    domain_key="valuation",
+                    route_path="/api/v1/valuation/simulate",
+                    notice_version="2027.01-v1",
+                    data_effective_date="2027-01-01",
+                    artifact_sha256_hex="1" * 64,
+                )
+
+                backup_buf = io.StringIO()
+                with contextlib.redirect_stdout(backup_buf):
+                    self.assertEqual(cli_main(["db", "backup", str(backup_file), "--db", str(db_file), "--json"]), 0)
+                backup_info = json.loads(backup_buf.getvalue())
+                self.assertEqual(backup_info["status"], "BACKED_UP")
+                self.assertEqual(len(backup_info["sha256_hex"]), 64)
+            finally:
+                db.close()
+
+            target_db_file = Path(tmp_dir) / "restored.db"
+            restore_buf = io.StringIO()
+            with contextlib.redirect_stdout(restore_buf):
+                self.assertEqual(cli_main(["db", "restore", str(backup_file), "--db", str(target_db_file), "--json"]), 0)
+            restored_status = json.loads(restore_buf.getvalue())
+            self.assertEqual(restored_status["calculation_run_count"], 2)
+            self.assertEqual(restored_status["audit_entry_count"], 1)
+            self.assertTrue(restored_status["is_audit_chain_valid"])
+
+            # Tamper backup and confirm fail-closed restore rejection
+            tamper_conn = sqlite3.connect(str(backup_file))
+            try:
+                tamper_conn.execute(
+                    "UPDATE audit_evidence_entries SET artifact_sha256_hex = ? WHERE sequence_number = 1",
+                    ("9" * 64,),
+                )
+                tamper_conn.commit()
+            finally:
+                tamper_conn.close()
+
+            restored_db = LocalSqliteDatabase(target_db_file)
+            try:
+                with self.assertRaises(ValueError):
+                    restored_db.restore_from_backup(backup_file)
+            finally:
+                restored_db.close()
+
 
 if __name__ == "__main__":
     unittest.main()
