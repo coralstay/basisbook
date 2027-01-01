@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "renderer": "@mermaid-js/mermaid-cli@11 (MIT, build-time static SVG, htmlLabels=false)",
+  "diagram_count": 25,
+  "diagrams": [
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 1,
+      "source_sha256": "3615c6a8fa49b5e2059b37cd53ef1e965fbf7c4fe5ffc109ecbc6136143c1415",
+      "svg_path": "diagrams/mmd-3615c6a8fa49b5e2.svg",
+      "svg_sha256": "259783009e8b575f4b800c5ebebffe0f0a69e92f8e812d8841f8d6cdd514a54f"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 2,
+      "source_sha256": "741598ef94534b96beaabbde3bb2044ebe0ee9cbe8f08588767bed04347f3aba",
+      "svg_path": "diagrams/mmd-741598ef94534b96.svg",
+      "svg_sha256": "752febbdc2a99110e7bdab3a7ecf538a8da2b1a00d08f65853e8b8cf1b154d90"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 3,
+      "source_sha256": "e15840ecda6328ce51bdf19f23024809c7e9813f0686bf52b68d8691e0afef04",
+      "svg_path": "diagrams/mmd-e15840ecda6328ce.svg",
+      "svg_sha256": "f563b32acc98a2a05cb4e1d7889357c2d78d5a48bee3089837d38e4f33e62735"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 4,
+      "source_sha256": "400c37aaf40bdf8cbe2603b19685c40ee78a99e98df2a3750139ed4e0ef2b810",
+      "svg_path": "diagrams/mmd-400c37aaf40bdf8c.svg",
+      "svg_sha256": "08d1c92649e6d0c9e430cdcc52fa1d442dcb0a51311f11674096e8e646d3ddae"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 5,
+      "source_sha256": "85d3d65c7ffc9a267d962a4be76b6cfa6e339de9e8c704e985976a4f0b63fe68",
+      "svg_path": "diagrams/mmd-85d3d65c7ffc9a26.svg",
+      "svg_sha256": "96b9f4fa7704230b3c73bd0009b40970992c530635c05e7a9c30d5e2b237e744"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 6,
+      "source_sha256": "a3770c8cfdd7728cc0e35f4221284054abd5982c23848be8649ef484b1cbdbc3",
+      "svg_path": "diagrams/mmd-a3770c8cfdd7728c.svg",
+      "svg_sha256": "6c3239b1d60f9e0f8c7850f79d192518e6cb8c1dca9765fefac7ebd8be83ffc3"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 7,
+      "source_sha256": "52deab8d2e52f83534531c639df09f5ee658a497c4c936f6aff8133df1904a8f",
+      "svg_path": "diagrams/mmd-52deab8d2e52f835.svg",
+      "svg_sha256": "3b94ece954e3e603ef0d0e6d23b37be0d2b560720f43f71e4c96a8c389170be9"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 8,
+      "source_sha256": "31c0cd35af1898044673fcd73a1796a0d9febd926a20abb5a8c5d56189cb57d1",
+      "svg_path": "diagrams/mmd-31c0cd35af189804.svg",
+      "svg_sha256": "4f9ad283159a3688d569536b6ee8f0a2e0f77a1a3b67b3575311021edd5a6fcf"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 9,
+      "source_sha256": "7e34a838a21f60dc097788c3c843c1df5bae59a65239663c98de80954b83756f",
+      "svg_path": "diagrams/mmd-7e34a838a21f60dc.svg",
+      "svg_sha256": "da7882d3653dda3ec998ce7dbccd4d70b7e164a79c6c03182e30be0cd3ef9f68"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 10,
+      "source_sha256": "b925db1c90ef412652a7f64a5e228e69cb62a8109d9f4e2caa210e0e6b55f2fd",
+      "svg_path": "diagrams/mmd-b925db1c90ef4126.svg",
+      "svg_sha256": "d7746c5f8df74bc6bf59d23137646fbc9de22ec22af446c105044e1a2835084f"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 11,
+      "source_sha256": "7775a6e33f22ad87e1834da81b87e9749d6d64773fa7c9f4b689c9950e881332",
+      "svg_path": "diagrams/mmd-7775a6e33f22ad87.svg",
+      "svg_sha256": "71fdadd6f66ff7dcc1c6cd4f4933352f263ec8d635efdf3d4a182c53d7e9437b"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 12,
+      "source_sha256": "1ed7a2ac2f19804146ca9dea440092a4b34abaafb2e4b284395c0bc01a38bf96",
+      "svg_path": "diagrams/mmd-1ed7a2ac2f198041.svg",
+      "svg_sha256": "26d212f2596d89102c220c581946cbd11aa727ea102e2db5076343130c85b891"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 13,
+      "source_sha256": "17742bf7e92cc18f1fff17a49478e16f7129baee1a973e465b0109d107eb11b9",
+      "svg_path": "diagrams/mmd-17742bf7e92cc18f.svg",
+      "svg_sha256": "6d5842bd31dce3a880ccba1e18a966ec3e1c446ababc1084b66da8763171d285"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 14,
+      "source_sha256": "3153fbe1a0ef49b00ff287e567abdb6bdb3cdb51f19e140b132ac75abc882d57",
+      "svg_path": "diagrams/mmd-3153fbe1a0ef49b0.svg",
+      "svg_sha256": "ebe3f8c68341766aaddd82040fa7835f75adf5202e90196dfb23860a59bf643d"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 15,
+      "source_sha256": "b5aabc36a0bf2e214222794ef5db9c02ca7e75c46e15652161a1c9fa91276186",
+      "svg_path": "diagrams/mmd-b5aabc36a0bf2e21.svg",
+      "svg_sha256": "fb14ace528b3b6ca3e64cfa7f608797f2d20de6b0d635cea9e3a6d7fe995f8c9"
+    },
+    {
+      "source_doc": "docs/use-cases/01-actor-use-case-diagrams.md",
+      "block_index": 16,
+      "source_sha256": "d4e2a6aa1c49c0f6c82e4b5efc60394c3d91a8e948a1679153508cac52f496dc",
+      "svg_path": "diagrams/mmd-d4e2a6aa1c49c0f6.svg",
+      "svg_sha256": "ca564e29076b4a750a2d2f9d55f1cb1f3823d245cc503f7656d1477023c0db72"
+    },
+    {
+      "source_doc": "docs/runbooks/ops-actor-use-case-diagrams.md",
+      "block_index": 1,
+      "source_sha256": "d93ad0f51f38a118340ceecdfc1a587933b12136986157e4b9da8ea68cd42478",
+      "svg_path": "diagrams/mmd-d93ad0f51f38a118.svg",
+      "svg_sha256": "48f4485bd6c1601233abe8708677a31b4874a287d0d6cd1b4a28d813f1aa6fa2"
+    },
+    {
+      "source_doc": "docs/runbooks/ops-actor-use-case-diagrams.md",
+      "block_index": 2,
+      "source_sha256": "f60cb578ef0d7f7f098417b049b13c9e2e37013faeb424cf9db6c9e432e9d04f",
+      "svg_path": "diagrams/mmd-f60cb578ef0d7f7f.svg",
+      "svg_sha256": "e5c487a87fb995a2d97e660998f365576fe4b12ba25441b87dcc90892bf0538b"
+    },
+    {
+      "source_doc": "docs/runbooks/ops-actor-use-case-diagrams.md",
+      "block_index": 3,
+      "source_sha256": "c9a12d8242f683602869844ba5fa72a0d0c0df2cd1b0c81ca5806f35866372dd",
+      "svg_path": "diagrams/mmd-c9a12d8242f68360.svg",
+      "svg_sha256": "a6bdcdf1687874595edbe14cafd1929c9f8b43f8fe7dab480f93ba88decb4e03"
+    },
+    {
+      "source_doc": "docs/use-cases/16-full-expenditure-taxonomy-and-crawl-boundary.md",
+      "block_index": 1,
+      "source_sha256": "034e5e74fd490564e51bfe67c8e1ebc63546858feb97164d839d224bd846dae9",
+      "svg_path": "diagrams/mmd-034e5e74fd490564.svg",
+      "svg_sha256": "95779a9fdc5b9e1d4128221e7ab80ae73b5e411795b3e3b885d8e0266d5ffb7d"
+    },
+    {
+      "source_doc": "docs/use-cases/16-full-expenditure-taxonomy-and-crawl-boundary.md",
+      "block_index": 2,
+      "source_sha256": "25f0263ebff72ba88dcf682375b69432e7f4e34604edbc378fcf5eed4b6753e5",
+      "svg_path": "diagrams/mmd-25f0263ebff72ba8.svg",
+      "svg_sha256": "a447de85724b35c92b487d254ee3d2263790d85fc9cb39815ca5e59a18282e02"
+    },
+    {
+      "source_doc": "docs/use-cases/16-full-expenditure-taxonomy-and-crawl-boundary.md",
+      "block_index": 3,
+      "source_sha256": "c6e0da185ee6a07f82eb0a43904617f50ae81430debe34951dd3f3691c32c42f",
+      "svg_path": "diagrams/mmd-c6e0da185ee6a07f.svg",
+      "svg_sha256": "5e25140a62ae36b93acc7acbc92c04b9cdbd048545f1580313f42ea93487e5d3"
+    },
+    {
+      "source_doc": "docs/use-cases/16-full-expenditure-taxonomy-and-crawl-boundary.md",
+      "block_index": 4,
+      "source_sha256": "8c45218e448b2f8d2c32efd47138c8e003cffa5259c8f682790aff634970df78",
+      "svg_path": "diagrams/mmd-8c45218e448b2f8d.svg",
+      "svg_sha256": "083f906310431072444bd2276c518baf1bb92f66a478a2192e00f1fba9f3bcf7"
+    },
+    {
+      "source_doc": "docs/DEPLOYMENT_STRATEGY.md",
+      "block_index": 1,
+      "source_sha256": "a2f6119fc080147089c1f7928e7a931ed557e8b0a0f8ec12e7908071c4c88001",
+      "svg_path": "diagrams/mmd-a2f6119fc0801470.svg",
+      "svg_sha256": "b21a7b90a975f202e6f4fcfb7925989a527c846570b9bbcd0c22d858ac3c556d"
+    },
+    {
+      "source_doc": "docs/runbooks/incident-response.md",
+      "block_index": 1,
+      "source_sha256": "4a02578bc39cb40028c64bac989715cfe67d7ff04c82d4f52c451a72ebf9e76b",
+      "svg_path": "diagrams/mmd-4a02578bc39cb400.svg",
+      "svg_sha256": "f5ded073cab73df97952037cb5d0d2f43a7221fc4ab4a4f8f62c7ae61ba42205"
+    }
+  ]
+}
