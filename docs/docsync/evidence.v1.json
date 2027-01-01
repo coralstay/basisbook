@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "id": "coverage",
+      "parser": "coverage_py_json",
+      "raw_path": "docs/reports/raw/coverage.json",
+      "sha256": "a37dce3566003e8212ef93dec788066b1343ccca52d17b59d9677b19a710a1d7",
+      "source": "collected"
+    },
+    {
       "id": "gitleaks",
       "parser": "gitleaks_json",
       "raw_path": "docs/reports/raw/gitleaks.json",
@@ -32,11 +39,11 @@
       "id": "unit_tests",
       "parser": "junit_file",
       "raw_path": "docs/reports/raw/unit-tests.xml",
-      "sha256": "55bed0a8d336830f5169a47be3d6b4e4e29d1f4efea4a8d4de6a4df8a04a435e",
+      "sha256": "36ab3f6ed1d730dd0d2e88172ac63a738789318406401d14533ffb23b33dab53",
       "source": "collected"
     }
   ],
-  "facts_sha256": "a436f38f1728cf2613acd436aa1ccc92d9dbe2d8cd1119295472588f46de7445",
+  "facts_sha256": "ab5ca3a8be1440feeb8dff13e3bf57ac1af9adc91e4211bb21d28a132c981680",
   "repository": "coralstay/basisbook",
   "schema_version": 1
 }

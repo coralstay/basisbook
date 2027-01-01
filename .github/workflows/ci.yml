@@ -37,6 +37,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Set up Python 3.14
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -54,20 +56,37 @@ jobs:
           terraform_version: "1.16.0"
           terraform_wrapper: false
 
-      - name: Install ruff linter and basisbook runtime package
+      - name: Install ruff, pyright, coverage, and basisbook runtime package
         run: |
-          python3 -m pip install --break-system-packages --no-cache-dir "ruff>=0.8.0,<1.0.0"
+          python3 -m pip install --break-system-packages --no-cache-dir "ruff>=0.8.0,<1.0.0" "pyright>=1.1.390,<2.0.0" "coverage>=7.6.0,<8.0.0"
           python3 -m pip install --break-system-packages --no-cache-dir .
 
-      - name: Run ruff static lint (complexity <= 10)
-        run: ruff check src tests scripts references infra/terraform/check_cost_guardrails.py .githooks/pre-commit .githooks/pre-push
+      - name: Run ruff static lint (complexity <= 10) and pyright static typecheck (0 errors)
+        run: |
+          ruff check src tests scripts references infra/terraform/check_cost_guardrails.py .githooks/pre-commit .githooks/pre-push
+          pyright
 
-      - name: Run domain, scripts, references, and FastAPI ASGI integration tests
+      - name: Run domain, scripts, references, FastAPI ASGI integration, coverage (>=80%), and Headless Chrome E2E tests
         run: |
           PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests/unit -p "test_*.py" -v
           PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests/integration -p "test_*.py" -v
           PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s scripts -p "test_*.py" -v
           PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s references -p "test_*.py" -v
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/measure_coverage.py --min-score 80.0 --check-only
+          PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests/e2e -p "test_*.py" -v
+
+      - name: Verify OpenAPI 3.1 contract snapshot, backward compatibility, and web bundle gzip budgets
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/update_openapi_contract.py --check
+          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$PR_BASE_SHA" ]; then
+            PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_openapi_compat.py --base-ref "$PR_BASE_SHA"
+          else
+            PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_openapi_compat.py
+          fi
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_web_bundle_budget.py --step-summary "$GITHUB_STEP_SUMMARY"
 
       - name: Verify tech-stack, use-cases, references, license, and onboarding hub parity
         run: |

@@ -1,0 +1,795 @@
+{
+  "meta": {
+    "format": 3,
+    "branch_coverage": true,
+    "source_scope": "src/basisbook"
+  },
+  "totals": {
+    "num_statements": 7053,
+    "covered_lines": 6452,
+    "missing_lines": 601,
+    "num_branches": 1170,
+    "covered_branches": 859,
+    "num_partial_branches": 271,
+    "missing_branches": 311,
+    "percent_covered": 88.91,
+    "line_percent": 91.48,
+    "branch_percent": 73.42
+  },
+  "files": {
+    "src/basisbook/__init__.py": {
+      "summary": {
+        "num_statements": 2,
+        "covered_lines": 2,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/api/__init__.py": {
+      "summary": {
+        "num_statements": 1,
+        "covered_lines": 1,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/api/__main__.py": {
+      "summary": {
+        "num_statements": 10,
+        "covered_lines": 0,
+        "num_branches": 2,
+        "covered_branches": 0,
+        "percent_covered": 0.0
+      }
+    },
+    "src/basisbook/api/app.py": {
+      "summary": {
+        "num_statements": 692,
+        "covered_lines": 436,
+        "num_branches": 80,
+        "covered_branches": 55,
+        "percent_covered": 63.6
+      }
+    },
+    "src/basisbook/api/privacy_guard.py": {
+      "summary": {
+        "num_statements": 136,
+        "covered_lines": 123,
+        "num_branches": 52,
+        "covered_branches": 43,
+        "percent_covered": 88.3
+      }
+    },
+    "src/basisbook/api/schemas.py": {
+      "summary": {
+        "num_statements": 236,
+        "covered_lines": 236,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/api/schemas_analytics.py": {
+      "summary": {
+        "num_statements": 128,
+        "covered_lines": 128,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/api/schemas_field.py": {
+      "summary": {
+        "num_statements": 124,
+        "covered_lines": 124,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/api/schemas_finance.py": {
+      "summary": {
+        "num_statements": 149,
+        "covered_lines": 149,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/api/security.py": {
+      "summary": {
+        "num_statements": 102,
+        "covered_lines": 101,
+        "num_branches": 30,
+        "covered_branches": 28,
+        "percent_covered": 97.73
+      }
+    },
+    "src/basisbook/cli.py": {
+      "summary": {
+        "num_statements": 112,
+        "covered_lines": 86,
+        "num_branches": 12,
+        "covered_branches": 5,
+        "percent_covered": 73.39
+      }
+    },
+    "src/basisbook/domain/__init__.py": {
+      "summary": {
+        "num_statements": 1,
+        "covered_lines": 1,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/acquisition_dd/__init__.py": {
+      "summary": {
+        "num_statements": 2,
+        "covered_lines": 2,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/acquisition_dd/engine.py": {
+      "summary": {
+        "num_statements": 85,
+        "covered_lines": 79,
+        "num_branches": 16,
+        "covered_branches": 7,
+        "percent_covered": 85.15
+      }
+    },
+    "src/basisbook/domain/audit_ledger/__init__.py": {
+      "summary": {
+        "num_statements": 2,
+        "covered_lines": 2,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/audit_ledger/engine.py": {
+      "summary": {
+        "num_statements": 95,
+        "covered_lines": 91,
+        "num_branches": 14,
+        "covered_branches": 11,
+        "percent_covered": 93.58
+      }
+    },
+    "src/basisbook/domain/budget_optimizer/__init__.py": {
+      "summary": {
+        "num_statements": 1,
+        "covered_lines": 1,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/budget_optimizer/models.py": {
+      "summary": {
+        "num_statements": 88,
+        "covered_lines": 88,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/budget_optimizer/optimizer.py": {
+      "summary": {
+        "num_statements": 160,
+        "covered_lines": 148,
+        "num_branches": 70,
+        "covered_branches": 58,
+        "percent_covered": 89.57
+      }
+    },
+    "src/basisbook/domain/channel_revenue/__init__.py": {
+      "summary": {
+        "num_statements": 2,
+        "covered_lines": 2,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/channel_revenue/engine.py": {
+      "summary": {
+        "num_statements": 73,
+        "covered_lines": 70,
+        "num_branches": 6,
+        "covered_branches": 3,
+        "percent_covered": 92.41
+      }
+    },
+    "src/basisbook/domain/commerce/__init__.py": {
+      "summary": {
+        "num_statements": 5,
+        "covered_lines": 5,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/commerce/catalog.py": {
+      "summary": {
+        "num_statements": 11,
+        "covered_lines": 11,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/commerce/engine.py": {
+      "summary": {
+        "num_statements": 183,
+        "covered_lines": 162,
+        "num_branches": 76,
+        "covered_branches": 57,
+        "percent_covered": 84.56
+      }
+    },
+    "src/basisbook/domain/commerce/models.py": {
+      "summary": {
+        "num_statements": 199,
+        "covered_lines": 199,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/compliance/__init__.py": {
+      "summary": {
+        "num_statements": 3,
+        "covered_lines": 3,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/compliance/guard.py": {
+      "summary": {
+        "num_statements": 63,
+        "covered_lines": 63,
+        "num_branches": 26,
+        "covered_branches": 26,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/compliance/models.py": {
+      "summary": {
+        "num_statements": 48,
+        "covered_lines": 48,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/estimation/__init__.py": {
+      "summary": {
+        "num_statements": 1,
+        "covered_lines": 1,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/estimation/engine.py": {
+      "summary": {
+        "num_statements": 187,
+        "covered_lines": 170,
+        "num_branches": 70,
+        "covered_branches": 56,
+        "percent_covered": 87.94
+      }
+    },
+    "src/basisbook/domain/estimation/expiry.py": {
+      "summary": {
+        "num_statements": 64,
+        "covered_lines": 63,
+        "num_branches": 8,
+        "covered_branches": 7,
+        "percent_covered": 97.22
+      }
+    },
+    "src/basisbook/domain/estimation/formatter.py": {
+      "summary": {
+        "num_statements": 42,
+        "covered_lines": 39,
+        "num_branches": 18,
+        "covered_branches": 14,
+        "percent_covered": 88.33
+      }
+    },
+    "src/basisbook/domain/estimation/models.py": {
+      "summary": {
+        "num_statements": 137,
+        "covered_lines": 137,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/expenditure_taxonomy/__init__.py": {
+      "summary": {
+        "num_statements": 5,
+        "covered_lines": 5,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/expenditure_taxonomy/catalog.py": {
+      "summary": {
+        "num_statements": 13,
+        "covered_lines": 12,
+        "num_branches": 2,
+        "covered_branches": 1,
+        "percent_covered": 86.67
+      }
+    },
+    "src/basisbook/domain/expenditure_taxonomy/classifier.py": {
+      "summary": {
+        "num_statements": 99,
+        "covered_lines": 91,
+        "num_branches": 42,
+        "covered_branches": 34,
+        "percent_covered": 88.65
+      }
+    },
+    "src/basisbook/domain/expenditure_taxonomy/formatter.py": {
+      "summary": {
+        "num_statements": 15,
+        "covered_lines": 14,
+        "num_branches": 4,
+        "covered_branches": 3,
+        "percent_covered": 89.47
+      }
+    },
+    "src/basisbook/domain/expenditure_taxonomy/models.py": {
+      "summary": {
+        "num_statements": 110,
+        "covered_lines": 110,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/expenditure_taxonomy/three_track.py": {
+      "summary": {
+        "num_statements": 98,
+        "covered_lines": 95,
+        "num_branches": 22,
+        "covered_branches": 19,
+        "percent_covered": 95.0
+      }
+    },
+    "src/basisbook/domain/facility_mgmt/__init__.py": {
+      "summary": {
+        "num_statements": 3,
+        "covered_lines": 3,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/facility_mgmt/lcc_and_capex.py": {
+      "summary": {
+        "num_statements": 127,
+        "covered_lines": 120,
+        "num_branches": 22,
+        "covered_branches": 15,
+        "percent_covered": 90.6
+      }
+    },
+    "src/basisbook/domain/facility_mgmt/statutory_and_energy.py": {
+      "summary": {
+        "num_statements": 92,
+        "covered_lines": 89,
+        "num_branches": 16,
+        "covered_branches": 8,
+        "percent_covered": 89.81
+      }
+    },
+    "src/basisbook/domain/fnb_banquet/__init__.py": {
+      "summary": {
+        "num_statements": 2,
+        "covered_lines": 2,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/fnb_banquet/engine.py": {
+      "summary": {
+        "num_statements": 76,
+        "covered_lines": 71,
+        "num_branches": 10,
+        "covered_branches": 5,
+        "percent_covered": 88.37
+      }
+    },
+    "src/basisbook/domain/hotel_operations/__init__.py": {
+      "summary": {
+        "num_statements": 5,
+        "covered_lines": 5,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/hotel_operations/engine.py": {
+      "summary": {
+        "num_statements": 225,
+        "covered_lines": 209,
+        "num_branches": 68,
+        "covered_branches": 50,
+        "percent_covered": 88.4
+      }
+    },
+    "src/basisbook/domain/hotel_operations/formatter.py": {
+      "summary": {
+        "num_statements": 26,
+        "covered_lines": 23,
+        "num_branches": 12,
+        "covered_branches": 7,
+        "percent_covered": 78.95
+      }
+    },
+    "src/basisbook/domain/hotel_operations/models.py": {
+      "summary": {
+        "num_statements": 150,
+        "covered_lines": 150,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/hotel_operations/stabilized_noi.py": {
+      "summary": {
+        "num_statements": 81,
+        "covered_lines": 77,
+        "num_branches": 8,
+        "covered_branches": 4,
+        "percent_covered": 91.01
+      }
+    },
+    "src/basisbook/domain/hotel_operations/standards_2026.py": {
+      "summary": {
+        "num_statements": 96,
+        "covered_lines": 96,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/ingestion/__init__.py": {
+      "summary": {
+        "num_statements": 2,
+        "covered_lines": 2,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/ingestion/deterministic_parsers.py": {
+      "summary": {
+        "num_statements": 192,
+        "covered_lines": 173,
+        "num_branches": 72,
+        "covered_branches": 55,
+        "percent_covered": 86.36
+      }
+    },
+    "src/basisbook/domain/it_finops/__init__.py": {
+      "summary": {
+        "num_statements": 2,
+        "covered_lines": 2,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/it_finops/engine.py": {
+      "summary": {
+        "num_statements": 119,
+        "covered_lines": 111,
+        "num_branches": 18,
+        "covered_branches": 12,
+        "percent_covered": 89.78
+      }
+    },
+    "src/basisbook/domain/labor_hr_kr/__init__.py": {
+      "summary": {
+        "num_statements": 3,
+        "covered_lines": 3,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/labor_hr_kr/payroll.py": {
+      "summary": {
+        "num_statements": 144,
+        "covered_lines": 139,
+        "num_branches": 22,
+        "covered_branches": 14,
+        "percent_covered": 92.17
+      }
+    },
+    "src/basisbook/domain/labor_hr_kr/workforce_audit.py": {
+      "summary": {
+        "num_statements": 96,
+        "covered_lines": 81,
+        "num_branches": 26,
+        "covered_branches": 12,
+        "percent_covered": 76.23
+      }
+    },
+    "src/basisbook/domain/models.py": {
+      "summary": {
+        "num_statements": 143,
+        "covered_lines": 143,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/partner_packages/__init__.py": {
+      "summary": {
+        "num_statements": 2,
+        "covered_lines": 2,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/partner_packages/engine.py": {
+      "summary": {
+        "num_statements": 75,
+        "covered_lines": 71,
+        "num_branches": 8,
+        "covered_branches": 4,
+        "percent_covered": 90.36
+      }
+    },
+    "src/basisbook/domain/policies/__init__.py": {
+      "summary": {
+        "num_statements": 1,
+        "covered_lines": 1,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/policies/claim_verification_policy.py": {
+      "summary": {
+        "num_statements": 44,
+        "covered_lines": 39,
+        "num_branches": 18,
+        "covered_branches": 13,
+        "percent_covered": 83.87
+      }
+    },
+    "src/basisbook/domain/policies/comparison_policy.py": {
+      "summary": {
+        "num_statements": 55,
+        "covered_lines": 54,
+        "num_branches": 20,
+        "covered_branches": 19,
+        "percent_covered": 97.33
+      }
+    },
+    "src/basisbook/domain/policies/control_guard_policy.py": {
+      "summary": {
+        "num_statements": 33,
+        "covered_lines": 31,
+        "num_branches": 18,
+        "covered_branches": 16,
+        "percent_covered": 92.16
+      }
+    },
+    "src/basisbook/domain/policies/input_format_policy.py": {
+      "summary": {
+        "num_statements": 30,
+        "covered_lines": 30,
+        "num_branches": 6,
+        "covered_branches": 6,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/ports/__init__.py": {
+      "summary": {
+        "num_statements": 1,
+        "covered_lines": 1,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/ports/control_ports.py": {
+      "summary": {
+        "num_statements": 20,
+        "covered_lines": 20,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/remodeling/__init__.py": {
+      "summary": {
+        "num_statements": 1,
+        "covered_lines": 1,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/remodeling/composite_unit_price.py": {
+      "summary": {
+        "num_statements": 164,
+        "covered_lines": 161,
+        "num_branches": 18,
+        "covered_branches": 13,
+        "percent_covered": 95.6
+      }
+    },
+    "src/basisbook/domain/remodeling/korea_public_rates.py": {
+      "summary": {
+        "num_statements": 29,
+        "covered_lines": 29,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/remodeling_permit/__init__.py": {
+      "summary": {
+        "num_statements": 3,
+        "covered_lines": 3,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/remodeling_permit/ordinance_and_audit.py": {
+      "summary": {
+        "num_statements": 119,
+        "covered_lines": 110,
+        "num_branches": 28,
+        "covered_branches": 20,
+        "percent_covered": 88.44
+      }
+    },
+    "src/basisbook/domain/remodeling_permit/permitting.py": {
+      "summary": {
+        "num_statements": 109,
+        "covered_lines": 86,
+        "num_branches": 10,
+        "covered_branches": 3,
+        "percent_covered": 74.79
+      }
+    },
+    "src/basisbook/domain/tax_accounting_kr/__init__.py": {
+      "summary": {
+        "num_statements": 3,
+        "covered_lines": 3,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/tax_accounting_kr/kifrs_bridge.py": {
+      "summary": {
+        "num_statements": 79,
+        "covered_lines": 78,
+        "num_branches": 2,
+        "covered_branches": 1,
+        "percent_covered": 97.53
+      }
+    },
+    "src/basisbook/domain/tax_accounting_kr/taxes.py": {
+      "summary": {
+        "num_statements": 210,
+        "covered_lines": 202,
+        "num_branches": 34,
+        "covered_branches": 27,
+        "percent_covered": 93.85
+      }
+    },
+    "src/basisbook/domain/treasury_insurance/__init__.py": {
+      "summary": {
+        "num_statements": 2,
+        "covered_lines": 2,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/treasury_insurance/engine.py": {
+      "summary": {
+        "num_statements": 252,
+        "covered_lines": 237,
+        "num_branches": 44,
+        "covered_branches": 26,
+        "percent_covered": 88.85
+      }
+    },
+    "src/basisbook/domain/valuation/__init__.py": {
+      "summary": {
+        "num_statements": 2,
+        "covered_lines": 2,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/valuation/engine.py": {
+      "summary": {
+        "num_statements": 234,
+        "covered_lines": 227,
+        "num_branches": 32,
+        "covered_branches": 24,
+        "percent_covered": 94.36
+      }
+    },
+    "src/basisbook/domain/variance_analytics/__init__.py": {
+      "summary": {
+        "num_statements": 2,
+        "covered_lines": 2,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/domain/variance_analytics/engine.py": {
+      "summary": {
+        "num_statements": 83,
+        "covered_lines": 78,
+        "num_branches": 12,
+        "covered_branches": 7,
+        "percent_covered": 89.47
+      }
+    },
+    "src/basisbook/ref_packs/__init__.py": {
+      "summary": {
+        "num_statements": 2,
+        "covered_lines": 2,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/ref_packs/registry.py": {
+      "summary": {
+        "num_statements": 78,
+        "covered_lines": 74,
+        "num_branches": 18,
+        "covered_branches": 14,
+        "percent_covered": 91.67
+      }
+    },
+    "src/basisbook/storage/__init__.py": {
+      "summary": {
+        "num_statements": 2,
+        "covered_lines": 2,
+        "num_branches": 0,
+        "covered_branches": 0,
+        "percent_covered": 100.0
+      }
+    },
+    "src/basisbook/storage/sqlite_store.py": {
+      "summary": {
+        "num_statements": 350,
+        "covered_lines": 307,
+        "num_branches": 78,
+        "covered_branches": 57,
+        "percent_covered": 85.05
+      }
+    }
+  }
+}

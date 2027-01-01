@@ -63,6 +63,13 @@
       "parser": "exit_code_json",
       "raw_path": "docs/reports/raw/tech-stack.json",
       "title": "기술 스택 정본 및 pyproject 역방향 커버리지 검사"
+    },
+    {
+      "id": "coverage",
+      "parser": "coverage_py_json",
+      "raw_path": "docs/reports/raw/coverage.json",
+      "title": "파이썬 줄·분기 커버리지 (coverage.py)",
+      "min_score": 80.0
     }
   ],
   "slots": [
@@ -71,7 +78,7 @@
       "bindings": {
         "verification.summary": {
           "kind": "block",
-          "template": "> **표준 문서일치 요약 (`docsync v2`)**: 종합 판정 **`{overall_status}`** · `단위 테스트 {snapshots.unit_tests.metrics.passed}/{snapshots.unit_tests.metrics.tests}` (`{snapshots.unit_tests.metrics.suites} 스위트`) · `ruff 위반 {snapshots.ruff_lint.metrics.violations}건` · `gitleaks 유출 {snapshots.gitleaks.metrics.findings}건` · `source-header 종료 코드 {snapshots.source_header.metrics.exit_code}` — [표준 실측 리포트](docs/docsync/VERIFICATION.md)"
+          "template": "> **표준 문서일치 요약 (`docsync v2`)**: 종합 판정 **`{overall_status}`** · `단위 테스트 {snapshots.unit_tests.metrics.passed}/{snapshots.unit_tests.metrics.tests}` (`{snapshots.unit_tests.metrics.suites} 스위트`) · `커버리지 줄 {snapshots.coverage.metrics.line_percent}% / 분기 {snapshots.coverage.metrics.branch_percent}%` · `ruff 위반 {snapshots.ruff_lint.metrics.violations}건` · `gitleaks 유출 {snapshots.gitleaks.metrics.findings}건` · `source-header 종료 코드 {snapshots.source_header.metrics.exit_code}` — [표준 실측 리포트](docs/docsync/VERIFICATION.md)"
         }
       }
     }
@@ -87,6 +94,12 @@
       "output": "docs/badges/tests.svg",
       "label": "단위 테스트",
       "value_template": "{snapshots.unit_tests.metrics.passed}/{snapshots.unit_tests.metrics.tests} 통과",
+      "color": "#0969da"
+    },
+    {
+      "output": "docs/badges/coverage.svg",
+      "label": "커버리지",
+      "value_template": "줄 {snapshots.coverage.metrics.line_percent}% · 분기 {snapshots.coverage.metrics.branch_percent}%",
       "color": "#0969da"
     }
   ]

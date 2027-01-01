@@ -5,7 +5,7 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 일상 운영 4대 영역(호텔·사무/IT·주변 상권/액티비티·금융/보험)과 리모델링·신축 실내건축 10대 공종을
 #   국제·국내 공표 기준(USALI 12th, K-IFRS, 관광진흥법, 보험업법, KCS, 조달청 제비율)에 맞춰 단일 정본 사전으로 고정한다.
@@ -88,7 +88,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 당기비용 (F&B 운영소모품)",
         comparison_context_keys=("unit_name", "material_grade", "tax_mode"),
         keywords=("주방소모품", "식기", "글라스", "커트러리", "행주", "위생장갑", "주방세제", "haccp", "kitchenware"),
-        p0_evidence_requirements=("보건소·HACCP 위생 점검 시정 지시서 또는 파손 재고표"),
+        p0_evidence_requirements=("보건소·HACCP 위생 점검 시정 지시서 또는 파손 재고표",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.hotel.pomec.maintenance_and_energy",
@@ -103,7 +103,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 당기비용 (시설유지비·광열수도비)",
         comparison_context_keys=("utility_unit", "tariff_season", "sla_response_hours"),
         keywords=("레지오넬라", "수질검사", "냉각탑", "보일러정비", "승강기점검", "전기요금", "수도요금", "가스요금", "경상수선", "pomec", "legionella"),
-        p0_evidence_requirements=("질병관리청 수질·온도 기준 위반 계측값 또는 법정 정기검사 만기일"),
+        p0_evidence_requirements=("질병관리청 수질·온도 기준 위반 계측값 또는 법정 정기검사 만기일",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.hotel.ag.front_desk_security_and_labor",
@@ -118,7 +118,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 당기비용 (급여·복리후생·보안용역비)",
         comparison_context_keys=("shift_type", "night_premium_included", "insurance_included"),
         keywords=("프런트", "야간당직", "보안요원", "대테러", "발렛", "주차관리", "경비원", "야간근무", "front_desk", "security_guard"),
-        p0_evidence_requirements=("5성급 24시간 보안 필수 기준 또는 근로기준법 교대 결원 증빙"),
+        p0_evidence_requirements=("5성급 24시간 보안 필수 기준 또는 근로기준법 교대 결원 증빙",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.hotel.sm.marketing_and_ota_commission",
@@ -133,7 +133,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 판매관리비 (지급수수료·광고선전비)",
         comparison_context_keys=("channel_name", "commission_rate_basis", "season"),
         keywords=("ota", "아고다", "부킹닷컴", "야놀자", "여기어때", "프로모션", "마케팅", "광고비", "채널매니저"),
-        p0_evidence_requirements=("확정 제휴 채널 계약서 또는 정산 대금 기한 통지서"),
+        p0_evidence_requirements=("확정 제휴 채널 계약서 또는 정산 대금 기한 통지서",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.hotel.ffe.replacement_reserve",
@@ -148,7 +148,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 소액집기 보충 또는 FF&E 적립금 (자본화 기준 미만)",
         comparison_context_keys=("model_spec", "warranty_years", "tax_mode"),
         keywords=("드라이어", "커피포트", "객실tv", "미니바", "비데", "청소기", "가전교체", "ff&e", "ffe"),
-        p0_evidence_requirements=("고장 객실 판매 불가 대장 또는 내용연수 초과 안전 결함 보고서"),
+        p0_evidence_requirements=("고장 객실 판매 불가 대장 또는 내용연수 초과 안전 결함 보고서",),
     ),
     # =========================================================================
     # TRACK A — DOMAIN 2: OFFICE & IT COMPANY OPERATIONS (7 items, K-IFRS/ITAM/FinOps)
@@ -166,7 +166,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 판매관리비 (사무소모품비·복리후생비)",
         comparison_context_keys=("unit_name", "pack_quantity", "tax_mode"),
         keywords=("사무용품", "복사용지", "a4", "토너", "프린터잉크", "볼펜", "파일철", "포스트잇", "탕비실", "명함", "stationery", "office_supply"),
-        p0_evidence_requirements=("필수 영업·프런트 전표 출력 불가 증빙(재고 0건)"),
+        p0_evidence_requirements=("필수 영업·프런트 전표 출력 불가 증빙(재고 0건)",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.office.employee_welfare_and_training",
@@ -181,7 +181,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 판매관리비 (복리후생비·교육훈련비)",
         comparison_context_keys=("headcount", "period_unit", "tax_mode"),
         keywords=("복리후생", "건강검진", "법정의무교육", "교육훈련", "워크숍", "식대", "도서구입", "채용공고", "welfare", "training"),
-        p0_evidence_requirements=("산업안전보건법·직장내교육 법정 이수 기한 증빙"),
+        p0_evidence_requirements=("산업안전보건법·직장내교육 법정 이수 기한 증빙",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.it.hardware_and_endpoint",
@@ -196,7 +196,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 소액비품 또는 IT 유형자산(내용연수 4~5년)",
         comparison_context_keys=("cpu_ram_spec", "warranty_years", "currency_code", "tax_mode"),
         keywords=("노트북", "맥북", "모니터", "데스크톱", "워크스테이션", "공유기", "스위치허브", "서버장비", "키보드", "마우스", "전산장비", "laptop", "macbook", "monitor"),
-        p0_evidence_requirements=("신규 입사자 확정 발령서 또는 핵심 업무 단말/네트워크 장애 보고서"),
+        p0_evidence_requirements=("신규 입사자 확정 발령서 또는 핵심 업무 단말/네트워크 장애 보고서",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.it.cloud_and_ai_api_usage",
@@ -211,7 +211,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 당기비용 (클라우드·AI 사용료)",
         comparison_context_keys=("region", "commitment_term", "currency_code", "usage_unit"),
         keywords=("gcp", "aws", "azure", "cloud run", "클라우드", "서버비", "제미나이", "gemini", "openai", "api 토큰", "llm", "스토리지", "gpu", "finops"),
-        p0_evidence_requirements=("운영 서비스 중단 임박 할당량 경보 또는 월간 과금 상한 증빙"),
+        p0_evidence_requirements=("운영 서비스 중단 임박 할당량 경보 또는 월간 과금 상한 증빙",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.it.saas_and_software_licenses",
@@ -226,7 +226,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 당기비용 (소프트웨어 구독료)",
         comparison_context_keys=("seat_count", "billing_cycle", "currency_code", "plan_tier"),
         keywords=("saas", "구독", "라이선스", "슬랙", "노션", "지라", "깃허브", "github", "jetbrains", "pms", "erp", "microsoft 365", "google workspace", "라이센스"),
-        p0_evidence_requirements=("핵심 운영 시스템(PMS/ERP/협업툴) 구독 만료 정지 통지서"),
+        p0_evidence_requirements=("핵심 운영 시스템(PMS/ERP/협업툴) 구독 만료 정지 통지서",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.it.security_domain_and_compliance",
@@ -241,7 +241,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 당기비용 (정보보안·인증심사비)",
         comparison_context_keys=("audit_scope", "renewal_period", "sla_tier"),
         keywords=("isms", "soc2", "도메인", "ssl", "인증서", "보안관제", "방화벽", "침투테스트", "모의해킹", "백신", "edr", "개인정보보호"),
-        p0_evidence_requirements=("도메인/SSL 만료 14일 이내 통지 또는 법정 ISMS-P 인증 심사 기한"),
+        p0_evidence_requirements=("도메인/SSL 만료 14일 이내 통지 또는 법정 ISMS-P 인증 심사 기한",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.office.professional_advisory",
@@ -256,7 +256,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 판매관리비 (전문가 지급수수료)",
         comparison_context_keys=("retainer_or_hourly", "deliverable_scope", "tax_mode"),
         keywords=("세무기장", "회계감사", "법무자문", "노무사", "변호사", "변리사", "특허출원", "컨설팅", "외주개발", "legal", "tax_advisory"),
-        p0_evidence_requirements=("법정 세무신고·외부감사 기한 또는 소송·분쟁 대응 기일 통지서"),
+        p0_evidence_requirements=("법정 세무신고·외부감사 기한 또는 소송·분쟁 대응 기일 통지서",),
     ),
     # =========================================================================
     # TRACK A — DOMAIN 3: NEARBY ECOSYSTEM, SHOPS & ACTIVITIES (5 items)
@@ -274,7 +274,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 제휴 패키지 매출원가 (수수료 차감 매입가)",
         comparison_context_keys=("distance_meters", "day_type", "customer_segment", "commission_rate"),
         keywords=("주변음식점", "주변식당", "주변카페", "제휴식당", "식사권", "바우처", "맛집제휴", "로컬카페", "nearby_restaurant", "voucher"),
-        p0_evidence_requirements=("이미 판매 확정된 숙박+식사권 패키지 예약 수량표"),
+        p0_evidence_requirements=("이미 판매 확정된 숙박+식사권 패키지 예약 수량표",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.nearby.activity_marine_outdoor",
@@ -289,7 +289,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 제휴 액티비티 매출원가 (1인·회차 매입)",
         comparison_context_keys=("distance_meters", "season", "day_type", "weather_dependent", "customer_segment"),
         keywords=("액티비티", "서핑", "요트", "카약", "스노클링", "트레킹", "골프", "승마", "스키", "레저", "체험권", "surfing", "activity"),
-        p0_evidence_requirements=("확정 예약된 액티비티 패키지 고객 인원표 및 안전보험 확인서"),
+        p0_evidence_requirements=("확정 예약된 액티비티 패키지 고객 인원표 및 안전보험 확인서",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.nearby.activity_culture_wellness",
@@ -304,7 +304,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 제휴 문화·웰니스 매출원가",
         comparison_context_keys=("distance_meters", "day_type", "customer_segment", "valid_until"),
         keywords=("박물관", "미술관", "전시회", "공연티켓", "테마파크", "아쿠아리움", "스파", "온천", "웰니스", "요가", "wellness", "museum"),
-        p0_evidence_requirements=("확정 예약된 문화/스파 패키지 발행 수량 증빙"),
+        p0_evidence_requirements=("확정 예약된 문화/스파 패키지 발행 수량 증빙",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.nearby.mobility_and_transfer",
@@ -319,7 +319,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 운송·셔틀 용역비",
         comparison_context_keys=("distance_km", "vehicle_capacity", "day_type", "fuel_included"),
         keywords=("셔틀", "픽업", "샌딩", "렌터카", "전세버스", "공항버스", "투어차량", "리무진", "shuttle", "transfer"),
-        p0_evidence_requirements=("단체·VIP 확정 픽업 일정표 및 여객운송 면허 확인서"),
+        p0_evidence_requirements=("단체·VIP 확정 픽업 일정표 및 여객운송 면허 확인서",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.nearby.local_retail_benchmark",
@@ -334,7 +334,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 소매 비교 기준선 또는 긴급 소액구매",
         comparison_context_keys=("distance_meters", "unit_name", "retail_vs_wholesale", "tax_mode"),
         keywords=("주변상점", "편의점", "마트", "시장가", "소매가", "로컬상점", "경쟁상권", "nearby_shop", "retail_benchmark"),
-        p0_evidence_requirements=("정규 거래처 납품 지연으로 인한 당일 운영 중단 긴급 대체 사유서"),
+        p0_evidence_requirements=("정규 거래처 납품 지연으로 인한 당일 운영 중단 긴급 대체 사유서",),
     ),
     # =========================================================================
     # TRACK A — DOMAIN 4: FINANCIAL PRODUCTS, INSURANCE & TREASURY (6 items)
@@ -352,7 +352,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 당기비용 (보험료 · 기간 안분 선급비용)",
         comparison_context_keys=("coverage_limit_krw", "deductible_krw", "policy_term_months", "insurer_rating"),
         keywords=("화재보험", "재산종합보험", "영업배상", "재난배상", "음식물배상", "승강기보험", "책임보험", "보험갱신", "insurance"),
-        p0_evidence_requirements=("의무가입 법정 보험 만기 30일 이내 갱신 통지서(미가입 시 과태료)"),
+        p0_evidence_requirements=("의무가입 법정 보험 만기 30일 이내 갱신 통지서(미가입 시 과태료)",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.finance.insurance_cyber_and_management",
@@ -367,7 +367,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 당기비용 (특수보험·보증보험료)",
         comparison_context_keys=("coverage_limit_krw", "deductible_krw", "policy_term_months"),
         keywords=("사이버보험", "개인정보배상", "임원배상", "d&o", "이행보증", "계약보증보험", "하자보증보험", "cyber_insurance"),
-        p0_evidence_requirements=("개인정보보호법 의무 가입 대상 기준 또는 계약서상 보증증권 제출 기한"),
+        p0_evidence_requirements=("개인정보보호법 의무 가입 대상 기준 또는 계약서상 보증증권 제출 기한",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.finance.debt_interest_and_guarantee",
@@ -382,7 +382,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 금융비용 (이자비용·신용보증수수료)",
         comparison_context_keys=("principal_krw", "interest_rate_type", "maturity_months", "collateral_type"),
         keywords=("대출이자", "시설자금", "운전자금", "차입금", "신용보증", "기보", "신보", "보증료", "중도상환수수료", "loan", "interest"),
-        p0_evidence_requirements=("금융기관 여신 약정서상 이자 납입일·기한이익상실(EOD) 방지 증빙"),
+        p0_evidence_requirements=("금융기관 여신 약정서상 이자 납입일·기한이익상실(EOD) 방지 증빙",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.finance.lease_and_rental",
@@ -397,7 +397,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 임차료(단기/소액) 또는 K-IFRS 1116 리스부채 상환",
         comparison_context_keys=("contract_months", "buyout_option", "maintenance_included", "tax_mode"),
         keywords=("리스", "렌탈", "복합기렌탈", "정수기렌탈", "법인차량리스", "포스기렌탈", "키오스크렌탈", "lease", "rental"),
-        p0_evidence_requirements=("약정 리스 계약서 월 납입 기한 또는 필수 결제단말기(POS/키오스크) 계약"),
+        p0_evidence_requirements=("약정 리스 계약서 월 납입 기한 또는 필수 결제단말기(POS/키오스크) 계약",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.finance.payment_pg_and_fx_fees",
@@ -412,7 +412,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 영업비용 (결제지급수수료·외환차손익)",
         comparison_context_keys=("payment_method", "settlement_cycle_days", "currency_code", "fee_rate_bps"),
         keywords=("pg수수료", "카드수수료", "가맹점수수료", "간편결제", "환전수수료", "외화송금", "결제대행", "van", "payment_fee"),
-        p0_evidence_requirements=("결제 가맹·PG 계약 정산 기준표 또는 결제 중단 위험 통지서"),
+        p0_evidence_requirements=("결제 가맹·PG 계약 정산 기준표 또는 결제 중단 위험 통지서",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="opex.finance.treasury_and_investment_products",
@@ -427,7 +427,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="OPEX 금융수수료·운용보수 (원금은 자금/금융자산 계정)",
         comparison_context_keys=("product_type", "liquidity_days", "annual_yield_or_fee_bps", "credit_rating"),
         keywords=("금융상품", "mmf", "cma", "정기예금", "신탁", "펀드보수", "환헤지", "선물환", "파생상품", "자금운용", "treasury"),
-        p0_evidence_requirements=("이사회 자금운용규정 및 외화 결제 만기 환헤지 약정서"),
+        p0_evidence_requirements=("이사회 자금운용규정 및 외화 결제 만기 환헤지 약정서",),
     ),
     # =========================================================================
     # TRACK B — DOMAIN 5: INTERIOR ARCHITECTURE, REMODELING & NEW CONSTRUCTION (10 trades, CAPEX)
@@ -445,7 +445,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="CAPEX 건설중인자산 / 건물·시설장치 자본화",
         comparison_context_keys=("area_sqm", "occupied_surcharge", "waste_tonnage", "tax_mode"),
         keywords=("철거", "폐기물", "가설", "보양", "비계", "양중", "할석", "해체", "demolition", "waste_disposal"),
-        p0_evidence_requirements=("구조안전 진단 결과 긴급 해체 명령 또는 착공 확정 공정표"),
+        p0_evidence_requirements=("구조안전 진단 결과 긴급 해체 명령 또는 착공 확정 공정표",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="capex.const.02_carpentry_and_drywall",
@@ -460,7 +460,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="CAPEX 시설장치·실내건축 자본화 (내용연수 5~10년)",
         comparison_context_keys=("area_sqm", "board_thickness_mm", "acoustic_rating", "occupied_surcharge"),
         keywords=("목공", "경량철골", "석고보드", "스터드", "천장공사", "칸막이", "방음벽", "흡음재", "몰딩", "방문교체", "drywall", "carpentry"),
-        p0_evidence_requirements=("객실 벽체 파손·천장 처짐 안전사고 예방 긴급 보수 소견서"),
+        p0_evidence_requirements=("객실 벽체 파손·천장 처짐 안전사고 예방 긴급 보수 소견서",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="capex.const.03_wet_waterproof_tile_stone",
@@ -475,7 +475,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="CAPEX 욕실·습식 리모델링 자본화 (내용연수 10년)",
         comparison_context_keys=("area_sqm", "tile_size_mm", "waterproof_layers", "occupied_surcharge"),
         keywords=("방수", "타일", "포세린", "대리석", "석재", "엔지니어드스톤", "욕실리모델링", "미장", "조적", "누수", "waterproof", "porcelain_tile"),
-        p0_evidence_requirements=("하부층 누수·객실 판매 중단 실측 보고서 또는 리모델링 승인서"),
+        p0_evidence_requirements=("하부층 누수·객실 판매 중단 실측 보고서 또는 리모델링 승인서",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="capex.const.04_paint_wallpaper_flooring",
@@ -490,7 +490,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="CAPEX 내부 마감 자본화 (내용연수 5~7년)",
         comparison_context_keys=("area_sqm", "flame_retardant_cert", "coats_count", "occupied_surcharge"),
         keywords=("도장", "페인트", "도배", "방염벽지", "카펫", "원목마루", "데코타일", "에폭시", "바닥마감", "인테리어마감", "wallpaper", "flooring"),
-        p0_evidence_requirements=("소방 방염 기준 미달 시정명령 또는 대규모 리모델링 착공 승인서"),
+        p0_evidence_requirements=("소방 방염 기준 미달 시정명령 또는 대규모 리모델링 착공 승인서",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="capex.const.05_metal_glass_and_windows",
@@ -505,7 +505,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="CAPEX 창호·금속공사 자본화 (내용연수 10~15년)",
         comparison_context_keys=("glass_thickness_mm", "fire_rating_minutes", "frame_material", "tax_mode"),
         keywords=("강화유리", "샤워부스", "창호", "샷시", "방화문", "금속공사", "스테인리스", "난간", "커튼월", "glazing", "fire_door"),
-        p0_evidence_requirements=("방화문 성능 불합격·강화유리 파손 안전 위험 진단서"),
+        p0_evidence_requirements=("방화문 성능 불합격·강화유리 파손 안전 위험 진단서",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="capex.const.06_mep_mechanical_and_hvac",
@@ -520,7 +520,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="CAPEX 기계설비 자본화 (내용연수 8~15년)",
         comparison_context_keys=("capacity_rt_or_kw", "pipe_material", "occupied_surcharge", "tax_mode"),
         keywords=("공조", "냉난방", "시스템에어컨", "fcu", "덕트", "환기", "급수배관", "급탕배관", "위생도기", "양변기", "세면대", "설비공사", "hvac", "plumbing"),
-        p0_evidence_requirements=("냉난방·급탕 배관 파손으로 인한 다수 객실/층 영업 중단 진단서"),
+        p0_evidence_requirements=("냉난방·급탕 배관 파손으로 인한 다수 객실/층 영업 중단 진단서",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="capex.const.07_mep_electrical_lighting_ict",
@@ -535,7 +535,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="CAPEX 전기·통신설비 자본화 (내용연수 5~10년)",
         comparison_context_keys=("circuit_count", "fixture_spec", "cctv_retention_days", "tax_mode"),
         keywords=("전기공사", "분전반", "배선", "간접조명", "led조명", "객실제어", "rms", "키택", "도어락", "cctv공사", "네트워크포설", "electrical", "lighting"),
-        p0_evidence_requirements=("전기안전공사 절연 불량 시정명령 또는 등급 필수 CCTV 구축 요건"),
+        p0_evidence_requirements=("전기안전공사 절연 불량 시정명령 또는 등급 필수 CCTV 구축 요건",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="capex.const.08_fire_safety_design_permits",
@@ -550,7 +550,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="CAPEX 공사 부대비용·소방설비 자본화",
         comparison_context_keys=("fire_zone_count", "permit_authority", "supervision_scope", "tax_mode"),
         keywords=("스프링클러", "화재감지기", "소방공사", "방염필증", "완비증명", "인테리어설계", "건축감리", "용도변경", "인허가", "sprinkler", "fire_safety"),
-        p0_evidence_requirements=("소방서 시정명령서·다중이용업소 안전시설 완비증명 또는 건축 인허가 필수 조건"),
+        p0_evidence_requirements=("소방서 시정명령서·다중이용업소 안전시설 완비증명 또는 건축 인허가 필수 조건",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="capex.const.09_custom_millwork_ffe_signage",
@@ -565,7 +565,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="CAPEX 제작가구·비품 자본화 (내용연수 5~10년)",
         comparison_context_keys=("dimension_mm", "finish_veneer", "installation_included", "tax_mode"),
         keywords=("제작가구", "붙박이장", "헤드보드", "로비카운터", "데스크제작", "사인물", "간판", "아트웍", "커튼제작", "millwork", "signage"),
-        p0_evidence_requirements=("신축·전면 리모델링 개관일 확정 공정 필수 설치 품목"),
+        p0_evidence_requirements=("신축·전면 리모델링 개관일 확정 공정 필수 설치 품목",),
     ),
     TaxonomyItemDefinition(
         taxonomy_code="capex.const.10_indirect_overhead_and_contingency",
@@ -580,7 +580,7 @@ STANDARD_EXPENDITURE_CATALOG: tuple[TaxonomyItemDefinition, ...] = (
         accounting_treatment="CAPEX 공사원가 간접비 배부 (이윤은 재료비 제외 산정)",
         comparison_context_keys=("direct_cost_scale_krw", "pps_rate_year", "contingency_rate_percent"),
         keywords=("산업안전보건관리비", "간접노무비", "건설퇴직공제", "환경보전비", "공사일반관리비", "공사예비비", "조달청제비율", "construction_overhead"),
-        p0_evidence_requirements=("산업안전보건법·건설산업기본법 법정 의무 계상 요율표"),
+        p0_evidence_requirements=("산업안전보건법·건설산업기본법 법정 의무 계상 요율표",),
     ),
 )
 
