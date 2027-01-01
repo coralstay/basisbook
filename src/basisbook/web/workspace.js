@@ -1696,10 +1696,44 @@
     refreshAuditLedger().catch(function () {});
   }
 
+  function initHubWorkspace() {
+    const statusBox = document.getElementById("hub-db-status");
+    if (!statusBox) {
+      return;
+    }
+    getJson("/api/v1/capabilities")
+      .then(function (reply) {
+        clearNode(statusBox);
+        const db = (reply.body && reply.body.database) || {};
+        const isChainValid = Boolean(db.is_audit_chain_valid);
+        statusBox.appendChild(
+          createEl(
+            "span",
+            "status-badge " + (isChainValid ? "pass" : "block"),
+            isChainValid ? "PASS · 로컬 SQLite 3 연결 정상" : "FAIL · 해시 체인 점검 필요"
+          )
+        );
+        appendMetricGrid(statusBox, [
+          { label: "데이터베이스 엔진", value: String(db.engine || "sqlite3") + " v" + String(db.sqlite_version || "-") },
+          { label: "스키마 버전", value: "v" + String(db.schema_version || 0) + " (" + String(db.storage_mode || "-") + ")" },
+          { label: "저장 경로", value: String(db.display_path || "-") },
+          { label: "감사 해시 원장", value: String(db.audit_entry_count || 0) + "건" },
+          { label: "저장된 계산 이력", value: String(db.calculation_run_count || 0) + "건" },
+          { label: "등록된 기준 팩", value: String(db.reference_pack_count || 0) + "종" },
+        ]);
+      })
+      .catch(function (error) {
+        clearNode(statusBox);
+        statusBox.appendChild(createEl("div", "", "로컬 DB 상태 조회 실패: " + String(error)));
+      });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initNoticeBanner();
     const workspaceName = document.body.dataset.workspace;
-    if (workspaceName === "shop") {
+    if (workspaceName === "hub") {
+      initHubWorkspace();
+    } else if (workspaceName === "shop") {
       initShopWorkspace();
     } else if (workspaceName === "ops") {
       initOpsWorkspace();
