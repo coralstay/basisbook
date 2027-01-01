@@ -6,7 +6,7 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 12개 제어·도메인 계층 설명, 반증 실험 시나리오, 핵심 문서 기둥의 정적 정의를 빌더 로직과 분리해
 #   단일 정본으로 유지하고, 파일 수·포트 수·기술 스택 수 같은 동적 수치는 site_data.py가 실저장소에서 파생하게 한다.
@@ -403,6 +403,14 @@ REFERENCE_PILLAR_DEFINITIONS: tuple[dict[str, Any], ...] = (
         "title": "00. 전체 파일 의존성 역추적 해부도 (3단계 학습 목표)",
         "summary": "외부 의존성 0개 순수 코어에서 파싱·원장·샌드박스·제어 평면으로 확장하는 읽기 순서와 파일 매핑.",
         "path": "docs/anatomy/00_full_dependency_blueprint.md",
+        "embed_markdown": True,
+    },
+    {
+        "id": "settlebook-parity-inventory",
+        "badge": "이식 총람 정본",
+        "title": "settlebook 대비 basisbook A·B안 · 문서 · 자동화 · GitHub Pages 전수 이식 총람",
+        "summary": "PR #25~#29 5단계에 걸쳐 이식된 기능·문서·자동화·GitHub Pages 전 요소, 보존된 basisbook 고유 강점, 의도적 제외·대체 경계 단일 정본.",
+        "path": "docs/reference/SETTLEBOOK_PARITY_INVENTORY.md",
         "embed_markdown": True,
     },
     {

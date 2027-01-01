@@ -192,12 +192,12 @@
       "routes": ["/api/v1/labor/payroll-projection", "/api/v1/facility/lifecycle-cost", "/api/v1/permitting/regional-ordinance", "/api/v1/treasury/tourism-fund", "/api/v1/valuation/simulate", "/api/v1/tax/five-taxes", "/api/v1/acquisition/due-diligence", "/api/v1/audit/evidence-hashes"],
       "code_files": [
         "src/basisbook/domain/labor_hr_kr/payroll.py",
-        "src/basisbook/domain/facility_mgmt/engine.py",
+        "src/basisbook/domain/facility_mgmt/statutory_and_energy.py",
         "src/basisbook/domain/remodeling_permit/ordinance_and_audit.py",
         "src/basisbook/domain/valuation/engine.py",
         "src/basisbook/domain/tax_accounting_kr/taxes.py",
         "src/basisbook/domain/acquisition_dd/engine.py",
-        "src/basisbook/domain/audit_ledger/ledger.py"
+        "src/basisbook/domain/audit_ledger/engine.py"
       ],
       "formal_checks": ["Z3 (RefinancingTripleConstraint/MinimumTaxGate/TourismFundCapSplit)", "test_stage2_field_domains.py", "test_stage3_finance_and_audit.py"],
       "flow_steps": ["도메인별 2027 기준 팩 로드", "노무·시설·인허가·조례 산출", "자금·가치평가·5대 세목·K-IFRS 계산", "인수실사 종합 패키지 집계", "비식별 SHA-256 감사 해시 원장 기록"],

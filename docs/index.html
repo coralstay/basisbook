@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none';">
-  <title>basisbook — 호텔 운영·리모델링 가견적 및 예산 최적화 온보딩·로직 흐름 허브</title>
-  <meta name="description" content="호텔 물품 구매·인력·경비와 호텔 리모델링(건축·실내건축) 가견적, 증빙 기반 P0/P1 분리, 다중 선택 배낭 예산 최적화의 전체 유즈케이스와 실제 파이썬 코드 로직 흐름을 동기화하는 온보딩 허브">
+  <title>basisbook — 아키텍처 쇼케이스 · C4 수직 슬라이스 · OpenAPI 3.1 · 정형검증 · 코드 해부 허브</title>
+  <meta name="description" content="Python 3.14 순수 표준 라이브러리 코어 · SQLite 3 로컬 영속 원장 · 69+8 유즈케이스 AST 잠금 · Alloy 6/TLA+/Z3 3계층 정형검증 · OpenAPI 3.1 55경로 · 코드 해부 6장 정적 무의존 온보딩 쇼케이스">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -16,16 +16,18 @@
     <div class="container header-inner">
       <a class="brand" href="#top">
         <span class="brand-mark" aria-hidden="true">BB</span>
-        <span>coralstay / basisbook</span>
+        <span class="brand-text">coralstay / basisbook</span>
       </a>
       <nav class="site-nav" aria-label="주요 섹션">
-        <a href="#use-cases">유즈케이스 · 로직 흐름 <span id="nav-use-cases">69</span>개</a>
-        <a href="#experiments">검증 실험 <span id="nav-experiments">13</span>종</a>
-        <a href="#references">참고 도서·기준 <span id="nav-references">15</span>건</a>
-        <a href="#layers">제어 계층 <span id="nav-layers">12</span>개</a>
+        <a href="#onboarding">온보딩 <span id="nav-onboarding">11</span>슬라이스</a>
+        <a href="#architecture">아키텍처</a>
+        <a href="#use-cases">유즈케이스 <span id="nav-use-cases">69</span>개</a>
+        <a href="#experiments">실측 실험 <span id="nav-experiments">13</span>종</a>
         <a href="#anatomy">코드 해부 <span id="nav-anatomy">6</span>장</a>
-        <a href="#ports">포트 <span id="nav-ports">14</span>개</a>
+        <a href="#api-contracts">OpenAPI <span id="nav-openapi">55</span>경로</a>
         <a href="#tech-stack">기술 스택 <span id="nav-tech">18</span>종</a>
+        <a href="#limits">한계 · 전환</a>
+        <a href="#standards">검증 · 보안</a>
       </nav>
       <div class="header-actions">
         <a class="btn-primary-link" href="https://github.com/coralstay/basisbook" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -37,106 +39,97 @@
   <main id="top" tabindex="-1">
     <section class="hero">
       <div class="container">
-        <p class="eyebrow">학습과 동시에 코드를 따라가는 온보딩 허브 · Python 3.14 · 전 품목 커머스(반려동물·웰니스) · 연계 장소 · 호텔 운영 · 다중 선택 배낭 최적화 · MIT</p>
-        <h1>호텔 물품·인력·리모델링 가견적과<br>예산 내 최선의 선택을 근거와 함께 계산하는 도구</h1>
+        <p class="eyebrow">반증 기반 코드베이스 해부 · Python 3.14 · 로컬 SQLite 3 (WAL v2) · FastAPI · Alloy 6 · TLA+ TLC · Z3 SMT · MIT</p>
+        <h1>전 품목 커머스·호텔 운영·리모델링 가견적과<br>예산 최적화를 근거·정형증명과 함께 계산하는 플랫폼</h1>
         <p class="hero-lead">
-          거래처 견적서(박스·부가세 포함·외화), 2026 공표 노임단가, 조달청 제비율을 한 기준으로 맞춘 뒤
-          대규모 언어 모델 암산 없이 파이썬 <code>Decimal</code>로 가견적을 산출한다.
-          주어진 예산 안에서 증빙이 있는 필수 항목(<code>P0</code>)을 먼저 지키고, 남는 예산으로 가치가 가장 큰 조합(<code>P1</code>)을 찾는다.
-          이 페이지는 코드가 바뀔 때마다 <strong>실제 파이썬 함수·줄 번호·테스트 결과·참고 도서</strong>를 자동으로 맞춰 GitHub Pages에 올리는 학습 안내서다.
+          거래처 견적서(정형·반정형·비정형 7종, <code>PDF</code> 원천 차단), 공표 노임단가·제비율, 동적 <code>SQLite 3</code> 기준 팩을 단일 원화 기준으로 정규화하고
+          외부 의존성 0개 순수 파이썬 <code>Decimal</code> 엔진으로 가견적·배낭 최적화·재무·세무·법규 면책을 결정론적으로 계산한다.
+          이 정적 허브는 <strong>11개 수직 슬라이스 · 69+8 유즈케이스 AST 잠금 · OpenAPI 3.1 (<span id="hero-openapi-paths">55</span>경로 · <span id="hero-openapi-ops">56</span>오퍼레이션) · 기술 스택 <span id="hero-tech-count">18</span>종 4축 추적 · 코드 해부 6장</strong>을 코드와 자동 동기화한다.
         </p>
 
         <div id="environment" class="intent-panel">
           <div class="intent-head">
-            <span class="badge">현재 어디까지 만들어졌나</span>
-            <strong>지금 돌아가는 기능 · 공표 기준 · 아직 만들지 않은 범위</strong>
+            <span class="badge">Execution Environment</span>
+            <strong>실행 환경 명시 — 로컬 전용(127.0.0.1:8000 · SQLite 3), 코드 자동 동기화, 클라우드 유휴($0) 경계</strong>
           </div>
           <div class="intent-planes">
-            <div class="intent-plane">
-              <span class="chip chip-pass">1 · 지금 바로 실행되는 핵심 엔진</span>
-              <p>재료·노무·경비 4종 단가 가견적, <code>USALI 12판</code>·2026 등급/레지오넬라·노무/4대보험 월간 운영 가견적, <code>P0</code>/<code>P1</code> 다중 선택 배낭 최적화, 2026 리모델링 일위대가가 외부 라이브러리 0개 순수 파이썬으로 동작한다. 입력 파일은 <code>PDF</code>를 제외하고 정형(<code>CSV</code>·<code>TSV</code>), 반정형 3종(<code>JSON</code>·<code>JSONL</code>·<code>YAML</code>), 비정형 2종(<code>Markdown</code>·<code>TXT</code>)만 허용한다.</p>
+            <div class="intent-plane intent-plane-core">
+              <span class="chip chip-pass">1 · 로컬 전용 기본 런타임 ($0/월)</span>
+              <p>로컬 <code>SQLite 3</code> WAL 영속 원장(<code>~/.local/share/basisbook/basisbook.db</code>, <code>schema v2</code>, <code>0700/0600</code>)과 FastAPI 5대 역할 워크스페이스(<code>/hub</code>·<code>/shop</code>·<code>/ops</code>·<code>/partner</code>·<code>/audit</code>)가 <code>http://127.0.0.1:8000/hub</code>에서 무빌드·무CDN으로 즉시 동작한다.</p>
             </div>
             <div class="intent-plane">
-              <span class="badge">2 · 코드가 바뀌면 이 페이지도 자동 갱신</span>
-              <p>로컬 <code>make sync-docs-and-evidence</code>과 원격 <code>.github/workflows/pages.yml</code>이 파이썬 추상 구문 트리(AST)로 함수 위치·포트·테스트 로그를 읽어 <code>docs/</code>를 자동 갱신하고 GitHub Pages에 배포한다.</p>
+              <span class="badge">2 · Code-as-SSOT · 3계층 정형검증</span>
+              <p><code>make sync-docs-and-evidence</code>와 <code>.github/workflows/ci.yml</code>·<code>pages.yml</code>이 Python AST, <code>Alloy 6</code>·<code>TLA+ TLC</code>·<code>Z3 SMT</code>, <code>OpenAPI 3.1</code>, <code>docsync v2</code>, 25장 정적 Mermaid SVG를 매 변경마다 자동 검증한다.</p>
             </div>
             <div class="intent-plane intent-plane-warn">
-              <span class="chip chip-warn">3 · 로컬 전용 운영 경계 및 제외 범위</span>
-              <p>로컬 <code>SQLite 3</code> 영속 원장(<code>~/.local/share/basisbook/basisbook.db</code>)과 역할별 웹 워크스페이스(<code>/hub</code>·<code>/shop</code>·<code>/ops</code>·<code>/partner</code>·<code>/audit</code>)가 로컬(<code>127.0.0.1:8000</code>)에서 즉시 동작한다. 원격 클라우드(<code>Cloud Run</code>·<code>PostgreSQL</code>·<code>Google Cloud Storage</code>·<code>Temporal</code>)는 선택 확장으로 유휴(<code>$0</code>) 유지하며, 변환 오차가 발생하는 <code>PDF</code>·바이너리 오피스·<code>XML</code>/<code>HTML</code> 스크래핑과 실시간 음성은 의도적으로 제외했다.</p>
+              <span class="chip chip-warn">3 · 클라우드 유휴($0) 및 의도적 제외 경계</span>
+              <p>Google Cloud Platform(<code>basisbook-coralstay</code>) Terraform 구성은 오프라인 <code>$10</code> 가드·목 테스트 10종·<code>TFLint</code>로 상시 검증하되 배포는 유휴(<code>$0</code>)를 유지한다. <code>PDF</code>·오피스 바이너리·개인식별정보·고영향 AI는 <code>HTTP 422</code>로 차단한다. <a class="inline-link" href="#limits">상세 경계 표 보기 →</a></p>
             </div>
           </div>
         </div>
 
-        <div class="kpi-grid" aria-label="basisbook 코드 동기화 핵심 지표">
-          <div class="kpi-card">
+        <div class="hero-cta-row">
+          <a class="btn-primary-link" href="#onboarding">C4 지도 · 11개 수직 슬라이스 온보딩</a>
+          <a class="btn-ghost" href="#architecture">아키텍처 · 4대 설계 원칙</a>
+          <a class="btn-ghost" href="#use-cases">69개 유즈케이스 로직 흐름</a>
+          <a class="btn-ghost" href="#api-contracts">OpenAPI 3.1 계약 탐색기</a>
+          <a class="btn-ghost" href="#anatomy">반증 기반 코드 해부 6장</a>
+          <a class="btn-ghost" href="#limits">한계 · Tier 전환 기준</a>
+        </div>
+
+        <div class="kpi-grid" aria-label="basisbook 핵심 정량 지표">
+          <div class="kpi-card kpi-accent">
             <span class="kpi-value" id="kpi-use-cases">69</span>
-            <span class="kpi-label">상황별 유즈케이스 (코드 줄 번호 자동 추적)</span>
+            <span class="kpi-label">비즈니스 유즈케이스 (69/69 + 운영 8/8 AST 잠금)</span>
+          </div>
+          <div class="kpi-card kpi-accent">
+            <span class="kpi-value" id="kpi-coverage">88.91%</span>
+            <span class="kpi-label">파이썬 통합 커버리지 (기준 &gt;= 80% · pyright 0오류)</span>
+          </div>
+          <div class="kpi-card kpi-accent">
+            <span class="kpi-value"><span id="kpi-openapi-paths">55</span> / <span id="kpi-openapi-ops">56</span></span>
+            <span class="kpi-label">OpenAPI 3.1 계약 (경로 / 오퍼레이션 · 호환성 Diff 0)</span>
           </div>
           <div class="kpi-card">
             <span class="kpi-value" id="kpi-domain-files">71</span>
-            <span class="kpi-label">외부 의존성 0개 순수 도메인 파이썬 파일</span>
+            <span class="kpi-label">외부 의존성 0개 순수 도메인 파일 · 포트 <span id="kpi-ports">14</span>개</span>
           </div>
           <div class="kpi-card">
-            <span class="kpi-value" id="kpi-layers">12</span>
-            <span class="kpi-label">설계된 제어 · 문서 연구 계층</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-value" id="kpi-ports">14</span>
-            <span class="kpi-label">AST 추출 Protocol 포트 계약</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-value" id="kpi-tech-count">18</span>
-            <span class="kpi-label">pyproject 역추적 기술 스택 항목</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-value" id="kpi-anatomy-count">6</span>
-            <span class="kpi-label">단계별 코드 해부 학습 장</span>
+            <span class="kpi-value"><span id="kpi-tech-count">18</span>종 · <span id="kpi-anatomy-count">6</span>장</span>
+            <span class="kpi-label">4축 기술 스택 추적 · 해부 6장 · 클라우드 실부담 $0.00</span>
           </div>
         </div>
 
-        <div id="flow-strip" class="intent-panel" aria-label="가견적과 예산 최적화 5단계 흐름">
-          <div class="intent-head">
-            <span class="badge">한눈에 보는 5단계 흐름</span>
-            <strong>요청이 들어와서 최종 예산 배분표와 출처 부록이 나오기까지의 순서</strong>
+        <div class="pipeline-strip" aria-label="basisbook 검증 파이프라인 3단계">
+          <div class="pipe-node">
+            <span class="pipe-step">Stage 1 · Pure Core &amp; Formal</span>
+            <strong>순수 도메인 · 정적 타입 · 3계층 정형명세</strong>
+            <code>make test-unit-all &amp;&amp; make lint-typecheck-pyright &amp;&amp; make verify-formal-specs</code>
           </div>
-          <div class="flow-grid">
-            <div class="flow-step">
-              <span class="badge">1 · 기준 통일</span>
-              <strong>박스 · 부가세 · 외화 정규화</strong>
-              <p>거래처마다 제각각인 포장 단위, 부가세 포함 여부, 달러 단가를 부가세 별도 원화 낱개 기준으로 맞춘다.</p>
-            </div>
-            <div class="flow-step">
-              <span class="badge">2 · 정확한 계산</span>
-              <strong>Decimal 적산 · 2026 공표 단가</strong>
-              <p>손실률, 최소 발주 수량, 2026 시중노임단가, 조달청 제비율(재료비 제외 이윤)을 0원 오차로 계산한다.</p>
-            </div>
-            <div class="flow-step">
-              <span class="badge">3 · 필수(P0) 보호</span>
-              <strong>증빙 확인 · 최소 수량 분리</strong>
-              <p>증빙 없는 P0는 P1로 내리고, 안전·객실 중단 방지 최소 수량만 예산에서 먼저 확보한다.</p>
-            </div>
-            <div class="flow-step">
-              <span class="badge">4 · 최적 조합</span>
-              <strong>잔여 예산 배낭 최적화</strong>
-              <p>남은 예산에서 대체 거래처·리모델링 등급을 조합해 4축 가치 점수가 가장 높은 구매안을 고른다.</p>
-            </div>
-            <div class="flow-step">
-              <span class="badge">5 · 근거 확인 · 승인</span>
-              <strong>출처 1:1 대조 · 사람 확정</strong>
-              <p>출처 없는 숫자나 미검증 품셈은 자동 확정을 막고 근거 좌표와 보류 사유를 담당자 승인 화면에 올린다.</p>
-            </div>
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+          <div class="pipe-node">
+            <span class="pipe-step">Stage 2 · SQLite · API · Chrome E2E</span>
+            <strong>ASGI 통합 · OpenAPI 호환 · 5대 워크스페이스 E2E</strong>
+            <code>make test-integration-api &amp;&amp; make check-openapi-compat &amp;&amp; make test-e2e-browser</code>
+          </div>
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+          <div class="pipe-node">
+            <span class="pipe-step">Stage 3 · SSOT · Chaos · IaC Gates</span>
+            <strong>피트니스 · 카오스 · docsync · 사이트 · Terraform</strong>
+            <code>make verify-gates-and-tests &amp;&amp; make test-terraform-unit &amp;&amp; make lint-terraform-tflint</code>
           </div>
         </div>
 
         <div id="verification-strip" class="intent-panel" aria-label="docsync 실측 검증 요약">
           <div class="intent-head">
             <span class="badge">자동 검증 현황</span>
-            <strong>방금 실행한 테스트 · 린트 · 보안 스캔 결과 (`facts.v1.json` 자동 연동)</strong>
+            <strong>원시 산출물 재파싱 실측 결과 (`docs/docsync/facts.v1.json` 자동 연동)</strong>
             <a id="verify-doc-link" class="inline-link" href="https://github.com/coralstay/basisbook/blob/main/docs/docsync/VERIFICATION.md" target="_blank" rel="noopener noreferrer">VERIFICATION.md 원문</a>
           </div>
           <div class="verify-pills">
             <span class="chip chip-pass">종합 판정: <span id="verify-status">PASS</span></span>
             <span class="chip chip-pass">단위 테스트: <span id="verify-tests">116 / 116</span></span>
+            <span class="chip chip-pass">커버리지(줄/분기): <span id="verify-coverage">0.0% / 0.0%</span></span>
             <span class="chip chip-pass">ruff 위반: <span id="verify-ruff">0</span>건</span>
             <span class="chip chip-pass">gitleaks 유출: <span id="verify-gitleaks">0</span>건</span>
             <span class="chip chip-pass">source-header 종료 코드: <span id="verify-header-rc">0</span></span>
@@ -145,14 +138,222 @@
       </div>
     </section>
 
+    <section id="onboarding" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>액터 · 관점 · 수직 슬라이스 온보딩 허브 (<span id="heading-onboarding-slices">11</span>슬라이스 · 정형 검증 연동)</h2>
+          <p>
+            단일 정본(<code>docs/specs/slices/catalog.json</code>)에서 파생한 <strong>6대 액터군(17액터)</strong>, <strong>5대 독자 5분 진입 경로</strong>,
+            <strong>4대 관점 11개 수직 슬라이스</strong>와 <strong>Alloy 6 · TLA+ TLC · Z3 SMT · AST 역방향 100% 커버리지</strong> 보증 배너입니다.
+          </p>
+        </div>
+
+        <div class="onboarding-panel onboarding-map-panel">
+          <div class="onboarding-panel-head">
+            <div>
+              <span class="badge">C4 Tier 1 · System Context &amp; 6 Actor Groups → 4 Viewpoints Map</span>
+              <h3>0. 한눈에 보는 basisbook 전체 지도 (액터·관점 박스 클릭·키보드 선택 시 아래 슬라이스 필터 연동)</h3>
+            </div>
+            <span class="chip chip-pass">C4 3단계 점진적 공개: 전체 지도 → 슬라이스 흐름 → 코드 상세</span>
+          </div>
+          <div id="onboarding-system-map" class="system-map-canvas" role="region" tabindex="0" aria-label="basisbook C4 전체 시스템 및 6대 액터군-4대 관점 인터랙티브 지도"></div>
+        </div>
+
+        <div id="formal-verification-banner" class="formal-grid" aria-label="정형 검증 및 코드 역방향 커버리지 보증"></div>
+
+        <div class="onboarding-panel">
+          <div class="onboarding-panel-head">
+            <div>
+              <span class="badge">5-Minute Reader Loop · Docs for Developers</span>
+              <h3>1. 독자 역할별 5분 진입 경로 (클릭 시 권장 슬라이스 순서로 필터·정렬)</h3>
+            </div>
+            <button type="button" id="onboarding-reset-filters" class="btn-ghost">전체 슬라이스 보기</button>
+          </div>
+          <div id="reader-personas-grid" class="persona-grid"></div>
+        </div>
+
+        <div class="onboarding-panel">
+          <div class="onboarding-panel-head">
+            <div>
+              <span class="badge">6 Actor Groups · 17 Actors · Compliance &amp; Role Separation</span>
+              <h3>2. 액터군 권한 · 격리 경계 지도 (클릭 시 해당 액터군 관여 슬라이스 필터링)</h3>
+            </div>
+          </div>
+          <div id="actor-matrix-grid" class="actor-grid"></div>
+        </div>
+
+        <h3 class="sub-heading">3. 4대 관점 · 11개 수직 슬라이스 온보딩 탐색기 (인라인 흐름 SVG · 코드 점프 카드 · 웹 바로 읽기)</h3>
+        <div class="catalog-controls">
+          <div class="filter-pills" id="onboarding-viewpoint-pills" role="group" aria-label="수직 슬라이스 관점 필터">
+            <button type="button" class="pill active" data-viewpoint="all" aria-pressed="true">전체 (<span id="onboarding-pill-all">11</span>)</button>
+            <button type="button" class="pill" data-viewpoint="business" aria-pressed="false">1. 비즈니스 도메인 (<span id="onboarding-pill-business">5</span>)</button>
+            <button type="button" class="pill" data-viewpoint="runtime_data" aria-pressed="false">2. 런타임 · SQLite · 웹 (<span id="onboarding-pill-runtime">2</span>)</button>
+            <button type="button" class="pill" data-viewpoint="operations_cicd" aria-pressed="false">3. 운영 · CI/CD · 롤백 (<span id="onboarding-pill-ops">2</span>)</button>
+            <button type="button" class="pill" data-viewpoint="cross_cutting_policies" aria-pressed="false">4. 법규 · 순수 코어 (<span id="onboarding-pill-policy">2</span>)</button>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">슬라이스·라우트·코드 파일·정형 검증 검색</span>
+            <input type="search" id="onboarding-search" class="search-input" placeholder="예: SQLite, knapsack, Alloy, commerce, OpenAPI, Terraform..." autocomplete="off">
+          </label>
+          <span id="onboarding-match-status" class="table-footnote" aria-live="polite"></span>
+        </div>
+
+        <div id="onboarding-slices-grid" class="slice-grid"></div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>문서 입력부터 결정론 계산·면책 봉투·감사 해시 원장까지: 6단계 흐름과 4대 설계 원칙</h2>
+          <p>
+            <strong>함수형 코어·명령형 셸(Functional Core, Imperative Shell)</strong> 경계로 외부 의존성 0개 순수 계산 규칙과
+            로컬 <code>SQLite 3</code>·FastAPI 5단계 방어선·정형 검증·CI 거버넌스 평면을 분리했습니다.
+          </p>
+        </div>
+
+        <div class="intent-panel" aria-label="basisbook 종단간 6단계 데이터 흐름">
+          <div class="intent-head">
+            <span class="badge">End-to-End Deterministic Flow</span>
+            <strong>입력 문서·기준 팩 1건이 검증·계산·면책 포장·감사 원장 기록으로 완결되는 6단계</strong>
+          </div>
+          <div class="flow-grid">
+            <div class="flow-step">
+              <span class="badge">① 5단계 입구 방어선</span>
+              <strong>413 · 429 · 401 · 428 · 422</strong>
+              <p>본문 2 MiB 상한, 10,000 IP LRU 속도 제한, 선택 Bearer, 사전 고지 확인, PDF·개인정보·고영향 AI 비반사 차단을 앞단에서 강제한다.</p>
+            </div>
+            <div class="flow-step">
+              <span class="badge">② 7종 결정론적 파싱</span>
+              <strong>SHA-256 · SourceLocation</strong>
+              <p>CSV/TSV·JSON/JSONL/YAML·Markdown/TXT 7종 파일에서 원문 해시와 행·줄·포인터 좌표를 보존해 기준 통화·단위로 정규화한다.</p>
+            </div>
+            <div class="flow-step">
+              <span class="badge">③ 동적 SQLite 기준 팩</span>
+              <strong>시행일 버전 기준 주입</strong>
+              <p>로컬 <code>SQLite 3</code> <code>reference_packs</code> 테이블의 활성 2027 요율·노임·조례 팩을 만료 검증 후 엔진에 주입한다.</p>
+            </div>
+            <div class="flow-step">
+              <span class="badge">④ 순수 Decimal 코어</span>
+              <strong>외부 패키지 0건 계산</strong>
+              <p>22개 순수 도메인 패키지가 가견적·P0/P1 배낭 DP·USALI·커머스·노무·시설·인허가·세무·가치평가를 0원 오차로 산출한다.</p>
+            </div>
+            <div class="flow-step">
+              <span class="badge">⑤ 15개 업역 면책 · 검증</span>
+              <strong>ComplianceGuardedArtifact</strong>
+              <p>금지명칭 차단, 15개 국가 전문자격사 검토 핸드오프 안내, 주장-근거 1:1 대조 후 미근거 항목은 자동 확정을 차단한다.</p>
+            </div>
+            <div class="flow-step">
+              <span class="badge">⑥ 해시 체인 원장 · 내보내기</span>
+              <strong>SHA-256 체인 · A/B 비교</strong>
+              <p>계산 이력과 비식별 감사 해시 체인을 <code>SQLite 3</code>에 영속화하고 시나리오 A/B 비교·JSON/Markdown·인쇄 출력을 제공한다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-pattern-grid">
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <span class="badge">Principle 01</span>
+              <strong>순수 표준 라이브러리 코어 경계</strong>
+            </div>
+            <p><strong>문제</strong>: 외부 프레임워크·ORM·HTTP 클라이언트가 도메인 계산식에 섞이면 수치 재현성과 단위 테스트 속도가 무너진다.</p>
+            <p><strong>해법</strong>: <code>src/basisbook/domain/*</code> 22개 패키지는 Python 3.14 표준 라이브러리만 임포트하며 AST 테스트가 외부 임포트를 0건으로 차단한다.</p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <span class="badge">Principle 02</span>
+              <strong>Fail-Closed 법규·개인정보·형식 통제</strong>
+            </div>
+            <p><strong>문제</strong>: PDF 파싱 오차, 개인식별정보 로그 반사, 국가 전문자격사 법정 문서 사칭은 법적 위험을 초래한다.</p>
+            <p><strong>해법</strong>: 비허용 형식·PII·고영향 AI를 원문 비반사 <code>HTTP 422</code>로 즉시 거부하고 모든 응답에 <code>ComplianceGuardedArtifact</code>를 부착한다.</p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <span class="badge">Principle 03</span>
+              <strong>3계층 정형명세 + 양방향 AST 잠금</strong>
+            </div>
+            <p><strong>문제</strong>: 17개 액터·69개 유즈케이스·10군 상품 × 8군 장소 조합은 수동 예시 테스트만으로 경계 결함을 놓친다.</p>
+            <p><strong>해법</strong>: <code>Alloy 6</code>(9/9) · <code>TLA+ TLC</code>(1,600상태) · <code>Z3 SMT</code>(6/6)와 <code>sync_use_cases.py</code> AST 지문 잠금으로 코드-문서-불변식을 기계 동기화한다.</p>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <span class="badge">Principle 04</span>
+              <strong>로컬 무비용 기본 실행 + 무우회 CI/IaC</strong>
+            </div>
+            <p><strong>문제</strong>: 상시 클라우드 운영은 유휴 과금 위험이 있고, 로컬 전용 도구는 배포·보안 거버넌스가 약해지기 쉽다.</p>
+            <p><strong>해법</strong>: 평상시 <code>127.0.0.1:8000</code> + <code>SQLite 3</code>($0)로 운영하면서 16개 무우회 워크플로·<code>CodeQL</code>·<code>Checkov</code>·<code>Trivy</code>·Terraform 목 테스트 10종으로 상용급 거버넌스를 유지한다.</p>
+          </article>
+        </div>
+
+        <div class="arch-diagram-panel">
+          <div class="onboarding-panel-head">
+            <div>
+              <span class="badge">Architecture Diagram · Runtime &amp; Verification Planes</span>
+              <h3>basisbook 런타임 데이터 평면 vs 오프라인·CI 검증 평면 벡터 구조도</h3>
+            </div>
+          </div>
+          <div class="system-map-canvas">
+            <svg class="arch-svg" viewBox="0 0 1100 280" role="img" aria-label="basisbook 로컬 런타임 평면과 다층 검증 평면 아키텍처 다이어그램">
+              <rect class="svg-box svg-box-core" x="20" y="20" width="510" height="240" rx="14"></rect>
+              <text class="svg-col-head" x="40" y="48">1. 로컬 런타임 데이터 평면 (127.0.0.1:8000 · $0/월)</text>
+              <rect class="svg-box" x="40" y="68" width="215" height="58" rx="10"></rect>
+              <text class="svg-node-title" x="54" y="92">5대 역할 웹 워크스페이스</text>
+              <text class="svg-node-sub" x="54" y="112">/hub · /shop · /ops · /partner · /audit</text>
+              <rect class="svg-box" x="295" y="68" width="215" height="58" rx="10"></rect>
+              <text class="svg-node-title" x="309" y="92">FastAPI 5단계 방어 미들웨어</text>
+              <text class="svg-node-sub" x="309" y="112">413 · 429 LRU · 401 · 428 · 422</text>
+              <line class="svg-flow-arrow" x1="255" y1="97" x2="291" y2="97"></line>
+              <rect class="svg-box svg-flow-box-start" x="40" y="156" width="215" height="82" rx="10"></rect>
+              <text class="svg-node-title" x="54" y="180">22개 순수 도메인 코어</text>
+              <text class="svg-node-sub" x="54" y="200">외부 의존 0 · Decimal · 14포트</text>
+              <text class="svg-node-sub" x="54" y="218">15개 업역 면책 · 7종 파서</text>
+              <rect class="svg-box svg-flow-box-end" x="295" y="156" width="215" height="82" rx="10"></rect>
+              <text class="svg-node-title" x="309" y="180">SQLite 3 WAL 영속 원장 (v2)</text>
+              <text class="svg-node-sub" x="309" y="200">reference_packs · calculation_runs</text>
+              <text class="svg-node-sub" x="309" y="218">SHA-256 감사 체인 · backup/restore</text>
+              <line class="svg-flow-arrow" x1="402" y1="126" x2="402" y2="152"></line>
+              <line class="svg-flow-arrow" x1="295" y1="197" x2="259" y2="197"></line>
+
+              <rect class="svg-box svg-box-core" x="570" y="20" width="510" height="240" rx="14"></rect>
+              <text class="svg-col-head" x="590" y="48">2. 무우회 CI · 정형검증 · IaC 거버넌스 평면 (16개 워크플로)</text>
+              <rect class="svg-box" x="590" y="68" width="215" height="58" rx="10"></rect>
+              <text class="svg-node-title" x="604" y="92">정적 · 계약 · E2E 게이트</text>
+              <text class="svg-node-sub" x="604" y="112">ruff · pyright · cov 88.9% · Chrome</text>
+              <rect class="svg-box" x="845" y="68" width="215" height="58" rx="10"></rect>
+              <text class="svg-node-title" x="859" y="92">3계층 정형명세 · 카오스</text>
+              <text class="svg-node-sub" x="859" y="112">Alloy 6 · TLA+ · Z3 · 12 카오스</text>
+              <rect class="svg-box" x="590" y="156" width="215" height="82" rx="10"></rect>
+              <text class="svg-node-title" x="604" y="180">Code-as-SSOT · 문서일치</text>
+              <text class="svg-node-sub" x="604" y="200">69+8 AST · 피트니스 15 · docsync</text>
+              <text class="svg-node-sub" x="604" y="218">25 Mermaid SVG · OWASP Pages</text>
+              <rect class="svg-box" x="845" y="156" width="215" height="82" rx="10"></rect>
+              <text class="svg-node-title" x="859" y="180">보안 · 공급망 · IaC $10 가드</text>
+              <text class="svg-node-sub" x="859" y="200">CodeQL · Trivy · Checkov · Gitleaks</text>
+              <text class="svg-node-sub" x="859" y="218">Terraform test 10/10 · TFLint</text>
+              <line class="svg-core-link" x1="530" y1="140" x2="570" y2="140"></line>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="use-cases" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <h2>상황별 유즈케이스와 실제 코드 로직 흐름 따라가기</h2>
-          <p>호텔 현장에서 벌어지는 12가지 상황을 쉬운 말로 풀고, 각 단계가 실제 파이썬 코드 몇 번 줄의 어떤 함수에서 돌아가는지 자동으로 연결했다. 코드에서 함수 위치가 바뀌면 줄 번호도 함께 갱신된다.</p>
+          <h2>상황별 유즈케이스와 실제 코드 로직 흐름 따라가기 (69건 전수 구현)</h2>
+          <p>현장에서 벌어지는 69가지 비즈니스 시나리오가 실제 파이썬 코드 몇 번 줄의 어떤 함수와 API 라우트에서 돌아가는지 AST로 자동 추적한다.</p>
         </div>
         <div class="toolbar">
           <div id="use-case-tabs" class="tab-group" role="tablist" aria-label="유즈케이스 영역 필터"></div>
+          <label class="search-box">
+            <span class="sr-only">유즈케이스 검색</span>
+            <input id="use-case-search" class="search-input" type="search" placeholder="UC-번호 · 액터 · 모듈 · API 검색" autocomplete="off">
+          </label>
+          <span id="use-case-match-status" class="table-footnote" aria-live="polite"></span>
         </div>
         <div id="use-cases-grid" class="card-grid"></div>
       </div>
@@ -161,8 +362,8 @@
     <section id="experiments" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>직접 돌려보는 검증 실험과 실측 로그</h2>
-          <p>설명이 정말 코드대로 동작하는지 명령어를 복사해 실행하거나, 아래 접기 메뉴에서 방금 캡처된 실제 테스트 로그를 확인할 수 있다.</p>
+          <h2>직접 돌려보는 반증 실험 13종과 실측 로그</h2>
+          <p>명령어를 복사해 재현하거나, 접기 메뉴에서 캡처된 실제 테스트 출력을 확인할 수 있다.</p>
         </div>
         <div class="toolbar">
           <div id="experiment-tabs" class="tab-group" role="tablist" aria-label="실험 분류 필터"></div>
@@ -175,7 +376,7 @@
       <div class="container">
         <div class="section-head">
           <h2>참고 도서 · 한국 공표 단가 · 공식 기준 허브 (`references/`)</h2>
-          <p>프로젝트 설계와 계산식에 근거로 삼은 보유 도서(`~/githubs/freeride`), 2026 공표 노임·조달청 제비율 스냅샷, 공식 문서를 한곳에 모아 관리한다.</p>
+          <p>저작권 4등급 규칙을 준수하는 보유 도서 색인, 공표 노임·조달청 제비율 스냅샷, 공식 문서를 한곳에서 추적한다.</p>
         </div>
         <div class="toolbar">
           <div class="tab-group">
@@ -212,22 +413,65 @@
     <section id="anatomy" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <h2>단계별 코드 해부 장 및 핵심 문서</h2>
-          <p>안쪽의 순수 계산 규칙부터 바깥쪽 인프라로 나아가는 순서로 모달 창에서 바로 읽고 원본 코드로 이동할 수 있다.</p>
+          <h2>반증 기반 코드베이스 해부 6장 및 핵심 정본 문서</h2>
+          <p>핵심 순수 코어·파서·제어 평면(01~03장)에서 로컬 SQLite·웹 방어·적대적 반증 20선·복원 24문항(04~06장)으로 단계별 학습하며 모달에서 바로 읽을 수 있다.</p>
         </div>
-        <div id="anatomy-grid" class="anatomy-grid"></div>
-        <div class="section-head">
-          <h2>요구사항 명세 및 핵심 설계 문서</h2>
+        <div class="toolbar">
+          <div class="tab-group">
+            <button type="button" id="open-blueprint-reader-btn" class="btn-primary-link">00. 전체 의존성 해부도 바로 읽기</button>
+            <button type="button" id="open-parity-inventory-btn" class="btn-ghost">settlebook 전수 이식 총람 바로 읽기</button>
+          </div>
         </div>
+        <h3 class="sub-heading">1단계 · 순수 도메인 코어 · 7종 파서 · 오케스트레이션 (01~03장)</h3>
+        <div id="anatomy-core-grid" class="anatomy-grid"></div>
+        <h3 class="sub-heading">2단계 · 로컬 SQLite/API · 적대적 반증 20선 · 복원 자가 점검 24문항 (04~06장)</h3>
+        <div id="anatomy-ops-grid" class="anatomy-grid"></div>
+        <h3 class="sub-heading">핵심 설계 · 유즈케이스 · Mermaid 다이어그램 · 이식 총람 정본</h3>
         <div id="pillars-grid" class="pillar-grid"></div>
       </div>
     </section>
 
-    <section id="ports" class="section">
+    <section id="api-contracts" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>OpenAPI 3.1 계약 탐색기 (<span id="openapi-total-paths">55</span>경로 · <span id="openapi-total-ops">56</span>오퍼레이션)</h2>
+          <p><code>contracts/openapi/basisbook-v1.openapi.json</code>에서 자동 추출한 전체 HTTP 계약이며 매 PR마다 공변/반공변 하위 호환성 Diff 게이트로 보호한다.</p>
+        </div>
+        <div class="catalog-controls">
+          <div class="filter-pills" id="openapi-method-pills" role="group" aria-label="HTTP 메서드 필터"></div>
+          <label class="search-box">
+            <span class="sr-only">OpenAPI 경로, 태그, operationId 검색</span>
+            <input type="search" id="openapi-search" class="search-input" placeholder="경로, 태그, operationId 검색 (예: estimates, commerce, audit, ref-packs)..." autocomplete="off">
+          </label>
+          <div class="pager-actions">
+            <button type="button" id="oa-prev-page" class="btn-ghost">이전 15건</button>
+            <span id="oa-page-indicator" class="table-footnote"></span>
+            <button type="button" id="oa-next-page" class="btn-ghost">다음 15건</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" aria-label="basisbook OpenAPI 3.1 엔드포인트 목록">
+            <thead>
+              <tr>
+                <th scope="col">메서드</th>
+                <th scope="col">경로</th>
+                <th scope="col">영역 태그</th>
+                <th scope="col">인증 · 방어 경계</th>
+                <th scope="col">operationId</th>
+              </tr>
+            </thead>
+            <tbody id="openapi-tbody"></tbody>
+          </table>
+        </div>
+        <p id="openapi-status" class="table-footnote" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="ports" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <h2>코드에서 자동 추출한 포트 계약 (<span id="ports-total-count">14</span>개)</h2>
-          <p><code>src/basisbook/domain/ports/control_ports.py</code>를 파싱해 모든 인터페이스 이름과 메서드, 줄 링크를 자동 동기화한다.</p>
+          <p><code>src/basisbook/domain/ports/control_ports.py</code>를 AST 파싱해 모든 <code>Protocol</code> 이름·메서드·줄 링크를 자동 동기화한다.</p>
         </div>
         <div class="toolbar">
           <input id="ports-search" class="search-input" type="search" placeholder="포트 이름 · 메서드 · 계층 검색" aria-label="포트 계약 검색">
@@ -249,36 +493,148 @@
       </div>
     </section>
 
-    <section id="tech-stack" class="section section-alt">
+    <section id="tech-stack" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>기술 스택 역추적 탐색기 (<span id="tech-total-count">18</span>종 · <span id="tech-domain-count">5</span>개 영역)</h2>
-          <p><code>pyproject.toml</code>에 선언된 모든 패키지가 <code>docs/tech-stack/catalog.json</code>에 빠짐없이 연결되어 있는지 자동 검증한다.</p>
+          <h2>기술 스택 4축 추적 탐색기 — Why · Where · How · Limit (<span id="tech-total-count">18</span>종 · <span id="tech-domain-count">5</span>개 영역)</h2>
+          <p><code>pyproject.toml</code> 역방향 커버리지 100% 및 각 기술의 채택 이유(Why)·동작(How)·한계(Limit)·다중 코드 사용처(Where)를 단일 정본에서 자동 동기화한다.</p>
         </div>
+        <div id="tech-summary-banner" class="verify-proof-banner" aria-live="polite"></div>
         <div class="toolbar">
           <div id="tech-domain-tabs" class="tab-group" role="tablist" aria-label="기술 영역 필터"></div>
-          <input id="tech-search" class="search-input" type="search" placeholder="기술명 · 분류 · 역할 검색" aria-label="기술 스택 검색">
+          <input id="tech-search" class="search-input" type="search" placeholder="기술명 · Why · How · Limit · 코드 경로 검색" aria-label="기술 스택 검색">
         </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>영역</th>
-                <th>기술</th>
-                <th>버전 범위</th>
-                <th>역할</th>
-                <th>주요 코드 경로</th>
+                <th>기술 · 버전</th>
+                <th>영역 · 분류</th>
+                <th>역할 · Why · How · Limit</th>
+                <th>적용 위치 (Where)</th>
               </tr>
             </thead>
             <tbody id="tech-tbody"></tbody>
           </table>
         </div>
         <div class="pagination-bar">
-          <span id="tech-page-info">표시 중</span>
+          <span id="tech-page-info" aria-live="polite">표시 중</span>
           <div class="tab-group">
             <button type="button" id="tech-prev" class="btn-ghost">이전</button>
             <button type="button" id="tech-next" class="btn-ghost">다음</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="limits" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>한계, 트레이드오프 및 로컬 전용 → Tier 0 → Tier 1 전환 기준</h2>
+          <p>현재 로컬 전용(<code>$0/월</code>) 기본 운영 경계와, 향후 클라우드 서버리스(<code>Tier 0</code>) 및 다중 사용자 상용(<code>Tier 1</code>) 전환 시 교체·충족해야 할 임계치를 명시한다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" aria-label="로컬 전용 대 Tier 0 대 Tier 1 경계 대조표">
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">현행 기본 (로컬 전용 · $0/월)</th>
+                <th scope="col">클라우드 Tier 0 ($0~$10/월 · 유휴)</th>
+                <th scope="col">상용 Tier 1 전환 임계치 및 요구 조건</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>런타임 · 인스턴스</strong></td>
+                <td>로컬 FastAPI(<code>127.0.0.1:8000</code>), 단일 사용자, 옵트인 macOS LaunchAgent</td>
+                <td>Cloud Run v2 <code>min=0</code>, <code>max&lt;=3</code>, <code>cpu_idle=true</code> (유휴 중)</td>
+                <td><code>p95 &gt; 2.5s</code> 또는 <code>RPS &gt; 15</code> 또는 외부 고객 SLA 계약 시 <code>min&gt;=1</code>·<code>max=10</code> 전환</td>
+              </tr>
+              <tr>
+                <td><strong>저장소 · 동시 쓰기</strong></td>
+                <td>로컬 <code>SQLite 3</code> WAL(<code>schema v2</code>, <code>0700/0600</code>) + 해시 체인 검증 백업/복원</td>
+                <td>유휴 상태(상시 DB 미프로비저닝)</td>
+                <td>다중 테넌트 동시 쓰기 시 <code>PostgreSQL 16+ FORCE RLS</code> 및 PITR 백업 전환</td>
+              </tr>
+              <tr>
+                <td><strong>인증 · 보안 경계</strong></td>
+                <td>루프백 바인딩 + 선택 Bearer + <code>HTTP 428/422</code> + <code>CSP 'self'</code></td>
+                <td>WIF 3계정 최소 권한 + 비루트 컨테이너 + Trivy/Checkov/CodeQL</td>
+                <td>외부 SaaS 개방 시 <code>RS256 JWKS</code> 다중 키 회전·MFA·Cloud Armor WAF 선행 필수</td>
+              </tr>
+              <tr>
+                <td><strong>법규 · 업역 경계</strong></td>
+                <td>15개 국가 전문자격사 면책 봉투 + PDF/PII/고영향 AI <code>HTTP 422</code> 차단</td>
+                <td>동일 (<code>BASISBOOK_REQUIRE_NOTICE_ACK=true</code>)</td>
+                <td>감정서·세무조정서·설계도서·법률의견서 직접 발행 영구 제외(자격사 최종 검토 전제)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="standards-grid limits-grid">
+          <article class="std-card std-card-warn">
+            <h3>실측 방법론 경계</h3>
+            <ul>
+              <li><strong>로컬 실측 기준</strong>: 단위·ASGI 통합·Headless Chrome CDP E2E는 로컬 및 Ubuntu 24.04 CI 러너 기준이며 외부 실트래픽 부하 측정과 구분한다.</li>
+              <li><strong>기준 팩 시행일 경계</strong>: 2027 공표 기준 팩은 만료일(<code>effective_to</code>) 도래 시 <code>basisbook ref-packs audit</code>로 경보하며 자동 스크래핑하지 않는다.</li>
+            </ul>
+          </article>
+
+          <article class="std-card std-card-warn">
+            <h3>구조적 트레이드오프</h3>
+            <ul>
+              <li><strong>PDF·오피스 원천 제외</strong>: 텍스트 추출 오차로 인한 금액 왜곡을 0건으로 막기 위해 7종 텍스트·구조화 형식만 허용한다.</li>
+              <li><strong>무빌드 정적 웹</strong>: 번들러·프레임워크를 배제해 공급망 위험과 번들 크기(<code>42.73 KiB</code>)를 최소화한 대신 복잡한 SPA 상태 관리는 순수 DOM으로 유지한다.</li>
+            </ul>
+          </article>
+
+          <article class="std-card std-card-warn">
+            <h3>클라우드 상용 전환(Cutover) 필수 조건</h3>
+            <ul>
+              <li><strong>6대 사전 게이트</strong>: <code>scripts/check_prod_cutover_readiness.py --strict-cutover</code>(삭제 보호·공개 <code>/docs</code> 차단·알림 이메일·HTTPS 웹훅·결제 예산·런북) 6/6 통과.</li>
+              <li><strong>이중 서명 태그</strong>: <code>app-prod-*</code>(10~20초 리비전 롤백)와 <code>infra-prod-*</code>(격리 worktree 안전 플랜) 분리 운용.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="standards" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>다층 검증 근거 (Verify) 및 정적 웹 보안 · 4중 무결성 게이트</h2>
+          <p>모든 정량 수치는 커밋된 원시 산출물(<code>docs/docsync/facts.v1.json</code>, <code>docs/reports/summary.json</code>, <code>docs/ops-reports/summary.json</code>)과 SHA-256 봉인으로 검증한다.</p>
+        </div>
+
+        <div class="standards-grid">
+          <article class="std-card">
+            <h3>코드 · 정형 · 카오스 · IaC 검증</h3>
+            <ul>
+              <li><strong>정적·타입·커버리지</strong>: <code>ruff (CC&lt;=10)</code> 0건, <code>pyright</code> 0오류, <code>coverage.py</code> 통합 <code>88.91%</code> (<code>&gt;=80%</code>), <code>req-lint --strict</code> 66건 0오류</li>
+              <li><strong>정형·카오스</strong>: <code>Alloy 6</code> 9/9 + <code>TLA+ TLC</code> 1,600상태 + <code>Z3 SMT</code> 6/6 (CI 상시 실행) + Chaos Toolkit 4대 영역 12/12</li>
+              <li><strong>보안·인프라</strong>: <code>CodeQL</code> 3언어, <code>Checkov</code> 501/501, <code>Trivy</code> 0, <code>Gitleaks</code> 0, <code>pip-audit</code>, <code>MIT SPDX</code>, <code>Terraform test</code> 10/10, <code>TFLint</code> 0</li>
+            </ul>
+          </article>
+
+          <article class="std-card">
+            <h3>정적 웹 보안 (OWASP ASVS) 게이트</h3>
+            <ul>
+              <li>엄격한 12지시자 <code>Content-Security-Policy</code> (외부 스크립트·폰트·스타일·CDN 로드 0건)</li>
+              <li><code>docs/app.js</code> 내 원시 HTML 삽입·동적 코드 실행·인라인 핸들러 0건 (순수 DOM API 전용)</li>
+              <li><code>&lt;form&gt;</code>·<code>meta refresh</code>·비활성 컨테이너(<code>template</code>/<code>noscript</code>/<code>svg</code>) CSP 위장·<code>srcset</code> 외부 URL 차단</li>
+              <li>모든 외부 링크 <code>github.com/coralstay/basisbook</code> 허용 목록 + <code>rel="noopener noreferrer"</code> 강제</li>
+            </ul>
+          </article>
+
+          <article class="std-card">
+            <h3>문서 · 코드 · 해부 4중 무결성 게이트</h3>
+            <ul>
+              <li><code>build_site.py --check --strict</code>: 정적 보안 · <code>html.escape</code> 폴백 · 줄 범위 · 인라인 코드 파일 · <code>docs/</code> 루트 분류 · 25장 Mermaid SVG 감사</li>
+              <li><code>sync_fitness_functions.py</code> + <code>code_doc_impact_guard.py</code> + <code>doc_dedup_guard.py</code>: 15개 피트니스 함수·링크·PR 동반 갱신·중복 차단</li>
+              <li><code>docsync check . --strict</code> + <code>source-header lint --strict .</code>: 13개 문서 역할 활성 · 4절 헤더 전수 강제</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -304,12 +660,18 @@
   </dialog>
 
   <footer class="site-footer">
-    <div class="container">
-      <span>basisbook 온보딩 · 유즈케이스 로직 흐름 허브 · 코드 변경 시 <code>make sync-docs-and-evidence</code> 및 GitHub Pages 워크플로로 자동 동기화 · MIT</span>
+    <div class="container footer-inner">
+      <p>
+        <strong>coralstay / basisbook</strong> · License: <code>MIT</code> ·
+        <a class="inline-link" href="https://github.com/coralstay/basisbook/blob/main/START_HERE.md" target="_blank" rel="noopener noreferrer">START_HERE.md</a> ·
+        <a class="inline-link" href="https://github.com/coralstay/basisbook/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer">전체 문서 색인</a> ·
+        <a class="inline-link" href="https://github.com/coralstay/basisbook/blob/main/docs/reference/SETTLEBOOK_PARITY_INVENTORY.md" target="_blank" rel="noopener noreferrer">이식 총람 정본</a>
+      </p>
+      <p id="footer-meta"></p>
     </div>
   </footer>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

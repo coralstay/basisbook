@@ -1,6 +1,6 @@
 # basisbook 기계 실측 검증 리포트 (`VERIFICATION_REPORT.md`)
 
-> 본 리포트는 `docs/reports/raw/` 원시 산출물에서 자동 생성되며, `scripts/generate_verification_reports.py --check`가 `summary.json`의 `SHA-256` 봉인(`f7a22c14d84abc6e`)을 검증합니다.
+> 본 리포트는 `docs/reports/raw/` 원시 산출물에서 자동 생성되며, `scripts/generate_verification_reports.py --check`가 `summary.json`의 `SHA-256` 봉인(`10ee521ab7ae8bb1`)을 검증합니다.
 
 - **종합 판정**: `PASS` · **원시 파일 해시 봉인**: `8`건
 

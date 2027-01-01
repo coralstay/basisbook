@@ -6,7 +6,7 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 실제 코드·AST 포트 계약·기술 스택·해부 장을 정적 온보딩 웹 허브 데이터로 원자적 생성하고,
 #   --check --strict --json 게이트로 드리프트·경로 유출·OWASP ASVS 보안 결함을 차단한다.
@@ -98,6 +98,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="Compute dataset in memory without writing files")
     parser.add_argument("--check", action="store_true", help="Verify security, relative links, privacy, and SSOT parity")
     parser.add_argument("--strict", action="store_true", help="Enable strict leak, metadata, and link checks")
+    parser.add_argument("--allow-snapshot-drift", action="store_true", help="Allow data.json snapshot drift while enforcing security and link gates")
     parser.add_argument("--json", action="store_true", help="Emit canonical 6-key JSON envelope")
     parsed_args = parser.parse_args(argv)
 
@@ -108,6 +109,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             REPOSITORY_ROOT,
             expected_dataset=dataset,
             strict=parsed_args.strict,
+            allow_snapshot_drift=parsed_args.allow_snapshot_drift,
         )
         verdict = "PASS" if not findings else "FAIL"
         _emit_report(

@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: MIT
 status: draft
 created_date: '2026-12-28'
-updated_date: '2027-01-01'
+updated_date: '2027-01-02'
 ---
 
 # basisbook 전체 문서 색인 (`docs/`)
@@ -73,7 +73,7 @@ updated_date: '2027-01-01'
 
 | 문서 | 다루는 범위 |
 | :--- | :--- |
-| [프로젝트 표준 · 계약 · 규제 · 로드맵 허브 (`reference/README.md`)](reference/README.md) | [SLA/SLO 계약](reference/SLA_SLO_CONTRACT.md) · [SRE 운영 표준](reference/SRE_OPERATIONS_STANDARD.md) · [규제 준수 추적표](reference/SAAS_COMPLIANCE_AND_DELIVERY_STANDARD.md) · [15대 전략 로드맵](reference/SYSTEM_STRATEGIES_ROADMAP.md) · [카오스 개념·도구 가이드](reference/CHAOS_ENGINEERING_CONCEPTS_CASES_AND_TOOLS.md) |
+| [프로젝트 표준 · 계약 · 규제 · 로드맵 허브 (`reference/README.md`)](reference/README.md) | [SLA/SLO 계약](reference/SLA_SLO_CONTRACT.md) · [SRE 운영 표준](reference/SRE_OPERATIONS_STANDARD.md) · [규제 준수 추적표](reference/SAAS_COMPLIANCE_AND_DELIVERY_STANDARD.md) · [15대 전략 로드맵](reference/SYSTEM_STRATEGIES_ROADMAP.md) · [카오스 개념·도구 가이드](reference/CHAOS_ENGINEERING_CONCEPTS_CASES_AND_TOOLS.md) · [settlebook 전수 이식 총람](reference/SETTLEBOOK_PARITY_INVENTORY.md) |
 | [컴플라이언스 · 법규 · 라이선스 검토 허브 (`legal/README.md`)](legal/README.md) | 대한민국 법령-코드 1:1 추적표, 이용약관·15개 전문업역 면책 초안, 개인정보·AI 거버넌스 초안, 오픈소스·저작권 4등급 준수 증명 |
 
 ---
