@@ -56,7 +56,7 @@ MERMAID_TRACKED_DOC_PATHS: tuple[str, ...] = (
     "docs/use-cases/01-actor-use-case-diagrams.md",
     "docs/runbooks/ops-actor-use-case-diagrams.md",
     "docs/use-cases/16-full-expenditure-taxonomy-and-crawl-boundary.md",
-    "docs/DEPLOYMENT_STRATEGY.md",
+    "docs/specs/DEPLOYMENT_STRATEGY.md",
     "docs/runbooks/incident-response.md",
 )
 
