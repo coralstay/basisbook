@@ -5,7 +5,7 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 코드·문서·인프라 변경이 main에 병합되거나 배포되기 전에 settlebook 동급의 다층 품질·보안·정형·문서일치·IaC 게이트를
 #   단일 필수 상태 검사 잡으로 결정론적 강제한다.
@@ -120,6 +120,7 @@ jobs:
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/generate_tech_stack_docs.py --check
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync_use_cases.py --check
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync_actor_docs.py --check --json
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/render_mermaid_diagrams.py --check
           PYTHONDONTWRITEBYTECODE=1 python3 -B references/sync_references.py --check
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_license_policy.py --root-license LICENSE
