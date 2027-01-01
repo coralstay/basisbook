@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: MIT
 status: draft
 created_date: '2026-12-28'
-updated_date: '2026-12-28'
+updated_date: '2027-01-01'
 ---
 
 # `basisbook` 배포 전략 — 서버리스 카나리 · 블루-그린 · 이중 태그 롤백 명세
@@ -15,7 +15,7 @@ updated_date: '2026-12-28'
 <!-- [확인] scripts/test_ops_and_rollback.py, ~/githubs/bin/actionlint, ~/githubs/bin/docsync check --strict. -->
 <!-- [한계] 월 실부담 $10(15,000 KRW) 이하 Tier 0 서버리스 구성 기준이며 상용 고가용성 전환 시 SLA_SLO_CONTRACT.md의 Tier 1 기준을 적용한다. -->
 
-> 연계 운영 정본: [SRE 운영 기준 명세서](SRE_OPERATIONS_STANDARD.md) · [SLA/SLO 및 용량 계약](SLA_SLO_CONTRACT.md) · [장애 대응 런북](runbooks/incident-response.md) · [CI/CD 운영 가이드](runbooks/cicd-and-code-review.md) · [OWASP 보안 감사](security/owasp-audit-report.md)
+> 연계 운영 정본: [SRE 운영 기준 명세서](../reference/SRE_OPERATIONS_STANDARD.md) · [SLA/SLO 및 용량 계약](../reference/SLA_SLO_CONTRACT.md) · [장애 대응 런북](../runbooks/incident-response.md) · [CI/CD 운영 가이드](../runbooks/cicd-and-code-review.md) · [OWASP 보안 감사](../security/owasp-audit-report.md)
 
 ## 1. 왜 이 전략이 필요한가 (`Why`)
 
@@ -43,7 +43,7 @@ flowchart TD
 
 | 구분 | 애플리케이션 태그 (`app-prod-YYYYMMDD-N`) | 인프라 기준점 태그 (`infra-prod-YYYYMMDD-N`) |
 | :--- | :--- | :--- |
-| **관리 도구** | [`scripts/app_tag_rollback.py`](../scripts/app_tag_rollback.py) · [`.github/workflows/rollout-control.yml`](../.github/workflows/rollout-control.yml) | [`scripts/terraform_tag_rollback.py`](../scripts/terraform_tag_rollback.py) · [`scripts/check_terraform_plan_safety.py`](../scripts/check_terraform_plan_safety.py) · [`.github/workflows/terraform-ref-rollback.yml`](../.github/workflows/terraform-ref-rollback.yml) |
+| **관리 도구** | [`scripts/app_tag_rollback.py`](../../scripts/app_tag_rollback.py) · [`.github/workflows/rollout-control.yml`](../../.github/workflows/rollout-control.yml) | [`scripts/terraform_tag_rollback.py`](../../scripts/terraform_tag_rollback.py) · [`scripts/check_terraform_plan_safety.py`](../../scripts/check_terraform_plan_safety.py) · [`.github/workflows/terraform-ref-rollback.yml`](../../.github/workflows/terraform-ref-rollback.yml) |
 | **봉인 내용** | 서명 주석 안에 Cloud Run `revision`, 불변 `@sha256` 다이제스트, `service`, `region`, `commit_sha` JSON 기록 | 깨끗한 `main` 작업 트리 및 `PLAN_RC=0` 확인 후 `infra/terraform/` 시점을 서명 태그로 고정 |
 | **교차 오입력 차단** | `infra-prod-*` 입력 시 즉시 거부(`ValueError`) | `app-prod-*` 입력 시 즉시 거부(`ValueError`) |
 | **실행 방식** | `production-rollback` 환경에서 10~20초 내 `update-traffic` 100% 전환 (`prev-stable` 보존) | 임시 격리 `git worktree`에서 `terraform plan` -> 파괴적·보호 자원 안전성 게이트 통과 시 로컬 운영자가 동일 `.tfplan` 적용 -> 사후 `PLAN_RC=0` 확인 -> `finally` 워크트리 삭제 |

@@ -110,3 +110,19 @@ updated_date: '2027-01-01'
 
 #### `P2`. 외부 의존성 `0`개 순수 코어 · `Decimal` 결정론 · Python 3.14 단일 런타임
 - **검증**: `tests/unit/test_domain_policies.py`, `.tool-versions` (`3.14.11`), `Dockerfile` (`python:3.14-slim-bookworm`)
+
+## 5. 개별 수직 슬라이스 문서 목록 (`catalog.json` 정본)
+
+| 슬라이스 문서 | 관점 | 커버리지 |
+| :--- | :---: | :--- |
+| [B1. 7종 결정론적 파일 파싱 · 가견적 · 다중 파일 비교 · 실적 차이](b1-parsers-estimation-and-variance.md) | `business` | `6`경로 · `5`파일 · `9`UC |
+| [B2. 전사 36종 지출 분류(OPEX/CAPEX) · P0/P1 다중 선택 배낭 최적화](b2-taxonomy-and-knapsack-budget.md) | `business` | `3`경로 · `3`파일 · `9`UC |
+| [B3. 호텔 월간 운영(USALI 12판 · 2027 기준 팩) · 실내건축 일위대가](b3-hotel-operations-and-remodeling.md) | `business` | `3`경로 · `4`파일 · `9`UC |
+| [B4. 전 품목 커머스(반려동물 CM-09 · 웰니스 CM-10) · 연계 장소 8군 × 4속성 번들](b4-commerce-pet-wellness-and-venues.md) | `business` | `4`경로 · `3`파일 · `11`UC |
+| [B5. 현장 노무·시설·인허가/조례 · 자금·가치평가·한국 5대 세목·인수실사·감사원장](b5-enterprise-hr-facility-permit-finance-tax-dd.md) | `business` | `8`경로 · `7`파일 · `7`UC |
+| [R1. FastAPI 5단계 입구 방어선 · 로컬 SQLite 3 (v2) · OpenAPI 3.1 계약](r1-fastapi-defense-sqlite-and-openapi.md) | `runtime_data` | `5`경로 · `5`파일 · `4`UC |
+| [R2. 5대 역할별 로컬 웹 워크스페이스 (/hub·/shop·/ops·/partner·/audit) · Chrome E2E](r2-role-workspaces-and-chrome-e2e.md) | `runtime_data` | `5`경로 · `8`파일 · `4`UC |
+| [O1. 무우회 CI · Code-as-SSOT 양방향 잠금 · 보안 · 정형 검증 게이트](o1-ci-ssot-security-and-formal-gates.md) | `operations_cicd` | `0`경로 · `6`파일 · `4`UC |
+| [O2. 로컬 전용 런처 · Tier 0 $10 비용 가드 · 이중 서명 태그 롤백](o2-terraform-cost-guard-and-dual-tag-rollback.md) | `operations_cicd` | `0`경로 · `5`파일 · `4`UC |
+| [P1. 15개 국가 전문자격사 면책 · 개인정보·고영향 AI HTTP 422 비반사 차단](p1-compliance-privacy-and-regulated-professions.md) | `cross_cutting_policies` | `1`경로 · `3`파일 · `3`UC |
+| [P2. 외부 의존성 0개 순수 코어 · Decimal 결정론 · Python 3.14 단일 런타임](p2-pure-core-determinism-and-python314.md) | `cross_cutting_policies` | `0`경로 · `4`파일 · `3`UC |

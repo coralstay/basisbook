@@ -74,11 +74,13 @@ flowchart LR
 
 | 문서 | 다루는 범위 |
 | :--- | :--- |
-| [ADR-0001](docs/adr/0001-architecture-and-control-layers.md) | 12계층 아키텍처, `Temporal`-`LangGraph` 경계, 결정적 수치 계산 분리, Google AI Ultra 크레딧 연동 |
-| [00. 전체 파일 의존성 역추적 해부도](docs/anatomy/00_full_dependency_blueprint.md) | 1차 -> 2차 -> 3차 학습 순서와 파일 매핑 |
-| [01. 순수 도메인 모델 · 정책 · 14개 포트](docs/anatomy/01_core_numeric_policies_and_ports.md) | 줄 번호 역추적, 1줄 파괴 반증 실험, 자가 점검 문항 5선 |
-| [기술 스택 추적 허브](docs/tech-stack/README.md) | `pyproject.toml` 역방향 커버리지 5개 영역 20항목 추적 |
-| [표준 실측 리포트](docs/docsync/VERIFICATION.md) | 원시 JUnit XML · `ruff` · `gitleaks` · `source-header` SHA-256 검증 원장 |
+| [START HERE (업무별 플레이북)](START_HERE.md) · [상세 운영·비용 가이드](docs/GUIDE.md) | 6대 업무 유형별 체크리스트, 완료 게이트(DoD), 로컬 SQLite·Tier 0 비용 구조, 마일스톤 `M1~M5` |
+| [ADR-0002](docs/adr/0002-master-decisions-and-v3-architecture.md) · [ADR-0001](docs/adr/0001-architecture-and-control-layers.md) | 마스터 의사결정(`D01~D32`), 12계층 아키텍처, 15개 전문업역 경계, 결정적 수치 계산 분리 |
+| [로컬 SQLite 3 영속 저장 전략](docs/specs/LOCAL_PERSISTENCE_AND_STORAGE_STRATEGY.md) · [OpenAPI 3.1 계약](contracts/openapi/basisbook-v1.openapi.json) | `SQLite 3` WAL `v1->v2` · 해시 체인 · 백업/복원 및 FastAPI 55경로 하위 호환성 Diff 계약 |
+| [서버리스 배포 전략](docs/specs/DEPLOYMENT_STRATEGY.md) · [CI/CD 가이드](docs/runbooks/cicd-and-code-review.md) · [장애 대응 런북](docs/runbooks/incident-response.md) | 이중 서명 태그 롤백(`app-prod`/`infra-prod`), 무우회 CI, 6대 장애 복구 및 [사후 회고 절차](docs/postmortems/PROCEDURE.md) |
+| [OWASP · STRIDE 보안 감사](docs/security/owasp-audit-report.md) · [피트니스 함수](docs/specs/fitness-functions/README.md) · [수직 슬라이스 11종](docs/specs/slices/README.md) | 입구 5단계 방어선, 15종 아키텍처 피트니스 함수, 5대 독자 진입 경로 및 11개 개별 슬라이스 |
+| [코드베이스 해부 6장](docs/anatomy/00_full_dependency_blueprint.md) · [기술 스택 4축 허브](docs/tech-stack/README.md) | 순수 코어·파서·SQLite/웹·적대적 반증 20선·복원 24문항 및 `Why/Where/How/Limit` 기술 추적 |
+| [표준 실측 리포트](docs/docsync/VERIFICATION.md) · [주간 운영 리포트](docs/ops-reports/OPS_REPORT.md) · [주간 코드 리뷰](docs/reviews/LATEST.md) | 원시 산출물 `SHA-256` 재파싱 원장, 로컬/유휴 클라우드 운영 스냅샷, 주간 리뷰 포인터 |
 
 ## 5. 적용 경계 및 라이선스
 

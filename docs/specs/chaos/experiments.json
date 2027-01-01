@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "standard": "Chaos Toolkit Open API Experiment Specification (adapted for basisbook)",
+  "blast_radius_guard": {
+    "prod_write_forbidden": true,
+    "allowed_environments": [
+      "local-ephemeral",
+      "ci-ephemeral"
+    ],
+    "max_duration_seconds": 120
+  },
+  "experiments": [
+    {
+      "id": "CHAOS-DB-01",
+      "domain": "storage-dr",
+      "title": "Corrupted SQLite backup and tampered audit hash chain fail-closed rejection",
+      "description": "Inject corrupted SQLite bytes and a modified audit hash row into restore_from_backup and verify fail-closed rejection without harming the live DB.",
+      "tags": ["storage", "sqlite", "dr", "hash-chain"],
+      "contributions": {"reliability": "high", "security": "high"},
+      "controls": [{"name": "blast_radius_guard", "provider": {"type": "python", "module": "scripts.run_chaos_suite"}}],
+      "steady-state-hypothesis": {
+        "title": "Live SQLite DB passes PRAGMA integrity_check and audit hash chain remains valid",
+        "probes": [{"name": "sqlite_chain_valid", "type": "probe", "tolerance": true}]
+      },
+      "method": [{"type": "action", "name": "inject_tampered_sqlite_backup", "target": "tests/unit/test_local_sqlite_storage.py"}],
+      "rollbacks": [{"type": "action", "name": "cleanup_temp_sqlite_workspace"}]
+    },
+    {
+      "id": "CHAOS-DB-02",
+      "domain": "storage-dr",
+      "title": "Legacy v1 SQLite database idempotent upgrade to v2 without data loss",
+      "description": "Create a legacy v1 SQLite database and verify v1->v2 migration preserves all historical runs and hash entries.",
+      "tags": ["storage", "migration", "sqlite"],
+      "contributions": {"reliability": "high"},
+      "controls": [{"name": "blast_radius_guard", "provider": {"type": "python", "module": "scripts.run_chaos_suite"}}],
+      "steady-state-hypothesis": {
+        "title": "Schema version equals 2 and historical calculation runs are preserved",
+        "probes": [{"name": "schema_version_v2", "type": "probe", "tolerance": 2}]
+      },
+      "method": [{"type": "action", "name": "upgrade_legacy_v1_database", "target": "tests/unit/test_local_sqlite_storage.py"}],
+      "rollbacks": [{"type": "action", "name": "cleanup_temp_sqlite_workspace"}]
+    },
+    {
+      "id": "CHAOS-DB-03",
+      "domain": "storage-dr",
+      "title": "Expired reference pack detection and fail-closed audit alert",
+      "description": "Inject an expired reference pack effective_to date and verify ref-packs audit detects expiration deterministically.",
+      "tags": ["ref-packs", "governance"],
+      "contributions": {"reliability": "medium", "compliance": "high"},
+      "controls": [{"name": "blast_radius_guard", "provider": {"type": "python", "module": "scripts.run_chaos_suite"}}],
+      "steady-state-hypothesis": {
+        "title": "Expired reference packs are flagged as EXPIRED and never silently treated as active",
+        "probes": [{"name": "expired_pack_flagged", "type": "probe", "tolerance": true}]
+      },
+      "method": [{"type": "action", "name": "inject_expired_reference_pack", "target": "tests/unit/test_stage1_ops_and_analytics.py"}],
+      "rollbacks": [{"type": "action", "name": "cleanup_temp_sqlite_workspace"}]
+    },
+    {
+      "id": "CHAOS-DOM-01",
+      "domain": "domain-determinism",
+      "title": "Cross-currency, period mismatch, and hallucinated claim rejection",
+      "description": "Inject mismatched KRW/USD facts and altered claim digits to verify Decimal policy and claim verifier fail closed.",
+      "tags": ["decimal", "determinism", "verification"],
+      "contributions": {"accuracy": "high"},
+      "controls": [{"name": "blast_radius_guard", "provider": {"type": "python", "module": "scripts.run_chaos_suite"}}],
+      "steady-state-hypothesis": {
+        "title": "Zero unverified claims or incomparable facts pass verification",
+        "probes": [{"name": "hallucination_pass_count", "type": "probe", "tolerance": 0}]
+      },
+      "method": [{"type": "action", "name": "inject_mismatched_facts_and_claims", "target": "tests/unit/test_domain_policies.py"}],
+      "rollbacks": [{"type": "action", "name": "noop_pure_core_rollback"}]
+    },
+    {
+      "id": "CHAOS-DOM-02",
+      "domain": "domain-determinism",
+      "title": "Exhaustive 4,096 venue combination and formal Alloy/TLA+/Z3 counterexample search",
+      "description": "Run exhaustive venue combinations and formal invariants to confirm zero counterexamples.",
+      "tags": ["formal", "alloy", "tla", "z3"],
+      "contributions": {"accuracy": "high", "compliance": "high"},
+      "controls": [{"name": "blast_radius_guard", "provider": {"type": "python", "module": "scripts.run_chaos_suite"}}],
+      "steady-state-hypothesis": {
+        "title": "All formal specifications return 0 counterexamples",
+        "probes": [{"name": "formal_counterexamples", "type": "probe", "tolerance": 0}]
+      },
+      "method": [{"type": "action", "name": "verify_commerce_4096_and_formal", "target": "tests/unit/test_commerce_and_venue_engine.py"}],
+      "rollbacks": [{"type": "action", "name": "noop_pure_core_rollback"}]
+    },
+    {
+      "id": "CHAOS-DOM-03",
+      "domain": "domain-determinism",
+      "title": "Forbidden PDF, XML, HTML, and binary format upload rejection",
+      "description": "Inject PDF magic bytes and forbidden extensions to verify fail-closed UnsupportedDocumentFormatError.",
+      "tags": ["ingestion", "security", "pdf-block"],
+      "contributions": {"security": "high", "accuracy": "high"},
+      "controls": [{"name": "blast_radius_guard", "provider": {"type": "python", "module": "scripts.run_chaos_suite"}}],
+      "steady-state-hypothesis": {
+        "title": "Only the 7 allowed text/structured formats are accepted",
+        "probes": [{"name": "pdf_accepted_count", "type": "probe", "tolerance": 0}]
+      },
+      "method": [{"type": "action", "name": "inject_forbidden_pdf_and_xml", "target": "tests/unit/test_input_format_and_parsers.py"}],
+      "rollbacks": [{"type": "action", "name": "noop_pure_core_rollback"}]
+    },
+    {
+      "id": "CHAOS-SEC-01",
+      "domain": "security-overload",
+      "title": "Non-echoing HTTP 422 block on PII, credit data, and high-impact AI inputs",
+      "description": "Inject synthetic Korean RRN patterns and high-impact AI loan/hiring prompts to verify HTTP 422 without echoing secrets.",
+      "tags": ["pii", "ai-act", "compliance", "security"],
+      "contributions": {"security": "high", "compliance": "high"},
+      "controls": [{"name": "blast_radius_guard", "provider": {"type": "python", "module": "scripts.run_chaos_suite"}}],
+      "steady-state-hypothesis": {
+        "title": "PII and high-impact AI payloads receive HTTP 422 with zero echoed tokens",
+        "probes": [{"name": "pii_echo_count", "type": "probe", "tolerance": 0}]
+      },
+      "method": [{"type": "action", "name": "inject_synthetic_pii_and_high_impact_ai", "target": "tests/unit/test_privacy_and_compliance.py"}],
+      "rollbacks": [{"type": "action", "name": "noop_pure_core_rollback"}]
+    },
+    {
+      "id": "CHAOS-SEC-02",
+      "domain": "security-overload",
+      "title": "Token-bucket rate limit burst exhaustion (429) and LRU IP memory DoS bound",
+      "description": "Flood >10,000 synthetic source IPs and burst compute requests to verify bounded memory and HTTP 429 Retry-After.",
+      "tags": ["rate-limit", "dos", "overload"],
+      "contributions": {"availability": "high", "security": "high"},
+      "controls": [{"name": "blast_radius_guard", "provider": {"type": "python", "module": "scripts.run_chaos_suite"}}],
+      "steady-state-hypothesis": {
+        "title": "Tracked IP map never exceeds configured LRU bound and returns HTTP 429 on exhaustion",
+        "probes": [{"name": "lru_bound_respected", "type": "probe", "tolerance": true}]
+      },
+      "method": [{"type": "action", "name": "inject_ip_flood_and_burst_exhaustion", "target": "tests/unit/test_api_security.py"}],
+      "rollbacks": [{"type": "action", "name": "noop_pure_core_rollback"}]
+    },
+    {
+      "id": "CHAOS-SEC-03",
+      "domain": "security-overload",
+      "title": "Static web XSS sink, external CDN, and Mermaid SVG foreignObject rejection",
+      "description": "Inject forbidden innerHTML, external CDN links, home paths, and unsafe SVG tags into static site and bundle auditors.",
+      "tags": ["owasp-asvs", "csp", "static-web"],
+      "contributions": {"security": "high"},
+      "controls": [{"name": "blast_radius_guard", "provider": {"type": "python", "module": "scripts.run_chaos_suite"}}],
+      "steady-state-hypothesis": {
+        "title": "Static HTML, JS, CSS, SVG, and bundle budget auditors reject all injected violations",
+        "probes": [{"name": "unsafe_static_pass_count", "type": "probe", "tolerance": 0}]
+      },
+      "method": [{"type": "action", "name": "inject_unsafe_web_sinks_and_cdn", "target": "scripts/test_web_bundle_budget.py"}],
+      "rollbacks": [{"type": "action", "name": "noop_pure_core_rollback"}]
+    },
+    {
+      "id": "CHAOS-OPS-01",
+      "domain": "ops-supply-chain",
+      "title": "OpenAPI 3.1 breaking contract regression detection",
+      "description": "Inject required request field additions and response field removals into OpenAPI 3.1 diff gate.",
+      "tags": ["openapi", "contract", "api-compat"],
+      "contributions": {"reliability": "high"},
+      "controls": [{"name": "blast_radius_guard", "provider": {"type": "python", "module": "scripts.run_chaos_suite"}}],
+      "steady-state-hypothesis": {
+        "title": "All non-allowlisted breaking contract changes fail the compatibility gate",
+        "probes": [{"name": "breaking_change_missed_count", "type": "probe", "tolerance": 0}]
+      },
+      "method": [{"type": "action", "name": "inject_openapi_breaking_diff", "target": "scripts/test_openapi_contracts.py"}],
+      "rollbacks": [{"type": "action", "name": "noop_pure_core_rollback"}]
+    },
+    {
+      "id": "CHAOS-OPS-02",
+      "domain": "ops-supply-chain",
+      "title": "Terraform $10 cost guardrail breach and protected resource deletion rejection",
+      "description": "Inject min_instance_count=1 and protected-resource destroy plans into cost and plan-safety gates.",
+      "tags": ["terraform", "finops", "rollback"],
+      "contributions": {"cost": "high", "reliability": "high"},
+      "controls": [{"name": "blast_radius_guard", "provider": {"type": "python", "module": "scripts.run_chaos_suite"}}],
+      "steady-state-hypothesis": {
+        "title": "Cost breaches and unsafe Terraform destroy plans are blocked offline",
+        "probes": [{"name": "unsafe_plan_pass_count", "type": "probe", "tolerance": 0}]
+      },
+      "method": [{"type": "action", "name": "inject_cost_and_plan_safety_faults", "target": "scripts/test_ops_and_rollback.py"}],
+      "rollbacks": [{"type": "action", "name": "noop_pure_core_rollback"}]
+    },
+    {
+      "id": "CHAOS-OPS-03",
+      "domain": "ops-supply-chain",
+      "title": "MIT LICENSE tamper, copyleft runtime dependency, and cross-tag rollback rejection",
+      "description": "Inject tampered LICENSE text, AGPL runtime SBOM component, and infra-prod tag into app rollback CLI.",
+      "tags": ["license", "supply-chain", "rollback"],
+      "contributions": {"security": "high", "compliance": "high"},
+      "controls": [{"name": "blast_radius_guard", "provider": {"type": "python", "module": "scripts.run_chaos_suite"}}],
+      "steady-state-hypothesis": {
+        "title": "Tampered license, denied SPDX licenses, and cross-namespace tags are rejected",
+        "probes": [{"name": "supply_chain_bypass_count", "type": "probe", "tolerance": 0}]
+      },
+      "method": [{"type": "action", "name": "inject_license_and_tag_faults", "target": "scripts/test_ops_and_rollback.py"}],
+      "rollbacks": [{"type": "action", "name": "noop_pure_core_rollback"}]
+    }
+  ]
+}

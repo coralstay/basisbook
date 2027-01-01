@@ -4,24 +4,22 @@
   "project_type": "web_service",
   "mode": "service",
   "documents": {
-    "architecture": "docs/adr/0001-architecture-and-control-layers.md",
+    "architecture": "docs/adr/0002-master-decisions-and-v3-architecture.md",
+    "database": "docs/specs/LOCAL_PERSISTENCE_AND_STORAGE_STRATEGY.md",
+    "api": "contracts/openapi/basisbook-v1.openapi.json",
+    "deployment": "docs/specs/DEPLOYMENT_STRATEGY.md",
+    "cicd": "docs/runbooks/cicd-and-code-review.md",
+    "runbook": "docs/runbooks/incident-response.md",
+    "security": "docs/security/owasp-audit-report.md",
     "tech_stack": "docs/tech-stack/README.md",
     "docs_index": "docs/README.md",
     "verification": "docs/docsync/VERIFICATION.md",
+    "ops_report": "docs/ops-reports/OPS_REPORT.md",
+    "weekly_review": "docs/reviews/LATEST.md",
     "references": "references/README.md"
   },
-  "not_applicable": {
-    "database": "1~2단계 PostgreSQL numeric_facts 스키마 및 Alembic 마이그레이션 작성 시 추가 예정",
-    "api": "3단계 FastAPI 서버 및 OpenAPI 3.1 계약 생성 시 추가 예정",
-    "deployment": "3~4단계 자체 호스팅 컨테이너 배포 구성 완료 시 추가 예정",
-    "cicd": "0단계 단일 ci.yml · pages.yml만 운영하며 확장 시 별도 가이드 추가 예정",
-    "runbook": "라이브 서비스 운영 전 단계로 장애 런북은 3단계 이후 작성 예정",
-    "security": "독립 보안 감사 문서는 2~3단계 어댑터·샌드박스 구현 후 작성 예정",
-    "ops_report": "라이브 배포 전 단계로 주간 운영 리포트는 미적용",
-    "weekly_review": "초기 구축 단계로 주간 코드 리뷰 누적 인덱스는 추후 활성화 예정"
-  },
   "readme_format": {
-    "files": ["README.md", "docs/README.md"],
+    "files": ["README.md", "docs/README.md", "docs/GUIDE.md"],
     "check_summary_card": true,
     "check_sections": true,
     "forbid_heading_emoji": true,
@@ -33,6 +31,11 @@
   "facts_output": "docs/docsync/facts.v1.json",
   "evidence_output": "docs/docsync/evidence.v1.json",
   "verification_doc": "docs/docsync/VERIFICATION.md",
+  "legacy_dir": "docs/.legacy",
+  "legacy_sources": [
+    "docs/reports/VERIFICATION_REPORT.md",
+    "docs/ops-reports/OPS_REPORT.md"
+  ],
   "raw_collectors": [
     {
       "id": "unit_tests",
@@ -79,6 +82,23 @@
         "verification.summary": {
           "kind": "block",
           "template": "> **표준 문서일치 요약 (`docsync v2`)**: 종합 판정 **`{overall_status}`** · `단위 테스트 {snapshots.unit_tests.metrics.passed}/{snapshots.unit_tests.metrics.tests}` (`{snapshots.unit_tests.metrics.suites} 스위트`) · `커버리지 줄 {snapshots.coverage.metrics.line_percent}% / 분기 {snapshots.coverage.metrics.branch_percent}%` · `ruff 위반 {snapshots.ruff_lint.metrics.violations}건` · `gitleaks 유출 {snapshots.gitleaks.metrics.findings}건` · `source-header 종료 코드 {snapshots.source_header.metrics.exit_code}` — [표준 실측 리포트](docs/docsync/VERIFICATION.md)"
+        }
+      }
+    },
+    {
+      "file": "docs/GUIDE.md",
+      "bindings": {
+        "guide.tests_snapshot": {
+          "kind": "inline",
+          "template": "`{snapshots.unit_tests.metrics.passed}/{snapshots.unit_tests.metrics.tests}` 통과"
+        },
+        "guide.coverage_snapshot": {
+          "kind": "inline",
+          "template": "줄 `{snapshots.coverage.metrics.line_percent}%`·분기 `{snapshots.coverage.metrics.branch_percent}%` (`>= 80%`)"
+        },
+        "guide.ruff_snapshot": {
+          "kind": "inline",
+          "template": "`ruff {snapshots.ruff_lint.metrics.violations}건`"
         }
       }
     }

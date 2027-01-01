@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "repository": "coralstay/basisbook",
+  "reader_personas": [
+    {
+      "id": "backend-domain",
+      "title": "신규 백엔드 · 도메인 개발자",
+      "badge": "5분 코드 진입",
+      "goal": "순수 표준 라이브러리 코어, 7종 파서, 가견적·배낭·호텔·커머스 엔진, SQLite 3 영속 저장, FastAPI 5단계 미들웨어까지 핵심 경로를 파악한다.",
+      "recommended_slices": ["B1", "B2", "B4", "R1", "R2", "P2"]
+    },
+    {
+      "id": "commerce-md-partner",
+      "title": "상품 기획(MD) · 커머스 · 파트너 담당자",
+      "badge": "10군 상품 · 8군 장소",
+      "goal": "일반 소비재·반려동물(CM-09)·웰니스(CM-10)와 8대 연계 장소의 원가·마진·K-IFRS 1115 매출 인식·우천 대체 차단 경계를 확인한다.",
+      "recommended_slices": ["B4", "B3", "R2", "P1"]
+    },
+    {
+      "id": "finance-audit-pro",
+      "title": "재무 · 보안 · 15개 국가 전문자격사 리뷰어",
+      "badge": "법규 · 감사 증적",
+      "goal": "15개 업역 면책 봉투, 개인정보·고영향 AI HTTP 422 비반사 차단, 비식별 SHA-256 해시 원장 및 Alloy/TLA+/Z3 정형 증명을 점검한다.",
+      "recommended_slices": ["P1", "B5", "R1", "R2", "O1"]
+    },
+    {
+      "id": "ops-sre-release",
+      "title": "운영 · SRE · 릴리스 담당자",
+      "badge": "CI/CD · $0/$10 가드",
+      "goal": "무우회 CI, OpenAPI 3.1 호환·번들 예산·Headless Chrome E2E, 로컬 SQLite 백업·복원, 이중 태그 롤백 및 $10 비용 가드레일을 파악한다.",
+      "recommended_slices": ["O1", "O2", "R1", "P2"]
+    },
+    {
+      "id": "ai-agent-router",
+      "title": "AI 코딩 에이전트 컨텍스트 라우터",
+      "badge": "최소 문맥 직행",
+      "goal": "전체 문서를 읽지 않고 수정 대상 도메인·API·워크플로가 속한 1~2개 수직 슬라이스 정본과 검증 명령으로 직행한다.",
+      "recommended_slices": ["R1", "B1", "B4", "B5", "O1", "O2"]
+    }
+  ],
+  "actors": [
+    {
+      "id": "ops-procurement",
+      "code": "A01~A05",
+      "name": "일상 운영 · 조달 · 매출 (A01~A05)",
+      "token": "ROLE_OPS_PROCUREMENT",
+      "auth_boundary": "로컬 127.0.0.1 / 선택 Bearer + HTTP 428 사전 고지",
+      "summary": "구매·자재(A01), 총지배인·결재자(A02), 식음·연회·OTA(A03), 컨시어지·제휴(A04), 사무·IT·FinOps(A05).",
+      "slices": ["B1", "B2", "B3", "B5", "R2"]
+    },
+    {
+      "id": "field-facility",
+      "code": "A06~A08",
+      "name": "현장 인력 · 시설 · 건축 (A06~A08)",
+      "token": "ROLE_FIELD_FACILITY",
+      "auth_boundary": "로컬 127.0.0.1 / 동적 2027 SQLite 기준 팩 주입",
+      "summary": "인사·노무(A06), 시설관리·법정안전(A07), 신축·리모델링·인허가·조례(A08).",
+      "slices": ["B2", "B3", "B5", "P2"]
+    },
+    {
+      "id": "finance-owner",
+      "code": "A09~A10",
+      "name": "자금 · 투자 · 세무 · 회계 (A09~A10)",
+      "token": "ROLE_FINANCE_TREASURY",
+      "auth_boundary": "Decimal 결정론 + K-IFRS 1115 + 15개 업역 면책",
+      "summary": "자금·보험·리스·관광기금(A09), 소유주·가치평가·한국 5대 세목·인수실사(A10).",
+      "slices": ["B4", "B5", "P1", "P2"]
+    },
+    {
+      "id": "audit-professionals",
+      "code": "A11~A12",
+      "name": "보안 · 감사 · 15개 국가 전문자격사 (A11~A12)",
+      "token": "ROLE_AUDIT_COMPLIANCE",
+      "auth_boundary": "HTTP 422 비반사 차단 + 비식별 SHA-256 체인 원장",
+      "summary": "내부 보안·개인정보 감사자(A11), 15개 법정 업역 외부 전문가 최종 검토자(A12).",
+      "slices": ["R1", "R2", "P1", "B5"]
+    },
+    {
+      "id": "commerce-consumers",
+      "code": "A15~A17",
+      "name": "일반 소비자 · MD · 연계 장소 파트너 (A15~A17)",
+      "token": "ROLE_COMMERCE_PARTNER",
+      "auth_boundary": "/shop·/ops·/partner 역할 분리 (원가 비노출)",
+      "summary": "일반 소비자·반려인·웰니스 고객(A15), 전 품목 MD·소싱(A16), 연계 장소 파트너(A17).",
+      "slices": ["B4", "R1", "R2", "P1"]
+    },
+    {
+      "id": "platform-ops-sre",
+      "code": "A13~A14",
+      "name": "기준 데이터 · 플랫폼 SRE 운영자 (A13~A14)",
+      "token": "ROLE_PLATFORM_SRE",
+      "auth_boundary": "서명 커밋(-S) · 무우회 규칙셋 · WIF 3계정 최소 권한",
+      "summary": "외곽 사전 정제·기준 팩·저작권 4등급 운영(A13), CI/CD·롤백·비용·거버넌스 운영(A14).",
+      "slices": ["O1", "O2", "P2"]
+    }
+  ],
+  "viewpoints": [
+    {"id": "business", "label": "1. 비즈니스 도메인 (B1~B5)"},
+    {"id": "runtime_data", "label": "2. 런타임 · SQLite · 웹 UI (R1~R2)"},
+    {"id": "operations_cicd", "label": "3. 운영 · CI/CD · 롤백 (O1~O2)"},
+    {"id": "cross_cutting_policies", "label": "4. 법규 · 순수 코어 정책 (P1~P2)"}
+  ],
+  "slices": [
+    {
+      "id": "B1",
+      "slug": "b1-parsers-estimation-and-variance",
+      "filename": "b1-parsers-estimation-and-variance.md",
+      "viewpoint": "business",
+      "title": "B1. 7종 결정론적 파일 파싱 · 가견적 · 다중 파일 비교 · 실적 차이",
+      "summary": "PDF·바이너리·XML·HTML을 입구에서 차단하고 CSV/TSV·JSON/JSONL/YAML·MD/TXT 7종 파일에서 좌표를 보존해 4종 단가 전략·Decimal 적산·사실 비교·주장 검증을 수행한다.",
+      "actors": ["A01~A05", "A11~A12"],
+      "use_cases": ["UC-01", "UC-02", "UC-03", "UC-04", "UC-05", "UC-11", "UC-15", "UC-31", "UC-55"],
+      "routes": ["/api/v1/formats/validate", "/api/v1/estimates/from-file", "/api/v1/estimates/compare-files", "/api/v1/facts/compare", "/api/v1/claims/verify", "/api/v1/estimates/variance"],
+      "code_files": [
+        "src/basisbook/domain/policies/input_format_policy.py",
+        "src/basisbook/domain/ingestion/deterministic_parsers.py",
+        "src/basisbook/domain/estimation/engine.py",
+        "src/basisbook/domain/policies/comparison_policy.py",
+        "src/basisbook/domain/policies/claim_verification_policy.py"
+      ],
+      "formal_checks": ["Z3:VatRoundTrip", "test_input_format_and_parsers.py", "test_estimation_engine.py"],
+      "flow_steps": ["7종 파일 검증(PDF 422 차단)", "SHA-256 · SourceLocation 파싱", "부가세·단위·환율 정규화", "4종 단가 채택 · Decimal 적산", "주장-근거 1:1 검증 · 마크다운 출력"],
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_input_format_and_parsers.py tests/unit/test_estimation_engine.py -v"
+    },
+    {
+      "id": "B2",
+      "slug": "b2-taxonomy-and-knapsack-budget",
+      "filename": "b2-taxonomy-and-knapsack-budget.md",
+      "viewpoint": "business",
+      "title": "B2. 전사 36종 지출 분류(OPEX/CAPEX) · P0/P1 다중 선택 배낭 최적화",
+      "summary": "호텔·사무/IT·액티비티·금융(OPEX 26종)과 실내건축 10대 공종(CAPEX)을 분리하고 증빙 없는 P0 요청을 자동 강등한 뒤 다중 선택 배낭 DP로 전역 최적 예산을 도출한다.",
+      "actors": ["A01~A05", "A06~A08"],
+      "use_cases": ["UC-06", "UC-07", "UC-08", "UC-16", "UC-17", "UC-34", "UC-38", "UC-39", "UC-40"],
+      "routes": ["/api/v1/taxonomy/catalog", "/api/v1/procurement/classify", "/api/v1/budget/optimize"],
+      "code_files": [
+        "src/basisbook/domain/expenditure_taxonomy/catalog.py",
+        "src/basisbook/domain/expenditure_taxonomy/classifier.py",
+        "src/basisbook/domain/budget_optimizer/optimizer.py"
+      ],
+      "formal_checks": ["Brute-Force MCKP Global Optimum Parity", "test_expenditure_taxonomy.py"],
+      "flow_steps": ["구매 요청 수신", "36종 사전 OPEX/CAPEX 분리", "P0 증빙 심사 · 미증빙 P1 강등", "P0 바닥 예산 선배정", "잔여 예산 다중 선택 배낭 DP 최적화"],
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_expenditure_taxonomy.py tests/unit/test_hotel_budget_and_remodeling.py -v"
+    },
+    {
+      "id": "B3",
+      "slug": "b3-hotel-operations-and-remodeling",
+      "filename": "b3-hotel-operations-and-remodeling.md",
+      "viewpoint": "business",
+      "title": "B3. 호텔 월간 운영(USALI 12판 · 2027 기준 팩) · 실내건축 일위대가",
+      "summary": "USALI 12판 기준 월간 호텔 운영 가견적, 동적 SQLite 4대보험 요율 주입, 야간 50% 가산, 린넨 3~5 PAR, 등급보류·레지오넬라 감사 및 리모델링 일위대가를 산출한다.",
+      "actors": ["A01~A05", "A06~A08"],
+      "use_cases": ["UC-09", "UC-10", "UC-13", "UC-14", "UC-32", "UC-33", "UC-35", "UC-36", "UC-37"],
+      "routes": ["/api/v1/hotel/operations/estimate", "/api/v1/hotel/operations/stabilized-noi", "/api/v1/remodeling/overhead-and-license-audit"],
+      "code_files": [
+        "src/basisbook/domain/hotel_operations/engine.py",
+        "src/basisbook/domain/hotel_operations/standards_2026.py",
+        "src/basisbook/domain/remodeling/composite_unit_price.py",
+        "src/basisbook/domain/remodeling/korea_public_rates.py"
+      ],
+      "formal_checks": ["test_hotel_operations_engine.py", "test_hotel_budget_and_remodeling.py"],
+      "flow_steps": ["활성 SQLite 기준 팩 조회", "최저임금·4대보험·야간 50% 산출", "USALI 12판 부서별 손익 집계", "등급보류·레지오넬라 P0 경보", "리모델링 일위대가·휴업 기회비용 산출"],
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_hotel_operations_engine.py -v"
+    },
+    {
+      "id": "B4",
+      "slug": "b4-commerce-pet-wellness-and-venues",
+      "filename": "b4-commerce-pet-wellness-and-venues.md",
+      "viewpoint": "business",
+      "title": "B4. 전 품목 커머스(반려동물 CM-09 · 웰니스 CM-10) · 연계 장소 8군 × 4속성 번들",
+      "summary": "화장품·의류·음료·주류·케이크·반려동물·웰니스 10군 상품과 연계 장소 8군 × 4속성의 K-IFRS 1115 매출 인식, 동물용 의약품·의료 표방·비전통주 배송·우천 대체 차단을 판정한다.",
+      "actors": ["A15~A17", "A09~A10"],
+      "use_cases": ["UC-12", "UC-56", "UC-57", "UC-58", "UC-59", "UC-60", "UC-61", "UC-62", "UC-63", "UC-64", "UC-65"],
+      "routes": ["/api/v1/commerce/catalog", "/api/v1/commerce/merchandise/estimate", "/api/v1/commerce/bundle/estimate", "/api/v1/partners/supplier-compare"],
+      "code_files": [
+        "src/basisbook/domain/commerce/catalog.py",
+        "src/basisbook/domain/commerce/engine.py",
+        "src/basisbook/domain/partner_packages/engine.py"
+      ],
+      "formal_checks": ["Alloy 6 (9/9 UNSAT + 1/1 SAT)", "TLA+ TLC (1,600 states)", "Z3 (AgentConservation/LandedCost)", "4,096 Exhaustive Matrix"],
+      "flow_steps": ["상품 10군·장소 8군 입력", "주류·동물약·의료표방 Fail-Closed", "실외 기상·우천 대체 검증", "K-IFRS 1115 본인/대리인 정산", "고객 번들·파트너 지급액 산출"],
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_commerce_and_venue_engine.py -v"
+    },
+    {
+      "id": "B5",
+      "slug": "b5-enterprise-hr-facility-permit-finance-tax-dd",
+      "filename": "b5-enterprise-hr-facility-permit-finance-tax-dd.md",
+      "viewpoint": "business",
+      "title": "B5. 현장 노무·시설·인허가/조례 · 자금·가치평가·한국 5대 세목·인수실사·감사원장",
+      "summary": "2026~33 연금·통상임금, 6대 법정안전·ISO 55001, 신축/리모델링 인허가·동적 지자체 조례, 보험·관광기금, 9종 가치평가, 한국 5대 세목·K-IFRS 8종 브리지, 인수실사 및 감사 원장을 통합 제공한다.",
+      "actors": ["A06~A08", "A09~A10", "A11~A12"],
+      "use_cases": ["UC-18", "UC-26", "UC-41", "UC-48", "UC-50", "UC-52", "UC-54"],
+      "routes": ["/api/v1/labor/payroll-projection", "/api/v1/facility/lifecycle-cost", "/api/v1/permitting/regional-ordinance", "/api/v1/treasury/tourism-fund", "/api/v1/valuation/simulate", "/api/v1/tax/five-taxes", "/api/v1/acquisition/due-diligence", "/api/v1/audit/evidence-hashes"],
+      "code_files": [
+        "src/basisbook/domain/labor_hr_kr/payroll.py",
+        "src/basisbook/domain/facility_mgmt/engine.py",
+        "src/basisbook/domain/remodeling_permit/ordinance_and_audit.py",
+        "src/basisbook/domain/valuation/engine.py",
+        "src/basisbook/domain/tax_accounting_kr/taxes.py",
+        "src/basisbook/domain/acquisition_dd/engine.py",
+        "src/basisbook/domain/audit_ledger/ledger.py"
+      ],
+      "formal_checks": ["Z3 (RefinancingTripleConstraint/MinimumTaxGate/TourismFundCapSplit)", "test_stage2_field_domains.py", "test_stage3_finance_and_audit.py"],
+      "flow_steps": ["도메인별 2027 기준 팩 로드", "노무·시설·인허가·조례 산출", "자금·가치평가·5대 세목·K-IFRS 계산", "인수실사 종합 패키지 집계", "비식별 SHA-256 감사 해시 원장 기록"],
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_stage2_field_domains.py tests/unit/test_stage3_finance_and_audit.py -v"
+    },
+    {
+      "id": "R1",
+      "slug": "r1-fastapi-defense-sqlite-and-openapi",
+      "filename": "r1-fastapi-defense-sqlite-and-openapi.md",
+      "viewpoint": "runtime_data",
+      "title": "R1. FastAPI 5단계 입구 방어선 · 로컬 SQLite 3 (v2) · OpenAPI 3.1 계약",
+      "summary": "413 본문 상한 -> 429 3등급 속도 제한 -> 401 선택 Bearer -> 428 사전 고지 -> 422 개인정보·PDF 비반사 차단 미들웨어와 SQLite WAL v1->v2 마이그레이션, 시나리오 A/B 비교, OpenAPI 3.1 호환 게이트를 통합한다.",
+      "actors": ["A01~A05", "A11~A12", "A15~A17"],
+      "use_cases": ["UC-27", "UC-28", "UC-53", "UC-54"],
+      "routes": ["/health", "/api/v1/capabilities", "/api/v1/history/calculations", "/api/v1/history/compare", "/api/v1/ref-packs"],
+      "code_files": [
+        "src/basisbook/api/app.py",
+        "src/basisbook/api/security.py",
+        "src/basisbook/storage/sqlite_store.py",
+        "src/basisbook/cli.py",
+        "contracts/openapi/basisbook-v1.openapi.json"
+      ],
+      "formal_checks": ["check_openapi_compat.py (55 paths)", "test_api_security.py", "test_local_sqlite_storage.py", "test_api_http_integration.py"],
+      "flow_steps": ["HTTP 413/429/401/428/422 방어 필터", "활성 SQLite 기준 팩 조회", "순수 도메인 Decimal 계산", "ComplianceGuardedArtifact 포장", "SQLite 이력·SHA-256 해시 체인 영속 저장"],
+      "verify_command": "make test-integration-api && make check-openapi-compat"
+    },
+    {
+      "id": "R2",
+      "slug": "r2-role-workspaces-and-chrome-e2e",
+      "filename": "r2-role-workspaces-and-chrome-e2e.md",
+      "viewpoint": "runtime_data",
+      "title": "R2. 5대 역할별 로컬 웹 워크스페이스 (/hub·/shop·/ops·/partner·/audit) · Chrome E2E",
+      "summary": "빌드 도구와 외부 CDN 없이 로컬 FastAPI가 직접 서빙하는 5개 역할 분리 워크스페이스(제로-인라인 CSP, 구조화 입력 행 빌더, 다중 파일 업로드, 시나리오 A/B 비교, 전문가 검토용 인쇄)와 실제 Headless Chrome CDP E2E를 연결한다.",
+      "actors": ["A15~A17", "A01~A05", "A11~A12"],
+      "use_cases": ["UC-66", "UC-67", "UC-68", "UC-69"],
+      "routes": ["/hub", "/shop", "/ops", "/partner", "/audit"],
+      "code_files": [
+        "src/basisbook/web/hub.html",
+        "src/basisbook/web/shop.html",
+        "src/basisbook/web/ops.html",
+        "src/basisbook/web/partner.html",
+        "src/basisbook/web/audit.html",
+        "src/basisbook/web/workspace.js",
+        "src/basisbook/web/styles.css",
+        "tests/e2e/test_workspaces_browser_e2e.py"
+      ],
+      "formal_checks": ["test_workspaces_browser_e2e.py (0 console/HTTP errors)", "check_web_bundle_budget.py (<= 70 KiB)"],
+      "flow_steps": ["/hub 로컬 SQLite 상태 대시보드", "역할 분리 진입(/shop·/ops·/partner·/audit)", "구조화 폼·다중 파일·한글 시나리오명 전송", "무-innerHTML 순수 DOM 렌더링 · JSON/MD 내보내기", "전문가 검토용 @media print · Chrome E2E 검증"],
+      "verify_command": "make check-web-bundle-budget && make test-e2e-browser"
+    },
+    {
+      "id": "O1",
+      "slug": "o1-ci-ssot-security-and-formal-gates",
+      "filename": "o1-ci-ssot-security-and-formal-gates.md",
+      "viewpoint": "operations_cicd",
+      "title": "O1. 무우회 CI · Code-as-SSOT 양방향 잠금 · 보안 · 정형 검증 게이트",
+      "summary": "source-header, ruff, pyright, coverage(>=80%), OpenAPI 3.1 호환, 번들 예산, Headless Chrome E2E, 69+8 유즈케이스 AST 잠금, 25장 Mermaid SVG, 저작권 4등급, MIT SPDX, Gitleaks/Trivy/Checkov/CodeQL을 무우회로 강제한다.",
+      "actors": ["A13~A14", "A11~A12"],
+      "use_cases": ["OPS-01", "OPS-02", "OPS-03", "OPS-08"],
+      "routes": [],
+      "code_files": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/security.yml",
+        "scripts/sync_use_cases.py",
+        "scripts/render_mermaid_diagrams.py",
+        "scripts/verify_formal_specs.py",
+        "scripts/check_license_policy.py"
+      ],
+      "formal_checks": ["docsync check --strict", "build_site.py --check --strict", "pyright 0 errors", "ruff 0 errors"],
+      "flow_steps": ["pre-commit source-header · pre-push 검증", "ruff · pyright · coverage >= 80%", "OpenAPI · 번들 예산 · Chrome E2E", "유즈케이스 AST · Mermaid · docsync · 사이트", "Gitleaks · Trivy · Checkov · MIT SPDX 통과"],
+      "verify_command": "make verify-gates-and-tests && make lint-typecheck-pyright && make scan-secrets-gitleaks"
+    },
+    {
+      "id": "O2",
+      "slug": "o2-terraform-cost-guard-and-dual-tag-rollback",
+      "filename": "o2-terraform-cost-guard-and-dual-tag-rollback.md",
+      "viewpoint": "operations_cicd",
+      "title": "O2. 로컬 전용 런처 · Tier 0 $10 비용 가드 · 이중 서명 태그 롤백",
+      "summary": "기본 실행은 로컬 127.0.0.1:8000($0) 및 옵트인 macOS LaunchAgent로 유지하고, 클라우드 Terraform 구성은 월 $10 가드레일·tflint·terraform test·app-prod/infra-prod 이중 서명 태그 롤백으로 상시 무결성을 검증한다.",
+      "actors": ["A13~A14"],
+      "use_cases": ["OPS-04", "OPS-05", "OPS-06", "OPS-07"],
+      "routes": [],
+      "code_files": [
+        "infra/terraform/check_cost_guardrails.py",
+        "scripts/app_tag_rollback.py",
+        "scripts/terraform_tag_rollback.py",
+        "scripts/check_terraform_plan_safety.py",
+        "scripts/manage_local_launchagent.py"
+      ],
+      "formal_checks": ["check_cost_guardrails.py", "test_ops_and_rollback.py", "test_manage_local_launchagent.py"],
+      "flow_steps": ["로컬 127.0.0.1:8000 기본 실행(클라우드 $0 유휴)", "Terraform fmt · validate · test · tflint", "오프라인 $10 서버리스 비용 가드", "app-prod-* / infra-prod-* 이중 태그 분리", "보호 자원 삭제 차단 · 10~20초 롤백"],
+      "verify_command": "make check-terraform-cost && make check-terraform-format && python3 -B -m unittest scripts/test_ops_and_rollback.py -v"
+    },
+    {
+      "id": "P1",
+      "slug": "p1-compliance-privacy-and-regulated-professions",
+      "filename": "p1-compliance-privacy-and-regulated-professions.md",
+      "viewpoint": "cross_cutting_policies",
+      "title": "P1. 15개 국가 전문자격사 면책 · 개인정보·고영향 AI HTTP 422 비반사 차단",
+      "summary": "감정평가·세무·회계·노무·건축·변호·수의·의료 등 15개 국가 전문자격사 법정 업역 침해를 구조적으로 차단하고 개인·신용정보와 고영향 AI 입력을 원문 비반사 HTTP 422로 거절한다.",
+      "actors": ["A11~A12", "A15~A17", "A09~A10"],
+      "use_cases": ["UC-27", "UC-28", "UC-53"],
+      "routes": ["/api/v1/compliance/notice"],
+      "code_files": [
+        "src/basisbook/domain/compliance/guard.py",
+        "docs/legal/README.md",
+        "docs/reference/SAAS_COMPLIANCE_AND_DELIVERY_STANDARD.md"
+      ],
+      "formal_checks": ["test_privacy_and_compliance.py", "Alloy:CommerceAndVenueModel"],
+      "flow_steps": ["요청 입구 개인·신용정보·고영향 AI 스캔", "탐지 시 원문 비반사 HTTP 422 차단", "X-Basisbook-Notice-Ack HTTP 428 검증", "15개 업역 금지명칭·면책 봉투 포장", "비식별 SHA-256 감사 해시 체인 기록"],
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_privacy_and_compliance.py -v"
+    },
+    {
+      "id": "P2",
+      "slug": "p2-pure-core-determinism-and-python314",
+      "filename": "p2-pure-core-determinism-and-python314.md",
+      "viewpoint": "cross_cutting_policies",
+      "title": "P2. 외부 의존성 0개 순수 코어 · Decimal 결정론 · Python 3.14 단일 런타임",
+      "summary": "src/basisbook/domain/* 22개 패키지의 외부 라이브러리 0건·형제 도메인 무교차·Decimal 고정 정밀도·64자 SHA-256 재현성과 Python 3.14(.tool-versions 3.14.11) 기준을 AST 테스트로 강제한다.",
+      "actors": ["A13~A14", "A06~A08", "A09~A10"],
+      "use_cases": ["UC-01", "UC-02", "OPS-08"],
+      "routes": [],
+      "code_files": [
+        "src/basisbook/domain/models.py",
+        "src/basisbook/domain/ports/control_ports.py",
+        "tests/unit/test_domain_policies.py",
+        "pyproject.toml"
+      ],
+      "formal_checks": ["AST Pure-Core Gate (0 external imports)", "pyright 0 errors", "ruff CC <= 10"],
+      "flow_steps": ["Python 3.14 단일 런타임(.tool-versions)", "22개 순수 도메인 stdlib 전용 경계", "14개 Protocol 포트 단방향 의존성", "Decimal·ROUND_HALF_UP·SHA-256 결정론", "pyright 0오류 · 커버리지 88.91% 통과"],
+      "verify_command": "PYTHONPATH=src python3 -B -m unittest tests/unit/test_domain_policies.py -v && make lint-typecheck-pyright"
+    }
+  ]
+}

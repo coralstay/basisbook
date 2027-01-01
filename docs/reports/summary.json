@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "repository": "coralstay/basisbook",
+  "verdict": "PASS",
+  "mode": "local-first-ci-verified",
+  "metrics": {
+    "unit_tests_passed": 100,
+    "unit_tests_total": 100,
+    "coverage_combined_percent": 88.91,
+    "coverage_line_percent": 91.48,
+    "coverage_branch_percent": 73.42,
+    "ruff_violations": 0,
+    "gitleaks_findings": 0,
+    "openapi_paths": 55,
+    "business_use_cases_implemented": 69,
+    "ops_use_cases_implemented": 8
+  },
+  "raw_files": [
+    "docs/reports/raw/unit-tests.xml",
+    "docs/reports/raw/coverage.json",
+    "docs/reports/raw/formal-verification.json",
+    "docs/reports/raw/experiments.json",
+    "docs/reports/raw/ruff.json",
+    "docs/reports/raw/gitleaks.json",
+    "docs/reports/raw/source-header.json",
+    "docs/reports/raw/tech-stack.json"
+  ]
+}

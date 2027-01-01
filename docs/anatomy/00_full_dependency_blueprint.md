@@ -22,8 +22,10 @@ updated_date: '2027-01-01'
 | 목표 단계 | 담당 영역 | 진입 장 | 현재 상태 및 판정 게이트 |
 | :--- | :--- | :--- | :--- |
 | **1차 목표 · 순수 도메인 코어와 14개 포트** | 불변 모델(`Decimal`·좌표) · 비교 가능성 정책 · 주장 근거 검증기 · 예산/소유권 가드 · 14개 `Protocol` 포트 | [01장](01_core_numeric_policies_and_ports.md) | **구현 완료** · `make test-unit-domain`, `make lint-headers-code-srs` |
-| **2차 목표 · 7종 파일 파싱 · 불변 저장 · 격리 계산** | PDF 제외 7종 파싱(`CSV`·`TSV` / `JSON`·`JSONL`·`YAML` / `Markdown`·`TXT`) · `MinIO` `SHA-256` · `PostgreSQL numeric_facts` · `Docker`/`gVisor` 샌드박스 | [02장](02_ingestion_ledger_and_sandbox.md) | **순수 파일 파서 구현 완료 / 인프라 어댑터 2단계 예정** · `make test-unit-domain` |
-| **3차 목표 · 오케스트레이션 · 제어 평면 · 채널 · 동기화** | `LangGraph` · `Temporal` · `Redis Streams` · `LiteLLM`/`Gemini` · 5개 채널 · `OpenTelemetry`/`Langfuse` · `DeepEval` · 온보딩 동기화 엔진 | [03장](03_orchestration_temporal_channels_and_eval.md) | **온보딩 동기화 구현 완료 / 어댑터 3~4단계 예정** · `make check-onboarding-site` |
+| **2차 목표 · 7종 파일 파싱 · 불변 저장 · 격리 계산** | PDF 제외 7종 파싱(`CSV`·`TSV` / `JSON`·`JSONL`·`YAML` / `Markdown`·`TXT`) · `Decimal` 적산 · 불변 저장 · 격리 계산 | [02장](02_ingestion_ledger_and_sandbox.md) | **순수 7종 파서 구현 완료** · `make test-unit-domain` |
+| **3차 목표 · 오케스트레이션 · 제어 평면 · 채널 · 동기화** | `LangGraph` · `Temporal` · `Redis Streams` · `LiteLLM`/`Gemini` · 5개 채널 · 온보딩 동기화 엔진 | [03장](03_orchestration_temporal_channels_and_eval.md) | **온보딩 동기화 구현 완료** · `make check-onboarding-site` |
+| **4차 목표 · 로컬 SQLite 3 · 5대 워크스페이스 · OpenAPI 3.1** | `SQLite 3` WAL `v1->v2` · 해시 체인 · 백업/복원 · FastAPI 55경로 방어선 · Headless Chrome E2E | [04장](04_local_sqlite_web_and_api_hardening.md) | **구현 완료** · `make test-integration-api`, `make test-e2e-browser` |
+| **5차 목표 · 적대적 파괴 반증 20선 · 자가 점검 24문항** | 비정상 경로·법규·SQLite 변조·OpenAPI 파괴·비용 이탈 20선 반증 및 백지 복원 점검 24문항 | [05장](05_adversarial_falsification_experiments.md) · [06장](06_full_codebase_reconstruction_guide.md) | **구현 완료** · `make verify-gates-and-tests`, `make verify-formal-specs` |
 
 ## 2. 현재 실존 파일 역추적 지도 (0단계)
 

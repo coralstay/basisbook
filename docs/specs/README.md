@@ -1,6 +1,6 @@
 ---
-title: basisbook 코드 연동 명세 · 정형 검증 허브
-description: 'settlebook/docs/specs/ 구조를 따라 코드·테스트·정형명세 변경 시 같은 Pull Request에서 함께 갱신하는 구현 명세·수직 슬라이스·정형 증명 단일 색인'
+title: basisbook 코드 연동 명세 · 피트니스 함수 · 정형 검증 허브
+description: '코드·테스트·정형명세·계약 변경 시 같은 Pull Request에서 함께 갱신하는 5대 시스템 전략, 피트니스 함수, 카오스 정본, 수직 슬라이스 및 EARS 요구사항 단일 색인'
 authors: [coralstay, ai-antigravity]
 license: MIT
 status: draft
@@ -8,23 +8,25 @@ created_date: '2027-01-01'
 updated_date: '2027-01-01'
 ---
 
-# 코드 연동 명세 · 정형 검증 허브 (`docs/specs/`)
+# 코드 연동 명세 · 피트니스 함수 · 정형 검증 허브 (`docs/specs/`)
 
-<!-- [왜] settlebook의 운영 단계 문서 분리 규약을 따라, 코드·테스트·정형명세와 1:1로 맞물려 함께 갱신해야 하는 핵심 명세와 액터·관점·수직 슬라이스 허브를 한곳에 모은다. -->
-<!-- [동작] 배포 전략, EARS 요구사항 4종, 정형명세(Alloy·TLA+·Z3), 수직 슬라이스 온보딩 허브(slices/README.md)로 바로 진입하는 표를 제공한다. -->
+<!-- [왜] 코드·스키마·계약·정형명세와 1:1로 맞물려 함께 갱신해야 하는 핵심 엔지니어링 전략, 피트니스 함수 정본, 카오스 명세, 수직 슬라이스 허브를 한곳에 집약한다. -->
+<!-- [동작] 5대 시스템 전략 명세, 피트니스 함수, 카오스 정본, 11개 수직 슬라이스, EARS 요구사항 4종, Alloy·TLA+·Z3 정형명세로의 진입표를 제공한다. -->
 <!-- [확인] make verify-gates-and-tests, scripts/verify_formal_specs.py, scripts/sync_use_cases.py --check. -->
-<!-- [한계] 개별 아키텍처 의사결정 이력은 docs/adr/에, 코드 해부 교안은 docs/anatomy/에, 장애 런북은 docs/runbooks/에 유지한다. -->
+<!-- [한계] 프로젝트 계약·장기 전략 로드맵은 docs/reference/에, 의사결정 이력은 docs/adr/에, 장애 런북은 docs/runbooks/에 유지한다. -->
 
-> 상위 문서 색인: [`docs/README.md`](../README.md) · 정형명세 허브: [`formal/README.md`](../../formal/README.md) · 아키텍처 결정 기록: [`docs/adr/0002-master-decisions-and-v3-architecture.md`](../adr/0002-master-decisions-and-v3-architecture.md)
+> 상위 문서 색인: [`docs/README.md`](../README.md) · 업무 플레이북: [`START_HERE.md`](../../START_HERE.md) · 프로젝트 표준 참고: [`docs/reference/README.md`](../reference/README.md) · 정형명세 허브: [`formal/README.md`](../../formal/README.md)
 
-## 1. 코드 연동 명세 · 정형 검증 정본 목록
+## 1. 코드 연동 명세 · 전략 · 피트니스 함수 · 정형 검증 목록
 
 | 문서 | 관련 결정 기록 | 다루는 범위 | 기계적 검증 게이트 |
 | :--- | :--- | :--- | :--- |
-| [액터 · 관점 · 수직 슬라이스 온보딩 허브 (`slices/README.md`)](slices/README.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | 15대 비즈니스 액터 + 2대 운영 액터, 5대 독자 5분 진입 경로, 4대 관점 11개 수직 슬라이스(`/shop`·`/ops`·`/partner`·`/audit` 포함) 및 정형 불변식 역추적 | `scripts/sync_use_cases.py --check` (`100%` 도메인 22/22 · 라우트 43/43 역방향 커버리지, `PLANNED 0`) |
-| [운영 분석·노무/시설/인허가·자금/가치평가/세무/K-IFRS/실사/감사원장 EARS 요구사항 명세서](../requirements/operations-and-enterprise-srs.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | 운영 데이터 팩 게이트(`OPS-01`~`02`), 1~3단계 13개 도메인 패키지, 비식별 해시 원장(`UC-54`), `FR-301`~`312` · `NFR-301`~`302` | `req-lint --strict`, `test_stage1_ops_and_analytics.py`, `test_stage2_field_domains.py`, `test_stage3_finance_and_audit.py` |
-| [전 품목 커머스·반려동물·웰니스·연계 장소·웹 워크스페이스 EARS 요구사항 명세서](../requirements/commerce-and-venue-srs.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | 판매 상품 10군(`CM-01`~`10`, 반려동물·웰니스 포함) · 연계 장소 8군(`VN-01`~`08`) × 4대 직교 속성 · `K-IFRS 1115` · 법규 차단 · 역할 분리 웹 UI (`FR-201`~`212`) | `req-lint --strict`, `test_commerce_and_venue_engine.py` (`4,096`조합), `test_api_security.py` |
-| [가견적 엔진 EARS 요구사항 명세서](../requirements/preliminary-estimation-srs.md) | [ADR-0001](../adr/0001-architecture-and-control-layers.md) | 7종 파일 파싱(PDF 제외), 가격 정규화·4종 단가 전략·근거 좌표 (`FR-001`~`008`) | `req-lint --strict`, `test_estimation_engine.py` |
-| [호텔 운영·리모델링 예산 최적화 EARS 요구사항 명세서](../requirements/hotel-ops-and-remodeling-srs.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | `USALI 12판`, 2026 최저임금·4대보험·등급/레지오넬라, `P0/P1` 배낭 최적화, 2026 노임·제비율 (`FR-101`~`110`) | `req-lint --strict`, `test_hotel_operations_engine.py`, `test_hotel_budget_and_remodeling.py` |
-| [정형명세 허브 — Alloy 6 · TLA+ TLC · Z3 (`formal/`)](../../formal/README.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | 관계·규제 조합 불변식 9건 + 증인 1건(`Alloy 6`), 승인·정산·우천 대체 상태 머신 6건(`TLA+ TLC`), 회계·세무·리파이낸싱 보존식 6건(`Z3`) | `scripts/verify_formal_specs.py --write-evidence` |
-| [서버리스 배포 전략 · 이중 서명 Git 태그 롤백](../DEPLOYMENT_STRATEGY.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | Cloud Run v2 카나리·블루-그린, `app-prod-*` / `infra-prod-*` 이중 태그 롤백, WIF 3계정 최소 권한 | `test_ops_and_rollback.py`, `check_cost_guardrails.py` |
+| [액터 · 관점 · 수직 슬라이스 온보딩 허브 (`slices/README.md`)](slices/README.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | 17대 액터, 5대 독자 5분 진입 경로, 4대 관점 11개 개별 수직 슬라이스(`b1`~`p2`), 100% 역방향 커버리지 | `scripts/sync_use_cases.py --check` (`69/69` + `8/8`, `PLANNED 0`) |
+| [아키텍처 피트니스 함수 정본 (`fitness-functions/README.md`)](fitness-functions/README.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | 6대 영역 15종 자동 검증 게이트의 코드·워크플로·표준·명령·증거 5중 계보 | `scripts/sync_fitness_functions.py --check --strict` |
+| [서버리스 배포 전략 · 이중 서명 태그 롤백 (`DEPLOYMENT_STRATEGY.md`)](DEPLOYMENT_STRATEGY.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | Cloud Run v2 카나리·블루-그린, `app-prod-*`/`infra-prod-*` 이중 태그 롤백, WIF 3계정 최소 권한 | `test_ops_and_rollback.py`, `check_cost_guardrails.py` |
+| [로컬 SQLite 3 영속 저장·마이그레이션·백업 전략](LOCAL_PERSISTENCE_AND_STORAGE_STRATEGY.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | WAL 모드, `0700/0600` 권한, `v1->v2` 무파괴 확장, 시나리오 A/B 비교, 무결성 백업/복원 | `test_local_sqlite_storage.py`, `make check-local-db` |
+| [동시성 제어 · 수치 결정론 전략](CONCURRENCY_AND_DETERMINISM_STRATEGY.md) | [ADR-0001](../adr/0001-architecture-and-control-layers.md) | 부동소수점 `0`건 `Decimal`, 10회 `SHA-256` 재현성, 로컬 `threading.Lock`·`SQLite WAL` 동시성 | `test_domain_policies.py`, `test_estimation_engine.py` |
+| [과부하 차단 · 속도 제한 · 회복 탄력성 전략](OVERLOAD_AND_RESILIENCE_STRATEGY.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | `413`·`429`(`10,000 IP` LRU)·`401`·`428`·`422` 5단계 입구 방어선 및 예산 회로 차단기 | `test_api_security.py`, `test_api_http_integration.py` |
+| [재해 복구 · 4대 영역 카오스 엔지니어링 전략](DR_AND_CHAOS_ENGINEERING_STRATEGY.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | `Chaos Toolkit` 4대 영역 12종 실험 정본([`chaos/experiments.json`](chaos/experiments.json)) 및 위험 범위 가드 | `scripts/run_chaos_suite.py --check` |
+| [EARS 요구사항 명세서 4종 (`docs/requirements/`)](../requirements/operations-and-enterprise-srs.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | [`preliminary-estimation`](../requirements/preliminary-estimation-srs.md) · [`hotel-ops-and-remodeling`](../requirements/hotel-ops-and-remodeling-srs.md) · [`commerce-and-venue`](../requirements/commerce-and-venue-srs.md) · [`operations-and-enterprise`](../requirements/operations-and-enterprise-srs.md) | `req-lint --strict` (`66/66` · 오류 `0` · 경고 `0`) |
+| [정형명세 허브 — Alloy 6 · TLA+ TLC · Z3 (`formal/`)](../../formal/README.md) | [ADR-0002](../adr/0002-master-decisions-and-v3-architecture.md) | `Alloy 6` 9/9 + 1/1, `TLA+ TLC` 1,600상태 0위반, `Z3 SMT` 6/6 `unsat` | `scripts/verify_formal_specs.py --write-evidence` |

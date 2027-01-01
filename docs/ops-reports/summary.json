@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "repository": "coralstay/basisbook",
+  "status": "PASS",
+  "operation_mode": "local-only",
+  "metrics": {
+    "monthly_gross_usd": 0.0,
+    "monthly_net_usd": 0.0,
+    "cloud_status": "idle",
+    "orphan_billing_resources": 0,
+    "availability_30d_percent": 100.0
+  }
+}
