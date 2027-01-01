@@ -2,9 +2,11 @@
   "schema_version": 2,
   "actor_count": 15,
   "use_case_count": 69,
-  "implemented_use_case_count": 59,
-  "planned_use_case_count": 10,
+  "implemented_use_case_count": 69,
+  "planned_use_case_count": 0,
   "covered_domain_modules": [
+    "src/basisbook/domain/acquisition_dd",
+    "src/basisbook/domain/audit_ledger",
     "src/basisbook/domain/budget_optimizer",
     "src/basisbook/domain/channel_revenue",
     "src/basisbook/domain/commerce",
@@ -21,10 +23,13 @@
     "src/basisbook/domain/policies",
     "src/basisbook/domain/remodeling",
     "src/basisbook/domain/remodeling_permit",
+    "src/basisbook/domain/tax_accounting_kr",
+    "src/basisbook/domain/treasury_insurance",
+    "src/basisbook/domain/valuation",
     "src/basisbook/domain/variance_analytics"
   ],
-  "tracked_symbol_count": 78,
-  "tracked_route_count": 33,
+  "tracked_symbol_count": 87,
+  "tracked_route_count": 43,
   "symbols": {
     "scripts/run_estimate_demo.py::build_sample_requests": {
       "signature": "def build_sample_requests() -> tuple[EstimateLineRequest, ...]",
@@ -82,6 +87,27 @@
       "ast_sha256": "86670f0409a59b44c2a574d9a975befd0237390c620201bbe5eeb3c03a49f59a",
       "use_cases": [
         "UC-66"
+      ]
+    },
+    "src/basisbook/domain/acquisition_dd/engine.py::evaluate_acquisition_due_diligence": {
+      "signature": "def evaluate_acquisition_due_diligence(dd_input: AcquisitionDueDiligenceInput) -> AcquisitionDueDiligenceReport",
+      "ast_sha256": "d1b513b8de30c685f8728bf610968c1171af2c9495dc633fcdbd9f07a3e5b608",
+      "use_cases": [
+        "UC-52"
+      ]
+    },
+    "src/basisbook/domain/audit_ledger/engine.py::query_audit_evidence_hashes": {
+      "signature": "def query_audit_evidence_hashes(ledger: DeidentifiedAuditHashLedger, *, artifact_hash: str | None=None, domain_key: str | None=None, limit: int=50) -> AuditHashQueryResult",
+      "ast_sha256": "e6030da8d24b7850949fd5f9faa70f25b34a4bfce0a5b459358ccd30e4797327",
+      "use_cases": [
+        "UC-54"
+      ]
+    },
+    "src/basisbook/domain/audit_ledger/engine.py::verify_audit_hash_chain": {
+      "signature": "def verify_audit_hash_chain(entries: tuple[AuditEvidenceEntry, ...]) -> AuditChainVerificationReport",
+      "ast_sha256": "17c5295002dd4d7836d8ddbb1d221b39f7cd192848e675d0f38d3c4030b2bd65",
+      "use_cases": [
+        "UC-54"
       ]
     },
     "src/basisbook/domain/budget_optimizer/optimizer.py::_collect_plan_approval_reasons": {
@@ -246,9 +272,7 @@
       "signature": "def compare_estimates(baseline_estimate: EstimateSummaryResult, alternative_estimate: EstimateSummaryResult) -> EstimateComparisonDiff",
       "ast_sha256": "b013022ddb9483858c30a16fba52081e5bb176dac9e49f964414b111a5ffab3e",
       "use_cases": [
-        "UC-02",
-        "UC-47",
-        "UC-49"
+        "UC-02"
       ]
     },
     "src/basisbook/domain/estimation/engine.py::compute_preliminary_estimate": {
@@ -257,14 +281,8 @@
       "use_cases": [
         "UC-02",
         "UC-04",
-        "UC-22",
-        "UC-25",
         "UC-29",
         "UC-32",
-        "UC-48",
-        "UC-49",
-        "UC-50",
-        "UC-51",
         "UC-55"
       ]
     },
@@ -331,9 +349,7 @@
       "ast_sha256": "d0707a3e5819355ccc37d29c6c3246d3406990795a365d46e554311c5d8517e9",
       "use_cases": [
         "UC-16",
-        "UC-39",
-        "UC-47",
-        "UC-48"
+        "UC-39"
       ]
     },
     "src/basisbook/domain/expenditure_taxonomy/formatter.py::render_classification_report_markdown": {
@@ -389,8 +405,7 @@
       "signature": "def audit_star_rating_and_statutory_compliance(profile: HotelPropertyProfile) -> tuple[ComplianceGapAlert, ...]",
       "ast_sha256": "30ebf54811e63e7adbc4453871baa79b66ee74ce3d04afbd2aee77d5566c4201",
       "use_cases": [
-        "UC-14",
-        "UC-52"
+        "UC-14"
       ]
     },
     "src/basisbook/domain/hotel_operations/engine.py::build_budget_requests_from_hotel_estimate": {
@@ -504,7 +519,6 @@
       "ast_sha256": "9ab3354d2a4e8ed5c6437c561fdb551aa3ec7166434ebe300c840ef82d605145",
       "use_cases": [
         "UC-11",
-        "UC-54",
         "UC-55"
       ]
     },
@@ -512,18 +526,14 @@
       "signature": "def detect_conflicting_facts(fact_records: tuple[NumericFactRecord, ...]) -> tuple[FactConflictFinding, ...]",
       "ast_sha256": "c681653a715c3bac397fdcd0deb57961c6c814d066bc629321e7496134d0d88a",
       "use_cases": [
-        "UC-11",
-        "UC-26"
+        "UC-11"
       ]
     },
     "src/basisbook/domain/policies/comparison_policy.py::evaluate_comparison_compatibility": {
       "signature": "def evaluate_comparison_compatibility(baseline_fact: NumericFactRecord, target_fact: NumericFactRecord, explicit_currency_exchange_rate: Decimal | None=None) -> ComparisonCompatibilityVerdict",
       "ast_sha256": "dd17053cfa61854dc9b5c0ec70fbd5e7cda4edea619fbe0675790f30986ecec0",
       "use_cases": [
-        "UC-01",
-        "UC-22",
-        "UC-26",
-        "UC-50"
+        "UC-01"
       ]
     },
     "src/basisbook/domain/policies/control_guard_policy.py::authorize_run_control_action": {
@@ -541,21 +551,6 @@
         "UC-15"
       ]
     },
-    "src/basisbook/domain/ports/control_ports.py::NumericFactLedgerPort": {
-      "signature": "class NumericFactLedgerPort(Protocol)",
-      "ast_sha256": "f565bbffa4ec7536ea00a5268553c88f7f44825e11cfcd741c6a8108e348e201",
-      "use_cases": [
-        "UC-25",
-        "UC-51"
-      ]
-    },
-    "src/basisbook/domain/ports/control_ports.py::ObservabilityAuditPort": {
-      "signature": "class ObservabilityAuditPort(Protocol)",
-      "ast_sha256": "b8e1c54e1dbcda4f8d47fcd35b7c1d16b8bea7d5bf3adb9fc105260e931c6840",
-      "use_cases": [
-        "UC-54"
-      ]
-    },
     "src/basisbook/domain/remodeling/composite_unit_price.py::compute_composite_unit_price": {
       "signature": "def compute_composite_unit_price(recipe: CompositeRateRecipe, labor_rates: Mapping[str, PublicLaborRateEntry] | None=None) -> CompositeUnitPriceBreakdown",
       "ast_sha256": "19f030c62640621e05e62fd81530fec030c43c5dab4ffe6cb7d8176925154ca0",
@@ -567,8 +562,7 @@
       "signature": "def compute_remodeling_estimate(project_id: str, project_title: str, project_lines: Sequence[RemodelingProjectLine], overhead_policy: PpsConstructionOverheadPolicy, *, labor_rates: Mapping[str, PublicLaborRateEntry] | None=None, closed_room_count: int=0, average_daily_room_revenue_krw: Decimal=_ZERO, construction_days: int=0) -> RemodelingCostSummary",
       "ast_sha256": "904b3abe50dec825b9a5f5b4b3126726e1be9ac1cd67fbed90bc513b0ddd06ae",
       "use_cases": [
-        "UC-10",
-        "UC-52"
+        "UC-10"
       ]
     },
     "src/basisbook/domain/remodeling/composite_unit_price.py::remodeling_summary_to_procurement_option": {
@@ -606,6 +600,62 @@
         "UC-20"
       ]
     },
+    "src/basisbook/domain/tax_accounting_kr/kifrs_bridge.py::build_kifrs_eight_standards_bridge": {
+      "signature": "def build_kifrs_eight_standards_bridge(bridge_input: KifrsBridgeInput) -> KifrsBridgeReport",
+      "ast_sha256": "7897916d71eaafed657c3291fa972c0cb5114eb327322b69edaee587bd5373f5",
+      "use_cases": [
+        "UC-26"
+      ]
+    },
+    "src/basisbook/domain/tax_accounting_kr/taxes.py::evaluate_acquisition_tax_six_branches": {
+      "signature": "def evaluate_acquisition_tax_six_branches(branch_input: AcquisitionTaxBranchInput) -> AcquisitionTaxBranchReport",
+      "ast_sha256": "590b7935e35a93318a15ab838b6f2e1b1c6326c664bbf0fe4d8afe2e3b28d0f4",
+      "use_cases": [
+        "UC-51"
+      ]
+    },
+    "src/basisbook/domain/tax_accounting_kr/taxes.py::simulate_korea_five_taxes": {
+      "signature": "def simulate_korea_five_taxes(tax_input: KoreaFiveTaxesInput) -> KoreaFiveTaxesReport",
+      "ast_sha256": "10e7c23b8bb8888f97676278e41438bdb579cacc3ca48ba4f813c9dcb50d1e24",
+      "use_cases": [
+        "UC-25"
+      ]
+    },
+    "src/basisbook/domain/treasury_insurance/engine.py::compare_financing_lease_and_pg": {
+      "signature": "def compare_financing_lease_and_pg(financing_input: FinancingLeaseAndPgInput) -> FinancingLeaseAndPgReport",
+      "ast_sha256": "8eb603cc7350b344361569093675c33962ea5891eef567cd86f3c62ca7bcf0e1",
+      "use_cases": [
+        "UC-48"
+      ]
+    },
+    "src/basisbook/domain/treasury_insurance/engine.py::compare_insurance_programs": {
+      "signature": "def compare_insurance_programs(property_name: str, gross_floor_area_sqm: Decimal, quotes: tuple[InsuranceProgramQuote, ...]) -> InsuranceComparisonReport",
+      "ast_sha256": "45ea8b504efc4d4c955c579a0f0dbb2de41a9759b2c7ec5065a1f508076bb13e",
+      "use_cases": [
+        "UC-47"
+      ]
+    },
+    "src/basisbook/domain/treasury_insurance/engine.py::compare_tourism_fund_vs_market_loan": {
+      "signature": "def compare_tourism_fund_vs_market_loan(request: TourismFundCompareInput) -> TourismFundCompareReport",
+      "ast_sha256": "3a39cf9a8109f56e18efea2a02d752c25a17602c278250ac1487f1d3792197b3",
+      "use_cases": [
+        "UC-49"
+      ]
+    },
+    "src/basisbook/domain/valuation/engine.py::evaluate_refinancing_and_target_irr_bid": {
+      "signature": "def evaluate_refinancing_and_target_irr_bid(request: RefinancingAndBidInput) -> RefinancingAndBidReport",
+      "ast_sha256": "46d956825a3640981e6d85fd3cc9b15f1394613559c6b423aea1a1f99884d5a0",
+      "use_cases": [
+        "UC-50"
+      ]
+    },
+    "src/basisbook/domain/valuation/engine.py::simulate_multi_method_valuation": {
+      "signature": "def simulate_multi_method_valuation(valuation_input: MultiMethodValuationInput) -> MultiMethodValuationReport",
+      "ast_sha256": "5f76c68d89c814cb45189bfa6948117120bc80aa1ba066a993f8276cff62fb3c",
+      "use_cases": [
+        "UC-22"
+      ]
+    },
     "src/basisbook/domain/variance_analytics/engine.py::analyze_budget_vs_actual_variance": {
       "signature": "def analyze_budget_vs_actual_variance(analysis_id: str, line_inputs: Sequence[VarianceLineInput]) -> VarianceAnalysisReport",
       "ast_sha256": "035e430d902d2a0561f97a696689f198ad278753a0c53293588c34a3c11272cb",
@@ -615,6 +665,14 @@
     }
   },
   "api_routes": {
+    "GET /api/v1/audit/evidence-hashes": {
+      "handler": "get_audit_evidence_hashes",
+      "signature": "def get_audit_evidence_hashes(artifact_hash: str | None=None, domain_key: str | None=None, limit: int=50) -> dict[str, Any]",
+      "ast_sha256": "07941232f825275b0e12a28ad42634662c493966f2dc210a7a59a19f21020891",
+      "use_cases": [
+        "UC-54"
+      ]
+    },
     "GET /api/v1/commerce/catalog": {
       "handler": "get_commerce_catalog",
       "signature": "def get_commerce_catalog() -> dict[str, Any]",
@@ -662,6 +720,22 @@
       "ast_sha256": "b850c136d8de8b98a864d54f385b1d0942978d994331ce741a92e41f3a679a0e",
       "use_cases": [
         "UC-66"
+      ]
+    },
+    "POST /api/v1/accounting/kifrs-bridge": {
+      "handler": "post_accounting_kifrs_bridge",
+      "signature": "def post_accounting_kifrs_bridge(payload: KifrsBridgeApiRequest) -> dict[str, Any]",
+      "ast_sha256": "2fe44e353ed90c03dc0ce8d20035a93c294da3ada641cb4822ad1807831ec13d",
+      "use_cases": [
+        "UC-26"
+      ]
+    },
+    "POST /api/v1/acquisition/due-diligence": {
+      "handler": "post_acquisition_due_diligence",
+      "signature": "def post_acquisition_due_diligence(payload: AcquisitionDueDiligenceApiRequest) -> dict[str, Any]",
+      "ast_sha256": "4b2c8951d03d74032d21d8d18170c2b3514ab2659f31d55bd30845e19dc262b0",
+      "use_cases": [
+        "UC-52"
       ]
     },
     "POST /api/v1/budget/optimize": {
@@ -913,6 +987,62 @@
       "ast_sha256": "322e00b452a239b432610268583c3a35b4ac4f40875f6e5ee96e424021f66ae8",
       "use_cases": [
         "UC-45"
+      ]
+    },
+    "POST /api/v1/tax/acquisition-tax-branches": {
+      "handler": "post_tax_acquisition_tax_branches",
+      "signature": "def post_tax_acquisition_tax_branches(payload: AcquisitionTaxBranchApiRequest) -> dict[str, Any]",
+      "ast_sha256": "cc4313e4892cd25790ca3b92c172c99b87eb812ad570fee10d3817040ca977cb",
+      "use_cases": [
+        "UC-51"
+      ]
+    },
+    "POST /api/v1/tax/korea-five-taxes": {
+      "handler": "post_tax_korea_five_taxes",
+      "signature": "def post_tax_korea_five_taxes(payload: KoreaFiveTaxesApiRequest) -> dict[str, Any]",
+      "ast_sha256": "6379f7c0c9503e0e64bbd6f602d5624f1e92174af3b29b2191756e3be6254c09",
+      "use_cases": [
+        "UC-25"
+      ]
+    },
+    "POST /api/v1/treasury/financing-and-pg-compare": {
+      "handler": "post_treasury_financing_and_pg_compare",
+      "signature": "def post_treasury_financing_and_pg_compare(payload: FinancingLeaseAndPgApiRequest) -> dict[str, Any]",
+      "ast_sha256": "fc1b78bdcfc3203b707117ceeca8336a60aae8bfff2859a729ca7ecbeb509b2a",
+      "use_cases": [
+        "UC-48"
+      ]
+    },
+    "POST /api/v1/treasury/insurance-compare": {
+      "handler": "post_treasury_insurance_compare",
+      "signature": "def post_treasury_insurance_compare(payload: InsuranceCompareApiRequest) -> dict[str, Any]",
+      "ast_sha256": "e365b86b1a0798e38726dd9736952504725b23f77279f007bee34c305c8df383",
+      "use_cases": [
+        "UC-47"
+      ]
+    },
+    "POST /api/v1/treasury/tourism-fund-compare": {
+      "handler": "post_treasury_tourism_fund_compare",
+      "signature": "def post_treasury_tourism_fund_compare(payload: TourismFundCompareApiRequest) -> dict[str, Any]",
+      "ast_sha256": "8c746ed93325daefbe2f7b854b3c874bdd42b3b14cd3be0ddf4dbd7ca0bdad62",
+      "use_cases": [
+        "UC-49"
+      ]
+    },
+    "POST /api/v1/valuation/refinancing-and-bid": {
+      "handler": "post_valuation_refinancing_and_bid",
+      "signature": "def post_valuation_refinancing_and_bid(payload: RefinancingAndBidApiRequest) -> dict[str, Any]",
+      "ast_sha256": "acede2ff04251ac4d85efcc2d0ae9158187006a92838994cf501da970dd36361",
+      "use_cases": [
+        "UC-50"
+      ]
+    },
+    "POST /api/v1/valuation/simulate": {
+      "handler": "post_valuation_simulate",
+      "signature": "def post_valuation_simulate(payload: MultiMethodValuationApiRequest) -> dict[str, Any]",
+      "ast_sha256": "095d0c27875272ebcd3604c9ced41f71c8e65f6177613951c7e31b0c7cc885d4",
+      "use_cases": [
+        "UC-22"
       ]
     }
   },

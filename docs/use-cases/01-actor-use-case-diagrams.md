@@ -16,7 +16,7 @@ updated_date: '2027-01-01'
 <!-- [한계] 내부 기준 데이터·플랫폼/SRE 운영 유즈케이스(A13~A14 · OPS-01~OPS-08)는 의도적으로 분리해 docs/runbooks/ops-actor-use-case-diagrams.md에서 별도 관리한다. -->
 
 > 비즈니스 정본: [`catalog.json`](catalog.json) · 요약 지도: [`README.md`](README.md) · 상세 명세서: [`00-complete-user-use-case-specification.md`](00-complete-user-use-case-specification.md) · 분리된 운영 다이어그램(`A13`~`A14`): [`ops-actor-use-case-diagrams.md`](../runbooks/ops-actor-use-case-diagrams.md)
-> 현황 요약: 비즈니스 액터 **`15`명** · 총 유즈케이스 **`69`건** (구현·검증 완료 `59`건 · 명세 확정 예정 `10`건) · 색상 범례: 초록(`구현 완료`) · 빨강(`P0 최우선 예정`) · 노랑(`2차/3차 예정`)
+> 현황 요약: 비즈니스 액터 **`15`명** · 총 유즈케이스 **`69`건** (구현·검증 완료 `69`건 · 명세 확정 예정 `0`건) · 색상 범례: 초록(`구현 완료`) · 빨강(`P0 최우선 예정`) · 노랑(`2차/3차 예정`)
 
 ---
 
@@ -57,16 +57,16 @@ flowchart LR
     ROOT --> GRP_field_labor_facility_construction
     subgraph GRP_treasury_valuation_tax_accounting["집단 3. 자금 · 투자 · 세무 · 회계"]
         ACT_A09["A09 자금 · 보험 · 리스 · 결제(Treasury) 담당자<br/>총 3건"]
-        SUM_A09["UC-47, UC-48, UC-49<br/>구현 0 · 예정 3"]
+        SUM_A09["UC-47, UC-48, UC-49<br/>구현 3 · 예정 0"]
         ACT_A09 --> SUM_A09
         ACT_A10["A10 소유주 · 자산운용 · 재무 · 세무 · 회계 담당자<br/>총 6건"]
-        SUM_A10["UC-22 ~ UC-52 (6건)<br/>구현 0 · 예정 6"]
+        SUM_A10["UC-22 ~ UC-52 (6건)<br/>구현 6 · 예정 0"]
         ACT_A10 --> SUM_A10
     end
     ROOT --> GRP_treasury_valuation_tax_accounting
     subgraph GRP_governance_privacy_professionals["집단 4. 보안 · 감사 · 외부 전문자격사"]
         ACT_A11["A11 보안 · 개인정보 보호 책임자 · 내부 감사자<br/>총 4건"]
-        SUM_A11["UC-11, UC-27, UC-53, UC-54<br/>구현 3 · 예정 1"]
+        SUM_A11["UC-11, UC-27, UC-53, UC-54<br/>구현 4 · 예정 0"]
         ACT_A11 --> SUM_A11
         ACT_A12["A12 외부 협업 15개 국가 전문자격사<br/>총 3건"]
         SUM_A12["UC-28, UC-55, UC-69<br/>구현 3 · 예정 0"]
@@ -94,8 +94,7 @@ flowchart LR
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ROOT moduleNode;
     class ACT_A01,ACT_A02,ACT_A03,ACT_A04,ACT_A05,ACT_A06,ACT_A07,ACT_A08,ACT_A09,ACT_A10,ACT_A11,ACT_A12,ACT_A15,ACT_A16,ACT_A17 actorNode;
-    class SUM_A01,SUM_A02,SUM_A03,SUM_A04,SUM_A05,SUM_A06,SUM_A07,SUM_A08,SUM_A12,SUM_A15,SUM_A16,SUM_A17 implemented;
-    class SUM_A09,SUM_A10,SUM_A11 planned;
+    class SUM_A01,SUM_A02,SUM_A03,SUM_A04,SUM_A05,SUM_A06,SUM_A07,SUM_A08,SUM_A09,SUM_A10,SUM_A11,SUM_A12,SUM_A15,SUM_A16,SUM_A17 implemented;
 ```
 
 ---
@@ -541,7 +540,7 @@ flowchart LR
 | `UC-45` | 경미한 공사 면허 예외(5,000만/1,500만·6대 안전공종)·2025 산안비·건설 산재 제비율 감사 | 구현·검증 완료 | `src/basisbook/domain/remodeling_permit` | `POST /api/v1/remodeling/overhead-and-license-audit` | [`test_stage2_field_domains.py`](../../tests/unit/test_stage2_field_domains.py) |
 | `UC-46` | 리모델링 5분기(단순/대수선/증축/상위군 용도변경 내진·소방 소급/해체허가) 판정 | 구현·검증 완료 | `src/basisbook/domain/remodeling_permit` | `POST /api/v1/permitting/remodeling-branch` | [`test_stage2_field_domains.py`](../../tests/unit/test_stage2_field_domains.py) |
 
-### A09. 자금 · 보험 · 리스 · 결제(Treasury) 담당자 (`3`건 · 구현 `0` / 예정 `3`)
+### A09. 자금 · 보험 · 리스 · 결제(Treasury) 담당자 (`3`건 · 구현 `3` / 예정 `0`)
 
 - **소속 집단**: 집단 3. 자금 · 투자 · 세무 · 회계
 - **역할 요약**: 화재·배상·사이버 보험 비교, 대출·리스·PG/환전 수수료 총비용, 관광진흥개발기금 우대융자 비교
@@ -549,13 +548,13 @@ flowchart LR
 ```mermaid
 flowchart LR
     ACT_A09["A09: 자금 · 보험 · 리스 · 결제(Treasury) 담당자"]
-    ITEM_UC_47["UC-47: 화재·재산종합·영업배상·사이버·D&O·보증보험 조건 및 보험료 비교<br/>[2차 예정]"]
-    MOD_A09_1["목표 모듈<br/>domain/treasury_insurance"]
-    EP_A09_1["POST /api/v1/treasury/insurance-compare (예정)"]
-    ITEM_UC_48["UC-48: 대출 이자·장비/차량 리스(K-IFRS 1116 연계)·PG/카드/환전 수수료 총비용…<br/>[2차 예정]"]
-    EP_A09_2["POST /api/v1/treasury/financing-and-pg-compar…"]
-    ITEM_UC_49["UC-49: 관광진흥개발기금 우대융자(1.25%p) 대 시중 브리지·시설 대출 금융비용 비교<br/>[2차 예정]"]
-    EP_A09_3["POST /api/v1/treasury/tourism-fund-compare (예…"]
+    ITEM_UC_47["UC-47: 화재·재산종합·영업배상·사이버·D&O·보증보험 조건 및 보험료 비교<br/>[구현 완료]"]
+    MOD_A09_1["모듈<br/>domain/treasury_insurance"]
+    EP_A09_1["POST /api/v1/treasury/insurance-compare"]
+    ITEM_UC_48["UC-48: 대출 이자·장비/차량 리스(K-IFRS 1116 연계)·PG/카드/환전 수수료 총비용…<br/>[구현 완료]"]
+    EP_A09_2["POST /api/v1/treasury/financing-and-pg-compare"]
+    ITEM_UC_49["UC-49: 관광진흥개발기금 우대융자(1.25%p) 대 시중 브리지·시설 대출 금융비용 비교<br/>[구현 완료]"]
+    EP_A09_3["POST /api/v1/treasury/tourism-fund-compare"]
     ACT_A09 --> ITEM_UC_47
     ITEM_UC_47 --> MOD_A09_1
     MOD_A09_1 --> EP_A09_1
@@ -573,18 +572,18 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A09 actorNode;
-    class ITEM_UC_47,ITEM_UC_48,ITEM_UC_49 planned;
+    class ITEM_UC_47,ITEM_UC_48,ITEM_UC_49 implemented;
     class MOD_A09_1 moduleNode;
     class EP_A09_1,EP_A09_2,EP_A09_3 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| `UC-47` | 화재·재산종합·영업배상·사이버·D&O·보증보험 조건 및 보험료 비교 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/treasury_insurance`<br>(기점: `src/basisbook/domain/expenditure_taxonomy`) | `POST /api/v1/treasury/insurance-compare (예정)` | [`test_expenditure_taxonomy.py`](../../tests/unit/test_expenditure_taxonomy.py) |
-| `UC-48` | 대출 이자·장비/차량 리스(K-IFRS 1116 연계)·PG/카드/환전 수수료 총비용 비교 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/treasury_insurance`<br>(기점: `src/basisbook/domain/expenditure_taxonomy`) | `POST /api/v1/treasury/financing-and-pg-compare (예정)` | [`test_expenditure_taxonomy.py`](../../tests/unit/test_expenditure_taxonomy.py) |
-| `UC-49` | 관광진흥개발기금 우대융자(1.25%p) 대 시중 브리지·시설 대출 금융비용 비교 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/treasury_insurance`<br>(기점: `src/basisbook/domain/estimation`) | `POST /api/v1/treasury/tourism-fund-compare (예정)` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
+| `UC-47` | 화재·재산종합·영업배상·사이버·D&O·보증보험 조건 및 보험료 비교 | 구현·검증 완료 | `src/basisbook/domain/treasury_insurance` | `POST /api/v1/treasury/insurance-compare` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
+| `UC-48` | 대출 이자·장비/차량 리스(K-IFRS 1116 연계)·PG/카드/환전 수수료 총비용 비교 | 구현·검증 완료 | `src/basisbook/domain/treasury_insurance` | `POST /api/v1/treasury/financing-and-pg-compare` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
+| `UC-49` | 관광진흥개발기금 우대융자(1.25%p) 대 시중 브리지·시설 대출 금융비용 비교 | 구현·검증 완료 | `src/basisbook/domain/treasury_insurance` | `POST /api/v1/treasury/tourism-fund-compare` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
 
-### A10. 소유주 · 자산운용 · 재무 · 세무 · 회계 담당자 (`6`건 · 구현 `0` / 예정 `6`)
+### A10. 소유주 · 자산운용 · 재무 · 세무 · 회계 담당자 (`6`건 · 구현 `6` / 예정 `0`)
 
 - **소속 집단**: 집단 3. 자금 · 투자 · 세무 · 회계
 - **역할 요약**: 다중 가치평가 9종·리파이낸싱·입찰가 역산, 한국 5대 세목·취득세 6분기, K-IFRS 8종 브리지·인수 실사
@@ -592,21 +591,21 @@ flowchart LR
 ```mermaid
 flowchart LR
     ACT_A10["A10: 소유주 · 자산운용 · 재무 · 세무 · 회계 담당자"]
-    ITEM_UC_22["UC-22: 다중 가치평가 시뮬레이션(Tier 1 5종 + Tier 2 4종) · 러시모어 가치분…<br/>[3차 예정]"]
-    MOD_A10_1["목표 모듈<br/>domain/valuation"]
-    EP_A10_1["POST /api/v1/valuation/simulate (예정)"]
-    ITEM_UC_25["UC-25: 2026 한국 5대 세목 시뮬레이션 (법인세·대도시 6분기 취득세·보유세·부가세·특례)<br/>[3차 예정]"]
-    MOD_A10_2["목표 모듈<br/>domain/tax_accounting_kr"]
-    EP_A10_2["POST /api/v1/tax/korea-five-taxes (예정)"]
-    ITEM_UC_26["UC-26: K-IFRS 8개 기준서 이중 원장 요약 브리지 및 2027 K-IFRS 1118 M…<br/>[3차 예정]"]
-    EP_A10_3["POST /api/v1/accounting/kifrs-bridge (예정)"]
-    ITEM_UC_50["UC-50: 평가 목적 3모드(시장가치/K-IFRS 1113/1036)·리파이낸싱 3중 제약·목표…<br/>[3차 예정]"]
-    EP_A10_4["POST /api/v1/valuation/refinancing-and-bid (예…"]
-    ITEM_UC_51["UC-51: 대도시 6분기 취득세·리츠/PFV 2년 추징·스프링클러·창업감면·사치성 중과 특례 분기<br/>[3차 예정]"]
-    EP_A10_5["POST /api/v1/tax/acquisition-tax-branches (예정)"]
-    ITEM_UC_52["UC-52: 기존 호텔 인수·전환 종합 실사(Due Diligence: 건축·설비·노무·세무·가치…<br/>[3차 예정]"]
-    MOD_A10_3["목표 모듈<br/>domain/acquisition_dd"]
-    EP_A10_6["POST /api/v1/acquisition/due-diligence (예정)"]
+    ITEM_UC_22["UC-22: 다중 가치평가 시뮬레이션(Tier 1 5종 + Tier 2 4종) · 러시모어 가치분…<br/>[구현 완료]"]
+    MOD_A10_1["모듈<br/>domain/valuation"]
+    EP_A10_1["POST /api/v1/valuation/simulate"]
+    ITEM_UC_25["UC-25: 2026 한국 5대 세목 시뮬레이션 (법인세·대도시 6분기 취득세·보유세·부가세·특례)<br/>[구현 완료]"]
+    MOD_A10_2["모듈<br/>domain/tax_accounting_kr"]
+    EP_A10_2["POST /api/v1/tax/korea-five-taxes"]
+    ITEM_UC_26["UC-26: K-IFRS 8개 기준서 이중 원장 요약 브리지 및 2027 K-IFRS 1118 M…<br/>[구현 완료]"]
+    EP_A10_3["POST /api/v1/accounting/kifrs-bridge"]
+    ITEM_UC_50["UC-50: 평가 목적 3모드(시장가치/K-IFRS 1113/1036)·리파이낸싱 3중 제약·목표…<br/>[구현 완료]"]
+    EP_A10_4["POST /api/v1/valuation/refinancing-and-bid"]
+    ITEM_UC_51["UC-51: 대도시 6분기 취득세·리츠/PFV 2년 추징·스프링클러·창업감면·사치성 중과 특례 분기<br/>[구현 완료]"]
+    EP_A10_5["POST /api/v1/tax/acquisition-tax-branches"]
+    ITEM_UC_52["UC-52: 기존 호텔 인수·전환 종합 실사(Due Diligence: 건축·설비·노무·세무·가치…<br/>[구현 완료]"]
+    MOD_A10_3["모듈<br/>domain/acquisition_dd"]
+    EP_A10_6["POST /api/v1/acquisition/due-diligence"]
     ACT_A10 --> ITEM_UC_22
     ITEM_UC_22 --> MOD_A10_1
     MOD_A10_1 --> EP_A10_1
@@ -633,21 +632,21 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A10 actorNode;
-    class ITEM_UC_22,ITEM_UC_25,ITEM_UC_26,ITEM_UC_50,ITEM_UC_51,ITEM_UC_52 planned;
+    class ITEM_UC_22,ITEM_UC_25,ITEM_UC_26,ITEM_UC_50,ITEM_UC_51,ITEM_UC_52 implemented;
     class MOD_A10_1,MOD_A10_2,MOD_A10_3 moduleNode;
     class EP_A10_1,EP_A10_2,EP_A10_3,EP_A10_4,EP_A10_5,EP_A10_6 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| `UC-22` | 다중 가치평가 시뮬레이션(Tier 1 5종 + Tier 2 4종) · 러시모어 가치분리 · 리파이낸싱 3중 제약 | 명세 확정 (3차 구현 예정) | 목표: `src/basisbook/domain/valuation`<br>(기점: `src/basisbook/domain/estimation`) | `POST /api/v1/valuation/simulate (예정)` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
-| `UC-25` | 2026 한국 5대 세목 시뮬레이션 (법인세·대도시 6분기 취득세·보유세·부가세·특례) | 명세 확정 (3차 구현 예정) | 목표: `src/basisbook/domain/tax_accounting_kr`<br>(기점: `src/basisbook/domain/ports`) | `POST /api/v1/tax/korea-five-taxes (예정)` | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |
-| `UC-26` | K-IFRS 8개 기준서 이중 원장 요약 브리지 및 2027 K-IFRS 1118 MPM 차이조정표 | 명세 확정 (3차 구현 예정) | 목표: `src/basisbook/domain/tax_accounting_kr`<br>(기점: `src/basisbook/domain/policies`) | `POST /api/v1/accounting/kifrs-bridge (예정)` | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |
-| `UC-50` | 평가 목적 3모드(시장가치/K-IFRS 1113/1036)·리파이낸싱 3중 제약·목표 IRR 입찰가 역산 | 명세 확정 (3차 구현 예정) | 목표: `src/basisbook/domain/valuation`<br>(기점: `src/basisbook/domain/estimation`) | `POST /api/v1/valuation/refinancing-and-bid (예정)` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
-| `UC-51` | 대도시 6분기 취득세·리츠/PFV 2년 추징·스프링클러·창업감면·사치성 중과 특례 분기 | 명세 확정 (3차 구현 예정) | 목표: `src/basisbook/domain/tax_accounting_kr`<br>(기점: `src/basisbook/domain/ports`) | `POST /api/v1/tax/acquisition-tax-branches (예정)` | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |
-| `UC-52` | 기존 호텔 인수·전환 종합 실사(Due Diligence: 건축·설비·노무·세무·가치평가 통합) | 명세 확정 (3차 구현 예정) | 목표: `src/basisbook/domain/acquisition_dd`<br>(기점: `src/basisbook/domain/hotel_operations`) | `POST /api/v1/acquisition/due-diligence (예정)` | [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) |
+| `UC-22` | 다중 가치평가 시뮬레이션(Tier 1 5종 + Tier 2 4종) · 러시모어 가치분리 · 리파이낸싱 3중 제약 | 구현·검증 완료 | `src/basisbook/domain/valuation` | `POST /api/v1/valuation/simulate` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
+| `UC-25` | 2026 한국 5대 세목 시뮬레이션 (법인세·대도시 6분기 취득세·보유세·부가세·특례) | 구현·검증 완료 | `src/basisbook/domain/tax_accounting_kr` | `POST /api/v1/tax/korea-five-taxes` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
+| `UC-26` | K-IFRS 8개 기준서 이중 원장 요약 브리지 및 2027 K-IFRS 1118 MPM 차이조정표 | 구현·검증 완료 | `src/basisbook/domain/tax_accounting_kr` | `POST /api/v1/accounting/kifrs-bridge` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
+| `UC-50` | 평가 목적 3모드(시장가치/K-IFRS 1113/1036)·리파이낸싱 3중 제약·목표 IRR 입찰가 역산 | 구현·검증 완료 | `src/basisbook/domain/valuation` | `POST /api/v1/valuation/refinancing-and-bid` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
+| `UC-51` | 대도시 6분기 취득세·리츠/PFV 2년 추징·스프링클러·창업감면·사치성 중과 특례 분기 | 구현·검증 완료 | `src/basisbook/domain/tax_accounting_kr` | `POST /api/v1/tax/acquisition-tax-branches` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
+| `UC-52` | 기존 호텔 인수·전환 종합 실사(Due Diligence: 건축·설비·노무·세무·가치평가 통합) | 구현·검증 완료 | `src/basisbook/domain/acquisition_dd` | `POST /api/v1/acquisition/due-diligence` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
 
-### A11. 보안 · 개인정보 보호 책임자 · 내부 감사자 (`4`건 · 구현 `3` / 예정 `1`)
+### A11. 보안 · 개인정보 보호 책임자 · 내부 감사자 (`4`건 · 구현 `4` / 예정 `0`)
 
 - **소속 집단**: 집단 4. 보안 · 감사 · 외부 전문자격사
 - **역할 요약**: 환각·만료·타테넌트 차단, 개인·신용정보 HTTP 422 차단·국외이전 통제, 사전고지 HTTP 428·증적 해시 감사
@@ -666,9 +665,9 @@ flowchart LR
     EP_A11_5["POST /api/v1/procurement/classify"]
     ITEM_UC_53["UC-53: 이용자 사전 고지 확인(HTTP 428) 및 인공지능 기본법 제31조 표시·고영향 A…<br/>[구현 완료]"]
     MOD_A11_3["모듈<br/>domain/compliance"]
-    ITEM_UC_54["UC-54: GCS Bucket Lock(3~5년) 비식별 검토·승인 증적 해시 원장 조회 및 감…<br/>[2차 예정]"]
-    MOD_A11_4["목표 모듈<br/>domain/audit_ledger"]
-    EP_A11_6["GET /api/v1/audit/evidence-hashes (예정)"]
+    ITEM_UC_54["UC-54: GCS Bucket Lock(3~5년) 비식별 검토·승인 증적 해시 원장 조회 및 감…<br/>[구현 완료]"]
+    MOD_A11_4["모듈<br/>domain/audit_ledger"]
+    EP_A11_6["GET /api/v1/audit/evidence-hashes"]
     ACT_A11 --> ITEM_UC_11
     ITEM_UC_11 --> MOD_A11_1
     MOD_A11_1 --> EP_A11_1
@@ -695,8 +694,7 @@ flowchart LR
     classDef moduleNode fill:#f1f3f4,stroke:#5f6368,color:#202124;
     classDef routeNode fill:#f3e8fd,stroke:#9334e6,color:#681da8;
     class ACT_A11 actorNode;
-    class ITEM_UC_11,ITEM_UC_27,ITEM_UC_53 implemented;
-    class ITEM_UC_54 planned;
+    class ITEM_UC_11,ITEM_UC_27,ITEM_UC_53,ITEM_UC_54 implemented;
     class MOD_A11_1,MOD_A11_2,MOD_A11_3,MOD_A11_4 moduleNode;
     class EP_A11_1,EP_A11_2,EP_A11_3,EP_A11_4,EP_A11_5,EP_A11_6 routeNode;
 ```
@@ -706,7 +704,7 @@ flowchart LR
 | `UC-11` | 환각 수치 · 만료 견적 · 예산 폭주 · 타 테넌트 무단 승인 차단하기 | 구현·검증 완료 | `src/basisbook/domain/policies` | `도메인 · CLI 전용` | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |
 | `UC-27` | 개인정보 보호법·신용정보법 입구 HTTP 422 차단, 원문 비반사 및 국외이전(제28조의8) 게이트 | 구현·검증 완료 | `src/basisbook/api/privacy_guard.py` | `POST /api/v1/estimates/from-file`<br>`POST /api/v1/hotel/operations/estimate`<br>`POST /api/v1/budget/optimize`<br>`POST /api/v1/procurement/classify` | [`test_privacy_and_compliance.py`](../../tests/unit/test_privacy_and_compliance.py) |
 | `UC-53` | 이용자 사전 고지 확인(HTTP 428) 및 인공지능 기본법 제31조 표시·고영향 AI 차단 통제 | 구현·검증 완료 | `src/basisbook/domain/compliance` | `POST /api/v1/estimates/from-file`<br>`POST /api/v1/hotel/operations/estimate`<br>`POST /api/v1/budget/optimize`<br>`POST /api/v1/procurement/classify` | [`test_privacy_and_compliance.py`](../../tests/unit/test_privacy_and_compliance.py) |
-| `UC-54` | GCS Bucket Lock(3~5년) 비식별 검토·승인 증적 해시 원장 조회 및 감사 추적 | 명세 확정 (2차 구현 예정) | 목표: `src/basisbook/domain/audit_ledger`<br>(기점: `src/basisbook/domain/ports`) | `GET /api/v1/audit/evidence-hashes (예정)` | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |
+| `UC-54` | GCS Bucket Lock(3~5년) 비식별 검토·승인 증적 해시 원장 조회 및 감사 추적 | 구현·검증 완료 | `src/basisbook/domain/audit_ledger` | `GET /api/v1/audit/evidence-hashes` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
 
 ### A12. 외부 협업 15개 국가 전문자격사 (`3`건 · 구현 `3` / 예정 `0`)
 
