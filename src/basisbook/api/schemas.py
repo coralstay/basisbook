@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -240,3 +241,17 @@ class VenueBundleEstimateApiRequest(BaseModel):
     merchandise_items: list[MerchandiseQuoteApiRequest] = Field(default_factory=list, max_length=50)
     venue_items: list[VenueBundleItemApiSchema] = Field(default_factory=list, max_length=50)
     bundle_discount_percent: Decimal = Field(default=Decimal("0"), ge=Decimal("0"), lt=Decimal("100"))
+
+
+class ReferencePackUpsertApiRequest(BaseModel):
+    """Request payload for persistently registering or updating a versioned reference pack in SQLite."""
+
+    model_config = ConfigDict(extra="forbid")
+    pack_id: str = Field(..., min_length=3, max_length=80, pattern=r"^[a-z0-9][a-z0-9_-]*$")
+    domain_key: str = Field(..., min_length=2, max_length=64)
+    version: str = Field(..., min_length=1, max_length=64)
+    effective_from: date
+    effective_to: date
+    authority_name: str = Field(..., min_length=2, max_length=160)
+    source_reference: str = Field(..., min_length=2, max_length=400)
+    payload: dict[str, Any] = Field(default_factory=dict)

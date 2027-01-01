@@ -28,6 +28,7 @@ import os
 import time
 import uuid
 from dataclasses import asdict
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -50,6 +51,7 @@ from basisbook.api.schemas import (
     MerchandiseQuoteApiRequest,
     ProcurementClassifyBatchRequest,
     ProcurementOptionSchema,
+    ReferencePackUpsertApiRequest,
     VenueBundleEstimateApiRequest,
 )
 from basisbook.api.schemas_analytics import (
@@ -242,6 +244,15 @@ from basisbook.domain.variance_analytics import (
     VarianceLineInput,
     analyze_budget_vs_actual_variance,
 )
+from basisbook.ref_packs import (
+    ReferencePackEntry,
+    audit_all_reference_packs,
+    resolve_reference_pack,
+)
+from basisbook.storage import (
+    LocalSqliteDatabase,
+    SqliteAuditHashLedger,
+)
 
 APP_VERSION = "0.1.0"
 DEFAULT_DATA_EFFECTIVE_DATE = "2026-09-01"
@@ -285,9 +296,9 @@ COMPUTE_COMPLIANCE_PATHS: frozenset[str] = frozenset({
 })
 _logger = logging.getLogger("basisbook.api")
 logging.basicConfig(level=logging.INFO, format="%(message)s")
-_active_audit_context: contextvars.ContextVar[tuple[str, str, DeidentifiedAuditHashLedger] | None] = (
-    contextvars.ContextVar("_active_audit_context", default=None)
-)
+_active_audit_context: contextvars.ContextVar[
+    tuple[str, str, DeidentifiedAuditHashLedger, LocalSqliteDatabase] | None
+] = contextvars.ContextVar("_active_audit_context", default=None)
 
 
 def _serialize_json_safe(value: Any) -> Any:
@@ -478,7 +489,7 @@ def _wrap_compute_response(
         ) from compliance_error
     audit_context = _active_audit_context.get()
     if audit_context is not None:
-        request_id, route_path, audit_ledger = audit_context
+        request_id, route_path, audit_ledger, local_database = audit_context
         record_audit_evidence_entry(
             audit_ledger,
             request_id=request_id,
@@ -488,6 +499,15 @@ def _wrap_compute_response(
             data_effective_date=artifact.compliance.data_effective_date,
             artifact_sha256_hex=artifact.compliance.artifact_sha256_hex,
         )
+        local_database.record_calculation_run(
+            request_id=request_id,
+            domain_key=domain_key,
+            route_path=route_path,
+            notice_version=artifact.compliance.notice_version,
+            data_effective_date=artifact.compliance.data_effective_date,
+            artifact_sha256_hex=artifact.compliance.artifact_sha256_hex,
+            payload_summary=artifact.payload,
+        )
     return {**artifact.payload, "compliance": _serialize_json_safe(asdict(artifact.compliance))}
 
 
@@ -495,6 +515,7 @@ def _register_defense_middleware(
     application: FastAPI,
     limiter: BoundedTokenBucketLimiter,
     audit_ledger: DeidentifiedAuditHashLedger,
+    local_database: LocalSqliteDatabase,
 ) -> None:
     @application.middleware("http")
     async def defense_and_observability_middleware(request: Request, call_next: Any) -> Response:
@@ -536,7 +557,7 @@ def _register_defense_middleware(
         if notice_blocked is not None:
             return notice_blocked
 
-        context_token = _active_audit_context.set((request_id, request.url.path, audit_ledger))
+        context_token = _active_audit_context.set((request_id, request.url.path, audit_ledger, local_database))
         try:
             response: Response = await call_next(request)
         finally:
@@ -562,9 +583,10 @@ def _register_defense_middleware(
         return response
 
 
-def _register_system_routes(application: FastAPI) -> None:
+def _register_system_routes(application: FastAPI, local_database: LocalSqliteDatabase) -> None:
     @application.get("/")
     def get_root() -> dict[str, Any]:
+        db_status = local_database.get_database_status()
         return {
             "service": "basisbook-api",
             "version": APP_VERSION,
@@ -572,7 +594,9 @@ def _register_system_routes(application: FastAPI) -> None:
             "k_revision": os.environ.get("K_REVISION", "local-dev"),
             "pdf_supported": False,
             "allowed_extensions": sorted(ALLOWED_EXTENSION_REGISTRY.keys()),
+            "database": _serialize_json_safe(asdict(db_status)),
             "workspaces": {
+                "hub": "/hub",
                 "shop": "/shop",
                 "ops": "/ops",
                 "partner": "/partner",
@@ -591,10 +615,12 @@ def _register_system_routes(application: FastAPI) -> None:
 
     @application.get("/api/v1/capabilities")
     def get_capabilities() -> dict[str, Any]:
+        db_status = local_database.get_database_status()
         return {
             "service": "basisbook-api",
             "version": APP_VERSION,
             "k_revision": os.environ.get("K_REVISION", "local-dev"),
+            "database": _serialize_json_safe(asdict(db_status)),
             "input_policy": {
                 "pdf_blocked": True,
                 "tabular_formats": ["csv", "tsv"],
@@ -801,6 +827,10 @@ def _serve_workspace_html(filename: str) -> FileResponse:
 def _register_workspace_routes(application: FastAPI) -> None:
     if WEB_ASSETS_DIR.is_dir():
         application.mount("/static", StaticFiles(directory=str(WEB_ASSETS_DIR)), name="static")
+
+    @application.get("/hub")
+    def get_local_hub_workspace() -> FileResponse:
+        return _serve_workspace_html("hub.html")
 
     @application.get("/shop")
     def get_customer_shop_workspace() -> FileResponse:
@@ -1147,6 +1177,64 @@ def _register_stage3_accounting_dd_and_audit_routes(
         }
 
 
+def _register_local_database_routes(
+    application: FastAPI,
+    local_database: LocalSqliteDatabase,
+) -> None:
+    @application.get("/api/v1/history/calculations")
+    def get_calculation_history(
+        domain_key: str | None = None,
+        limit: int = 50,
+    ) -> dict[str, Any]:
+        try:
+            runs = local_database.query_calculation_runs(domain_key=domain_key, limit=limit)
+            db_status = local_database.get_database_status()
+            return {
+                "database": _serialize_json_safe(asdict(db_status)),
+                "returned_count": len(runs),
+                "runs": [_serialize_json_safe(asdict(entry)) for entry in runs],
+            }
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.get("/api/v1/ref-packs")
+    def get_reference_packs(reference_date: date | None = None) -> dict[str, Any]:
+        target_date = reference_date or date.today()
+        packs = local_database.list_reference_packs()
+        audit_summary = audit_all_reference_packs(target_date, packs=packs)
+        statuses = [
+            _serialize_json_safe(asdict(resolve_reference_pack(entry.pack_id, target_date, packs=packs)))
+            for entry in packs
+        ]
+        return {
+            "reference_date": target_date.isoformat(),
+            "audit_summary": _serialize_json_safe(asdict(audit_summary)),
+            "packs": statuses,
+        }
+
+    @application.post("/api/v1/ref-packs")
+    def post_upsert_reference_pack(payload: ReferencePackUpsertApiRequest) -> dict[str, Any]:
+        try:
+            entry = ReferencePackEntry(
+                pack_id=payload.pack_id,
+                domain_key=payload.domain_key,
+                version=payload.version,
+                effective_from=payload.effective_from,
+                effective_to=payload.effective_to,
+                authority_name=payload.authority_name,
+                source_reference=payload.source_reference,
+                payload=payload.payload,
+            )
+            saved_entry, pack_sha256_hex = local_database.upsert_reference_pack(entry)
+            return {
+                "status": "SAVED",
+                "pack_sha256_hex": pack_sha256_hex,
+                "pack": _serialize_json_safe(asdict(saved_entry)),
+            }
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+
 def _register_non_echo_validation_handler(application: FastAPI) -> None:
     @application.exception_handler(RequestValidationError)
     async def non_echo_validation_exception_handler(
@@ -1169,10 +1257,14 @@ def _register_non_echo_validation_handler(application: FastAPI) -> None:
         )
 
 
-def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI:
-    """Build and configure the hardened FastAPI application instance."""
+def create_app(
+    rate_limiter: BoundedTokenBucketLimiter | None = None,
+    db_path: str | Path | None = None,
+) -> FastAPI:
+    """Build and configure the hardened FastAPI application backed by local SQLite 3 persistence."""
     limiter = rate_limiter or BoundedTokenBucketLimiter()
-    audit_ledger = DeidentifiedAuditHashLedger()
+    local_database = LocalSqliteDatabase(db_path=db_path)
+    audit_ledger: DeidentifiedAuditHashLedger = SqliteAuditHashLedger(local_database)
     is_docs_enabled = os.environ.get("BASISBOOK_PUBLIC_DOCS_ENABLED", "true").lower() == "true"
 
     application = FastAPI(
@@ -1180,16 +1272,17 @@ def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI
         version=APP_VERSION,
         description=(
             "Evidence-tracked hotel operations, USALI 12th estimation, P0/P1 knapsack budget optimization, "
-            "and strict 7-format (PDF-free) deterministic parser API."
+            "strict 7-format (PDF-free) deterministic parser, and local SQLite 3 persistent ledger API."
         ),
         docs_url="/docs" if is_docs_enabled else None,
         redoc_url=None,
         openapi_url="/openapi.json" if is_docs_enabled else None,
     )
+    application.state.local_database = local_database
     application.state.audit_ledger = audit_ledger
     _register_non_echo_validation_handler(application)
-    _register_defense_middleware(application, limiter, audit_ledger)
-    _register_system_routes(application)
+    _register_defense_middleware(application, limiter, audit_ledger, local_database)
+    _register_system_routes(application, local_database)
     _register_workspace_routes(application)
     _register_domain_routes(application)
     _register_taxonomy_routes(application)
@@ -1202,6 +1295,7 @@ def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI
     _register_stage3_treasury_routes(application)
     _register_stage3_valuation_and_tax_routes(application)
     _register_stage3_accounting_dd_and_audit_routes(application, audit_ledger)
+    _register_local_database_routes(application, local_database)
     return application
 
 

@@ -43,6 +43,8 @@ FROM python:3.14-slim-bookworm AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/opt/venv/bin:$PATH" \
+    BASISBOOK_HOST=0.0.0.0 \
+    BASISBOOK_DB_PATH=/tmp/basisbook/basisbook.db \
     PORT=8080
 
 RUN apt-get update \

@@ -61,8 +61,8 @@
               <p>로컬 <code>make sync-docs-and-evidence</code>과 원격 <code>.github/workflows/pages.yml</code>이 파이썬 추상 구문 트리(AST)로 함수 위치·포트·테스트 로그를 읽어 <code>docs/</code>를 자동 갱신하고 GitHub Pages에 배포한다.</p>
             </div>
             <div class="intent-plane intent-plane-warn">
-              <span class="chip chip-warn">3 · 다음 단계 예정 및 제외 범위</span>
-              <p><code>PostgreSQL</code>·<code>MinIO</code>·<code>Redis Streams</code>·<code>Temporal</code> 실행 어댑터, 웹 시뮬레이터 화면, 2차 고객군별 제휴 패키지(주변 음식점·액티비티)는 순차 구현 예정이다. 변환 오차가 발생하는 <code>PDF</code>·바이너리 오피스·<code>XML</code>/<code>HTML</code> 스크래핑과 실시간 음성은 의도적으로 제외했다.</p>
+              <span class="chip chip-warn">3 · 로컬 전용 운영 경계 및 제외 범위</span>
+              <p>로컬 <code>SQLite 3</code> 영속 원장(<code>~/.local/share/basisbook/basisbook.db</code>)과 역할별 웹 워크스페이스(<code>/hub</code>·<code>/shop</code>·<code>/ops</code>·<code>/partner</code>·<code>/audit</code>)가 로컬(<code>127.0.0.1:8000</code>)에서 즉시 동작한다. 원격 클라우드(<code>Cloud Run</code>·<code>PostgreSQL</code>·<code>Google Cloud Storage</code>·<code>Temporal</code>)는 선택 확장으로 유휴(<code>$0</code>) 유지하며, 변환 오차가 발생하는 <code>PDF</code>·바이너리 오피스·<code>XML</code>/<code>HTML</code> 스크래핑과 실시간 음성은 의도적으로 제외했다.</p>
             </div>
           </div>
         </div>
@@ -136,7 +136,7 @@
           </div>
           <div class="verify-pills">
             <span class="chip chip-pass">종합 판정: <span id="verify-status">PASS</span></span>
-            <span class="chip chip-pass">단위 테스트: <span id="verify-tests">85 / 85</span></span>
+            <span class="chip chip-pass">단위 테스트: <span id="verify-tests">89 / 89</span></span>
             <span class="chip chip-pass">ruff 위반: <span id="verify-ruff">0</span>건</span>
             <span class="chip chip-pass">gitleaks 유출: <span id="verify-gitleaks">0</span>건</span>
             <span class="chip chip-pass">source-header 종료 코드: <span id="verify-header-rc">0</span></span>

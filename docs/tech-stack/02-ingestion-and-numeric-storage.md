@@ -1,6 +1,6 @@
 ---
 title: 02. 문서 파싱 · 불변 저장 · 수치 원장
-description: '정형(CSV·TSV), 반정형 3종(JSON·JSONL·YAML), 비정형 2종(Markdown·TXT) 결정론적 파싱(PDF 제외), PyYAML·pandas·pint·markdown-it-py, PostgreSQL 16+ · pgvector · Alembic, MinIO 불변 저장'
+description: '정형(CSV·TSV), 반정형 3종(JSON·JSONL·YAML), 비정형 2종(Markdown·TXT) 결정론적 파싱(PDF 제외), PyYAML·pandas·pint·markdown-it-py, 로컬 SQLite 3 영속 원장 및 선택 PostgreSQL 16+ · Google Cloud Storage 불변 저장'
 authors: [coralstay, ai-antigravity]
 license: MIT
 status: draft

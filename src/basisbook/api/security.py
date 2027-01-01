@@ -39,6 +39,7 @@ PUBLIC_UNAUTHENTICATED_PATHS: frozenset[str] = frozenset({
     "/openapi.json",
 })
 PUBLIC_WORKSPACE_PATHS: frozenset[str] = frozenset({
+    "/hub",
     "/shop",
     "/ops",
     "/partner",

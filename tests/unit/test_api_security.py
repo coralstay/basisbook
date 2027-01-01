@@ -93,7 +93,7 @@ class TestApiSecurityPrimitives(unittest.TestCase):
         )
 
     def test_role_workspaces_and_static_assets_use_strict_zero_inline_csp(self) -> None:
-        for workspace_path in ("/shop", "/ops", "/partner", "/audit", "/static/workspace.js", "/static/styles.css"):
+        for workspace_path in ("/hub", "/shop", "/ops", "/partner", "/audit", "/static/workspace.js", "/static/styles.css"):
             self.assertTrue(is_workspace_or_static_path(workspace_path), workspace_path)
             self.assertEqual(verify_api_bearer_token(workspace_path, None, None, "secret-token")[0:2], (True, 200))
         self.assertFalse(is_workspace_or_static_path("/api/v1/commerce/bundle/estimate"))

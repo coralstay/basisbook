@@ -25,7 +25,7 @@
       "id": "02-ingestion-and-numeric-storage",
       "filename": "02-ingestion-and-numeric-storage.md",
       "title": "02. 문서 파싱 · 불변 저장 · 수치 원장",
-      "summary": "정형(CSV·TSV), 반정형 3종(JSON·JSONL·YAML), 비정형 2종(Markdown·TXT) 결정론적 파싱(PDF 제외), PyYAML·pandas·pint·markdown-it-py, PostgreSQL 16+ · pgvector · Alembic, MinIO 불변 저장"
+      "summary": "정형(CSV·TSV), 반정형 3종(JSON·JSONL·YAML), 비정형 2종(Markdown·TXT) 결정론적 파싱(PDF 제외), PyYAML·pandas·pint·markdown-it-py, 로컬 SQLite 3 영속 원장 및 선택 PostgreSQL 16+ · Google Cloud Storage 불변 저장"
     },
     {
       "id": "03-channels-and-realtime-bus",
