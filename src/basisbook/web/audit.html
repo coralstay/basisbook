@@ -38,6 +38,14 @@
       <input id="api-bearer-token" type="password" autocomplete="off" placeholder="로컬 무인증 모드에서는 비워 두세요">
     </div>
 
+    <section class="notice-ack-bar" id="notice-ack-banner" aria-label="참고 시뮬레이션 사전 고지 동의">
+      <label class="checkbox-label">
+        <input id="compliance-notice-ack" type="checkbox" checked>
+        <span>[사전 고지 확인 · <span id="notice-version-badge">2027.01-v1</span>] 본 감사 화면에서 사전 고지 동의 헤더 전송 여부를 직접 전환·검증할 수 있습니다.</span>
+      </label>
+      <span class="notice-meta" id="notice-enforcement-meta">HTTP 428 사전 고지 헤더 자동 연동</span>
+    </section>
+
     <div class="workspace-grid">
       <div>
         <section class="card">
@@ -52,6 +60,8 @@
             <div class="actions-row">
               <button type="submit" class="btn-primary">입구 정책 검증 실행</button>
               <button type="button" id="audit-compliance-btn" class="btn-secondary">15개 업역 면책 봉투 · 커머스 감사 샘플 조회</button>
+              <button type="button" id="audit-notice-btn" class="btn-secondary">사전 고지 정본 (GET /api/v1/compliance/notice)</button>
+              <button type="button" id="audit-high-impact-btn" class="btn-secondary">고영향 AI 차단 반증 (HTTP 422)</button>
             </div>
           </form>
         </section>
