@@ -37,6 +37,8 @@
     <div class="token-bar">
       <label for="api-bearer-token">선택 Bearer 토큰 (메모리 전용 · 저장 안 함)</label>
       <input id="api-bearer-token" type="password" autocomplete="off" placeholder="로컬 무인증 모드에서는 비워 두세요">
+      <label for="ops-scenario-name">시나리오 저장 이름 (SQLite v2)</label>
+      <input id="ops-scenario-name" type="text" maxlength="120" placeholder="예: 2027 리모델링 A안 (비워 두면 자동 기록)">
     </div>
 
     <section class="notice-ack-bar" id="notice-ack-banner" aria-label="참고 시뮬레이션 사전 고지 동의">
@@ -145,11 +147,37 @@
 
         <section class="card ops-panel is-hidden" data-ops-panel="procurement">
           <h2>전사 36종 구매 자동 분류 (POST /api/v1/procurement/classify)</h2>
-          <p class="card-subtitle">일상 운영(OPEX)·리모델링(CAPEX)·법정 필수(P0)·선택(P1) 분류를 배치로 검증합니다.</p>
-          <form id="ops-procurement-form">
+          <p class="card-subtitle">구조화 폼으로 항목을 추가해 일상 운영(OPEX)·리모델링(CAPEX)·법정 필수(P0)·선택(P1) 분류를 배치로 검증합니다.</p>
+          <div class="form-grid">
             <div class="form-field">
-              <label for="procurement-json">구매 요청 목록 JSON</label>
-              <textarea id="procurement-json">[
+              <label for="proc-quick-dept">요청 부서</label>
+              <input id="proc-quick-dept" type="text" value="시설안전">
+            </div>
+            <div class="form-field">
+              <label for="proc-quick-title">구매 항목명</label>
+              <input id="proc-quick-title" type="text" value="비상발전기 정기 안전검사">
+            </div>
+            <div class="form-field">
+              <label for="proc-quick-amount">예상 금액 (원)</label>
+              <input id="proc-quick-amount" type="number" min="0" step="100000" value="2500000">
+            </div>
+            <div class="form-field">
+              <label for="proc-quick-priority">우선순위</label>
+              <select id="proc-quick-priority">
+                <option value="P0_mandatory">P0 법정 필수</option>
+                <option value="P1_discretionary">P1 선택</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions-row">
+            <button type="button" id="ops-proc-add-row-btn" class="btn-secondary">구조화 항목을 목록에 추가</button>
+          </div>
+          <form id="ops-procurement-form">
+            <details class="details-json">
+              <summary>원시 요청 목록 JSON 보기 · 직접 편집</summary>
+              <div class="form-field">
+                <label for="procurement-json">구매 요청 목록 JSON</label>
+                <textarea id="procurement-json">[
   {
     "request_id": "REQ-01",
     "requester_department": "시설안전",
@@ -175,7 +203,8 @@
     "estimated_amount_krw": "35000000"
   }
 ]</textarea>
-            </div>
+              </div>
+            </details>
             <div class="actions-row">
               <button type="submit" class="btn-primary">36종 자동 분류 실행</button>
               <button type="button" id="ops-load-taxonomy-btn" class="btn-secondary">전사 36종 지출 분류표 조회 (GET /api/v1/taxonomy/catalog)</button>
@@ -290,6 +319,30 @@
             <div class="actions-row">
               <button type="submit" class="btn-primary">파일 가견적 산출</button>
               <button type="button" id="ops-expiry-audit-btn" class="btn-secondary">단가 유효기간 만료 감사 실행 (UC-30)</button>
+            </div>
+          </form>
+          <hr>
+          <h3>복수 견적 파일 교차 비교 (POST /api/v1/estimates/compare-files)</h3>
+          <p class="card-subtitle">서로 다른 형식(CSV·JSON·YAML·TSV 등 2개 이상)의 거래처 견적 파일을 동시에 올려 최저가 대 중앙값 차액을 산출합니다.</p>
+          <form id="ops-multi-file-form">
+            <div class="form-grid">
+              <div class="form-field span-2">
+                <label for="multi-file-upload-input">복수 견적 파일 선택 (2개 이상 · PDF 차단)</label>
+                <input id="multi-file-upload-input" type="file" multiple accept=".csv,.tsv,.json,.jsonl,.yaml,.yml,.md,.txt">
+              </div>
+              <div class="form-field">
+                <label for="multi-file-item-name">비교 품목명</label>
+                <input id="multi-file-item-name" type="text" value="객실 40수 배스타월">
+              </div>
+              <div class="form-field">
+                <label for="multi-file-qty">발주 수량</label>
+                <input id="multi-file-qty" type="number" min="1" value="200">
+              </div>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">복수 견적 교차 비교 실행</button>
+              <button type="button" id="ops-fact-compare-btn" class="btn-secondary">문서 간 수치 비교·충돌 점검 (POST /api/v1/facts/compare)</button>
+              <button type="button" id="ops-claim-verify-btn" class="btn-secondary">주장-근거 환각 차단 검증 (POST /api/v1/claims/verify)</button>
             </div>
           </form>
         </section>
@@ -419,6 +472,24 @@
               <button type="submit" class="btn-primary">SQLite 계산 이력 조회 (GET /api/v1/history/calculations)</button>
             </div>
           </form>
+          <hr>
+          <h3>저장된 시나리오 A안 대 B안 비교 (POST /api/v1/history/compare)</h3>
+          <form id="ops-history-compare-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="compare-baseline-run-id">기준안 (A안 run_id)</label>
+                <input id="compare-baseline-run-id" type="text" placeholder="예: run-...">
+              </div>
+              <div class="form-field">
+                <label for="compare-target-run-id">비교안 (B안 run_id)</label>
+                <input id="compare-target-run-id" type="text" placeholder="예: run-...">
+              </div>
+            </div>
+            <div class="actions-row">
+              <button type="submit" class="btn-primary">시나리오 A 대 B 정밀 차액 비교</button>
+            </div>
+          </form>
+          <div id="ops-history-quick-list"></div>
           <hr>
           <h3>기준 팩 시행일 감사 (GET /api/v1/ref-packs)</h3>
           <form id="ops-refpacks-audit-form">

@@ -1035,6 +1035,10 @@
       headers["X-Basisbook-Notice-Ack"] = "true";
       headers["X-Basisbook-Notice-Version"] = activeNoticeVersion;
     }
+    const scenarioInput = document.getElementById("ops-scenario-name");
+    if (scenarioInput && scenarioInput.value.trim()) {
+      headers["X-Basisbook-Scenario-Name"] = encodeURIComponent(scenarioInput.value.trim());
+    }
     return headers;
   }
 
@@ -1179,6 +1183,12 @@
       });
       row.appendChild(mdBtn);
     }
+    const printBtn = createEl("button", "btn-secondary", "전문가 검토용 인쇄 / PDF");
+    printBtn.type = "button";
+    printBtn.addEventListener("click", function () {
+      window.print();
+    });
+    row.appendChild(printBtn);
     container.appendChild(row);
   }
 
@@ -1477,6 +1487,37 @@
       renderOpsResponse(resultPanel, reply, "md");
     });
 
+    const addProcRowBtn = document.getElementById("ops-proc-add-row-btn");
+    if (addProcRowBtn) {
+      addProcRowBtn.addEventListener("click", function () {
+        const area = document.getElementById("procurement-json");
+        let existing = [];
+        try {
+          existing = JSON.parse(area.value);
+          if (!Array.isArray(existing)) {
+            existing = [];
+          }
+        } catch (_err) {
+          existing = [];
+        }
+        const priority = document.getElementById("proc-quick-priority").value;
+        const nextRow = {
+          request_id: "REQ-UI-" + String(existing.length + 1).padStart(2, "0"),
+          requester_department: document.getElementById("proc-quick-dept").value.trim() || "운영팀",
+          title: document.getElementById("proc-quick-title").value.trim() || "신규 구매 항목",
+          description: "구조화 폼 추가 항목",
+          estimated_amount_krw: String(document.getElementById("proc-quick-amount").value || "0"),
+        };
+        if (priority === "P0_mandatory") {
+          nextRow.requested_priority = "P0_mandatory";
+          nextRow.mandatory_justification = "safety_or_law";
+          nextRow.mandatory_evidence_summary = "사내 법정 점검 증빙 확인";
+        }
+        existing.push(nextRow);
+        area.value = JSON.stringify(existing, null, 2);
+      });
+    }
+
     document.getElementById("ops-procurement-form").addEventListener("submit", async function (event) {
       event.preventDefault();
       let parsedRequests = [];
@@ -1600,6 +1641,139 @@
       });
     }
 
+    const multiFileInput = document.getElementById("multi-file-upload-input");
+    let stagedMultiFiles = [
+      {
+        filename: "vendor_a_towel.csv",
+        raw_text: "vendor,unit_price,currency,unit,tax_mode,package_quantity,quoted_on_date,valid_until_date\n거래처A,5200,KRW,EA,tax_excluded,1,2026-12-20,2027-06-30\n",
+      },
+      {
+        filename: "vendor_b_towel.json",
+        raw_text: JSON.stringify([
+          {
+            vendor: "거래처B",
+            unit_price: "6160",
+            currency: "KRW",
+            unit: "EA",
+            tax_mode: "tax_included",
+            package_quantity: 1,
+            quoted_on_date: "2026-12-22",
+            valid_until_date: "2027-06-30",
+          },
+        ]),
+      },
+    ];
+    if (multiFileInput) {
+      multiFileInput.addEventListener("change", function () {
+        const fileList = Array.from(multiFileInput.files || []);
+        if (fileList.length === 0) {
+          return;
+        }
+        Promise.all(
+          fileList.map(function (fileObj) {
+            return new Promise(function (resolve) {
+              const reader = new FileReader();
+              reader.onload = function () {
+                resolve({ filename: fileObj.name, raw_text: String(reader.result || "") });
+              };
+              reader.readAsText(fileObj, "utf-8");
+            });
+          })
+        ).then(function (loadedFiles) {
+          stagedMultiFiles = loadedFiles;
+        });
+      });
+    }
+
+    const multiFileForm = document.getElementById("ops-multi-file-form");
+    if (multiFileForm) {
+      multiFileForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const reply = await postJson("/api/v1/estimates/compare-files", {
+          item_name: document.getElementById("multi-file-item-name").value.trim() || "비교 품목",
+          requested_quantity: document.getElementById("multi-file-qty").value || "100",
+          files: stagedMultiFiles,
+        });
+        renderOpsResponse(resultPanel, reply, "json");
+      });
+    }
+
+    const factCompareBtn = document.getElementById("ops-fact-compare-btn");
+    if (factCompareBtn) {
+      factCompareBtn.addEventListener("click", async function () {
+        const reply = await postJson("/api/v1/facts/compare", {
+          baseline_fact: {
+            fact_id: "FACT-2026-KRW",
+            metric_name: "annual_revenue",
+            entity_name: "코랄스테이",
+            exact_decimal_value: "1200000000",
+            unit_name: "KRW",
+            currency_code: "KRW",
+            scale_multiplier: "1",
+            period_start_date: "2026-01-01",
+            period_end_date: "2026-12-31",
+            accounting_basis: "K-IFRS_consolidated",
+          },
+          target_fact: {
+            fact_id: "FACT-2027-USD",
+            metric_name: "annual_revenue",
+            entity_name: "코랄스테이",
+            exact_decimal_value: "1000000",
+            unit_name: "KRW",
+            currency_code: "USD",
+            scale_multiplier: "1",
+            period_start_date: "2027-01-01",
+            period_end_date: "2027-12-31",
+            accounting_basis: "K-IFRS_consolidated",
+          },
+          explicit_currency_exchange_rate: "1380",
+        });
+        renderOpsResponse(resultPanel, reply, "json");
+      });
+    }
+
+    const claimVerifyBtn = document.getElementById("ops-claim-verify-btn");
+    if (claimVerifyBtn) {
+      claimVerifyBtn.addEventListener("click", async function () {
+        const reply = await postJson("/api/v1/claims/verify", {
+          run_id: "VERIFY-UI-01",
+          numeric_facts: [
+            {
+              fact_id: "FACT-NOI-2026",
+              metric_name: "stabilized_noi",
+              entity_name: "코랄스테이",
+              exact_decimal_value: "2400000000",
+              unit_name: "KRW",
+              currency_code: "KRW",
+            },
+          ],
+          calculation_records: [
+            {
+              calculation_id: "CALC-CAP-01",
+              description: "Direct capitalization value",
+              input_fact_ids: ["FACT-NOI-2026"],
+              output_metrics: { direct_cap_value_krw: "40000000000" },
+            },
+          ],
+          draft_claims: [
+            {
+              claim_text: "안정화 순영업소득은 24억원입니다.",
+              claimed_decimal_value: "2400000000",
+              claimed_unit_name: "KRW",
+              referenced_fact_ids: ["FACT-NOI-2026"],
+            },
+            {
+              claim_text: "근거 없는 임의 추정 매출은 999억원입니다.",
+              claimed_decimal_value: "99900000000",
+              claimed_unit_name: "KRW",
+              referenced_fact_ids: [],
+            },
+          ],
+        });
+        renderOpsResponse(resultPanel, reply, "json");
+      });
+    }
+
     document.getElementById("ops-hotel-form").addEventListener("submit", async function (event) {
       event.preventDefault();
       const payload = {
@@ -1663,6 +1837,7 @@
     wireStageJsonRunner(STAGE3_OPS_PRESETS, "ops-stage3-presets", "ops-stage3-form", "stage3-endpoint", "stage3-payload");
 
     const historyForm = document.getElementById("ops-history-form");
+    const historyQuickList = document.getElementById("ops-history-quick-list");
     if (historyForm) {
       historyForm.addEventListener("submit", async function (event) {
         event.preventDefault();
@@ -1677,6 +1852,38 @@
         }
         const querySuffix = params.toString() ? "?" + params.toString() : "";
         const reply = await getJson("/api/v1/history/calculations" + querySuffix);
+        renderOpsResponse(resultPanel, reply, "json");
+        if (historyQuickList && reply.ok && reply.body && Array.isArray(reply.body.runs)) {
+          clearNode(historyQuickList);
+          reply.body.runs.slice(0, 8).forEach(function (runEntry) {
+            const row = createEl("div", "actions-row");
+            const labelText = (runEntry.scenario_name || runEntry.route_path) + " (" + runEntry.run_id + ")";
+            const setABtn = createEl("button", "btn-secondary", "A안: " + labelText);
+            setABtn.type = "button";
+            setABtn.addEventListener("click", function () {
+              document.getElementById("compare-baseline-run-id").value = runEntry.run_id;
+            });
+            const setBBtn = createEl("button", "btn-secondary", "B안 지정");
+            setBBtn.type = "button";
+            setBBtn.addEventListener("click", function () {
+              document.getElementById("compare-target-run-id").value = runEntry.run_id;
+            });
+            row.appendChild(setABtn);
+            row.appendChild(setBBtn);
+            historyQuickList.appendChild(row);
+          });
+        }
+      });
+    }
+
+    const historyCompareForm = document.getElementById("ops-history-compare-form");
+    if (historyCompareForm) {
+      historyCompareForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const reply = await postJson("/api/v1/history/compare", {
+          baseline_run_id: document.getElementById("compare-baseline-run-id").value.trim(),
+          target_run_id: document.getElementById("compare-target-run-id").value.trim(),
+        });
         renderOpsResponse(resultPanel, reply, "json");
       });
     }
