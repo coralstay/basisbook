@@ -5,7 +5,7 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 현업 구매요청 당사자가 일상 운영(호텔·사무/IT·주변 액티비티·금융상품)과 실내건축·리모델링 요청을
 #   혼합하거나 주관적 P0를 남발할 때, LLM 추측 없이 파이썬 규칙으로 정확히 분류·판정·분리한다.
@@ -111,16 +111,17 @@ def _adjudicate_priority(
     item: TaxonomyItemDefinition,
 ) -> tuple[PriorityTier, PriorityAdjudicationVerdict, str]:
     requested = raw_request.requested_priority
+    mandatory_justification = raw_request.mandatory_justification
     has_valid_evidence = (
-        raw_request.mandatory_justification is not None
+        mandatory_justification is not None
         and len(raw_request.mandatory_evidence_summary.strip()) >= 8
     )
     if requested == PriorityTier.P0_MANDATORY:
-        if has_valid_evidence:
+        if mandatory_justification is not None and has_valid_evidence:
             return (
                 PriorityTier.P0_MANDATORY,
                 PriorityAdjudicationVerdict.CONFIRMED_P0,
-                f"필수 사유({raw_request.mandatory_justification.value}) 및 증빙 확인으로 P0 확정",
+                f"필수 사유({mandatory_justification.value}) 및 증빙 확인으로 P0 확정",
             )
         return (
             PriorityTier.P1_VALUE_ADD,
@@ -133,11 +134,11 @@ def _adjudicate_priority(
             PriorityAdjudicationVerdict.CLASSIFIED_P2,
             "당사자 요청에 따라 차기 이월 가능(P2) 항목으로 분류",
         )
-    if has_valid_evidence:
+    if mandatory_justification is not None and has_valid_evidence:
         return (
             PriorityTier.P0_MANDATORY,
             PriorityAdjudicationVerdict.CONFIRMED_P0,
-            f"명시적 필수 사유({raw_request.mandatory_justification.value})와 증빙이 제출되어 P0로 자동 승격",
+            f"명시적 필수 사유({mandatory_justification.value})와 증빙이 제출되어 P0로 자동 승격",
         )
     return (
         PriorityTier.P1_VALUE_ADD,

@@ -5,7 +5,7 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-01'
 # ---
 # [왜] 구매요청 당사자·재무팀·시설위원회가 일상 운영 예산(OPEX)과 실내건축 공사 예산(CAPEX),
 #   미증빙 P0 강등 내역, 외부 크롤링 선행 대상을 한눈에 검토할 수 있는 결정론적 마크다운 보고서를 제공한다.
@@ -17,13 +17,15 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 from basisbook.domain.expenditure_taxonomy.models import (
     ClassifiedPurchaseRequest,
     TrackSplitClassificationReport,
 )
 
 
-def _format_krw(amount: object) -> str:
+def _format_krw(amount: Decimal | int) -> str:
     return f"{int(amount):,}원"
 
 

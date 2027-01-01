@@ -25,6 +25,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from collections.abc import Sequence
 from pathlib import Path
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -240,7 +241,7 @@ class TestOpsAndRollbackGates(unittest.TestCase):
         })
         recorded_commands: list[list[str]] = []
 
-        def fake_runner(command: list[str] | tuple[str, ...], _cwd: Path) -> subprocess.CompletedProcess[str]:
+        def fake_runner(command: Sequence[str], _cwd: Path) -> subprocess.CompletedProcess[str]:
             cmd_list = list(command)
             recorded_commands.append(cmd_list)
             if cmd_list[:3] == ["git", "tag", "-v"]:
