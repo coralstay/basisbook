@@ -16,8 +16,11 @@
 """Pure stdlib compliance envelope, forbidden-title linter, notice gate, and 15-profession handoff."""
 
 from basisbook.domain.compliance.guard import (
+    AI_DISCLOSURE_DETERMINISTIC_TEXT,
+    ARITHMETIC_SCOPE_TEXT,
     CURRENT_NOTICE_VERSION,
     FORBIDDEN_STATUTORY_TITLES,
+    STANDARD_DISCLAIMER_TEXT,
     STATUTORY_PROFESSION_REGISTRY,
     detect_forbidden_statutory_titles,
     resolve_handoff_professions,
@@ -36,8 +39,11 @@ from basisbook.domain.compliance.models import (
 )
 
 __all__ = [
+    "AI_DISCLOSURE_DETERMINISTIC_TEXT",
+    "ARITHMETIC_SCOPE_TEXT",
     "CURRENT_NOTICE_VERSION",
     "FORBIDDEN_STATUTORY_TITLES",
+    "STANDARD_DISCLAIMER_TEXT",
     "STATUTORY_PROFESSION_REGISTRY",
     "ComplianceGuardedArtifact",
     "ComplianceMetadataEnvelope",

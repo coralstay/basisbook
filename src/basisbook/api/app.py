@@ -33,11 +33,13 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from basisbook.api.privacy_guard import (
     build_privacy_block_response,
+    sanitize_validation_error_detail,
     scan_raw_bytes_for_prohibited_data,
 )
 from basisbook.api.schemas import (
@@ -129,7 +131,16 @@ from basisbook.domain.commerce import (
     render_commerce_bundle_markdown,
 )
 from basisbook.domain.compliance import (
+    AI_DISCLOSURE_DETERMINISTIC_TEXT,
+    ARITHMETIC_SCOPE_TEXT,
+    CURRENT_NOTICE_VERSION,
+    FORBIDDEN_STATUTORY_TITLES,
+    STANDARD_DISCLAIMER_TEXT,
+    STATUTORY_PROFESSION_REGISTRY,
     ForbiddenStatutoryTitleError,
+    HighImpactAiProhibitedError,
+    HighImpactAiUseCase,
+    validate_non_high_impact_ai_usage,
     verify_notice_acknowledgment,
     wrap_compliance_guarded_artifact,
 )
@@ -366,6 +377,40 @@ async def _check_ingress_body_and_privacy(
             content=build_privacy_block_response(privacy_report),
             headers=_base_error_headers(k_revision, request_id),
         )
+    return _check_high_impact_ai_ingress(raw_body, k_revision, request_id)
+
+
+def _extract_json_or_raw_text(raw_body: bytes) -> str:
+    decoded_text = raw_body.decode("utf-8", errors="ignore")
+    try:
+        parsed = json.loads(decoded_text)
+    except json.JSONDecodeError:
+        return decoded_text
+    return decoded_text + "\n" + json.dumps(parsed, ensure_ascii=False)
+
+
+def _check_high_impact_ai_ingress(
+    raw_body: bytes, k_revision: str, request_id: str
+) -> Response | None:
+    if not raw_body:
+        return None
+    normalized_text = _extract_json_or_raw_text(raw_body)
+    try:
+        validate_non_high_impact_ai_usage(free_text_context=normalized_text)
+    except HighImpactAiProhibitedError as prohibited_error:
+        return JSONResponse(
+            status_code=422,
+            content={
+                "error": "high_impact_ai_prohibited",
+                "prohibited_use_case": prohibited_error.prohibited_use_case,
+                "statutory_basis": "KR_AI_BASIC_ACT_ART_2_4",
+                "message": (
+                    "Individual hiring, performance evaluation, termination, and personal loan "
+                    "underwriting decisions are permanently out of scope."
+                ),
+            },
+            headers=_base_error_headers(k_revision, request_id),
+        )
     return None
 
 
@@ -387,10 +432,19 @@ def _check_api_authentication(request: Request, k_revision: str, request_id: str
     return JSONResponse(status_code=status_code, content={"error": reason_code.lower()}, headers=headers)
 
 
+def _is_notice_ack_enforced() -> bool:
+    explicit_setting = os.environ.get("BASISBOOK_REQUIRE_NOTICE_ACK", "").strip().lower()
+    if explicit_setting in {"true", "1", "yes"}:
+        return True
+    if explicit_setting in {"false", "0", "no"}:
+        return False
+    return os.environ.get("BASISBOOK_ENVIRONMENT", "dev").strip().lower() == "prod"
+
+
 def _check_notice_ack_gate(request: Request, k_revision: str, request_id: str) -> Response | None:
     if request.url.path not in COMPUTE_COMPLIANCE_PATHS:
         return None
-    if os.environ.get("BASISBOOK_REQUIRE_NOTICE_ACK", "false").strip().lower() != "true":
+    if not _is_notice_ack_enforced():
         return None
     acknowledged = request.headers.get("x-basisbook-notice-ack", "").strip().lower() == "true"
     notice_version = request.headers.get("x-basisbook-notice-version", "").strip()
@@ -401,6 +455,7 @@ def _check_notice_ack_gate(request: Request, k_revision: str, request_id: str) -
             content={
                 "error": decision.reason_code,
                 "required_notice_version": decision.required_notice_version,
+                "notice_endpoint": "/api/v1/compliance/notice",
             },
             headers=_base_error_headers(k_revision, request_id),
         )
@@ -1072,6 +1127,47 @@ def _register_stage3_accounting_dd_and_audit_routes(
         except ValueError as validation_error:
             raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
 
+    @application.get("/api/v1/compliance/notice")
+    def get_compliance_notice() -> dict[str, Any]:
+        return {
+            "notice_version": CURRENT_NOTICE_VERSION,
+            "notice_ack_enforced": _is_notice_ack_enforced(),
+            "required_headers": {
+                "ack": "X-Basisbook-Notice-Ack: true",
+                "version": f"X-Basisbook-Notice-Version: {CURRENT_NOTICE_VERSION}",
+            },
+            "statutory_legal_effect": False,
+            "paid_referral_prohibited": True,
+            "standard_disclaimer": STANDARD_DISCLAIMER_TEXT,
+            "arithmetic_scope_statement": ARITHMETIC_SCOPE_TEXT,
+            "ai_generation_disclosure": AI_DISCLOSURE_DETERMINISTIC_TEXT,
+            "forbidden_statutory_titles": list(FORBIDDEN_STATUTORY_TITLES),
+            "prohibited_high_impact_ai_use_cases": [member.value for member in HighImpactAiUseCase],
+            "statutory_professions": [_serialize_json_safe(asdict(entry)) for entry in STATUTORY_PROFESSION_REGISTRY],
+        }
+
+
+def _register_non_echo_validation_handler(application: FastAPI) -> None:
+    @application.exception_handler(RequestValidationError)
+    async def non_echo_validation_exception_handler(
+        request: Request, exc: RequestValidationError
+    ) -> JSONResponse:
+        request_id = request.headers.get("x-request-id") or uuid.uuid4().hex[:16]
+        k_revision = os.environ.get("K_REVISION", "local-dev")
+        sanitized_fields = [
+            {
+                "loc": ".".join(str(part) for part in err.get("loc", ())),
+                "type": str(err.get("type", "validation_error")),
+            }
+            for err in exc.errors()
+        ]
+        detail = sanitize_validation_error_detail("request_validation_failed")
+        return JSONResponse(
+            status_code=422,
+            content={**detail, "error_count": len(sanitized_fields), "fields": sanitized_fields},
+            headers=_base_error_headers(k_revision, request_id),
+        )
+
 
 def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI:
     """Build and configure the hardened FastAPI application instance."""
@@ -1091,6 +1187,7 @@ def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI
         openapi_url="/openapi.json" if is_docs_enabled else None,
     )
     application.state.audit_ledger = audit_ledger
+    _register_non_echo_validation_handler(application)
     _register_defense_middleware(application, limiter, audit_ledger)
     _register_system_routes(application)
     _register_workspace_routes(application)

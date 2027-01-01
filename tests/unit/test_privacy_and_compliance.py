@@ -24,11 +24,13 @@ import hashlib
 import json
 import unittest
 from decimal import Decimal
+from pathlib import Path
 
 from basisbook.api.privacy_guard import (
     PrivacyClearanceToken,
     build_privacy_block_response,
     evaluate_overseas_transfer_gate,
+    sanitize_validation_error_detail,
     scan_payload_for_prohibited_data,
     scan_raw_bytes_for_prohibited_data,
 )
@@ -183,6 +185,23 @@ class TestPrivacyAndComplianceGates(unittest.TestCase):
             validate_non_high_impact_ai_usage(HighImpactAiUseCase.INDIVIDUAL_HIRING_DECISION.value)
         with self.assertRaises(HighImpactAiProhibitedError):
             validate_non_high_impact_ai_usage(free_text_context="신청자 개인 대출 심사 자동 승인")
+        with self.assertRaises(HighImpactAiProhibitedError):
+            validate_non_high_impact_ai_usage(free_text_context='{"mode": "individual_hiring_decision"}')
+
+        sanitized_err = sanitize_validation_error_detail("request_validation_failed", "amount")
+        self.assertEqual(sanitized_err["error"], "request_validation_failed")
+        self.assertNotIn("input", sanitized_err)
+
+    def test_notice_file_and_pyproject_exclude_agpl_minio_dependency(self) -> None:
+        repo_root = Path(__file__).resolve().parents[2]
+        pyproject_text = (repo_root / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertNotIn('"minio', pyproject_text)
+        self.assertIn("google-cloud-storage", pyproject_text)
+
+        notice_text = (repo_root / "NOTICE").read_text(encoding="utf-8")
+        self.assertIn("@mermaid-js/mermaid-cli", notice_text)
+        self.assertIn("LGPL-3.0", notice_text)
+        self.assertIn("google-cloud-storage", notice_text)
 
     def test_budget_optimizer_blocks_excessive_knapsack_buckets_oom_dos(self) -> None:
         item = BudgetRequestItem(
