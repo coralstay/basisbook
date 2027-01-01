@@ -21,6 +21,7 @@
 
 from __future__ import annotations
 
+import contextvars
 import json
 import logging
 import os
@@ -73,6 +74,17 @@ from basisbook.api.schemas_field import (
     ShiftAndDailyWorkerApiRequest,
     TotalProjectCostApiRequest,
 )
+from basisbook.api.schemas_finance import (
+    AcquisitionDueDiligenceApiRequest,
+    AcquisitionTaxBranchApiRequest,
+    FinancingLeaseAndPgApiRequest,
+    InsuranceCompareApiRequest,
+    KifrsBridgeApiRequest,
+    KoreaFiveTaxesApiRequest,
+    MultiMethodValuationApiRequest,
+    RefinancingAndBidApiRequest,
+    TourismFundCompareApiRequest,
+)
 from basisbook.api.security import (
     MAX_REQUEST_BODY_BYTES,
     STRICT_API_SECURITY_HEADERS,
@@ -82,6 +94,15 @@ from basisbook.api.security import (
     extract_client_ip,
     is_workspace_or_static_path,
     verify_api_bearer_token,
+)
+from basisbook.domain.acquisition_dd import (
+    AcquisitionDueDiligenceInput,
+    evaluate_acquisition_due_diligence,
+)
+from basisbook.domain.audit_ledger import (
+    DeidentifiedAuditHashLedger,
+    query_audit_evidence_hashes,
+    record_audit_evidence_entry,
 )
 from basisbook.domain.budget_optimizer.models import BudgetRequestItem, ItemValueScores, ProcurementOption
 from basisbook.domain.budget_optimizer.optimizer import (
@@ -184,6 +205,28 @@ from basisbook.domain.remodeling_permit import (
     estimate_permitting_and_total_project_cost,
     evaluate_regional_ordinance_and_site_risks,
 )
+from basisbook.domain.tax_accounting_kr import (
+    AcquisitionTaxBranchInput,
+    KifrsBridgeInput,
+    KoreaFiveTaxesInput,
+    build_kifrs_eight_standards_bridge,
+    evaluate_acquisition_tax_six_branches,
+    simulate_korea_five_taxes,
+)
+from basisbook.domain.treasury_insurance import (
+    FinancingLeaseAndPgInput,
+    InsuranceProgramQuote,
+    TourismFundCompareInput,
+    compare_financing_lease_and_pg,
+    compare_insurance_programs,
+    compare_tourism_fund_vs_market_loan,
+)
+from basisbook.domain.valuation import (
+    MultiMethodValuationInput,
+    RefinancingAndBidInput,
+    evaluate_refinancing_and_target_irr_bid,
+    simulate_multi_method_valuation,
+)
 from basisbook.domain.variance_analytics import (
     VarianceLineInput,
     analyze_budget_vs_actual_variance,
@@ -215,6 +258,15 @@ COMPUTE_COMPLIANCE_PATHS: frozenset[str] = frozenset({
     "/api/v1/permitting/regional-ordinance",
     "/api/v1/remodeling/overhead-and-license-audit",
     "/api/v1/permitting/remodeling-branch",
+    "/api/v1/treasury/insurance-compare",
+    "/api/v1/treasury/financing-and-pg-compare",
+    "/api/v1/treasury/tourism-fund-compare",
+    "/api/v1/valuation/simulate",
+    "/api/v1/valuation/refinancing-and-bid",
+    "/api/v1/tax/korea-five-taxes",
+    "/api/v1/tax/acquisition-tax-branches",
+    "/api/v1/accounting/kifrs-bridge",
+    "/api/v1/acquisition/due-diligence",
     "/api/v1/budget/optimize",
     "/api/v1/procurement/classify",
     "/api/v1/commerce/merchandise/estimate",
@@ -222,6 +274,9 @@ COMPUTE_COMPLIANCE_PATHS: frozenset[str] = frozenset({
 })
 _logger = logging.getLogger("basisbook.api")
 logging.basicConfig(level=logging.INFO, format="%(message)s")
+_active_audit_context: contextvars.ContextVar[tuple[str, str, DeidentifiedAuditHashLedger] | None] = (
+    contextvars.ContextVar("_active_audit_context", default=None)
+)
 
 
 def _serialize_json_safe(value: Any) -> Any:
@@ -366,10 +421,26 @@ def _wrap_compute_response(
             status_code=422,
             detail={"error": "forbidden_statutory_title", "count": len(compliance_error.detected_titles)},
         ) from compliance_error
+    audit_context = _active_audit_context.get()
+    if audit_context is not None:
+        request_id, route_path, audit_ledger = audit_context
+        record_audit_evidence_entry(
+            audit_ledger,
+            request_id=request_id,
+            domain_key=domain_key,
+            route_path=route_path,
+            notice_version=artifact.compliance.notice_version,
+            data_effective_date=artifact.compliance.data_effective_date,
+            artifact_sha256_hex=artifact.compliance.artifact_sha256_hex,
+        )
     return {**artifact.payload, "compliance": _serialize_json_safe(asdict(artifact.compliance))}
 
 
-def _register_defense_middleware(application: FastAPI, limiter: BoundedTokenBucketLimiter) -> None:
+def _register_defense_middleware(
+    application: FastAPI,
+    limiter: BoundedTokenBucketLimiter,
+    audit_ledger: DeidentifiedAuditHashLedger,
+) -> None:
     @application.middleware("http")
     async def defense_and_observability_middleware(request: Request, call_next: Any) -> Response:
         started_at = time.perf_counter()
@@ -410,7 +481,11 @@ def _register_defense_middleware(application: FastAPI, limiter: BoundedTokenBuck
         if notice_blocked is not None:
             return notice_blocked
 
-        response: Response = await call_next(request)
+        context_token = _active_audit_context.set((request_id, request.url.path, audit_ledger))
+        try:
+            response: Response = await call_next(request)
+        finally:
+            _active_audit_context.reset(context_token)
         _apply_security_headers(response, request.url.path, k_revision, request_id, decision.remaining_tokens)
         latency_millis = round((time.perf_counter() - started_at) * 1000, 2)
         _logger.info(
@@ -891,9 +966,117 @@ def _register_stage2_permitting_routes(application: FastAPI) -> None:
             raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
 
 
+def _register_stage3_treasury_routes(application: FastAPI) -> None:
+    @application.post("/api/v1/treasury/insurance-compare")
+    def post_treasury_insurance_compare(payload: InsuranceCompareApiRequest) -> dict[str, Any]:
+        try:
+            quotes = tuple(InsuranceProgramQuote(**item.model_dump()) for item in payload.quotes)
+            result = compare_insurance_programs(payload.property_name, payload.gross_floor_area_sqm, quotes)
+            return _wrap_compute_response("treasury_insurance", {"insurance_comparison": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/treasury/financing-and-pg-compare")
+    def post_treasury_financing_and_pg_compare(payload: FinancingLeaseAndPgApiRequest) -> dict[str, Any]:
+        try:
+            result = compare_financing_lease_and_pg(FinancingLeaseAndPgInput(**payload.model_dump()))
+            return _wrap_compute_response("treasury_insurance", {"financing_comparison": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/treasury/tourism-fund-compare")
+    def post_treasury_tourism_fund_compare(payload: TourismFundCompareApiRequest) -> dict[str, Any]:
+        try:
+            result = compare_tourism_fund_vs_market_loan(TourismFundCompareInput(**payload.model_dump()))
+            return _wrap_compute_response("treasury_insurance", {"tourism_fund_comparison": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+
+def _register_stage3_valuation_and_tax_routes(application: FastAPI) -> None:
+    @application.post("/api/v1/valuation/simulate")
+    def post_valuation_simulate(payload: MultiMethodValuationApiRequest) -> dict[str, Any]:
+        try:
+            result = simulate_multi_method_valuation(MultiMethodValuationInput(**payload.model_dump()))
+            return _wrap_compute_response("valuation", {"valuation_simulation": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/valuation/refinancing-and-bid")
+    def post_valuation_refinancing_and_bid(payload: RefinancingAndBidApiRequest) -> dict[str, Any]:
+        try:
+            result = evaluate_refinancing_and_target_irr_bid(RefinancingAndBidInput(**payload.model_dump()))
+            return _wrap_compute_response("valuation", {"refinancing_and_bid": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/tax/korea-five-taxes")
+    def post_tax_korea_five_taxes(payload: KoreaFiveTaxesApiRequest) -> dict[str, Any]:
+        try:
+            result = simulate_korea_five_taxes(KoreaFiveTaxesInput(**payload.model_dump()))
+            return _wrap_compute_response(
+                "tax_accounting_kr",
+                {"five_taxes_simulation": _serialize_json_safe(asdict(result))},
+                data_effective_date=payload.reference_date.isoformat(),
+            )
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/tax/acquisition-tax-branches")
+    def post_tax_acquisition_tax_branches(payload: AcquisitionTaxBranchApiRequest) -> dict[str, Any]:
+        try:
+            result = evaluate_acquisition_tax_six_branches(AcquisitionTaxBranchInput(**payload.model_dump()))
+            return _wrap_compute_response(
+                "tax_accounting_kr",
+                {"acquisition_tax_branch": _serialize_json_safe(asdict(result))},
+                data_effective_date=payload.reference_date.isoformat(),
+            )
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+
+def _register_stage3_accounting_dd_and_audit_routes(
+    application: FastAPI,
+    audit_ledger: DeidentifiedAuditHashLedger,
+) -> None:
+    @application.post("/api/v1/accounting/kifrs-bridge")
+    def post_accounting_kifrs_bridge(payload: KifrsBridgeApiRequest) -> dict[str, Any]:
+        try:
+            result = build_kifrs_eight_standards_bridge(KifrsBridgeInput(**payload.model_dump()))
+            return _wrap_compute_response("tax_accounting_kr", {"kifrs_bridge": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.post("/api/v1/acquisition/due-diligence")
+    def post_acquisition_due_diligence(payload: AcquisitionDueDiligenceApiRequest) -> dict[str, Any]:
+        try:
+            result = evaluate_acquisition_due_diligence(AcquisitionDueDiligenceInput(**payload.model_dump()))
+            return _wrap_compute_response("acquisition_dd", {"acquisition_dd": _serialize_json_safe(asdict(result))})
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+    @application.get("/api/v1/audit/evidence-hashes")
+    def get_audit_evidence_hashes(
+        artifact_hash: str | None = None,
+        domain_key: str | None = None,
+        limit: int = 50,
+    ) -> dict[str, Any]:
+        try:
+            result = query_audit_evidence_hashes(
+                audit_ledger,
+                artifact_hash=artifact_hash,
+                domain_key=domain_key,
+                limit=limit,
+            )
+            return _serialize_json_safe(asdict(result))
+        except ValueError as validation_error:
+            raise HTTPException(status_code=422, detail=str(validation_error)) from validation_error
+
+
 def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI:
     """Build and configure the hardened FastAPI application instance."""
     limiter = rate_limiter or BoundedTokenBucketLimiter()
+    audit_ledger = DeidentifiedAuditHashLedger()
     is_docs_enabled = os.environ.get("BASISBOOK_PUBLIC_DOCS_ENABLED", "true").lower() == "true"
 
     application = FastAPI(
@@ -907,7 +1090,8 @@ def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI
         redoc_url=None,
         openapi_url="/openapi.json" if is_docs_enabled else None,
     )
-    _register_defense_middleware(application, limiter)
+    application.state.audit_ledger = audit_ledger
+    _register_defense_middleware(application, limiter, audit_ledger)
     _register_system_routes(application)
     _register_workspace_routes(application)
     _register_domain_routes(application)
@@ -918,6 +1102,9 @@ def create_app(rate_limiter: BoundedTokenBucketLimiter | None = None) -> FastAPI
     _register_stage2_labor_routes(application)
     _register_stage2_facility_routes(application)
     _register_stage2_permitting_routes(application)
+    _register_stage3_treasury_routes(application)
+    _register_stage3_valuation_and_tax_routes(application)
+    _register_stage3_accounting_dd_and_audit_routes(application, audit_ledger)
     return application
 
 
