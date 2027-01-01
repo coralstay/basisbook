@@ -54,15 +54,18 @@ jobs:
           terraform_version: "1.16.0"
           terraform_wrapper: false
 
-      - name: Install ruff linter
-        run: python3 -m pip install --break-system-packages --no-cache-dir "ruff>=0.8.0,<1.0.0"
+      - name: Install ruff linter and basisbook runtime package
+        run: |
+          python3 -m pip install --break-system-packages --no-cache-dir "ruff>=0.8.0,<1.0.0"
+          python3 -m pip install --break-system-packages --no-cache-dir .
 
       - name: Run ruff static lint (complexity <= 10)
         run: ruff check src tests scripts references infra/terraform/check_cost_guardrails.py .githooks/pre-commit .githooks/pre-push
 
-      - name: Run domain, scripts, and references unit tests
+      - name: Run domain, scripts, references, and FastAPI ASGI integration tests
         run: |
           PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests/unit -p "test_*.py" -v
+          PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests/integration -p "test_*.py" -v
           PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s scripts -p "test_*.py" -v
           PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s references -p "test_*.py" -v
 
@@ -70,10 +73,11 @@ jobs:
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/generate_tech_stack_docs.py --check
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync_use_cases.py --check
+          PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/render_mermaid_diagrams.py --check
           PYTHONDONTWRITEBYTECODE=1 python3 -B references/sync_references.py --check
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_license_policy.py --root-license LICENSE
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/build_site.py --check --strict --json
-          node --check docs/app.js
+          node --check docs/app.js src/basisbook/web/workspace.js
 
       - name: Verify docsync v2 manifest and badges
         uses: coralstay/docsync/actions/check@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
