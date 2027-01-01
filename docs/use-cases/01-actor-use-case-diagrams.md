@@ -124,9 +124,11 @@ flowchart LR
     ITEM_UC_29["UC-29: 가견적서 다중 포맷(Markdown · JSON) 내보내기 및 10회 결정론 해시 재…<br/>[구현 완료]"]
     ITEM_UC_30["UC-30: 거래처 단가 유효기간 만료 임박·경과 추적 및 재견적 경보<br/>[구현 완료]"]
     EP_A01_4["POST /api/v1/estimates/expiry-audit"]
+    EP_A01_5["GET /api/v1/ref-packs"]
+    EP_A01_6["POST /api/v1/ref-packs"]
     ITEM_UC_31["UC-31: 가견적 대 실제 발주·집행 실적 차이 분석 (Budget-vs-Actual Varia…<br/>[구현 완료]"]
     MOD_A01_4["모듈<br/>domain/variance_analytics"]
-    EP_A01_5["POST /api/v1/estimates/variance"]
+    EP_A01_7["POST /api/v1/estimates/variance"]
     ACT_A01 --> ITEM_UC_01
     ITEM_UC_01 --> MOD_A01_1
     MOD_A01_1 --> EP_A01_1
@@ -148,9 +150,11 @@ flowchart LR
     ACT_A01 --> ITEM_UC_30
     ITEM_UC_30 --> MOD_A01_1
     MOD_A01_1 --> EP_A01_4
+    MOD_A01_1 --> EP_A01_5
+    MOD_A01_1 --> EP_A01_6
     ACT_A01 --> ITEM_UC_31
     ITEM_UC_31 --> MOD_A01_4
-    MOD_A01_4 --> EP_A01_5
+    MOD_A01_4 --> EP_A01_7
     classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
     classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
     classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
@@ -161,7 +165,7 @@ flowchart LR
     class ACT_A01 actorNode;
     class ITEM_UC_01,ITEM_UC_02,ITEM_UC_03,ITEM_UC_04,ITEM_UC_06,ITEM_UC_15,ITEM_UC_29,ITEM_UC_30,ITEM_UC_31 implemented;
     class MOD_A01_1,MOD_A01_2,MOD_A01_3,MOD_A01_4 moduleNode;
-    class EP_A01_1,EP_A01_2,EP_A01_3,EP_A01_4,EP_A01_5 routeNode;
+    class EP_A01_1,EP_A01_2,EP_A01_3,EP_A01_4,EP_A01_5,EP_A01_6,EP_A01_7 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
@@ -173,7 +177,7 @@ flowchart LR
 | `UC-06` | 타월 500장 요청을 '최소 필수 200장(P0)'과 '여유분 300장(P1)'으로 쪼개 배정하기 | 구현·검증 완료 | `src/basisbook/domain/budget_optimizer` | `POST /api/v1/budget/optimize` | [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) |
 | `UC-15` | 변환 오차가 나는 PDF·XML·HTML을 차단하고 정형(CSV/TSV)·반정형 3종(JSON/JSONL/YAML)·비정형 2종(MD/TXT)만 파싱하기 | 구현·검증 완료 | `src/basisbook/domain/ingestion` | `POST /api/v1/formats/validate`<br>`POST /api/v1/estimates/from-file` | [`test_input_format_and_parsers.py`](../../tests/unit/test_input_format_and_parsers.py) |
 | `UC-29` | 가견적서 다중 포맷(Markdown · JSON) 내보내기 및 10회 결정론 해시 재현 검증 | 구현·검증 완료 | `src/basisbook/domain/estimation` | `POST /api/v1/estimates/from-file` | [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) |
-| `UC-30` | 거래처 단가 유효기간 만료 임박·경과 추적 및 재견적 경보 | 구현·검증 완료 | `src/basisbook/domain/estimation` | `POST /api/v1/estimates/expiry-audit` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
+| `UC-30` | 거래처 단가 유효기간 만료 임박·경과 추적 및 재견적 경보 | 구현·검증 완료 | `src/basisbook/domain/estimation` | `POST /api/v1/estimates/expiry-audit`<br>`GET /api/v1/ref-packs`<br>`POST /api/v1/ref-packs` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
 | `UC-31` | 가견적 대 실제 발주·집행 실적 차이 분석 (Budget-vs-Actual Variance) | 구현·검증 완료 | `src/basisbook/domain/variance_analytics` | `POST /api/v1/estimates/variance` | [`test_stage1_ops_and_analytics.py`](../../tests/unit/test_stage1_ops_and_analytics.py) |
 
 ### A02. 총지배인 · 전사 예산 결재자 (`9`건 · 구현 `9` / 예정 `0`)
@@ -669,6 +673,7 @@ flowchart LR
     ITEM_UC_54["UC-54: GCS Bucket Lock(3~5년) 비식별 검토·승인 증적 해시 원장 조회 및 감…<br/>[구현 완료]"]
     MOD_A11_4["모듈<br/>domain/audit_ledger"]
     EP_A11_7["GET /api/v1/audit/evidence-hashes"]
+    EP_A11_8["GET /api/v1/history/calculations"]
     ACT_A11 --> ITEM_UC_11
     ITEM_UC_11 --> MOD_A11_1
     MOD_A11_1 --> EP_A11_1
@@ -688,6 +693,7 @@ flowchart LR
     ACT_A11 --> ITEM_UC_54
     ITEM_UC_54 --> MOD_A11_4
     MOD_A11_4 --> EP_A11_7
+    MOD_A11_4 --> EP_A11_8
     classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
     classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
     classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
@@ -698,7 +704,7 @@ flowchart LR
     class ACT_A11 actorNode;
     class ITEM_UC_11,ITEM_UC_27,ITEM_UC_53,ITEM_UC_54 implemented;
     class MOD_A11_1,MOD_A11_2,MOD_A11_3,MOD_A11_4 moduleNode;
-    class EP_A11_1,EP_A11_2,EP_A11_3,EP_A11_4,EP_A11_5,EP_A11_6,EP_A11_7 routeNode;
+    class EP_A11_1,EP_A11_2,EP_A11_3,EP_A11_4,EP_A11_5,EP_A11_6,EP_A11_7,EP_A11_8 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
@@ -706,7 +712,7 @@ flowchart LR
 | `UC-11` | 환각 수치 · 만료 견적 · 예산 폭주 · 타 테넌트 무단 승인 차단하기 | 구현·검증 완료 | `src/basisbook/domain/policies` | `도메인 · CLI 전용` | [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) |
 | `UC-27` | 개인정보 보호법·신용정보법 입구 HTTP 422 차단, 원문 비반사 및 국외이전(제28조의8) 게이트 | 구현·검증 완료 | `src/basisbook/api/privacy_guard.py` | `POST /api/v1/estimates/from-file`<br>`POST /api/v1/hotel/operations/estimate`<br>`POST /api/v1/budget/optimize`<br>`POST /api/v1/procurement/classify` | [`test_privacy_and_compliance.py`](../../tests/unit/test_privacy_and_compliance.py) |
 | `UC-53` | 이용자 사전 고지 확인(HTTP 428) 및 인공지능 기본법 제31조 표시·고영향 AI 차단 통제 | 구현·검증 완료 | `src/basisbook/domain/compliance` | `GET /api/v1/compliance/notice`<br>`POST /api/v1/estimates/from-file`<br>`POST /api/v1/hotel/operations/estimate`<br>`POST /api/v1/budget/optimize`<br>`POST /api/v1/procurement/classify` | [`test_privacy_and_compliance.py`](../../tests/unit/test_privacy_and_compliance.py) |
-| `UC-54` | GCS Bucket Lock(3~5년) 비식별 검토·승인 증적 해시 원장 조회 및 감사 추적 | 구현·검증 완료 | `src/basisbook/domain/audit_ledger` | `GET /api/v1/audit/evidence-hashes` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
+| `UC-54` | GCS Bucket Lock(3~5년) 비식별 검토·승인 증적 해시 원장 조회 및 감사 추적 | 구현·검증 완료 | `src/basisbook/domain/audit_ledger` | `GET /api/v1/audit/evidence-hashes`<br>`GET /api/v1/history/calculations` | [`test_stage3_finance_and_audit.py`](../../tests/unit/test_stage3_finance_and_audit.py) |
 
 ### A12. 외부 협업 15개 국가 전문자격사 (`3`건 · 구현 `3` / 예정 `0`)
 
@@ -827,6 +833,7 @@ flowchart LR
     ITEM_UC_67["UC-67: 사내 운영 · 재무 · MD 통합 웹 워크스페이스(/ops: CM-01~10 원가·3…<br/>[구현 완료]"]
     MOD_A16_2["모듈<br/>api"]
     EP_A16_2["GET /ops"]
+    EP_A16_3["GET /hub"]
     ACT_A16 --> ITEM_UC_58
     ITEM_UC_58 --> MOD_A16_1
     MOD_A16_1 --> EP_A16_1
@@ -839,6 +846,7 @@ flowchart LR
     ACT_A16 --> ITEM_UC_67
     ITEM_UC_67 --> MOD_A16_2
     MOD_A16_2 --> EP_A16_2
+    MOD_A16_2 --> EP_A16_3
     classDef groupBox fill:#f8f9fa,stroke:#dadce0,color:#202124;
     classDef actorNode fill:#e8f0fe,stroke:#1a73e8,color:#174ea6,font-weight:bold;
     classDef implemented fill:#e6f4ea,stroke:#1e8e3e,color:#137333;
@@ -849,7 +857,7 @@ flowchart LR
     class ACT_A16 actorNode;
     class ITEM_UC_58,ITEM_UC_59,ITEM_UC_63,ITEM_UC_65,ITEM_UC_67 implemented;
     class MOD_A16_1,MOD_A16_2 moduleNode;
-    class EP_A16_1,EP_A16_2 routeNode;
+    class EP_A16_1,EP_A16_2,EP_A16_3 routeNode;
 ```
 
 | ID | 유즈케이스 | 상태 | 담당 · 목표 모듈 | API 경로 | 검증 테스트 |
@@ -858,7 +866,7 @@ flowchart LR
 | `UC-59` | 주류(CM-05) 온라인 통신판매 금지(전통주 예외)·화장품 책임판매·제과 소비기한 및 이용권(CM-08) 선수금 부채 자동 판정 | 구현·검증 완료 | `src/basisbook/domain/commerce` | `POST /api/v1/commerce/merchandise/estimate` | [`test_commerce_and_venue_engine.py`](../../tests/unit/test_commerce_and_venue_engine.py) |
 | `UC-63` | 반려동물 상품(CM-09) 사료관리법 등록 확인 및 동물용 의약품 표방(PET_MEDICAL_DRUG_BLOCKED) Fail-Closed 차단 | 구현·검증 완료 | `src/basisbook/domain/commerce` | `POST /api/v1/commerce/merchandise/estimate` | [`test_commerce_and_venue_engine.py`](../../tests/unit/test_commerce_and_venue_engine.py) |
 | `UC-65` | 웰니스 상품(CM-10) 건강기능식품법 표시 확인 및 질병 치료·미허가 의료기기 표방(WELLNESS_MEDICAL_CLAIM_BLOCKED) 차단 | 구현·검증 완료 | `src/basisbook/domain/commerce` | `POST /api/v1/commerce/merchandise/estimate` | [`test_commerce_and_venue_engine.py`](../../tests/unit/test_commerce_and_venue_engine.py) |
-| `UC-67` | 사내 운영 · 재무 · MD 통합 웹 워크스페이스(/ops: CM-01~10 원가·36종 분류·7종 파일 가견적·USALI 12판) | 구현·검증 완료 | `src/basisbook/api` | `GET /ops` | [`test_api_security.py`](../../tests/unit/test_api_security.py) |
+| `UC-67` | 사내 운영 · 재무 · MD 통합 웹 워크스페이스(/ops: CM-01~10 원가·36종 분류·7종 파일 가견적·USALI 12판) | 구현·검증 완료 | `src/basisbook/api` | `GET /ops`<br>`GET /hub` | [`test_api_security.py`](../../tests/unit/test_api_security.py) |
 
 ### A17. 연계 장소(VN-01~08) 파트너 · 입점 운영자 (`3`건 · 구현 `3` / 예정 `0`)
 

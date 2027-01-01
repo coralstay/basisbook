@@ -29,7 +29,7 @@
     "src/basisbook/domain/variance_analytics"
   ],
   "tracked_symbol_count": 87,
-  "tracked_route_count": 44,
+  "tracked_route_count": 48,
   "symbols": {
     "scripts/run_estimate_demo.py::build_sample_requests": {
       "signature": "def build_sample_requests() -> tuple[EstimateLineRequest, ...]",
@@ -47,7 +47,7 @@
     },
     "src/basisbook/api/app.py::_register_workspace_routes": {
       "signature": "def _register_workspace_routes(application: FastAPI) -> None",
-      "ast_sha256": "33fb399a6616cc07a7defac753e4fc031b829a31e7b1536e8ee7ddd459c19102",
+      "ast_sha256": "12b5476335325621417b1d1d69c806f07859d136051ed928625de5dc7693396a",
       "use_cases": [
         "UC-66"
       ]
@@ -689,6 +689,22 @@
         "UC-53"
       ]
     },
+    "GET /api/v1/history/calculations": {
+      "handler": "get_calculation_history",
+      "signature": "def get_calculation_history(domain_key: str | None=None, limit: int=50) -> dict[str, Any]",
+      "ast_sha256": "babd00159795b5f5cd4ccf6ae8213d5a2dc25caf227d9ca56018a30855d46560",
+      "use_cases": [
+        "UC-54"
+      ]
+    },
+    "GET /api/v1/ref-packs": {
+      "handler": "get_reference_packs",
+      "signature": "def get_reference_packs(reference_date: date | None=None) -> dict[str, Any]",
+      "ast_sha256": "f38686d17b64a31540248a5c33bad680585e50456e1bfcf32fa52940da642c31",
+      "use_cases": [
+        "UC-30"
+      ]
+    },
     "GET /api/v1/taxonomy/catalog": {
       "handler": "get_taxonomy_catalog",
       "signature": "def get_taxonomy_catalog() -> dict[str, Any]",
@@ -704,6 +720,14 @@
       "ast_sha256": "378e1c52e05a57469cf5c38442f2b5f4cb2a476e9cf07478e63d6671214602ee",
       "use_cases": [
         "UC-69"
+      ]
+    },
+    "GET /hub": {
+      "handler": "get_local_hub_workspace",
+      "signature": "def get_local_hub_workspace() -> FileResponse",
+      "ast_sha256": "ffe5fcdb3ca5405da31f787943a3abf5749e7d630d19ed281cc9303acd818fd2",
+      "use_cases": [
+        "UC-67"
       ]
     },
     "GET /ops": {
@@ -987,6 +1011,14 @@
         "UC-33",
         "UC-39",
         "UC-53"
+      ]
+    },
+    "POST /api/v1/ref-packs": {
+      "handler": "post_upsert_reference_pack",
+      "signature": "def post_upsert_reference_pack(payload: ReferencePackUpsertApiRequest) -> dict[str, Any]",
+      "ast_sha256": "1ad96e028c48391ebd0a1b40771b3a90fb4eceae72440588e8ee7a42f56dbc94",
+      "use_cases": [
+        "UC-30"
       ]
     },
     "POST /api/v1/remodeling/overhead-and-license-audit": {
