@@ -406,6 +406,14 @@ REFERENCE_PILLAR_DEFINITIONS: tuple[dict[str, Any], ...] = (
         "embed_markdown": True,
     },
     {
+        "id": "actor-handbooks-index",
+        "badge": "17대 액터 핸드북",
+        "title": "17대 비즈니스·운영 액터별 전용 핸드북 색인 (A01~A17)",
+        "summary": "15대 비즈니스 액터(A01~A12·A15~A17)와 2대 운영 액터(A13~A14)의 JWT RBAC 역할·워크스페이스·담당 유즈케이스·호출 API·Fail-Closed 금지 경계 총괄 색인.",
+        "path": "docs/specs/actors/README.md",
+        "embed_markdown": True,
+    },
+    {
         "id": "adr-0003-api-policy",
         "badge": "ADR-0003 · API 정책 · TLA+",
         "title": "VPC mTLS·비대칭 JWT · TLA+ 선행 검증 · RFC 9457/9745 · 멱등성 · 커서/ETag API 정책",

@@ -196,9 +196,11 @@ class TestOnboardingSite(unittest.TestCase):
         onboarding = dataset["onboarding"]
         self.assertEqual(len(onboarding["reader_personas"]), 5)
         self.assertEqual(len(onboarding["actors"]), 6)
+        self.assertEqual(len(onboarding["actor_handbooks"]), 17)
         self.assertEqual(len(onboarding["viewpoints"]), 4)
         self.assertEqual(len(onboarding["slices"]), 11)
         self.assertEqual(len(onboarding["formal_guarantees"]), 4)
+        self.assertEqual(dataset["counts"]["actor_handbooks"], 17)
         self.assertGreaterEqual(dataset["counts"]["openapi_paths"], 55)
         self.assertGreaterEqual(len(dataset["openapi_operations"]), 55)
         self.assertEqual(len(dataset["tech_stack"]), 18)
