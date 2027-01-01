@@ -2,7 +2,7 @@
 title: basisbook 기술 스택 · 공식 문서 · 코드 역추적 허브
 description: 'basisbook의 12개 제어·문서 연구 계층 기술 스택을 pyproject.toml 매니페스트 및 실제 코드 경로와 1:1 역추적하는 단일 정본'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

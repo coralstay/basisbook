@@ -1120,7 +1120,7 @@
       },
       "scripts/check_license_policy.py::verify_root_license_file": {
         "signature": "def verify_root_license_file(root_license_path: Path, expected_license: str) -> list[str]",
-        "ast_sha256": "341a6c77f4532fe73457abae2a56a4c27c8429d766752302d89c8aae36959650",
+        "ast_sha256": "87eae6f169b288a5d4b4bd5d87fc170358301ee2534f894555c4f34fc1b1bcad",
         "use_cases": [
           "OPS-08"
         ]

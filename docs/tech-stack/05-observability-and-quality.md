@@ -2,7 +2,7 @@
 title: 05. 관측성 · 감사 · 회귀 평가 · 품질 게이트
 description: 'OpenTelemetry, Langfuse, structlog, pytest, DeepEval, ruff, pyright, source-header 기반 추적·평가·정적 품질 검증 계층'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

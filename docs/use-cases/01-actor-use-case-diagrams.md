@@ -2,7 +2,7 @@
 title: basisbook 비즈니스 액터별 유즈케이스 Mermaid 다이어그램 (UC-01 ~ UC-69)
 description: '12대 비즈니스·감사·외부 전문자격사 액터(A01~A12)의 69개 비즈니스 유즈케이스를 catalog.json에서 자동 생성한 Mermaid 다이어그램 정본'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2027-01-01'
 updated_date: '2027-01-01'

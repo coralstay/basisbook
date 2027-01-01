@@ -32,11 +32,11 @@
       "id": "unit_tests",
       "parser": "junit_file",
       "raw_path": "docs/reports/raw/unit-tests.xml",
-      "sha256": "97ac2fe4f267f652120678aee7565a2154706304b1ffd2e61a78ea6164991847",
+      "sha256": "4bc1c6f3eba9b6f0ba93c8f5fc2da3712ffbbc179cd88a493f1219e319df2ad1",
       "source": "collected"
     }
   ],
-  "facts_sha256": "d278b0185c1e7723c31a7bf11141aa90419d005d3ceb95da24090c1c40b41168",
+  "facts_sha256": "adaf855abe2939e76c5a36bbc94c140a75d81ac8a52eb36f6e7e994f3e9b8f64",
   "repository": "coralstay/basisbook",
   "schema_version": 1
 }
