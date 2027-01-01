@@ -2,7 +2,7 @@
 # title: basisbook.domain.remodeling.composite_unit_price
 # description: '호텔 리모델링 건축·실내건축 일위대가 산출, 조달청 제비율 적산, 영업중단 기회비용 계산 및 예산 최적화 어댑터'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

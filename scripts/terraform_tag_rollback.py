@@ -3,7 +3,7 @@
 # title: scripts.terraform_tag_rollback
 # description: 'Terraform 기준점 서명 Git 태그(infra-prod-YYYYMMDD-N) 생성 및 격리 git worktree 롤백 플랜·적용 운영자 CLI'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

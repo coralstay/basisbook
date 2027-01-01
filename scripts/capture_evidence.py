@@ -3,7 +3,7 @@
 # title: scripts.capture_evidence
 # description: '단위 테스트·반증 실험·ruff·source-header·gitleaks 원시 실측 결과를 docs/reports/raw/에 결정론적 JSON·JUnit XML로 캡처하는 CLI'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

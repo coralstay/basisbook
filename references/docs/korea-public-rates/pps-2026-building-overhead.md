@@ -2,7 +2,7 @@
 title: 조달청 2026년 건축공사 원가계산 제비율 적용기준 스냅샷
 description: '조달청 2026년 건축공사 제비율 산정 구조(사회보험료율 · 산업안전보건관리비 · 일반관리비 · 재료비 제외 이윤) 요약 스냅샷'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

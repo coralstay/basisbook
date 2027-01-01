@@ -2,7 +2,7 @@
 # title: basisbook.domain.valuation
 # description: '다중 가치평가 9종·러시모어 가치분리(UC-22) 및 평가 목적 3모드·리파이낸싱 3중 제약·목표 IRR 입찰가 역산(UC-50) 순수 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

@@ -2,7 +2,7 @@
 # title: basisbook.domain.remodeling.__init__
 # description: '호텔 리모델링(건축·실내건축) 표준품셈 일위대가 및 조달청 제비율 순수 도메인 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

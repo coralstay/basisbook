@@ -2,7 +2,7 @@
 # title: basisbook.domain.expenditure_taxonomy
 # description: '일상 운영(OPEX 4대 영역)과 실내건축·리모델링(CAPEX 10대 공종)을 완전 분리하고 P0/P1 자동 분류·증빙 판정·크롤링 경계 라우팅을 수행하는 순수 도메인 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

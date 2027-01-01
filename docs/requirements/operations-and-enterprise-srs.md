@@ -2,7 +2,7 @@
 title: 운영 분석 · 현장 노무/시설/인허가 · 자금/가치평가/세무/K-IFRS/실사/감사원장 요구사항 명세서
 description: '1~3단계 전사 확장 도메인(운영 데이터 팩 게이트 OPS-01~02, 분석 코어, 고용·노무, 시설안전·LCC, 인허가·조례, 자금·보험, 다중 가치평가, 한국 5대 세목·K-IFRS 8종, 인수 실사, 비식별 해시 원장) EARS SRS'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2027-01-01'
 updated_date: '2027-01-01'

@@ -2,7 +2,7 @@
 title: basisbook 배포 전략 — 서버리스 카나리 · 블루-그린 · 이중 서명 Git 태그 롤백 명세
 description: 'Google Cloud Run v2 스케일-투-제로 배포, 불변 @sha256·SLSA v1.0, WIF 3계정 최소 권한, app-prod-* 및 infra-prod-* 이중 태그 롤백 단일 정본'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2026-12-28'

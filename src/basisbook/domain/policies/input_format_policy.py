@@ -2,7 +2,7 @@
 # title: basisbook.domain.policies.input_format_policy
 # description: 'PDF·이진 오피스·XML/HTML을 차단하고 정형 2종(CSV/TSV)·반정형 3종(JSON/JSONL/YAML)·비정형 2종(Markdown/TXT)만 허용하는 입력 형식 정책'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

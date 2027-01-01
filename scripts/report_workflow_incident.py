@@ -3,7 +3,7 @@
 # title: scripts.report_workflow_incident
 # description: '드리프트·워치독 실패 또는 자동 롤백 시 중복 방지 GitHub 인시던트 이슈 생성·복구 기록 및 선택적 HTTPS 웹훅 전송 CLI'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

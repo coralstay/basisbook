@@ -2,7 +2,7 @@
 # title: basisbook.domain.partner_packages
 # description: '거리·시즌·날씨 대체 조건별 주변 제휴 공급자 비교 및 수수료 정산 순수 도메인 패키지(UC-37)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

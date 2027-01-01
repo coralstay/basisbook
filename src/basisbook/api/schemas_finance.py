@@ -2,7 +2,7 @@
 # title: basisbook.api.schemas_finance
 # description: '3단계 자금·보험(treasury_insurance)·가치평가(valuation)·세무/K-IFRS(tax_accounting_kr)·인수실사(acquisition_dd) Pydantic 2 엄격 스키마'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

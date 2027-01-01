@@ -3,7 +3,7 @@
 # title: scripts.check_branch_protection
 # description: 'GitHub main 브랜치 보호(규칙셋 bypass_actors=0 · 필수 검사 · 서명 · 직선 이력) 및 production 환경 필수 리뷰어 드리프트 점검 CLI'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

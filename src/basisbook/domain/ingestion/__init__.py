@@ -2,7 +2,7 @@
 # title: basisbook.domain.ingestion
 # description: 'PDF를 제외한 정형(CSV/TSV)·반정형 3종(JSON/JSONL/YAML)·비정형 2종(Markdown/TXT) 결정론적 파서 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

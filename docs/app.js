@@ -2,7 +2,7 @@
 // title: docs.app
 // description: 'basisbook 정적 온보딩·학습 허브 순수 DOM 렌더러 · 계층/실험/AST 포트/기술스택 탐색기 · 안전 마크다운 모달 리더'
 // authors: [coralstay, ai-antigravity]
-// license: Apache-2.0
+// license: MIT
 // status: draft
 // created_date: '2026-12-28'
 // updated_date: '2027-01-01'

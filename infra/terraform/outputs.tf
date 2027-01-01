@@ -2,7 +2,7 @@
 # title: infra/terraform/outputs.tf
 # description: 'GitHub Actions 시크릿 등록 및 라이브 프로브 검증용 Terraform 출력값 정의'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

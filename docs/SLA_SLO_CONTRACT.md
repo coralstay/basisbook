@@ -2,7 +2,7 @@
 title: basisbook 서비스 수준 계약(SLA)·목표(SLO) 및 용량 한계 명세서
 description: 'Tier 0 서버리스($0~$10)와 Tier 1 상용 표준 간 가용성 상한, 리틀의 법칙 용량 한계, 스케일 기준을 분리 고정한 계약 정본'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2026-12-28'

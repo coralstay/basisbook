@@ -3,7 +3,7 @@
 # title: scripts.build_site
 # description: 'basisbook 정적 온보딩·쇼케이스(docs/data.json · docs/data.js) 결정론적 생성 및 엄격 검증 CLI'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

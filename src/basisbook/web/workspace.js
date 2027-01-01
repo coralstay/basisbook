@@ -2,7 +2,7 @@
 // title: basisbook.web.workspace
 // description: '역할 분리 3대 웹 워크스페이스(/shop, /ops, /partner, /audit)용 제로-인라인 순수 DOM 클라이언트'
 // authors: [coralstay, ai-antigravity]
-// license: Apache-2.0
+// license: MIT
 // status: draft
 // created_date: '2027-01-01'
 // updated_date: '2027-01-01'

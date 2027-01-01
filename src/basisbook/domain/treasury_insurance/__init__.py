@@ -2,7 +2,7 @@
 # title: basisbook.domain.treasury_insurance
 # description: '보험 6종 비교(UC-47), 대출·리스(K-IFRS 1116)·PG/환전 총금융비용(UC-48), 관광진흥개발기금 우대융자(UC-49) 순수 도메인 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

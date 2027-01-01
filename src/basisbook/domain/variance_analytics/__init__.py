@@ -2,7 +2,7 @@
 # title: basisbook.domain.variance_analytics
 # description: '가견적 대 실제 발주·집행 실적 차이 분석(Price/Quantity Variance) 순수 도메인 패키지(UC-31)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

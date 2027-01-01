@@ -2,7 +2,7 @@
 title: 03. 채널 게이트웨이 · 실시간 이벤트 버스
 description: 'FastAPI, uvicorn, Pydantic 2, Typer, Rich, Redis Streams, Slack · Discord · Telegram 어댑터 및 httpx 외부 수집기'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

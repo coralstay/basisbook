@@ -2,7 +2,7 @@
 title: basisbook 개인정보 비수집 · 국외이전 통제 · 인공지능 거버넌스 정책 초안
 description: '개인정보 보호법·신용정보법 입구 HTTP 422 비반사 차단, 국외이전 제28조의8 통제, 비식별 5년 해시 원장, 인공지능 기본법 제2조·제31조 거버넌스 초안'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2027-01-01'
 updated_date: '2027-01-01'

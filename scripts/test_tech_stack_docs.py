@@ -3,7 +3,7 @@
 # title: scripts.test_tech_stack_docs
 # description: '기술 스택 정본(catalog.json) 스키마·경로 탈출 차단·pyproject 역방향 커버리지 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

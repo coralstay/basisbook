@@ -2,7 +2,7 @@
 # title: basisbook.domain.compliance.guard
 # description: '금지명칭 Fail-Closed 린터·15개 국가 전문자격사 매핑·사전 고지(HTTP 428)·고영향 AI 차단·ComplianceGuardedArtifact 생성기'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

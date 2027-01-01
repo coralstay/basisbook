@@ -2,7 +2,7 @@
 title: 03. 오케스트레이션 · Temporal 제어 평면 · 채널 · 평가
 description: 'LangGraph와 Temporal 경계, Redis Streams 실시간 중계, 5개 채널 게이트웨이, OpenTelemetry/Langfuse 관측, 온보딩 동기화 장치 해부'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2026-12-28'

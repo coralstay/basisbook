@@ -2,7 +2,7 @@
 # title: basisbook.domain.audit_ledger.engine
 # description: '비식별 계산·승인 증적 SHA-256 해시 체인 원장 기록·조회·변조 탐지 엔진(UC-54)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

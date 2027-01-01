@@ -2,7 +2,7 @@
 # title: infra/terraform/variables.tf
 # description: 'basisbook Google Cloud Run v2 서버리스(tier0 $10 예산 가드레일) 입력 변수 및 검증 제약 정의'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

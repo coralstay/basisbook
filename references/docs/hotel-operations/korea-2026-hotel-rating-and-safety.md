@@ -2,7 +2,7 @@
 title: 2026 한국관광공사 관광호텔업 등급평가지표 · 레지오넬라 지침 · 공정위 내용연수 요약
 description: '보유 공표 자료에서 발췌한 1~5성급 등급보류 필수 항목, 6대 법정 안전점검, 2026 질병관리청 레지오넬라 기준, 공정거래위원회 품목별 내용연수 스냅샷'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

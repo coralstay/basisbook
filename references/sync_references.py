@@ -3,12 +3,12 @@
 # title: references.sync_references
 # description: 'references/manifest.json 정본·저작권 4등급 위생·미선언 스냅샷·경로 비유출 검증 및 무단 HTML 스크래핑 차단 CLI'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'
 # ---
-# [왜] 공개 Apache-2.0 저장소(references/)에 무단 외부 HTML 스크래핑 결과, 공공누리 제2~4유형,
+# [왜] 공개 MIT 저장소(references/)에 무단 외부 HTML 스크래핑 결과, 공공누리 제2~4유형,
 #   민간 DB권·유료 표준 원문, 미선언 로컬 파일, 또는 로컬 사용자 경로가 혼입되는 저작권 침해·라이선스 세탁을 차단한다.
 # [동작] 입력: --check [--json] | --docs [--only-missing] ->
 #   처리: manifest.json 저작권 4등급·출처 기관·NOTICE 귀속·로컬 스냅샷 실존·양방향 미선언 파일·경로 비유출 검증

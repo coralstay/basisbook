@@ -2,7 +2,7 @@
 title: 01. 순수 도메인 모델 · 수치 비교 정책 · 14개 포트 계약
 description: '외부 라이브러리 의존성이 0개인 basisbook 순수 도메인 코어의 줄 번호 역추적, 불변식, 1줄 파괴 반증 실험 및 자가 점검 문항 5선'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

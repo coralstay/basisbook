@@ -2,7 +2,7 @@
 # title: basisbook.domain.compliance.models
 # description: 'ComplianceGuardedArtifact 불변 봉투·15개 국가 전문자격사 레지스트리·사전 고지·고영향 AI 차단 모델'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

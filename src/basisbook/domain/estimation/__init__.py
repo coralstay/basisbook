@@ -2,7 +2,7 @@
 # title: basisbook.domain.estimation.__init__
 # description: '재료비·노무비·경비·물품 구매 근거 추적형 순수 Decimal 가견적 엔진 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

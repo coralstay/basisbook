@@ -2,7 +2,7 @@
 # title: infra/terraform/iam_wif.tf
 # description: 'settlebook 3계정 최소 권한 GitHub Actions OIDC Workload Identity Federation 및 $10 월 예산 가드'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

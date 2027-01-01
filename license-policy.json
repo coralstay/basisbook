@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "projectLicense": "Apache-2.0",
+  "projectLicense": "MIT",
   "failOnUnknownAppLicense": true,
   "allow": [
     "0BSD",

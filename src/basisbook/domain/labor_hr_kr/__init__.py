@@ -2,7 +2,7 @@
 # title: basisbook.domain.labor_hr_kr
 # description: '한국 고용·노무 2026~2033 연금·통상임금(UC-23), 4조3교대·E-9·일용직(UC-24), 8단계 임계치·장애인부담금(UC-41), 불법파견 점검(UC-42) 순수 도메인 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

@@ -2,7 +2,7 @@
 # title: .github/workflows/cost
 # description: 'Terraform 정적 비용 가드레일($10 스케일-투-제로) 및 롤백·운영 테스트를 강제하는 비용 정책 워크플로'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

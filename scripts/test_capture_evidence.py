@@ -3,7 +3,7 @@
 # title: scripts.test_capture_evidence
 # description: '원시 실측 캡처 스크립트(scripts/capture_evidence.py)의 경로 살균·JUnit XML 생성·실험 로그 캡처 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

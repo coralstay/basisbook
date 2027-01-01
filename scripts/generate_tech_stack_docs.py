@@ -3,7 +3,7 @@
 # title: scripts.generate_tech_stack_docs
 # description: 'docs/tech-stack/catalog.json 정본에서 마크다운 허브를 결정론적으로 생성하고 pyproject.toml 역방향 커버리지와 파일 실존을 검증하는 CLI'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'
@@ -189,7 +189,7 @@ def render_tech_stack_documents(catalog: Mapping[str, Any]) -> dict[str, str]:
     """Deterministically render README.md and per-domain Markdown pages from catalog.json."""
     created_date = str(catalog.get("created_date", "2026-12-28"))
     updated_date = str(catalog.get("updated_date", created_date))
-    license_name = str(catalog.get("license", "Apache-2.0"))
+    license_name = str(catalog.get("license", "MIT"))
     domains = list(catalog.get("domains", []))
     technologies = list(catalog.get("technologies", []))
     rendered_files: dict[str, str] = {}

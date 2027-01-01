@@ -2,7 +2,7 @@
 # title: basisbook.domain.channel_revenue
 # description: 'OTA 수수료·마케팅 채널 원가 및 순기여 객실수익(Net ADR · Net RevPAR) 비교 순수 도메인 패키지(UC-36)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

@@ -2,7 +2,7 @@
 # title: basisbook.domain.remodeling_permit.permitting
 # description: '신축 10단계·리모델링 5분기 인허가 체크리스트·3단 총사업비(UC-20) 및 리모델링 5분기 판정(UC-46) 순수 엔진'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

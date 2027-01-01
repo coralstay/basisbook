@@ -1,9 +1,11 @@
 basisbook
-Copyright 2026 coralstay
+Copyright (c) 2026-2027 coralstay
 
 This product includes software developed by coralstay
 (https://github.com/coralstay/basisbook) licensed under the
-Apache License, Version 2.0.
+MIT License.
+(Prior repository commits published before the 2027-01-01 license switch
+remain available under their original Apache License, Version 2.0 terms.)
 
 Third-Party Reference, Public Domain, and Trademark Notices
 -----------------------------------------------------------
@@ -20,7 +22,7 @@ Third-Party Reference, Public Domain, and Trademark Notices
    (Attribution) are referenced or included, original source attribution
    is retained in references/manifest.json and the corresponding document
    header. Materials under KOGL Types 2, 3, or 4 are not committed to this
-   public Apache-2.0 repository.
+   public MIT-licensed repository.
 
 3. Trademarks and Proprietary Standards Non-Affiliation:
    USALI (Uniform System of Accounts for the Lodging Industry), STR, IVS

@@ -2,7 +2,7 @@
 title: 대한건설협회 2026년 하반기 시중노임단가 스냅샷
 description: '대한건설협회 공표 2026년 하반기(2026-09-01 시행) 건설업 주요 실내건축 직종 1일 8시간 기준 노임단가 요약 스냅샷'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

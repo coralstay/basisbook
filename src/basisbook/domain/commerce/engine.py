@@ -2,7 +2,7 @@
 # title: basisbook.domain.commerce.engine
 # description: '전 품목 상품(CM-01~10, 반려동물·웰니스 포함) 및 연계 장소 번들(VN-01~08 × 4속성)의 Decimal 원가·마진·K-IFRS 1115·규제 판정 순수 엔진'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

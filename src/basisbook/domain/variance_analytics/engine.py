@@ -2,7 +2,7 @@
 # title: basisbook.domain.variance_analytics.engine
 # description: '가견적 대 실적 가격 차이(Price Variance)·수량 차이(Quantity Variance) 정확 분해 및 다음 분기 기준 단가 보정 엔진(UC-31)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

@@ -2,7 +2,7 @@
 # title: basisbook.domain.ports.__init__
 # description: 'basisbook 12계층 아키텍처의 포트(Protocol) 경계 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

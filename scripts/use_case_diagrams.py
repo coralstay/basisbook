@@ -3,7 +3,7 @@
 # title: scripts.use_case_diagrams
 # description: '비즈니스(A01~A12 · UC-01~55)와 운영(A13~A14 · OPS-01~08) 카탈로그에서 액터 기반 Mermaid 다이어그램 마크다운을 결정론적으로 렌더링하는 모듈'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'
@@ -289,7 +289,7 @@ def render_business_actor_diagrams_markdown(catalog: Mapping[str, Any]) -> str:
         f"title: basisbook 비즈니스 액터별 유즈케이스 Mermaid 다이어그램 ({first_id} ~ {last_id})",
         f"description: '12대 비즈니스·감사·외부 전문자격사 액터(A01~A12)의 {len(use_cases)}개 비즈니스 유즈케이스를 catalog.json에서 자동 생성한 Mermaid 다이어그램 정본'",
         "authors: [coralstay, ai-antigravity]",
-        "license: Apache-2.0",
+        "license: MIT",
         "status: draft",
         "created_date: '2027-01-01'",
         "updated_date: '2027-01-01'",
@@ -353,7 +353,7 @@ def render_ops_actor_diagrams_markdown(ops_catalog: Mapping[str, Any]) -> str:
         f"title: basisbook 운영 액터별 유즈케이스 Mermaid 다이어그램 ({first_id} ~ {last_id})",
         f"description: '기준 데이터·외곽 전처리 운영자(A13)와 플랫폼·SRE·릴리스 운영자(A14)의 {len(use_cases)}개 운영 유즈케이스 Mermaid 다이어그램 정본'",
         "authors: [coralstay, ai-antigravity]",
-        "license: Apache-2.0",
+        "license: MIT",
         "status: draft",
         "created_date: '2027-01-01'",
         "updated_date: '2027-01-01'",

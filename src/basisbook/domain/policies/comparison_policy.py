@@ -2,7 +2,7 @@
 # title: basisbook.domain.policies.comparison_policy
 # description: '두 구조화 수치 사실 간 단위·통화·기간·회계기준 비교 가능성과 상충 여부를 판정하는 순수 정책'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

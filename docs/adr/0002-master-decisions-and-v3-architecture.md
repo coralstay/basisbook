@@ -3,7 +3,7 @@ title: ADR-0002 basisbook 마스터 의사결정 정본 (D01~D32) 및 v3.0 아�
 description: '3차례 11개 독립 적대적 반증 감사를 거쳐 확정된 basisbook 1안(D01~D32, D26=C freeride 현 상태 유지) 마스터 의사결정 기록'
 authors: [coralstay, ai-antigravity]
 reviewers: [coralstay]
-license: Apache-2.0
+license: MIT
 status: published
 created_date: '2026-12-28'
 reviewed_date: '2026-12-28'
@@ -83,7 +83,7 @@ updated_date: '2027-01-01'
 | `D28` | 아키텍처 경계 | **A** | 형제 엔진 임포트 `0`건 AST 테스트 + `hotel_operations/engine.py` 분해 + 4대보험 요율 단일화 + 액터 유즈케이스 `Mermaid` 다이어그램 자동 생성 |
 | `D29` | 개인·신용정보 차단 | **A** | `api/privacy_guard.py` 입구 `HTTP 422 Fail-Closed` 차단 + 예외/로그 원문 비반사 + 익명 집계 스키마 + 불변 원장 개인정보 적재 금지 |
 | `D30` | 국외이전 차단 | **A** | `BASISBOOK_ALLOW_OVERSEAS_LLM=false` 기본 + 국내 `Vertex AI asia-northeast3` 우선 + 해외 전송 시 익명 증명 토큰·2차 재스캔 강제 |
-| `D31` | 라이선스·`NOTICE` | **A** | 루트 `LICENSE` 공식 `Apache-2.0` 정본 복구·SHA-256 검증 + `NOTICE` 신설 + `references/` 라이선스 세탁 차단 + `canary-rollout-lab`(`AGPL-3.0-only`) CI 비배포 경계 명문화 |
+| `D31` | 라이선스·`NOTICE` | **A (2027-01-01 MIT 개정)** | 초기 루트 `LICENSE` `Apache-2.0` 복구 후 2027-01-01 단독 저작권자(`coralstay`) 결정으로 `MIT`로 전환·공식 본문 SHA-256 검증 유지 + `NOTICE` 정보성 귀속 유지 + `references/` 라이선스 세탁 차단 + `canary-rollout-lab`(`AGPL-3.0-only`) CI 비배포 경계 명문화 |
 | `D32` | P0 운영 결함 7건 | **A** | 청구계정 하드코딩 제거·인자화, `cloudrun.tf` `env` ignore, `check_deploy_status.py` 고아자원/`nosniff` Fail-Closed, Rulesets 지원, Artifact Registry `ANY` 정리, `pages.yml` SHA 고정, `app_tag_rollback.py` 서명·태그정리·프로브, 최초 롤백 실증 |
 
 ### 2.3 후속 실행 확정 결정 (`O1` ~ `O4`, 2027-01-01) 및 비즈니스·운영 유즈케이스 물리 분리
@@ -100,7 +100,7 @@ updated_date: '2027-01-01'
 ## 3. 무엇으로 확인하는가 (Verify · 판정 기준)
 
 1. **명세 및 다이어그램 정합성**: 비즈니스 정본([`docs/use-cases/catalog.json`](../use-cases/catalog.json), `12`대 액터 `55`건)과 운영 정본([`docs/runbooks/ops-use-cases.json`](../runbooks/ops-use-cases.json), `2`대 액터 `8`건), 자동 생성 `Mermaid` 액터 다이어그램 2종([`01-actor-use-case-diagrams.md`](../use-cases/01-actor-use-case-diagrams.md), [`ops-actor-use-case-diagrams.md`](../runbooks/ops-actor-use-case-diagrams.md))이 `make check-use-cases-and-ast` 및 `make check-onboarding-site`에서 `0`건 위반으로 통과한다.
-2. **공개 저장소 위생**: `scripts/check_license_policy.py`가 루트 `LICENSE` 공식 `Apache-2.0` 본문 무결성을 검증하고, 저장소 전체에서 청구 계정 하드코딩 문자열이 `0`건임을 확인한다.
+2. **공개 저장소 위생**: `scripts/check_license_policy.py`가 루트 `LICENSE` 공식 `MIT` 본문 무결성을 검증하고, 저장소 전체에서 청구 계정 하드코딩 문자열이 `0`건임을 확인한다.
 3. **후속 PR 단계 검증**: 각 PR에서 P0 차단 해제 -> `Tier 0` 실배포·이중 태그 롤백(`10~20초`) 실증 -> 도메인별 골든 테스트 및 추상 구문 트리 경계 테스트 통과로 단계별 완료를 판정한다.
 
 ---

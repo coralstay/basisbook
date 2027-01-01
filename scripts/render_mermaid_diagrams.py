@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # ---
 # title: scripts.render_mermaid_diagrams
-# description: '온보딩 허브 및 docs/ 마크다운의 Mermaid 블록을 엄격 CSP 호환 정적 SVG(docs/diagrams/)로 사전 렌더링·검증하는 Apache-2.0 CLI'
+# description: '온보딩 허브 및 docs/ 마크다운의 Mermaid 블록을 엄격 CSP 호환 정적 SVG(docs/diagrams/)로 사전 렌더링·검증하는 MIT CLI'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

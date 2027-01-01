@@ -2,7 +2,7 @@
 # title: basisbook.domain.expenditure_taxonomy.models
 # description: 'OPEX(일상 운영 4대 영역) vs CAPEX(실내건축·리모델링 10대 공종) 직교 5축 비용 분류 및 P0/P1 자동 판정 불변 모델'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

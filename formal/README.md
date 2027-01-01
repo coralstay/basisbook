@@ -2,7 +2,7 @@
 title: basisbook 정형명세 검증 허브 (Alloy · TLA+ · Z3)
 description: '전 품목 커머스(CM-01~10, 반려동물·웰니스 포함)·연계 장소(VN-01~08 × 4속성) 관계 불변식(Alloy), 승인·정산·우천 대체 상태 머신(TLA+), 산술 보존식(Z3) 정형명세 허브'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2027-01-01'
 updated_date: '2027-01-01'

@@ -2,7 +2,7 @@
 # title: tests.unit.test_expenditure_taxonomy
 # description: 'OPEX 4대 영역(호텔·사무/IT·주변 액티비티·금융상품) 대 CAPEX 실내건축 10대 공종 분리, 36종 사전, P0/P1 판정, 크롤링 경계 라우팅 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

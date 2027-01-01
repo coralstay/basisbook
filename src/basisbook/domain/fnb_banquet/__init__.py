@@ -2,7 +2,7 @@
 # title: basisbook.domain.fnb_banquet
 # description: 'USALI Schedule 2 식자재·음료 원가율·연회 행사 가견적 및 면세농산물 의제매입(6/106) 순수 도메인 패키지(UC-35)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

@@ -3,7 +3,7 @@
 # title: infra.terraform.check_cost_guardrails
 # description: 'Infracost 토큰 없이도 과금 폭주 Terraform 변경(유휴 인스턴스·VPC 커넥터·GPU·노드풀·예산 해제)을 차단하는 오프라인 비용 가드레일'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

@@ -2,7 +2,7 @@
 title: ADR-0001 12계층 아키텍처 및 제어 경계 결정
 description: 'basisbook의 12개 제어·도메인 계층, Temporal-LangGraph 책임 분리, 결정적 수치 계산 분리, Google AI Ultra 공식 크레딧 연동 결정 기록'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

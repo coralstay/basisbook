@@ -2,7 +2,7 @@
 # title: basisbook.domain.hotel_operations.models
 # description: '호텔 운영 프로필, USALI 12판 계정별 원가 항목, STR 경영지표, 성급·안전 P0 준수 경보 및 월간 운영 가견적 불변 모델'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

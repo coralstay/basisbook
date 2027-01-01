@@ -2,7 +2,7 @@
 # title: basisbook.domain.expenditure_taxonomy.three_track
 # description: 'OPEX · FF&E Reserve · CAPEX 3트랙 자본화 분리 및 구조화 P0 증빙(SHA-256·만기일·계측값) 검증 엔진(UC-33)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

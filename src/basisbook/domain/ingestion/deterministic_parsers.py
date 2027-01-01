@@ -2,7 +2,7 @@
 # title: basisbook.domain.ingestion.deterministic_parsers
 # description: '정형(CSV/TSV)·반정형(JSON/JSONL/단순 YAML)·비정형(Markdown 표/TXT)에서 원본 좌표와 SHA-256을 보존해 단가 후보를 추출하는 순수 파서'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

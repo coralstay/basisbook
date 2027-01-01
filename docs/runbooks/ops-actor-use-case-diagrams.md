@@ -2,7 +2,7 @@
 title: basisbook 운영 액터별 유즈케이스 Mermaid 다이어그램 (OPS-01 ~ OPS-08)
 description: '기준 데이터·외곽 전처리 운영자(A13)와 플랫폼·SRE·릴리스 운영자(A14)의 8개 운영 유즈케이스 Mermaid 다이어그램 정본'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2027-01-01'
 updated_date: '2027-01-01'

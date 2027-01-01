@@ -2,7 +2,7 @@
 # title: basisbook.domain.remodeling_permit.ordinance_and_audit
 # description: '지자체 연도 고시 조례 팩(Fail-Closed 미등록 차단)·위반건축/생숙/환산보증금(UC-21) 및 면허 예외·2025 산안비·건설 산재 감사(UC-45)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

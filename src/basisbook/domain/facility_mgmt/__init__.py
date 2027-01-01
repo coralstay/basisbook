@@ -2,7 +2,7 @@
 # title: basisbook.domain.facility_mgmt
 # description: '6대+ 법정 안전점검 P0 바닥원가(UC-18), ISO 55001 15~30년 LCC(UC-19), 에너지 EWW(UC-43), 다년 CAPEX 순위(UC-44) 순수 도메인 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

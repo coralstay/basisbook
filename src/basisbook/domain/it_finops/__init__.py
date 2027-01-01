@@ -2,7 +2,7 @@
 # title: basisbook.domain.it_finops
 # description: '클라우드·AI 토큰·SaaS 구독 FinOps 유휴 절감(UC-38) 및 ISMS-P·도메인·SSL·법정 필수교육 P0 바닥원가(UC-40) 순수 도메인 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

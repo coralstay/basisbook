@@ -2,7 +2,7 @@
 # title: infra/terraform/versions.tf
 # description: 'Terraform 1.10+ 버전 제약, GCS 원격 상태 백엔드, Google Cloud 공급자 설정'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

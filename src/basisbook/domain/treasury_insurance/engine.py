@@ -2,7 +2,7 @@
 # title: basisbook.domain.treasury_insurance.engine
 # description: '화재·배상·사이버·D&O 보험 비교(UC-47), 리스(K-IFRS 1116)·대출·PG 총금융비용(UC-48), 관광기금 우대융자(UC-49) 엔진'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

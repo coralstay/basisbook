@@ -3,7 +3,7 @@
 # title: .githooks/pre-push
 # description: '원격 푸시 직전에 린트·기술스택·docsync·온보딩 동기화·단위 테스트(make verify-gates-and-tests)를 fail-closed로 강제하는 git pre-push 훅'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

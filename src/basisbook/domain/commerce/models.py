@@ -2,7 +2,7 @@
 # title: basisbook.domain.commerce.models
 # description: '전 품목 커머스(CM-01~10, 반려동물·웰니스 포함), 연계 장소(VN-01~08), 4대 직교 속성, K-IFRS 1115 수익 인식 및 규제 차단 불변 모델'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

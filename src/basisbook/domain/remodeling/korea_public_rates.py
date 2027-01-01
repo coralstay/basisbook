@@ -2,7 +2,7 @@
 # title: basisbook.domain.remodeling.korea_public_rates
 # description: '대한건설협회 2026년 하반기 시중노임단가 및 조달청 2026년 건축공사 원가계산 제비율 기준 모델 정본'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

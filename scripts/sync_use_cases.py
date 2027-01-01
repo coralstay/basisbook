@@ -3,7 +3,7 @@
 # title: scripts.sync_use_cases
 # description: '코드 변경과 비즈니스(UC-01~55)·운영(OPS-01~08) 유즈케이스 양방향 일치·AST 지문 드리프트·Mermaid 액터 다이어그램을 검증·동기화하는 결정론적 엔진'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

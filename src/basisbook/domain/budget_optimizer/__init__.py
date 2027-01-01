@@ -2,7 +2,7 @@
 # title: basisbook.domain.budget_optimizer.__init__
 # description: '증빙 기반 P0/P1 분리 및 다중 선택 배낭 예산 최적화 순수 도메인 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

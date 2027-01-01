@@ -2,7 +2,7 @@
 title: basisbook 비즈니스 이용자 유즈케이스 완전 명세서 (A01 ~ A12 · UC-01 ~ UC-55)
 description: '12대 비즈니스·감사·외부 전문자격사 액터(A01~A12)의 55개 비즈니스 유즈케이스(구현 20건 · 명세 확정 35건)와 코드·API 추적 단일 정본 명세서'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

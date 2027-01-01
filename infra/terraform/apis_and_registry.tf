@@ -2,7 +2,7 @@
 # title: infra/terraform/apis_and_registry.tf
 # description: '필수 GCP 서비스 API 활성화 및 Artifact Registry Docker 저장소(최근 10개 보존 정리 정책 포함)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

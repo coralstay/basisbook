@@ -2,7 +2,7 @@
 # title: basisbook.domain.models
 # description: '근거 추적형 문서 연구·수치 비교·제어 평면의 불변 도메인 값 객체 정의'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

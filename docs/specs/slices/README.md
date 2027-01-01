@@ -2,7 +2,7 @@
 title: basisbook 액터·관점·수직 슬라이스 온보딩 허브
 description: 'settlebook/docs/specs/slices/ 구조를 계승한 17대 액터(비즈니스 15·운영 2), 5대 독자 진입 경로, 4대 관점 수직 슬라이스 및 Alloy·TLA+·Z3 정형 불변식 지도'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2027-01-01'
 updated_date: '2027-01-01'

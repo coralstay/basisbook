@@ -3,7 +3,7 @@
 # title: scripts.verify_formal_specs
 # description: 'Alloy 6(관계·규제 불변식), TLA+ TLC(승인·정산 상태 머신), Z3 SMT(회계·로스 산술 보존) 통합 정형검증 실행기'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

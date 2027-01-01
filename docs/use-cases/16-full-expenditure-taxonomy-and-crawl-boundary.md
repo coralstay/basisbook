@@ -2,7 +2,7 @@
 title: 전체 지출 분류 체계(OPEX 4대 영역 · CAPEX 실내건축 10대 공종) · P0/P1 자동 판정 · 크롤링 경계 유즈케이스 지도
 description: '일상 운영 구매(호텔 USALI 12판·사무/IT·주변 액티비티·금융상품)와 실내건축·리모델링(10대 공종)을 분리하고 당사자 P0/P1 요청을 자동 분류·판정하며 비정형 웹 크롤링을 격리 분리하는 전체 유즈케이스 다이어그램 정본'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2026-12-28'

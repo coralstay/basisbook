@@ -2,7 +2,7 @@
 # title: basisbook.domain.commerce
 # description: '전 품목 상품 판매(CM-01~08) 및 연계 장소(VN-01~08 × 4대 직교 속성) 순수 결정론적 도메인 엔진 패키지'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

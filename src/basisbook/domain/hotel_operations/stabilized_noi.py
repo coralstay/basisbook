@@ -2,7 +2,7 @@
 # title: basisbook.domain.hotel_operations.stabilized_noi
 # description: 'USALI 12판 Schedule 10·11·1-1·15·16 완전 반영 및 일회성 손익 제거 기반 안정화 연간 NOI 변환 어댑터(UC-34)'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

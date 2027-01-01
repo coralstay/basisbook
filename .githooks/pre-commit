@@ -3,7 +3,7 @@
 # title: .githooks/pre-commit
 # description: '커밋 직전에 source-header 4절 헤더 검사를 fail-closed로 강제하는 git pre-commit 훅'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'

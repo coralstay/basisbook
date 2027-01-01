@@ -3,7 +3,7 @@
 # title: tests.unit.test_privacy_and_compliance
 # description: 'UC-27 입구 개인·신용·민감정보 HTTP 422 차단·비반사·국외이전 게이트, UC-28/53 면책 봉투·금지명칭·15개 업역·고영향 AI 차단 및 UC-08 배낭 버킷 상한 단위 테스트'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

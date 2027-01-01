@@ -2,7 +2,7 @@
 title: basisbook 컴플라이언스·법규·라이선스 검토 패키지 허브
 description: '변호사·개인정보보호책임자·외부감사인 검토용 법령-코드 게이트 추적표, 이용약관/면책 초안, 개인정보/AI 거버넌스 초안, 오픈소스/저작권 준수 증명서 색인'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2027-01-01'
 updated_date: '2027-01-01'
@@ -23,7 +23,7 @@ updated_date: '2027-01-01'
 | :--- | :--- | :--- |
 | [이용약관 · 비법정 참고 고지 · 15개 전문자격사 경계 초안](terms-and-disclaimer-draft.md) | 변호사 · 경영진 · 15개 전문자격사 | 비법정 참고 시뮬레이션 정의, 약관법 제7조 고의·중과실 유보, 표시광고법 제10조 산술 한정, 금지명칭 차단, 유상 알선 금지, `HTTP 428` 사전 고지 절차 |
 | [개인정보 비수집 · 국외이전 통제 · 인공지능 거버넌스 초안](privacy-and-ai-governance-draft.md) | 개인정보보호책임자(CPO) · 보안 감사자 | 입구 `HTTP 422` 비반사 차단, Pydantic 원문 비반사 핸들러, 국외이전 제28조의8 차단, 5년 비식별 해시 원장(`UC-54`), 인공지능 기본법 제2조·제31조 통제 |
-| [오픈소스 라이선스 · 외부 자료 저작권 4등급 준수 증명서](open-source-and-copyright-compliance.md) | 지식재산(IP) · 오픈소스 담당자 | 루트 `Apache-2.0` SHA-256 무결성, 런타임 25/25 허용 라이선스, 선택 의존성 `LGPL-3.0`/GCS 정책, 빌드 도구(`mermaid-cli` MIT·`canary-rollout-lab` CI 경계), `references/` 4등급 저작권 위생 |
+| [오픈소스 라이선스 · 외부 자료 저작권 4등급 준수 증명서](open-source-and-copyright-compliance.md) | 지식재산(IP) · 오픈소스 담당자 | 루트 `MIT` SHA-256 무결성, 런타임 25/25 허용 라이선스, 선택 의존성 `LGPL-3.0`/GCS 정책, 빌드 도구(`mermaid-cli` MIT·`canary-rollout-lab` CI 경계), `references/` 4등급 저작권 위생 |
 
 ---
 

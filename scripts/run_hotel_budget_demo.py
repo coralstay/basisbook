@@ -3,7 +3,7 @@
 # title: scripts.run_hotel_budget_demo
 # description: '호텔 운영 조달(P0/P1 분리)과 호텔 객실 리모델링 일위대가(2026 공표 노임·조달청 제비율)를 단일 예산 안에서 다중 선택 배낭 최적화하는 데모 CLI'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2027-01-01'

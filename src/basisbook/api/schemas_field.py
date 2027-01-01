@@ -2,7 +2,7 @@
 # title: basisbook.api.schemas_field
 # description: '2단계 고용·노무(labor_hr_kr)·시설관리(facility_mgmt)·인허가/조례(remodeling_permit) 12개 엔드포인트용 Pydantic 2 엄격 스키마'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2027-01-01'
 # updated_date: '2027-01-01'

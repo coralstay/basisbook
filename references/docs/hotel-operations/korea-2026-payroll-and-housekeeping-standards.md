@@ -2,7 +2,7 @@
 title: 2026 대한민국 노무·4대보험 요율 및 호텔 하우스키핑·린넨 PAR 운영 기준
 description: '2026년 최저임금, 근로기준법 제55·56조 가산수당, 2026년 4대보험 사업주 부담률(숙박업 산재 0.86% 포함), 하우스키핑 생산성, 린넨 3~5 PAR 및 세탁 수명 스냅샷'
 authors: [coralstay, ai-antigravity]
-license: Apache-2.0
+license: MIT
 status: draft
 created_date: '2026-12-28'
 updated_date: '2027-01-01'

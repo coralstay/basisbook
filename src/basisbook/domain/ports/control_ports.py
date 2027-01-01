@@ -2,7 +2,7 @@
 # title: basisbook.domain.ports.control_ports
 # description: '12개 에이전트 제어·문서 연구 계층의 추상 포트(Protocol) 단일 정본'
 # authors: [coralstay, ai-antigravity]
-# license: Apache-2.0
+# license: MIT
 # status: draft
 # created_date: '2026-12-28'
 # updated_date: '2026-12-28'
