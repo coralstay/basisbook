@@ -21,6 +21,7 @@ from basisbook.ref_packs.registry import (
     ReferencePackLookupResult,
     ReferencePackStatus,
     audit_all_reference_packs,
+    compute_reference_pack_sha256,
     resolve_reference_pack,
 )
 
@@ -31,5 +32,6 @@ __all__ = [
     "ReferencePackLookupResult",
     "ReferencePackStatus",
     "audit_all_reference_packs",
+    "compute_reference_pack_sha256",
     "resolve_reference_pack",
 ]

@@ -164,10 +164,69 @@ DEFAULT_REFERENCE_PACKS: tuple[ReferencePackEntry, ...] = (
         source_reference="제주특별자치도 하수도 사용 조례 및 주차장 설치 조례(2026 고시)",
         payload={"sewerage_unit_fee_krw_per_ton": "4850000", "parking_sqm_per_slot": "100"},
     ),
+    ReferencePackEntry(
+        pack_id="kr_min_wage_2027",
+        domain_key="labor_hr_kr",
+        version="2027.01-provisional",
+        effective_from=date(2027, 1, 1),
+        effective_to=date(2027, 12, 31),
+        authority_name="고용노동부 최저임금위원회",
+        source_reference="2027년 확정 고시 등록 전 임시 기준선 — POST /api/v1/ref-packs로 관보 확정 시급 갱신 필요",
+        payload={
+            "is_provisional_baseline": True,
+            "requires_operator_gazette_sync": True,
+            "baseline_hourly_minimum_wage_krw": "10320",
+        },
+    ),
+    ReferencePackEntry(
+        pack_id="kr_social_insurance_2027",
+        domain_key="labor_hr_kr",
+        version="2027.01",
+        effective_from=date(2027, 1, 1),
+        effective_to=date(2027, 12, 31),
+        authority_name="국민연금공단·국민건강보험공단·근로복지공단",
+        source_reference="국민연금법 개정 2027년 사업주 5.00% 단계 인상 반영(건강·장기요양 고시 변경 시 POST /api/v1/ref-packs 갱신)",
+        payload={
+            "national_pension_employer_rate": "0.0500",
+            "health_insurance_employer_rate_provisional": "0.03595",
+            "long_term_care_ratio_provisional": "0.1314",
+            "requires_operator_gazette_sync": True,
+        },
+    ),
+    ReferencePackEntry(
+        pack_id="kr_pps_building_overhead_2027",
+        domain_key="remodeling_permit",
+        version="2027.01-provisional",
+        effective_from=date(2027, 1, 1),
+        effective_to=date(2027, 12, 31),
+        authority_name="조달청·고용노동부",
+        source_reference="2027년 조달청 건축공사 원가계산 제비율 고시 반영 전 임시 기준선 — POST /api/v1/ref-packs 갱신 필요",
+        payload={
+            "is_provisional_baseline": True,
+            "requires_operator_gazette_sync": True,
+            "osha_threshold_krw": "20000000",
+        },
+    ),
+    ReferencePackEntry(
+        pack_id="kr_five_taxes_2027",
+        domain_key="tax_accounting_kr",
+        version="2027.01-provisional",
+        effective_from=date(2027, 1, 1),
+        effective_to=date(2027, 12, 31),
+        authority_name="기획재정부·행정안전부·국세청",
+        source_reference="2027년 시행 세법(외국인 부가세 환급 2028-12-31 일몰·의제매입 6/106, 개정 세율 시 POST /api/v1/ref-packs 갱신)",
+        payload={
+            "foreign_vat_refund_sunset": "2028-12-31",
+            "fnb_deemed_vat_numerator": "6",
+            "fnb_deemed_vat_denominator": "106",
+            "requires_operator_gazette_sync": True,
+        },
+    ),
 )
 
 
-def _compute_pack_sha256(pack: ReferencePackEntry) -> str:
+def compute_reference_pack_sha256(pack: ReferencePackEntry) -> str:
+    """Compute canonical SHA-256 digest for a versioned reference pack entry."""
     canonical = json.dumps(
         {
             "pack_id": pack.pack_id,
@@ -182,6 +241,10 @@ def _compute_pack_sha256(pack: ReferencePackEntry) -> str:
         sort_keys=True,
     ).encode("utf-8")
     return hashlib.sha256(canonical).hexdigest()
+
+
+def _compute_pack_sha256(pack: ReferencePackEntry) -> str:
+    return compute_reference_pack_sha256(pack)
 
 
 def resolve_reference_pack(
