@@ -1,13 +1,30 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "repository": "coralstay/basisbook",
-  "status": "PASS",
-  "operation_mode": "local-only",
-  "metrics": {
-    "monthly_gross_usd": 0.0,
-    "monthly_net_usd": 0.0,
-    "cloud_status": "idle",
-    "orphan_billing_resources": 0,
-    "availability_30d_percent": 100.0
-  }
+  "overall_status": "PASS",
+  "runtime_mode": "local-only",
+  "local_workspace_url": "http://127.0.0.1:8000/hub",
+  "sqlite_schema_version": 2,
+  "cloud_project_id": "basisbook-coralstay",
+  "cloud_deployment_state": "IDLE_ZERO_COST",
+  "estimated_monthly_cloud_gross_usd": 0.0,
+  "estimated_monthly_cloud_net_usd": 0.0,
+  "openapi_paths_count": 55,
+  "gitleaks_findings": 0,
+  "license_spdx": "MIT",
+  "inputs_sha256": [
+    {
+      "path": "contracts/openapi/basisbook-v1.openapi.json",
+      "sha256": "fbcd2539d2c20e2aa837d67f1ed32bb79c4e0631da57c18e73953f72bab1f17a"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "ce5b0d3583808ac8701a00c6e5a59b2e8fccb9e9556d4f47267d0d4e06b2ae59"
+    },
+    {
+      "path": "docs/reports/raw/gitleaks.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ],
+  "seal_sha256": "50bf59b4cb0c875c07e802eb316366baea321afee6ae23297a89c6d32fbe47d0"
 }
