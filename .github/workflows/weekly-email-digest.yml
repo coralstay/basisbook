@@ -5,12 +5,12 @@
 # license: MIT
 # status: draft
 # created_date: '2027-01-01'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 주간 검증·운영·카오스·피트니스 결과를 단일 Markdown/HTML 파일로 모아 Step Summary와 아티팩트에 발행하고,
 #   SMTP 비밀값이 구성된 경우에만 안전하게 TLS 이메일을 발송한다.
 # [동작] run_chaos_suite.py(fast) -> build_weekly_digest_report.py -> 아티팩트 업로드 -> send_weekly_report_email.py(--skip-if-unconfigured).
-# [확인] ~/githubs/bin/actionlint .github/workflows/weekly-email-digest.yml 및 scripts/test_pipeline_and_reports.py.
+# [확인] ~/githubs/hub-bin/actionlint .github/workflows/weekly-email-digest.yml 및 scripts/test_pipeline_and_reports.py.
 # [한계] SMTP 비밀값이 미설정된 저장소에서는 오류 없이 SKIPPED_MISSING_SECRETS로 정상 종료한다.
 
 name: Weekly Consolidated Email Digest

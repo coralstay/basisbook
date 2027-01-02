@@ -5,13 +5,13 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 장애 발생 시 재빌드 없이 10~20초 내에 prev-stable 또는 서명된 app-prod-YYYYMMDD-N Git 태그 리비전으로
 #   즉시 트래픽을 복구하고, 정방향 승격·전환은 production 환경 사람 승인을 강제한다.
 # [동작] action=status(읽기 전용) | advance/promote/cutover-green(production 승인) |
 #   rollback/rollback-tag/abort-green(production-rollback 즉시 실행).
-# [확인] ~/githubs/bin/actionlint 및 GitHub Actions 수동 실행.
+# [확인] ~/githubs/hub-bin/actionlint 및 GitHub Actions 수동 실행.
 # [한계] rollback-tag에 지정된 app-prod-* 태그는 원격 저장소에 푸시되어 있어야 한다.
 
 name: Rollout Control (Advance / Promote / Blue-Green / Tag Rollback)
@@ -89,7 +89,7 @@ jobs:
       - name: Checkout pinned progressive delivery engine
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: coralstay/canary-rollout-lab
+          repository: coralstay/cli-canary-rollout-cloudrun-deployer
           ref: b73134a3b33b05c851a753819d54fab9f0aafac5
           path: .rollout-engine
 
@@ -138,7 +138,7 @@ jobs:
       - name: Checkout pinned progressive delivery engine
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: coralstay/canary-rollout-lab
+          repository: coralstay/cli-canary-rollout-cloudrun-deployer
           ref: b73134a3b33b05c851a753819d54fab9f0aafac5
           path: .rollout-engine
 
@@ -206,7 +206,7 @@ jobs:
       - name: Checkout pinned progressive delivery engine
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: coralstay/canary-rollout-lab
+          repository: coralstay/cli-canary-rollout-cloudrun-deployer
           ref: b73134a3b33b05c851a753819d54fab9f0aafac5
           path: .rollout-engine
 

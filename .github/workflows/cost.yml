@@ -5,12 +5,12 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 인프라 변경 PR에서 유휴 과금·VPC 커넥터·GPU·노드풀·예산 해제가 병합되는 것을 오프라인 비용 가드레일과
 #   서울 리전 단위 원가 시뮬레이터 및 선택적 Infracost 게이트로 즉시 차단한다.
 # [동작] check_cost_guardrails.py + live_pricing.py + test_ops_and_rollback.py 실행 및 선택적 Infracost 추정 후 Step Summary 기록.
-# [확인] ~/githubs/bin/actionlint .github/workflows/cost.yml 및 GitHub Actions PR 실행.
+# [확인] ~/githubs/hub-bin/actionlint .github/workflows/cost.yml 및 GitHub Actions PR 실행.
 # [한계] Infracost API 키가 없는 환경에서는 오프라인 가드레일과 서울 리전 단가 시뮬레이터로 상시 보호한다.
 
 name: Cost Policy

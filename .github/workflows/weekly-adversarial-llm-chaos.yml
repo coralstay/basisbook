@@ -5,12 +5,12 @@
 # license: MIT
 # status: draft
 # created_date: '2027-01-01'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 주간 단위로 장애·보안 가설이 실제 파일과 심볼에 근거하는지(GROUNDED) 기계 검증하고
 #   SHA-256 봉인 리포트로 기록해 환각성 보안 지적을 차단한다.
 # [동작] 매주 월요일 00:25 UTC 및 수동 실행 -> run_llm_adversarial_chaos.py 실행 및 --check 봉인 검증 -> 아티팩트 업로드.
-# [확인] ~/githubs/bin/actionlint .github/workflows/weekly-adversarial-llm-chaos.yml 및 scripts/test_pipeline_and_reports.py.
+# [확인] ~/githubs/hub-bin/actionlint .github/workflows/weekly-adversarial-llm-chaos.yml 및 scripts/test_pipeline_and_reports.py.
 # [한계] 기본 실행은 offline_baseline 결정론적 검증으로 외부 키 없이도 안전하게 동작한다.
 
 name: Weekly Adversarial LLM Chaos Analysis

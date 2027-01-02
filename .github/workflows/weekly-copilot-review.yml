@@ -5,12 +5,12 @@
 # license: MIT
 # status: draft
 # created_date: '2027-01-01'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 일상 PR 리뷰와 별도로 아카이브 감사가 필요할 때 읽기 전용 범위 격리(docs/reviews/ 외부 변경 금지)와
 #   MIT 헤더 검증을 거쳐 리뷰 이력을 남긴다.
 # [동작] workflow_dispatch -> weekly_copilot_review.py 실행 및 --check 검증 -> 범위 가드 -> dry_run=false 시 Verified PR 생성.
-# [확인] ~/githubs/bin/actionlint .github/workflows/weekly-copilot-review.yml 및 scripts/test_pipeline_and_reports.py.
+# [확인] ~/githubs/hub-bin/actionlint .github/workflows/weekly-copilot-review.yml 및 scripts/test_pipeline_and_reports.py.
 # [한계] 자동 리뷰 결과의 코드 수정 반영은 별도 기능 브랜치와 필수 CI 게이트를 거쳐 사람이 승인한다.
 
 name: Weekly Copilot Code Review

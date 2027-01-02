@@ -5,13 +5,13 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2026-12-28'
+# updated_date: '2027-01-02'
 # ---
 # [왜] settlebook의 점진적 배포(카나리·블루그린)·불변 @sha256 다이제스트·SLSA 출처 증명·실패 시 자동 정리를
 #   basisbook-api Cloud Run v2 운영 배포에 그대로 적용한다.
 # [동작] ci.yml 통과 -> Docker 빌드 -> Trivy CVE/SBOM/라이선스 -> @sha256 푸시 -> SLSA 증명 ->
 #   dev(0% 프리뷰) / prod canary(1% 개방 + 15건 프로브) / prod blue-green(0% green 스테이징 + 15건 프로브).
-# [확인] ~/githubs/bin/actionlint 및 GitHub Actions 수동 실행.
+# [확인] ~/githubs/hub-bin/actionlint 및 GitHub Actions 수동 실행.
 # [한계] 운영(prod) 배포는 GitHub Environment production의 사람 승인을 거쳐야만 실행된다.
 
 name: Deploy Serverless (Cloud Run dev/prod Canary & Blue-Green)
@@ -82,10 +82,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Checkout pinned progressive delivery engine (coralstay/canary-rollout-lab)
+      - name: Checkout pinned progressive delivery engine (coralstay/cli-canary-rollout-cloudrun-deployer)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: coralstay/canary-rollout-lab
+          repository: coralstay/cli-canary-rollout-cloudrun-deployer
           ref: b73134a3b33b05c851a753819d54fab9f0aafac5
           path: .rollout-engine
 

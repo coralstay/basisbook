@@ -5,12 +5,12 @@
 # license: MIT
 # status: draft
 # created_date: '2027-01-01'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 클라우드 프로젝트(basisbook-coralstay)는 기본 유휴($0) 상태이므로 정기 스케줄 과금 없이
 #   운영자가 수동으로 프로브·카나리 워밍이 필요할 때만 SSRF 차단 경계 내에서 안전하게 실행한다.
 # [동작] workflow_dispatch -> target_url SSRF 정규식 검증 -> run_synthetic_traffic.py 실행 -> 아티팩트·Step Summary 발행.
-# [확인] ~/githubs/bin/actionlint .github/workflows/synthetic-traffic.yml 및 scripts/test_pipeline_and_reports.py.
+# [확인] ~/githubs/hub-bin/actionlint .github/workflows/synthetic-traffic.yml 및 scripts/test_pipeline_and_reports.py.
 # [한계] 로컬 전용 기본 모드에서는 dry_run=true 검증만 수행하며 라이브 Cloud Run 프로브는 클라우드 활성화 이후 사용한다.
 
 name: Synthetic Traffic Probe

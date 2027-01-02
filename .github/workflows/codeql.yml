@@ -5,13 +5,13 @@
 # license: MIT
 # status: draft
 # created_date: '2027-01-01'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] Trivy·Checkov·ruff만으로는 함수 경계를 넘나드는 오염 흐름(Taint Tracking — 경로 탐색·인젝션·DOM XSS·
 #   GitHub Actions 스크립트 인젝션)을 추적하기 어려우므로 CodeQL SAST를 상시 실행한다.
 # [동작] PR·main 푸시·주간 스케줄마다 python, javascript-typescript, actions 3개 언어 행렬을
 #   security-extended 쿼리로 분석해 GitHub Code Scanning SARIF로 업로드한다.
-# [확인] ~/githubs/bin/actionlint .github/workflows/codeql.yml 및 GitHub Actions PR 실행.
+# [확인] ~/githubs/hub-bin/actionlint .github/workflows/codeql.yml 및 GitHub Actions PR 실행.
 # [한계] 정적 오염 분석은 런타임 권한·업무 정책을 대체하지 않으므로 통합 테스트·정형 검증과 병행한다.
 
 name: CodeQL SAST
