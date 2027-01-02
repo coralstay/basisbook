@@ -10,9 +10,10 @@ window.BASISBOOK_SHOWCASE_DATA = {
     "domain_python_files": 71,
     "src_python_files": 86,
     "test_python_files": 15,
-    "script_python_files": 53,
+    "script_python_files": 55,
     "adr_files": 4,
     "onboarding_slices": 11,
+    "actor_handbooks": 17,
     "openapi_paths": 55,
     "openapi_operations": 56,
     "fitness_functions": 15,
@@ -23,14 +24,14 @@ window.BASISBOOK_SHOWCASE_DATA = {
     "port_contracts": 14,
     "experiments": 13,
     "anatomy_chapters": 6,
-    "reference_pillars": 13,
+    "reference_pillars": 14,
     "tech_domains": 5,
     "tech_stack_total": 18
   },
   "verification_summary": {
     "overall_status": "PASS",
-    "tests_passed": 116,
-    "tests_total": 116,
+    "tests_passed": 119,
+    "tests_total": 119,
     "test_suites": 3,
     "ruff_violations": 0,
     "gitleaks_findings": 0,
@@ -196,6 +197,513 @@ window.BASISBOOK_SHOWCASE_DATA = {
           "O2",
           "P2"
         ]
+      }
+    ],
+    "actor_handbooks": [
+      {
+        "id": "A01",
+        "slug": "a01-procurement-and-rooms",
+        "cluster_code": "A01~A05",
+        "title": "A01. 호텔 구매 · 객실 · 자재 담당자",
+        "label": "호텔 구매 · 객실 · 자재 담당자",
+        "scope": "business",
+        "jwt_role": "ops",
+        "workspace_path": "/ops",
+        "role_summary": "거래처 견적 정규화, 4종 단가 비교, 손실률·MOQ 가견적, 7종 파일 파싱, 실적 차이 분석",
+        "auth_boundary": "로컬 127.0.0.1 / 선택 Bearer + HTTP 428 사전 고지",
+        "use_case_count": 9,
+        "use_case_ids": [
+          "UC-01",
+          "UC-02",
+          "UC-03",
+          "UC-04",
+          "UC-06",
+          "UC-15",
+          "UC-29",
+          "UC-30",
+          "UC-31"
+        ],
+        "api_route_count": 9,
+        "slices": [
+          "B1",
+          "B2",
+          "B3",
+          "B5",
+          "R2"
+        ],
+        "path": "docs/specs/actors/a01-procurement-and-rooms.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a01-procurement-and-rooms.md",
+        "markdown": "# A01. 호텔 구매 · 객실 · 자재 담당자\n\n<\!-- [왜] A01(호텔 구매 · 객실 · 자재 담당자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 9건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A01의 역할 메타데이터, 유즈케이스(UC-01, UC-02, UC-03, UC-04, UC-06, UC-15, UC-29, UC-30, UC-31), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A01 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`B1`](../slices/b1-parsers-estimation-and-variance.md) · [`B2`](../slices/b2-taxonomy-and-knapsack-budget.md) · [`B3`](../slices/b3-hotel-operations-and-remodeling.md) · [`B5`](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md) · [`R2`](../slices/r2-role-workspaces-and-chrome-e2e.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A01` · 비즈니스 액터 · 클러스터 `A01~A05` (`ROLE_OPS_PROCUREMENT`) |\n| **핵심 책임** | 거래처 견적 정규화, 4종 단가 비교, 손실률·MOQ 가견적, 7종 파일 파싱, 실적 차이 분석 |\n| **진입 워크스페이스** | `/ops` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `ops` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(ops)` · `Idempotency-Key` · `X-Basisbook-Notice-Ack` · 기준 팩 `ETag`/`If-Match` |\n| **담당 규모** | 유즈케이스 `9`건 (`UC-01, UC-02, UC-03, UC-04, UC-06, UC-15, UC-29, UC-30, UC-31`) · 직접 연결 API `9`건 |\n\n## 2. A01 담당 유즈케이스 (9건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-01` | 서로 다른 조건의 거래처 견적서(박스 · 부가세 포함 · 외화)를 한 기준으로 통일하기 | [`src/basisbook/domain/estimation`](../../../src/basisbook/domain/estimation) | [`tests/unit/test_estimation_engine.py`](../../../tests/unit/test_estimation_engine.py) |\n| `UC-02` | 4가지 가격 결정 기준(최저가 · 절사평균 · 최근 실거래가 · 표준단가표)으로 가견적 비교하기 | [`src/basisbook/domain/estimation`](../../../src/basisbook/domain/estimation) | [`tests/unit/test_estimation_engine.py`](../../../tests/unit/test_estimation_engine.py) |\n| `UC-03` | 자재 손실률과 최소 발주 수량(MOQ)을 반영해 3구간(하한·기준·상한) 가견적 뽑기 | [`src/basisbook/domain/estimation`](../../../src/basisbook/domain/estimation) | [`tests/unit/test_estimation_engine.py`](../../../tests/unit/test_estimation_engine.py) |\n| `UC-04` | 성수기 객실 점유율에 맞춘 하우스키핑 외주 인력과 운영 경비 산출하기 | [`src/basisbook/domain/estimation`](../../../src/basisbook/domain/estimation) | [`tests/unit/test_estimation_engine.py`](../../../tests/unit/test_estimation_engine.py) |\n| `UC-06` | 타월 500장 요청을 '최소 필수 200장(P0)'과 '여유분 300장(P1)'으로 쪼개 배정하기 | [`src/basisbook/domain/budget_optimizer`](../../../src/basisbook/domain/budget_optimizer) | [`tests/unit/test_hotel_budget_and_remodeling.py`](../../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-15` | 변환 오차가 나는 PDF·XML·HTML을 차단하고 정형(CSV/TSV)·반정형 3종(JSON/JSONL/YAML)·비정형 2종(MD/TXT)만 파싱하기 | [`src/basisbook/domain/ingestion`](../../../src/basisbook/domain/ingestion) | [`tests/unit/test_input_format_and_parsers.py`](../../../tests/unit/test_input_format_and_parsers.py) |\n| `UC-29` | 가견적서 다중 포맷(Markdown · JSON) 내보내기 및 10회 결정론 해시 재현 검증 | [`src/basisbook/domain/estimation`](../../../src/basisbook/domain/estimation) | [`tests/unit/test_estimation_engine.py`](../../../tests/unit/test_estimation_engine.py) |\n| `UC-30` | 거래처 단가 유효기간 만료 임박·경과 추적 및 재견적 경보 | [`src/basisbook/domain/estimation`](../../../src/basisbook/domain/estimation) | [`tests/unit/test_stage1_ops_and_analytics.py`](../../../tests/unit/test_stage1_ops_and_analytics.py) |\n| `UC-31` | 가견적 대 실제 발주·집행 실적 차이 분석 (Budget-vs-Actual Variance) | [`src/basisbook/domain/variance_analytics`](../../../src/basisbook/domain/variance_analytics) | [`tests/unit/test_stage1_ops_and_analytics.py`](../../../tests/unit/test_stage1_ops_and_analytics.py) |\n\n## 3. A01 호출 API 엔드포인트 (9건)\n\n- `GET /api/v1/ref-packs`\n- `POST /api/v1/budget/optimize`\n- `POST /api/v1/estimates/compare-files`\n- `POST /api/v1/estimates/expiry-audit`\n- `POST /api/v1/estimates/from-file`\n- `POST /api/v1/estimates/variance`\n- `POST /api/v1/facts/compare`\n- `POST /api/v1/formats/validate`\n- `POST /api/v1/ref-packs`\n\n## 4. A01 연결 수직 슬라이스 및 검증 명령\n\n- [`B1` · B1. 7종 결정론적 파일 파싱 · 가견적 · 다중 파일 비교 · 실적 차이](../slices/b1-parsers-estimation-and-variance.md)\n- [`B2` · B2. 전사 36종 지출 분류(OPEX/CAPEX) · P0/P1 다중 선택 배낭 최적화](../slices/b2-taxonomy-and-knapsack-budget.md)\n- [`B3` · B3. 호텔 월간 운영(USALI 12판 · 2027 기준 팩) · 실내건축 일위대가](../slices/b3-hotel-operations-and-remodeling.md)\n- [`B5` · B5. 현장 노무·시설·인허가/조례 · 자금·가치평가·한국 5대 세목·인수실사·감사원장](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md)\n- [`R2` · R2. 5대 역할별 로컬 웹 워크스페이스 (/hub·/shop·/ops·/partner·/audit) · Chrome E2E](../slices/r2-role-workspaces-and-chrome-e2e.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests.unit.test_estimation_engine.TestEstimationEngine.test_002_normalizes_vat_package_unit_and_foreign_currency -v\nPYTHONPATH=src python3 -B -m unittest tests.unit.test_estimation_engine.TestEstimationEngine.test_004_computes_exact_decimal_rollup_loss_moq_and_three_band_totals -v\nPYTHONPATH=src python3 -B -m unittest tests.unit.test_estimation_engine.TestEstimationEngine.test_008_renders_markdown_report_matching_exact_totals_and_sources -v\n```\n\n## 5. A01 Fail-Closed 금지 경계\n\n- PDF·XML·HTML 원본 파일을 코어 파서에 직접 반입 금지 (`HTTP 415` Fail-Closed 차단).\n- 공급처 견적 파일 내 담당자 실명·휴대전화·이메일·계좌번호 반입 금지 (`HTTP 422` 비반사 차단).\n- 유효기간 만료 견적 단가나 증빙 누락 항목을 사람 승인 없이 확정 단가로 채택 금지.\n\n- [전체 17대 액터 색인](README.md) · 다음 액터: [`A02` 총지배인 · 전사 예산 결재자](a02-general-manager-and-budget-approver.md)"
+      },
+      {
+        "id": "A02",
+        "slug": "a02-general-manager-and-budget-approver",
+        "cluster_code": "A01~A05",
+        "title": "A02. 총지배인 · 전사 예산 결재자",
+        "label": "총지배인 · 전사 예산 결재자",
+        "scope": "business",
+        "jwt_role": "ops",
+        "workspace_path": "/ops",
+        "role_summary": "무증빙 P0 차단, P0 적자 비상 통제, 다중 선택 배낭 최적화, USALI 12판 월간 운영·3트랙 자본화",
+        "auth_boundary": "로컬 127.0.0.1 / 선택 Bearer + HTTP 428 사전 고지",
+        "use_case_count": 9,
+        "use_case_ids": [
+          "UC-05",
+          "UC-07",
+          "UC-08",
+          "UC-13",
+          "UC-14",
+          "UC-16",
+          "UC-32",
+          "UC-33",
+          "UC-34"
+        ],
+        "api_route_count": 6,
+        "slices": [
+          "B1",
+          "B2",
+          "B3",
+          "B5",
+          "R2"
+        ],
+        "path": "docs/specs/actors/a02-general-manager-and-budget-approver.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a02-general-manager-and-budget-approver.md",
+        "markdown": "# A02. 총지배인 · 전사 예산 결재자\n\n<\!-- [왜] A02(총지배인 · 전사 예산 결재자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 9건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A02의 역할 메타데이터, 유즈케이스(UC-05, UC-07, UC-08, UC-13, UC-14, UC-16, UC-32, UC-33, UC-34), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A02 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`B1`](../slices/b1-parsers-estimation-and-variance.md) · [`B2`](../slices/b2-taxonomy-and-knapsack-budget.md) · [`B3`](../slices/b3-hotel-operations-and-remodeling.md) · [`B5`](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md) · [`R2`](../slices/r2-role-workspaces-and-chrome-e2e.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A02` · 비즈니스 액터 · 클러스터 `A01~A05` (`ROLE_OPS_PROCUREMENT`) |\n| **핵심 책임** | 무증빙 P0 차단, P0 적자 비상 통제, 다중 선택 배낭 최적화, USALI 12판 월간 운영·3트랙 자본화 |\n| **진입 워크스페이스** | `/ops` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `ops` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(ops)` · `Idempotency-Key` · `X-Basisbook-Scenario-Name` · `X-Basisbook-Notice-Ack` |\n| **담당 규모** | 유즈케이스 `9`건 (`UC-05, UC-07, UC-08, UC-13, UC-14, UC-16, UC-32, UC-33, UC-34`) · 직접 연결 API `6`건 |\n\n## 2. A02 담당 유즈케이스 (9건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-05` | 증빙 없이 P0(필수)로 올라온 구매 요청을 자동으로 P1로 강등해 남발 막기 | [`src/basisbook/domain/budget_optimizer`](../../../src/basisbook/domain/budget_optimizer) | [`tests/unit/test_hotel_budget_and_remodeling.py`](../../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-07` | 긴급 보일러 수선 등 필수 P0 합계가 월 예산을 초과하는 적자 비상 상황 처리하기 | [`src/basisbook/domain/budget_optimizer`](../../../src/basisbook/domain/budget_optimizer) | [`tests/unit/test_hotel_budget_and_remodeling.py`](../../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-08` | 남은 예산 안에서 대체 옵션(표준 대 프리미엄)을 조합해 총 가치가 최대인 구매안 찾기 | [`src/basisbook/domain/budget_optimizer`](../../../src/basisbook/domain/budget_optimizer) | [`tests/unit/test_hotel_budget_and_remodeling.py`](../../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-13` | 성급(1~5성)·객실 수·점유율만 넣어 USALI 12판 월간 운영 가견적 뽑기 (2026 노무·4대보험·린넨 PAR) | [`src/basisbook/domain/hotel_operations`](../../../src/basisbook/domain/hotel_operations) | [`tests/unit/test_hotel_operations_engine.py`](../../../tests/unit/test_hotel_operations_engine.py) |\n| `UC-14` | 2026 관광호텔업 등급보류 필수 항목·레지오넬라 수온·공정위 내용연수 자동 감사 및 배낭 예산 연계 | [`src/basisbook/domain/hotel_operations`](../../../src/basisbook/domain/hotel_operations) | [`tests/unit/test_hotel_operations_engine.py`](../../../tests/unit/test_hotel_operations_engine.py) |\n| `UC-16` | 일상 운영(호텔·사무/IT·주변 액티비티·금융상품 OPEX)과 실내건축 10대 공종(CAPEX) 자동 분리 및 P0/P1 증빙 판정 | [`src/basisbook/domain/expenditure_taxonomy`](../../../src/basisbook/domain/expenditure_taxonomy) | [`tests/unit/test_expenditure_taxonomy.py`](../../../tests/unit/test_expenditure_taxonomy.py) |\n| `UC-32` | 근거 누락·유효기간 경과·임계 초과 가견적 사람 승인 대기 및 테넌트 제어 | [`src/basisbook/domain/estimation`](../../../src/basisbook/domain/estimation) | [`tests/unit/test_estimation_engine.py`](../../../tests/unit/test_estimation_engine.py) |\n| `UC-33` | OPEX · FF&E Reserve · CAPEX 3트랙 자본화 분리 및 구조화 P0 증빙 검증 | [`src/basisbook/domain/expenditure_taxonomy`](../../../src/basisbook/domain/expenditure_taxonomy) | [`tests/unit/test_stage1_ops_and_analytics.py`](../../../tests/unit/test_stage1_ops_and_analytics.py) |\n| `UC-34` | USALI 12판 Schedule 10·11·1-1·15·16 완전 반영 및 안정화 연간 NOI 변환 | [`src/basisbook/domain/hotel_operations`](../../../src/basisbook/domain/hotel_operations) | [`tests/unit/test_stage1_ops_and_analytics.py`](../../../tests/unit/test_stage1_ops_and_analytics.py) |\n\n## 3. A02 호출 API 엔드포인트 (6건)\n\n- `GET /api/v1/taxonomy/catalog`\n- `POST /api/v1/budget/optimize`\n- `POST /api/v1/estimates/from-file`\n- `POST /api/v1/hotel/operations/estimate`\n- `POST /api/v1/hotel/operations/stabilized-noi`\n- `POST /api/v1/procurement/classify`\n\n## 4. A02 연결 수직 슬라이스 및 검증 명령\n\n- [`B1` · B1. 7종 결정론적 파일 파싱 · 가견적 · 다중 파일 비교 · 실적 차이](../slices/b1-parsers-estimation-and-variance.md)\n- [`B2` · B2. 전사 36종 지출 분류(OPEX/CAPEX) · P0/P1 다중 선택 배낭 최적화](../slices/b2-taxonomy-and-knapsack-budget.md)\n- [`B3` · B3. 호텔 월간 운영(USALI 12판 · 2027 기준 팩) · 실내건축 일위대가](../slices/b3-hotel-operations-and-remodeling.md)\n- [`B5` · B5. 현장 노무·시설·인허가/조례 · 자금·가치평가·한국 5대 세목·인수실사·감사원장](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md)\n- [`R2` · R2. 5대 역할별 로컬 웹 워크스페이스 (/hub·/shop·/ops·/partner·/audit) · Chrome E2E](../slices/r2-role-workspaces-and-chrome-e2e.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests.unit.test_estimation_engine.TestEstimationEngine.test_007_flags_human_approval_on_fallback_expired_or_threshold_exceeded -v\nPYTHONPATH=src python3 -B -m unittest tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_101_demotes_p0_request_without_objective_evidence -v\nPYTHONPATH=src python3 -B -m unittest tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_103_flags_mandatory_budget_deficit_and_blocks_discretionary -v\n```\n\n## 5. A02 Fail-Closed 금지 경계\n\n- 법정 증빙 없는 희망 구매 항목을 `P0` 필수 예산으로 위장 등록 금지 (자동 `P1` 강등).\n- 예산 상한 초과 또는 미근거 경고가 포함된 가견적을 사람 검토 기록 없이 실행 승인 금지.\n- 타 테넌트 계산 이력(`run_id`) 비교·열람 금지 (`JWT tid` 격리 `HTTP 404` 차단).\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A01` 호텔 구매 · 객실 · 자재 담당자](a01-procurement-and-rooms.md) · 다음 액터: [`A03` 식음료(F&B) · 연회 · 세일즈(OTA) 담당자](a03-fnb-banquet-and-ota-sales.md)"
+      },
+      {
+        "id": "A03",
+        "slug": "a03-fnb-banquet-and-ota-sales",
+        "cluster_code": "A01~A05",
+        "title": "A03. 식음료(F&B) · 연회 · 세일즈(OTA) 담당자",
+        "label": "식음료(F&B) · 연회 · 세일즈(OTA) 담당자",
+        "scope": "business",
+        "jwt_role": "ops",
+        "workspace_path": "/ops",
+        "role_summary": "식자재·음료 원가율·연회 가견적, OTA 수수료·채널별 순기여 객실수익(Net RevPAR) 비교",
+        "auth_boundary": "로컬 127.0.0.1 / 선택 Bearer + HTTP 428 사전 고지",
+        "use_case_count": 2,
+        "use_case_ids": [
+          "UC-35",
+          "UC-36"
+        ],
+        "api_route_count": 2,
+        "slices": [
+          "B1",
+          "B2",
+          "B3",
+          "B5",
+          "R2"
+        ],
+        "path": "docs/specs/actors/a03-fnb-banquet-and-ota-sales.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a03-fnb-banquet-and-ota-sales.md",
+        "markdown": "# A03. 식음료(F&B) · 연회 · 세일즈(OTA) 담당자\n\n<\!-- [왜] A03(식음료(F&B) · 연회 · 세일즈(OTA) 담당자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 2건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A03의 역할 메타데이터, 유즈케이스(UC-35, UC-36), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A03 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`B1`](../slices/b1-parsers-estimation-and-variance.md) · [`B2`](../slices/b2-taxonomy-and-knapsack-budget.md) · [`B3`](../slices/b3-hotel-operations-and-remodeling.md) · [`B5`](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md) · [`R2`](../slices/r2-role-workspaces-and-chrome-e2e.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A03` · 비즈니스 액터 · 클러스터 `A01~A05` (`ROLE_OPS_PROCUREMENT`) |\n| **핵심 책임** | 식자재·음료 원가율·연회 가견적, OTA 수수료·채널별 순기여 객실수익(Net RevPAR) 비교 |\n| **진입 워크스페이스** | `/ops` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `ops` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(ops)` · `Idempotency-Key` · `X-Basisbook-Notice-Ack` |\n| **담당 규모** | 유즈케이스 `2`건 (`UC-35, UC-36`) · 직접 연결 API `2`건 |\n\n## 2. A03 담당 유즈케이스 (2건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-35` | 식자재·음료 원가율(F&B Cost %)·연회 행사 가견적 및 면세농산물 의제매입 연계 | [`src/basisbook/domain/fnb_banquet`](../../../src/basisbook/domain/fnb_banquet) | [`tests/unit/test_stage1_ops_and_analytics.py`](../../../tests/unit/test_stage1_ops_and_analytics.py) |\n| `UC-36` | OTA 수수료·마케팅 채널 원가 및 순기여 객실수익(Net RevPAR) 비교 | [`src/basisbook/domain/channel_revenue`](../../../src/basisbook/domain/channel_revenue) | [`tests/unit/test_stage1_ops_and_analytics.py`](../../../tests/unit/test_stage1_ops_and_analytics.py) |\n\n## 3. A03 호출 API 엔드포인트 (2건)\n\n- `POST /api/v1/hotel/channels/net-revpar`\n- `POST /api/v1/hotel/fnb/estimate`\n\n## 4. A03 연결 수직 슬라이스 및 검증 명령\n\n- [`B1` · B1. 7종 결정론적 파일 파싱 · 가견적 · 다중 파일 비교 · 실적 차이](../slices/b1-parsers-estimation-and-variance.md)\n- [`B2` · B2. 전사 36종 지출 분류(OPEX/CAPEX) · P0/P1 다중 선택 배낭 최적화](../slices/b2-taxonomy-and-knapsack-budget.md)\n- [`B3` · B3. 호텔 월간 운영(USALI 12판 · 2027 기준 팩) · 실내건축 일위대가](../slices/b3-hotel-operations-and-remodeling.md)\n- [`B5` · B5. 현장 노무·시설·인허가/조례 · 자금·가치평가·한국 5대 세목·인수실사·감사원장](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md)\n- [`R2` · R2. 5대 역할별 로컬 웹 워크스페이스 (/hub·/shop·/ops·/partner·/audit) · Chrome E2E](../slices/r2-role-workspaces-and-chrome-e2e.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v\n```\n\n## 5. A03 Fail-Closed 금지 경계\n\n- 식자재 손실률(로스율)과 OTA 수수료·할인 정산 비용을 누락한 총액 기준 마진 과대계상 금지.\n- 고객 예약자 개인정보(성명·연락처·카드번호)를 연회·채널 실적 입력 본문에 포함 금지 (`HTTP 422`).\n- 주류 판매 시 전통주 외 온라인 통신판매 배송 허용으로 오판정 금지.\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A02` 총지배인 · 전사 예산 결재자](a02-general-manager-and-budget-approver.md) · 다음 액터: [`A04` 컨시어지 · 제휴 상품 기획자](a04-concierge-and-partner-planner.md)"
+      },
+      {
+        "id": "A04",
+        "slug": "a04-concierge-and-partner-planner",
+        "cluster_code": "A01~A05",
+        "title": "A04. 컨시어지 · 제휴 상품 기획자",
+        "label": "컨시어지 · 제휴 상품 기획자",
+        "scope": "business",
+        "jwt_role": "ops",
+        "workspace_path": "/partner",
+        "role_summary": "주변 식당·액티비티 제휴 패키지 원가·마진, 대체 공급자 비교, 비정형 웹 수집 경계 라우팅",
+        "auth_boundary": "로컬 127.0.0.1 / 선택 Bearer + HTTP 428 사전 고지",
+        "use_case_count": 3,
+        "use_case_ids": [
+          "UC-12",
+          "UC-17",
+          "UC-37"
+        ],
+        "api_route_count": 3,
+        "slices": [
+          "B1",
+          "B2",
+          "B3",
+          "B5",
+          "R2"
+        ],
+        "path": "docs/specs/actors/a04-concierge-and-partner-planner.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a04-concierge-and-partner-planner.md",
+        "markdown": "# A04. 컨시어지 · 제휴 상품 기획자\n\n<\!-- [왜] A04(컨시어지 · 제휴 상품 기획자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 3건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A04의 역할 메타데이터, 유즈케이스(UC-12, UC-17, UC-37), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A04 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`B1`](../slices/b1-parsers-estimation-and-variance.md) · [`B2`](../slices/b2-taxonomy-and-knapsack-budget.md) · [`B3`](../slices/b3-hotel-operations-and-remodeling.md) · [`B5`](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md) · [`R2`](../slices/r2-role-workspaces-and-chrome-e2e.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A04` · 비즈니스 액터 · 클러스터 `A01~A05` (`ROLE_OPS_PROCUREMENT`) |\n| **핵심 책임** | 주변 식당·액티비티 제휴 패키지 원가·마진, 대체 공급자 비교, 비정형 웹 수집 경계 라우팅 |\n| **진입 워크스페이스** | `/partner` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `ops` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(ops)` · `Idempotency-Key` · `X-Basisbook-Notice-Ack` |\n| **담당 규모** | 유즈케이스 `3`건 (`UC-12, UC-17, UC-37`) · 직접 연결 API `3`건 |\n\n## 2. A04 담당 유즈케이스 (3건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-12` | 고객군별(일반 소비자·투숙·기업·특수) 상품·연계 장소 8대 기능군 번들 원가·마진·K-IFRS 1115 가견적 | [`src/basisbook/domain/commerce`](../../../src/basisbook/domain/commerce) | [`tests/unit/test_commerce_and_venue_engine.py`](../../../tests/unit/test_commerce_and_venue_engine.py) |\n| `UC-17` | 비정형 웹 가격 출처(주변 상점·액티비티 URL)를 격리 크롤링 경계로 분리 라우팅하기 | [`src/basisbook/domain/expenditure_taxonomy`](../../../src/basisbook/domain/expenditure_taxonomy) | [`tests/unit/test_expenditure_taxonomy.py`](../../../tests/unit/test_expenditure_taxonomy.py) |\n| `UC-37` | 주변 상점·액티비티 거리·시즌·날씨 조건별 대체 공급자 비교 및 수수료 정산 | [`src/basisbook/domain/partner_packages`](../../../src/basisbook/domain/partner_packages) | [`tests/unit/test_stage1_ops_and_analytics.py`](../../../tests/unit/test_stage1_ops_and_analytics.py) |\n\n## 3. A04 호출 API 엔드포인트 (3건)\n\n- `POST /api/v1/commerce/bundle/estimate`\n- `POST /api/v1/partners/supplier-compare`\n- `POST /api/v1/procurement/classify`\n\n## 4. A04 연결 수직 슬라이스 및 검증 명령\n\n- [`B1` · B1. 7종 결정론적 파일 파싱 · 가견적 · 다중 파일 비교 · 실적 차이](../slices/b1-parsers-estimation-and-variance.md)\n- [`B2` · B2. 전사 36종 지출 분류(OPEX/CAPEX) · P0/P1 다중 선택 배낭 최적화](../slices/b2-taxonomy-and-knapsack-budget.md)\n- [`B3` · B3. 호텔 월간 운영(USALI 12판 · 2027 기준 팩) · 실내건축 일위대가](../slices/b3-hotel-operations-and-remodeling.md)\n- [`B5` · B5. 현장 노무·시설·인허가/조례 · 자금·가치평가·한국 5대 세목·인수실사·감사원장](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md)\n- [`R2` · R2. 5대 역할별 로컬 웹 워크스페이스 (/hub·/shop·/ops·/partner·/audit) · Chrome E2E](../slices/r2-role-workspaces-and-chrome-e2e.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_commerce_and_venue_engine.py -v\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_expenditure_taxonomy.py -v\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v\n```\n\n## 5. A04 Fail-Closed 금지 경계\n\n- 외부 제휴사 수수료형(`agent_commission`) 판매 금액을 당사 총매출로 오인식 금지 (`K-IFRS 1115`).\n- 유료 고객 알선·소개 수수료를 15개 국가 전문자격사 영역으로 확장 금지 (`paid_referral_prohibited`).\n- 우천 취약 실외 제휴 상품을 실내 대체 장소나 환불 규칙 없이 확정 판매 금지.\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A03` 식음료(F&B) · 연회 · 세일즈(OTA) 담당자](a03-fnb-banquet-and-ota-sales.md) · 다음 액터: [`A05` 사무 · 경영지원 · IT · FinOps 담당자](a05-office-it-and-finops.md)"
+      },
+      {
+        "id": "A05",
+        "slug": "a05-office-it-and-finops",
+        "cluster_code": "A01~A05",
+        "title": "A05. 사무 · 경영지원 · IT · FinOps 담당자",
+        "label": "사무 · 경영지원 · IT · FinOps 담당자",
+        "scope": "business",
+        "jwt_role": "ops",
+        "workspace_path": "/ops",
+        "role_summary": "클라우드·AI 토큰·SaaS 구독 FinOps, 전산장비·사무용품 OPEX 분류, ISMS-P·도메인·SSL P0 관리",
+        "auth_boundary": "로컬 127.0.0.1 / 선택 Bearer + HTTP 428 사전 고지",
+        "use_case_count": 3,
+        "use_case_ids": [
+          "UC-38",
+          "UC-39",
+          "UC-40"
+        ],
+        "api_route_count": 4,
+        "slices": [
+          "B1",
+          "B2",
+          "B3",
+          "B5",
+          "R2"
+        ],
+        "path": "docs/specs/actors/a05-office-it-and-finops.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a05-office-it-and-finops.md",
+        "markdown": "# A05. 사무 · 경영지원 · IT · FinOps 담당자\n\n<\!-- [왜] A05(사무 · 경영지원 · IT · FinOps 담당자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 3건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A05의 역할 메타데이터, 유즈케이스(UC-38, UC-39, UC-40), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A05 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`B1`](../slices/b1-parsers-estimation-and-variance.md) · [`B2`](../slices/b2-taxonomy-and-knapsack-budget.md) · [`B3`](../slices/b3-hotel-operations-and-remodeling.md) · [`B5`](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md) · [`R2`](../slices/r2-role-workspaces-and-chrome-e2e.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A05` · 비즈니스 액터 · 클러스터 `A01~A05` (`ROLE_OPS_PROCUREMENT`) |\n| **핵심 책임** | 클라우드·AI 토큰·SaaS 구독 FinOps, 전산장비·사무용품 OPEX 분류, ISMS-P·도메인·SSL P0 관리 |\n| **진입 워크스페이스** | `/ops` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `ops` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(ops)` · `Idempotency-Key` · `X-Basisbook-Notice-Ack` |\n| **담당 규모** | 유즈케이스 `3`건 (`UC-38, UC-39, UC-40`) · 직접 연결 API `4`건 |\n\n## 2. A05 담당 유즈케이스 (3건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-38` | 클라우드·AI API 토큰·SaaS/ERP 구독 FinOps 가견적 및 중복·유휴 절감 비교 | [`src/basisbook/domain/it_finops`](../../../src/basisbook/domain/it_finops) | [`tests/unit/test_stage1_ops_and_analytics.py`](../../../tests/unit/test_stage1_ops_and_analytics.py) |\n| `UC-39` | 전산장비·사무용품·복리후생·법무/세무 자문 OPEX 7종 자동 분류 및 결재선 편성 | [`src/basisbook/domain/expenditure_taxonomy`](../../../src/basisbook/domain/expenditure_taxonomy) | [`tests/unit/test_expenditure_taxonomy.py`](../../../tests/unit/test_expenditure_taxonomy.py) |\n| `UC-40` | ISMS-P·도메인·SSL 인증서·법정 필수교육 P0 유지 원가 관리 | [`src/basisbook/domain/it_finops`](../../../src/basisbook/domain/it_finops) | [`tests/unit/test_stage1_ops_and_analytics.py`](../../../tests/unit/test_stage1_ops_and_analytics.py) |\n\n## 3. A05 호출 API 엔드포인트 (4건)\n\n- `GET /api/v1/taxonomy/catalog`\n- `POST /api/v1/finops/security-baseline`\n- `POST /api/v1/finops/subscription-audit`\n- `POST /api/v1/procurement/classify`\n\n## 4. A05 연결 수직 슬라이스 및 검증 명령\n\n- [`B1` · B1. 7종 결정론적 파일 파싱 · 가견적 · 다중 파일 비교 · 실적 차이](../slices/b1-parsers-estimation-and-variance.md)\n- [`B2` · B2. 전사 36종 지출 분류(OPEX/CAPEX) · P0/P1 다중 선택 배낭 최적화](../slices/b2-taxonomy-and-knapsack-budget.md)\n- [`B3` · B3. 호텔 월간 운영(USALI 12판 · 2027 기준 팩) · 실내건축 일위대가](../slices/b3-hotel-operations-and-remodeling.md)\n- [`B5` · B5. 현장 노무·시설·인허가/조례 · 자금·가치평가·한국 5대 세목·인수실사·감사원장](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md)\n- [`R2` · R2. 5대 역할별 로컬 웹 워크스페이스 (/hub·/shop·/ops·/partner·/audit) · Chrome E2E](../slices/r2-role-workspaces-and-chrome-e2e.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_expenditure_taxonomy.py -v\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v\n```\n\n## 5. A05 Fail-Closed 금지 경계\n\n- 구독 과금 비교·정보보호 점검 입력에 실제 API 키·시크릿·계정 비밀번호 포함 금지 (`gitleaks` 및 비반사 차단).\n- 정보보호 필수 법정 항목을 단순 선택 비용(`P1`)으로 하향 분류 금지.\n- 클라우드 유휴 비용 가드레일(월 15,000 KRW)을 초과하는 상시 리소스 구성을 승인 없이 적용 금지.\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A04` 컨시어지 · 제휴 상품 기획자](a04-concierge-and-partner-planner.md) · 다음 액터: [`A06` 인사 · 노무 · 현장 인력 관리자](a06-hr-and-labor-manager.md)"
+      },
+      {
+        "id": "A06",
+        "slug": "a06-hr-and-labor-manager",
+        "cluster_code": "A06~A08",
+        "title": "A06. 인사 · 노무 · 현장 인력 관리자",
+        "label": "인사 · 노무 · 현장 인력 관리자",
+        "scope": "business",
+        "jwt_role": "ops",
+        "workspace_path": "/ops",
+        "role_summary": "2026~33 연금·통상임금 익명 집계, 8단계 규모 임계치·장애인부담금, 4조3교대·E-9·일용직·불법파견 점검",
+        "auth_boundary": "로컬 127.0.0.1 / 동적 2027 SQLite 기준 팩 주입",
+        "use_case_count": 4,
+        "use_case_ids": [
+          "UC-23",
+          "UC-24",
+          "UC-41",
+          "UC-42"
+        ],
+        "api_route_count": 4,
+        "slices": [
+          "B2",
+          "B3",
+          "B5",
+          "P2"
+        ],
+        "path": "docs/specs/actors/a06-hr-and-labor-manager.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a06-hr-and-labor-manager.md",
+        "markdown": "# A06. 인사 · 노무 · 현장 인력 관리자\n\n<\!-- [왜] A06(인사 · 노무 · 현장 인력 관리자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 4건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A06의 역할 메타데이터, 유즈케이스(UC-23, UC-24, UC-41, UC-42), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A06 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`B2`](../slices/b2-taxonomy-and-knapsack-budget.md) · [`B3`](../slices/b3-hotel-operations-and-remodeling.md) · [`B5`](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md) · [`P2`](../slices/p2-pure-core-determinism-and-python314.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A06` · 비즈니스 액터 · 클러스터 `A06~A08` (`ROLE_FIELD_FACILITY`) |\n| **핵심 책임** | 2026~33 연금·통상임금 익명 집계, 8단계 규모 임계치·장애인부담금, 4조3교대·E-9·일용직·불법파견 점검 |\n| **진입 워크스페이스** | `/ops` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `ops` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(ops)` · `Idempotency-Key` · `X-Basisbook-Notice-Ack` · 2027 사회보험 기준 팩 연동 |\n| **담당 규모** | 유즈케이스 `4`건 (`UC-23, UC-24, UC-41, UC-42`) · 직접 연결 API `4`건 |\n\n## 2. A06 담당 유즈케이스 (4건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-23` | 2026~2033 국민연금 단계 인상·통상임금·8단계 규모 임계치 반영 익명 집계 노무비 시뮬레이션 | [`src/basisbook/domain/labor_hr_kr`](../../../src/basisbook/domain/labor_hr_kr) | [`tests/unit/test_stage2_field_domains.py`](../../../tests/unit/test_stage2_field_domains.py) |\n| `UC-24` | 4조3교대(4.75명)·E-9 외국인근로자·건설일용(월 8일/원천징수 2.97%/퇴직공제)·불법파견 점검 | [`src/basisbook/domain/labor_hr_kr`](../../../src/basisbook/domain/labor_hr_kr) | [`tests/unit/test_stage2_field_domains.py`](../../../tests/unit/test_stage2_field_domains.py) |\n| `UC-41` | 8단계 상시근로자 임계치(5~300인)·장애인고용부담금 5구간·안전보건 선임 의무 판정 | [`src/basisbook/domain/labor_hr_kr`](../../../src/basisbook/domain/labor_hr_kr) | [`tests/unit/test_stage2_field_domains.py`](../../../tests/unit/test_stage2_field_domains.py) |\n| `UC-42` | 외주 하우스키핑·시설 도급의 파견법 위장도급·불법파견 사전 점검 | [`src/basisbook/domain/labor_hr_kr`](../../../src/basisbook/domain/labor_hr_kr) | [`tests/unit/test_stage2_field_domains.py`](../../../tests/unit/test_stage2_field_domains.py) |\n\n## 3. A06 호출 API 엔드포인트 (4건)\n\n- `POST /api/v1/labor/contractor-compliance`\n- `POST /api/v1/labor/headcount-thresholds`\n- `POST /api/v1/labor/payroll-projection`\n- `POST /api/v1/labor/shift-and-contractor-audit`\n\n## 4. A06 연결 수직 슬라이스 및 검증 명령\n\n- [`B2` · B2. 전사 36종 지출 분류(OPEX/CAPEX) · P0/P1 다중 선택 배낭 최적화](../slices/b2-taxonomy-and-knapsack-budget.md)\n- [`B3` · B3. 호텔 월간 운영(USALI 12판 · 2027 기준 팩) · 실내건축 일위대가](../slices/b3-hotel-operations-and-remodeling.md)\n- [`B5` · B5. 현장 노무·시설·인허가/조례 · 자금·가치평가·한국 5대 세목·인수실사·감사원장](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md)\n- [`P2` · P2. 외부 의존성 0개 순수 코어 · Decimal 결정론 · Python 3.14 단일 런타임](../slices/p2-pure-core-determinism-and-python314.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_stage2_field_domains.py -v\n```\n\n## 5. A06 Fail-Closed 금지 경계\n\n- 개별 근로자의 채용·승진·징계·해고·인사평가 판정에 API 사용 영구 금지 (AI 기본법 고영향 AI `HTTP 422`).\n- 근로자 실명·주민등록번호·급여 계좌번호 반입 금지 (직군·인원수 단위 익명 집계만 허용).\n- 산출 결과를 공인노무사 법정 의견서나 근로계약서 대체 문서로 발행 금지 (`ComplianceGuardedArtifact` 면책 필수).\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A05` 사무 · 경영지원 · IT · FinOps 담당자](a05-office-it-and-finops.md) · 다음 액터: [`A07` 시설관리(FM) · 안전 · 에너지 관리자](a07-facility-safety-and-energy.md)"
+      },
+      {
+        "id": "A07",
+        "slug": "a07-facility-safety-and-energy",
+        "cluster_code": "A06~A08",
+        "title": "A07. 시설관리(FM) · 안전 · 에너지 관리자",
+        "label": "시설관리(FM) · 안전 · 에너지 관리자",
+        "scope": "business",
+        "jwt_role": "ops",
+        "workspace_path": "/ops",
+        "role_summary": "6대+ 법정 안전점검 P0 바닥원가, ISO 55001 15~30년 LCC, 에너지·CMMS 연동, 다년 CAPEX 투자 순위",
+        "auth_boundary": "로컬 127.0.0.1 / 동적 2027 SQLite 기준 팩 주입",
+        "use_case_count": 4,
+        "use_case_ids": [
+          "UC-18",
+          "UC-19",
+          "UC-43",
+          "UC-44"
+        ],
+        "api_route_count": 4,
+        "slices": [
+          "B2",
+          "B3",
+          "B5",
+          "P2"
+        ],
+        "path": "docs/specs/actors/a07-facility-safety-and-energy.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a07-facility-safety-and-energy.md",
+        "markdown": "# A07. 시설관리(FM) · 안전 · 에너지 관리자\n\n<\!-- [왜] A07(시설관리(FM) · 안전 · 에너지 관리자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 4건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A07의 역할 메타데이터, 유즈케이스(UC-18, UC-19, UC-43, UC-44), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A07 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`B2`](../slices/b2-taxonomy-and-knapsack-budget.md) · [`B3`](../slices/b3-hotel-operations-and-remodeling.md) · [`B5`](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md) · [`P2`](../slices/p2-pure-core-determinism-and-python314.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A07` · 비즈니스 액터 · 클러스터 `A06~A08` (`ROLE_FIELD_FACILITY`) |\n| **핵심 책임** | 6대+ 법정 안전점검 P0 바닥원가, ISO 55001 15~30년 LCC, 에너지·CMMS 연동, 다년 CAPEX 투자 순위 |\n| **진입 워크스페이스** | `/ops` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `ops` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(ops)` · `Idempotency-Key` · `X-Basisbook-Notice-Ack` |\n| **담당 규모** | 유즈케이스 `4`건 (`UC-18, UC-19, UC-43, UC-44`) · 직접 연결 API `4`건 |\n\n## 2. A07 담당 유즈케이스 (4건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-18` | 연면적·층수·설비 기반 6대+ 법정 안전점검 의무 자동 판정 및 P0 바닥원가 산출 | [`src/basisbook/domain/facility_mgmt`](../../../src/basisbook/domain/facility_mgmt) | [`tests/unit/test_stage2_field_domains.py`](../../../tests/unit/test_stage2_field_domains.py) |\n| `UC-19` | ISO 41001/55001/15686-5 기반 설비 대장 및 15~30년 생애주기비용(LCC) 수리 대 교체 비교 | [`src/basisbook/domain/facility_mgmt`](../../../src/basisbook/domain/facility_mgmt) | [`tests/unit/test_stage2_field_domains.py`](../../../tests/unit/test_stage2_field_domains.py) |\n| `UC-43` | 에너지·수도·광열(EWW) 계절 변동 추정 및 CMMS/BEMS 7종 집계 파일 읽기 연동 | [`src/basisbook/domain/facility_mgmt`](../../../src/basisbook/domain/facility_mgmt) | [`tests/unit/test_stage2_field_domains.py`](../../../tests/unit/test_stage2_field_domains.py) |\n| `UC-44` | 다년 설비·리모델링 CAPEX 투자 순위(NPV · IRR · Yield on Cost) 산출 | [`src/basisbook/domain/facility_mgmt`](../../../src/basisbook/domain/facility_mgmt) | [`tests/unit/test_stage2_field_domains.py`](../../../tests/unit/test_stage2_field_domains.py) |\n\n## 3. A07 호출 API 엔드포인트 (4건)\n\n- `POST /api/v1/facility/capex-ranking`\n- `POST /api/v1/facility/energy-baseline`\n- `POST /api/v1/facility/lcc-compare`\n- `POST /api/v1/facility/statutory-audit`\n\n## 4. A07 연결 수직 슬라이스 및 검증 명령\n\n- [`B2` · B2. 전사 36종 지출 분류(OPEX/CAPEX) · P0/P1 다중 선택 배낭 최적화](../slices/b2-taxonomy-and-knapsack-budget.md)\n- [`B3` · B3. 호텔 월간 운영(USALI 12판 · 2027 기준 팩) · 실내건축 일위대가](../slices/b3-hotel-operations-and-remodeling.md)\n- [`B5` · B5. 현장 노무·시설·인허가/조례 · 자금·가치평가·한국 5대 세목·인수실사·감사원장](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md)\n- [`P2` · P2. 외부 의존성 0개 순수 코어 · Decimal 결정론 · Python 3.14 단일 런타임](../slices/p2-pure-core-determinism-and-python314.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_stage2_field_domains.py -v\n```\n\n## 5. A07 Fail-Closed 금지 경계\n\n- 6대+ 법정 안전점검(소방·승강기·전기·기계설비·레지오넬라 수질·실내공기질)의 `P0` 바닥원가 삭감 금지.\n- 생애주기비용(LCC) 시뮬레이션에서 초기 공사비만 반영해 유지·교체·에너지 비용 누락 금지.\n- 법정 안전진단 결과서·소방점검표 등 국가 자격사 고유 서류 명칭 사용 금지.\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A06` 인사 · 노무 · 현장 인력 관리자](a06-hr-and-labor-manager.md) · 다음 액터: [`A08` 신축 · 리모델링 · 실내건축 담당자](a08-construction-and-remodeling.md)"
+      },
+      {
+        "id": "A08",
+        "slug": "a08-construction-and-remodeling",
+        "cluster_code": "A06~A08",
+        "title": "A08. 신축 · 리모델링 · 실내건축 담당자",
+        "label": "신축 · 리모델링 · 실내건축 담당자",
+        "scope": "business",
+        "jwt_role": "ops",
+        "workspace_path": "/ops",
+        "role_summary": "공표 노임 일위대가, 조달청 2025/2026 제비율·면허 예외, 신축10/리모5 인허가·3단 총사업비·지자체 조례",
+        "auth_boundary": "로컬 127.0.0.1 / 동적 2027 SQLite 기준 팩 주입",
+        "use_case_count": 6,
+        "use_case_ids": [
+          "UC-09",
+          "UC-10",
+          "UC-20",
+          "UC-21",
+          "UC-45",
+          "UC-46"
+        ],
+        "api_route_count": 4,
+        "slices": [
+          "B2",
+          "B3",
+          "B5",
+          "P2"
+        ],
+        "path": "docs/specs/actors/a08-construction-and-remodeling.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a08-construction-and-remodeling.md",
+        "markdown": "# A08. 신축 · 리모델링 · 실내건축 담당자\n\n<\!-- [왜] A08(신축 · 리모델링 · 실내건축 담당자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 6건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A08의 역할 메타데이터, 유즈케이스(UC-09, UC-10, UC-20, UC-21, UC-45, UC-46), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A08 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`B2`](../slices/b2-taxonomy-and-knapsack-budget.md) · [`B3`](../slices/b3-hotel-operations-and-remodeling.md) · [`B5`](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md) · [`P2`](../slices/p2-pure-core-determinism-and-python314.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A08` · 비즈니스 액터 · 클러스터 `A06~A08` (`ROLE_FIELD_FACILITY`) |\n| **핵심 책임** | 공표 노임 일위대가, 조달청 2025/2026 제비율·면허 예외, 신축10/리모5 인허가·3단 총사업비·지자체 조례 |\n| **진입 워크스페이스** | `/ops` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `ops` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(ops)` · `Idempotency-Key` · `X-Basisbook-Notice-Ack` · 지자체 조례 기준 팩 연동 |\n| **담당 규모** | 유즈케이스 `6`건 (`UC-09, UC-10, UC-20, UC-21, UC-45, UC-46`) · 직접 연결 API `4`건 |\n\n## 2. A08 담당 유즈케이스 (6건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-09` | 객실·욕실 실내건축 공종의 m2당 일위대가 산출하기 (2026 공표 노임 + 영업중 할증) | [`src/basisbook/domain/remodeling`](../../../src/basisbook/domain/remodeling) | [`tests/unit/test_hotel_budget_and_remodeling.py`](../../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-10` | 조달청 2026 제비율 · 휴업 객실 매출 손실까지 합쳐 리모델링과 운영 구매를 함께 비교하기 | [`src/basisbook/domain/remodeling`](../../../src/basisbook/domain/remodeling) | [`tests/unit/test_hotel_budget_and_remodeling.py`](../../../tests/unit/test_hotel_budget_and_remodeling.py) |\n| `UC-20` | 신축 10단계 · 리모델링 5분기 인허가 절차 및 3단 총사업비(공사·부담금·공기이자) 산출 | [`src/basisbook/domain/remodeling_permit`](../../../src/basisbook/domain/remodeling_permit) | [`tests/unit/test_stage2_field_domains.py`](../../../tests/unit/test_stage2_field_domains.py) |\n| `UC-21` | 지자체 연도 고시 조례 팩 적용 + 위반건축·생활숙박시설·관광진흥개발기금·상가 환산보증금 실사 | [`src/basisbook/domain/remodeling_permit`](../../../src/basisbook/domain/remodeling_permit) | [`tests/unit/test_stage2_field_domains.py`](../../../tests/unit/test_stage2_field_domains.py) |\n| `UC-45` | 경미한 공사 면허 예외(5,000만/1,500만·6대 안전공종)·2025 산안비·건설 산재 제비율 감사 | [`src/basisbook/domain/remodeling_permit`](../../../src/basisbook/domain/remodeling_permit) | [`tests/unit/test_stage2_field_domains.py`](../../../tests/unit/test_stage2_field_domains.py) |\n| `UC-46` | 리모델링 5분기(단순/대수선/증축/상위군 용도변경 내진·소방 소급/해체허가) 판정 | [`src/basisbook/domain/remodeling_permit`](../../../src/basisbook/domain/remodeling_permit) | [`tests/unit/test_stage2_field_domains.py`](../../../tests/unit/test_stage2_field_domains.py) |\n\n## 3. A08 호출 API 엔드포인트 (4건)\n\n- `POST /api/v1/permitting/regional-ordinance`\n- `POST /api/v1/permitting/remodeling-branch`\n- `POST /api/v1/permitting/total-project-cost`\n- `POST /api/v1/remodeling/overhead-and-license-audit`\n\n## 4. A08 연결 수직 슬라이스 및 검증 명령\n\n- [`B2` · B2. 전사 36종 지출 분류(OPEX/CAPEX) · P0/P1 다중 선택 배낭 최적화](../slices/b2-taxonomy-and-knapsack-budget.md)\n- [`B3` · B3. 호텔 월간 운영(USALI 12판 · 2027 기준 팩) · 실내건축 일위대가](../slices/b3-hotel-operations-and-remodeling.md)\n- [`B5` · B5. 현장 노무·시설·인허가/조례 · 자금·가치평가·한국 5대 세목·인수실사·감사원장](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md)\n- [`P2` · P2. 외부 의존성 0개 순수 코어 · Decimal 결정론 · Python 3.14 단일 런타임](../slices/p2-pure-core-determinism-and-python314.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_105_and_106_remodeling_composite_rate_and_2026_pps_overhead -v\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_stage2_field_domains.py -v\nmake demo-hotel-budget-knapsack\n```\n\n## 5. A08 Fail-Closed 금지 경계\n\n- 건축사 설계도서·구조안전확인서·감정평가서 등 법정 금지 명칭을 출력 제목에 삽입 금지 (`HTTP 422`).\n- 지자체 조례 미검증 지역의 하수도원인자부담금·부설주차장 산정치를 전문가 확인 없이 확정 사업비로 사용 금지.\n- 경미한 공사 면허 예외 기준(5,000만/1,500만·6대 안전공종)을 초과하는 공사를 무면허 시공 대상으로 분류 금지.\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A07` 시설관리(FM) · 안전 · 에너지 관리자](a07-facility-safety-and-energy.md) · 다음 액터: [`A09` 자금 · 보험 · 리스 · 결제(Treasury) 담당자](a09-treasury-insurance-and-payments.md)"
+      },
+      {
+        "id": "A09",
+        "slug": "a09-treasury-insurance-and-payments",
+        "cluster_code": "A09~A10",
+        "title": "A09. 자금 · 보험 · 리스 · 결제(Treasury) 담당자",
+        "label": "자금 · 보험 · 리스 · 결제(Treasury) 담당자",
+        "scope": "business",
+        "jwt_role": "ops",
+        "workspace_path": "/ops",
+        "role_summary": "화재·배상·사이버 보험 비교, 대출·리스·PG/환전 수수료 총비용, 관광진흥개발기금 우대융자 비교",
+        "auth_boundary": "Decimal 결정론 + K-IFRS 1115 + 15개 업역 면책",
+        "use_case_count": 3,
+        "use_case_ids": [
+          "UC-47",
+          "UC-48",
+          "UC-49"
+        ],
+        "api_route_count": 3,
+        "slices": [
+          "B4",
+          "B5",
+          "P1",
+          "P2"
+        ],
+        "path": "docs/specs/actors/a09-treasury-insurance-and-payments.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a09-treasury-insurance-and-payments.md",
+        "markdown": "# A09. 자금 · 보험 · 리스 · 결제(Treasury) 담당자\n\n<\!-- [왜] A09(자금 · 보험 · 리스 · 결제(Treasury) 담당자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 3건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A09의 역할 메타데이터, 유즈케이스(UC-47, UC-48, UC-49), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A09 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`B4`](../slices/b4-commerce-pet-wellness-and-venues.md) · [`B5`](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md) · [`P1`](../slices/p1-compliance-privacy-and-regulated-professions.md) · [`P2`](../slices/p2-pure-core-determinism-and-python314.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A09` · 비즈니스 액터 · 클러스터 `A09~A10` (`ROLE_FINANCE_TREASURY`) |\n| **핵심 책임** | 화재·배상·사이버 보험 비교, 대출·리스·PG/환전 수수료 총비용, 관광진흥개발기금 우대융자 비교 |\n| **진입 워크스페이스** | `/ops` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `ops` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(ops)` · `Idempotency-Key` · `X-Basisbook-Notice-Ack` |\n| **담당 규모** | 유즈케이스 `3`건 (`UC-47, UC-48, UC-49`) · 직접 연결 API `3`건 |\n\n## 2. A09 담당 유즈케이스 (3건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-47` | 화재·재산종합·영업배상·사이버·D&O·보증보험 조건 및 보험료 비교 | [`src/basisbook/domain/treasury_insurance`](../../../src/basisbook/domain/treasury_insurance) | [`tests/unit/test_stage3_finance_and_audit.py`](../../../tests/unit/test_stage3_finance_and_audit.py) |\n| `UC-48` | 대출 이자·장비/차량 리스(K-IFRS 1116 연계)·PG/카드/환전 수수료 총비용 비교 | [`src/basisbook/domain/treasury_insurance`](../../../src/basisbook/domain/treasury_insurance) | [`tests/unit/test_stage3_finance_and_audit.py`](../../../tests/unit/test_stage3_finance_and_audit.py) |\n| `UC-49` | 관광진흥개발기금 우대융자(1.25%p) 대 시중 브리지·시설 대출 금융비용 비교 | [`src/basisbook/domain/treasury_insurance`](../../../src/basisbook/domain/treasury_insurance) | [`tests/unit/test_stage3_finance_and_audit.py`](../../../tests/unit/test_stage3_finance_and_audit.py) |\n\n## 3. A09 호출 API 엔드포인트 (3건)\n\n- `POST /api/v1/treasury/financing-and-pg-compare`\n- `POST /api/v1/treasury/insurance-compare`\n- `POST /api/v1/treasury/tourism-fund-compare`\n\n## 4. A09 연결 수직 슬라이스 및 검증 명령\n\n- [`B4` · B4. 전 품목 커머스(반려동물 CM-09 · 웰니스 CM-10) · 연계 장소 8군 × 4속성 번들](../slices/b4-commerce-pet-wellness-and-venues.md)\n- [`B5` · B5. 현장 노무·시설·인허가/조례 · 자금·가치평가·한국 5대 세목·인수실사·감사원장](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md)\n- [`P1` · P1. 15개 국가 전문자격사 면책 · 개인정보·고영향 AI HTTP 422 비반사 차단](../slices/p1-compliance-privacy-and-regulated-professions.md)\n- [`P2` · P2. 외부 의존성 0개 순수 코어 · Decimal 결정론 · Python 3.14 단일 런타임](../slices/p2-pure-core-determinism-and-python314.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_stage3_finance_and_audit.py -v\n```\n\n## 5. A09 Fail-Closed 금지 경계\n\n- 개인 신용정보·개인 대출 심사 목적 호출 영구 금지 (법인·사업자 시뮬레이션 전용, 고영향 AI `HTTP 422`).\n- 금융상품 비교 출력을 보험설계사·금융투자업자 청약 권유나 확정 대출 승인으로 표시 금지.\n- 실제 카드번호·계좌번호·결제 정산 원장 내 고객 개인정보 반입 금지.\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A08` 신축 · 리모델링 · 실내건축 담당자](a08-construction-and-remodeling.md) · 다음 액터: [`A10` 소유주 · 자산운용 · 재무 · 세무 · 회계 담당자](a10-owner-valuation-tax-and-accounting.md)"
+      },
+      {
+        "id": "A10",
+        "slug": "a10-owner-valuation-tax-and-accounting",
+        "cluster_code": "A09~A10",
+        "title": "A10. 소유주 · 자산운용 · 재무 · 세무 · 회계 담당자",
+        "label": "소유주 · 자산운용 · 재무 · 세무 · 회계 담당자",
+        "scope": "business",
+        "jwt_role": "ops",
+        "workspace_path": "/ops",
+        "role_summary": "다중 가치평가 9종·리파이낸싱·입찰가 역산, 한국 5대 세목·취득세 6분기, K-IFRS 8종 브리지·인수 실사",
+        "auth_boundary": "Decimal 결정론 + K-IFRS 1115 + 15개 업역 면책",
+        "use_case_count": 6,
+        "use_case_ids": [
+          "UC-22",
+          "UC-25",
+          "UC-26",
+          "UC-50",
+          "UC-51",
+          "UC-52"
+        ],
+        "api_route_count": 6,
+        "slices": [
+          "B4",
+          "B5",
+          "P1",
+          "P2"
+        ],
+        "path": "docs/specs/actors/a10-owner-valuation-tax-and-accounting.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a10-owner-valuation-tax-and-accounting.md",
+        "markdown": "# A10. 소유주 · 자산운용 · 재무 · 세무 · 회계 담당자\n\n<\!-- [왜] A10(소유주 · 자산운용 · 재무 · 세무 · 회계 담당자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 6건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A10의 역할 메타데이터, 유즈케이스(UC-22, UC-25, UC-26, UC-50, UC-51, UC-52), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A10 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`B4`](../slices/b4-commerce-pet-wellness-and-venues.md) · [`B5`](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md) · [`P1`](../slices/p1-compliance-privacy-and-regulated-professions.md) · [`P2`](../slices/p2-pure-core-determinism-and-python314.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A10` · 비즈니스 액터 · 클러스터 `A09~A10` (`ROLE_FINANCE_TREASURY`) |\n| **핵심 책임** | 다중 가치평가 9종·리파이낸싱·입찰가 역산, 한국 5대 세목·취득세 6분기, K-IFRS 8종 브리지·인수 실사 |\n| **진입 워크스페이스** | `/ops` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `ops` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(ops)` · `Idempotency-Key` · `X-Basisbook-Notice-Ack` |\n| **담당 규모** | 유즈케이스 `6`건 (`UC-22, UC-25, UC-26, UC-50, UC-51, UC-52`) · 직접 연결 API `6`건 |\n\n## 2. A10 담당 유즈케이스 (6건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-22` | 다중 가치평가 시뮬레이션(Tier 1 5종 + Tier 2 4종) · 러시모어 가치분리 · 리파이낸싱 3중 제약 | [`src/basisbook/domain/valuation`](../../../src/basisbook/domain/valuation) | [`tests/unit/test_stage3_finance_and_audit.py`](../../../tests/unit/test_stage3_finance_and_audit.py) |\n| `UC-25` | 2026 한국 5대 세목 시뮬레이션 (법인세·대도시 6분기 취득세·보유세·부가세·특례) | [`src/basisbook/domain/tax_accounting_kr`](../../../src/basisbook/domain/tax_accounting_kr) | [`tests/unit/test_stage3_finance_and_audit.py`](../../../tests/unit/test_stage3_finance_and_audit.py) |\n| `UC-26` | K-IFRS 8개 기준서 이중 원장 요약 브리지 및 2027 K-IFRS 1118 MPM 차이조정표 | [`src/basisbook/domain/tax_accounting_kr`](../../../src/basisbook/domain/tax_accounting_kr) | [`tests/unit/test_stage3_finance_and_audit.py`](../../../tests/unit/test_stage3_finance_and_audit.py) |\n| `UC-50` | 평가 목적 3모드(시장가치/K-IFRS 1113/1036)·리파이낸싱 3중 제약·목표 IRR 입찰가 역산 | [`src/basisbook/domain/valuation`](../../../src/basisbook/domain/valuation) | [`tests/unit/test_stage3_finance_and_audit.py`](../../../tests/unit/test_stage3_finance_and_audit.py) |\n| `UC-51` | 대도시 6분기 취득세·리츠/PFV 2년 추징·스프링클러·창업감면·사치성 중과 특례 분기 | [`src/basisbook/domain/tax_accounting_kr`](../../../src/basisbook/domain/tax_accounting_kr) | [`tests/unit/test_stage3_finance_and_audit.py`](../../../tests/unit/test_stage3_finance_and_audit.py) |\n| `UC-52` | 기존 호텔 인수·전환 종합 실사(Due Diligence: 건축·설비·노무·세무·가치평가 통합) | [`src/basisbook/domain/acquisition_dd`](../../../src/basisbook/domain/acquisition_dd) | [`tests/unit/test_stage3_finance_and_audit.py`](../../../tests/unit/test_stage3_finance_and_audit.py) |\n\n## 3. A10 호출 API 엔드포인트 (6건)\n\n- `POST /api/v1/accounting/kifrs-bridge`\n- `POST /api/v1/acquisition/due-diligence`\n- `POST /api/v1/tax/acquisition-tax-branches`\n- `POST /api/v1/tax/korea-five-taxes`\n- `POST /api/v1/valuation/refinancing-and-bid`\n- `POST /api/v1/valuation/simulate`\n\n## 4. A10 연결 수직 슬라이스 및 검증 명령\n\n- [`B4` · B4. 전 품목 커머스(반려동물 CM-09 · 웰니스 CM-10) · 연계 장소 8군 × 4속성 번들](../slices/b4-commerce-pet-wellness-and-venues.md)\n- [`B5` · B5. 현장 노무·시설·인허가/조례 · 자금·가치평가·한국 5대 세목·인수실사·감사원장](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md)\n- [`P1` · P1. 15개 국가 전문자격사 면책 · 개인정보·고영향 AI HTTP 422 비반사 차단](../slices/p1-compliance-privacy-and-regulated-professions.md)\n- [`P2` · P2. 외부 의존성 0개 순수 코어 · Decimal 결정론 · Python 3.14 단일 런타임](../slices/p2-pure-core-determinism-and-python314.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_stage3_finance_and_audit.py -v\n```\n\n## 5. A10 Fail-Closed 금지 경계\n\n- 가치평가·세무·K-IFRS 브리지 결과를 감정평가서·세무조정계산서·감사보고서 명칭으로 발행 금지 (`HTTP 422`).\n- 이진 부동소수점(`float`) 반올림을 이용한 세액·리파이낸싱 한도 산출 금지 (`Decimal` 및 Z3 보존식 준수).\n- 공인회계사·세무사·감정평가사·변호사 최종 검토 전 단계의 참고 시뮬레이션을 법정 신고서로 제출 금지.\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A09` 자금 · 보험 · 리스 · 결제(Treasury) 담당자](a09-treasury-insurance-and-payments.md) · 다음 액터: [`A11` 보안 · 개인정보 보호 책임자 · 내부 감사자](a11-security-privacy-and-internal-audit.md)"
+      },
+      {
+        "id": "A11",
+        "slug": "a11-security-privacy-and-internal-audit",
+        "cluster_code": "A11~A12",
+        "title": "A11. 보안 · 개인정보 보호 책임자 · 내부 감사자",
+        "label": "보안 · 개인정보 보호 책임자 · 내부 감사자",
+        "scope": "business",
+        "jwt_role": "audit",
+        "workspace_path": "/audit",
+        "role_summary": "환각·만료·타테넌트 차단, 개인·신용정보 HTTP 422 차단·국외이전 통제, 사전고지 HTTP 428·증적 해시 감사",
+        "auth_boundary": "HTTP 422 비반사 차단 + 비식별 SHA-256 체인 원장",
+        "use_case_count": 4,
+        "use_case_ids": [
+          "UC-11",
+          "UC-27",
+          "UC-53",
+          "UC-54"
+        ],
+        "api_route_count": 9,
+        "slices": [
+          "R1",
+          "R2",
+          "P1",
+          "B5"
+        ],
+        "path": "docs/specs/actors/a11-security-privacy-and-internal-audit.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a11-security-privacy-and-internal-audit.md",
+        "markdown": "# A11. 보안 · 개인정보 보호 책임자 · 내부 감사자\n\n<\!-- [왜] A11(보안 · 개인정보 보호 책임자 · 내부 감사자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 4건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A11의 역할 메타데이터, 유즈케이스(UC-11, UC-27, UC-53, UC-54), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A11 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`R1`](../slices/r1-fastapi-defense-sqlite-and-openapi.md) · [`R2`](../slices/r2-role-workspaces-and-chrome-e2e.md) · [`P1`](../slices/p1-compliance-privacy-and-regulated-professions.md) · [`B5`](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A11` · 비즈니스 액터 · 클러스터 `A11~A12` (`ROLE_AUDIT_COMPLIANCE`) |\n| **핵심 책임** | 환각·만료·타테넌트 차단, 개인·신용정보 HTTP 422 차단·국외이전 통제, 사전고지 HTTP 428·증적 해시 감사 |\n| **진입 워크스페이스** | `/audit` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `audit` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(audit)` · 읽기 전용 커서 조회(`limit<=100`, `cursor`, `Link: rel=\"next\"`) |\n| **담당 규모** | 유즈케이스 `4`건 (`UC-11, UC-27, UC-53, UC-54`) · 직접 연결 API `9`건 |\n\n## 2. A11 담당 유즈케이스 (4건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-11` | 환각 수치 · 만료 견적 · 예산 폭주 · 타 테넌트 무단 승인 차단하기 | [`src/basisbook/domain/policies`](../../../src/basisbook/domain/policies) | [`tests/unit/test_domain_policies.py`](../../../tests/unit/test_domain_policies.py) |\n| `UC-27` | 개인정보 보호법·신용정보법 입구 HTTP 422 차단, 원문 비반사 및 국외이전(제28조의8) 게이트 | [`src/basisbook/api/privacy_guard.py`](../../../src/basisbook/api/privacy_guard.py) | [`tests/unit/test_privacy_and_compliance.py`](../../../tests/unit/test_privacy_and_compliance.py) |\n| `UC-53` | 이용자 사전 고지 확인(HTTP 428) 및 인공지능 기본법 제31조 표시·고영향 AI 차단 통제 | [`src/basisbook/domain/compliance`](../../../src/basisbook/domain/compliance) | [`tests/unit/test_privacy_and_compliance.py`](../../../tests/unit/test_privacy_and_compliance.py) |\n| `UC-54` | GCS Bucket Lock(3~5년) 비식별 검토·승인 증적 해시 원장 조회 및 감사 추적 | [`src/basisbook/domain/audit_ledger`](../../../src/basisbook/domain/audit_ledger) | [`tests/unit/test_stage3_finance_and_audit.py`](../../../tests/unit/test_stage3_finance_and_audit.py) |\n\n## 3. A11 호출 API 엔드포인트 (9건)\n\n- `GET /api/v1/audit/evidence-hashes`\n- `GET /api/v1/compliance/notice`\n- `GET /api/v1/history/calculations`\n- `POST /api/v1/budget/optimize`\n- `POST /api/v1/claims/verify`\n- `POST /api/v1/estimates/from-file`\n- `POST /api/v1/history/compare`\n- `POST /api/v1/hotel/operations/estimate`\n- `POST /api/v1/procurement/classify`\n\n## 4. A11 연결 수직 슬라이스 및 검증 명령\n\n- [`R1` · R1. FastAPI 5단계 입구 방어선 · 로컬 SQLite 3 (v2) · OpenAPI 3.1 계약](../slices/r1-fastapi-defense-sqlite-and-openapi.md)\n- [`R2` · R2. 5대 역할별 로컬 웹 워크스페이스 (/hub·/shop·/ops·/partner·/audit) · Chrome E2E](../slices/r2-role-workspaces-and-chrome-e2e.md)\n- [`P1` · P1. 15개 국가 전문자격사 면책 · 개인정보·고영향 AI HTTP 422 비반사 차단](../slices/p1-compliance-privacy-and-regulated-professions.md)\n- [`B5` · B5. 현장 노무·시설·인허가/조례 · 자금·가치평가·한국 5대 세목·인수실사·감사원장](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_privacy_and_compliance.py -v\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_stage3_finance_and_audit.py -v\nmake test-unit-domain\n```\n\n## 5. A11 Fail-Closed 금지 경계\n\n- 추가 전용 감사 해시 원장(`audit_evidence_entries`)의 수정·삭제 요청 영구 금지 (무결성 체인 불변).\n- 타 테넌트(`tid`)의 감사 해시나 계산 이력 교차 조회 금지 (`JWT tid` 격리 `HTTP 404`).\n- 감사 로그·오류 응답(`application/problem+json`)에 원시 개인정보·토큰·비밀값 반사 허용 금지.\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A10` 소유주 · 자산운용 · 재무 · 세무 · 회계 담당자](a10-owner-valuation-tax-and-accounting.md) · 다음 액터: [`A12` 외부 협업 15개 국가 전문자격사](a12-statutory-regulated-professionals.md)"
+      },
+      {
+        "id": "A12",
+        "slug": "a12-statutory-regulated-professionals",
+        "cluster_code": "A11~A12",
+        "title": "A12. 외부 협업 15개 국가 전문자격사",
+        "label": "외부 협업 15개 국가 전문자격사",
+        "scope": "business",
+        "jwt_role": "audit",
+        "workspace_path": "/audit",
+        "role_summary": "ComplianceGuardedArtifact 면책 봉투·15개 업역 핸드오프 수령 및 원본 SHA-256·좌표·수식 역검증",
+        "auth_boundary": "HTTP 422 비반사 차단 + 비식별 SHA-256 체인 원장",
+        "use_case_count": 3,
+        "use_case_ids": [
+          "UC-28",
+          "UC-55",
+          "UC-69"
+        ],
+        "api_route_count": 5,
+        "slices": [
+          "R1",
+          "R2",
+          "P1",
+          "B5"
+        ],
+        "path": "docs/specs/actors/a12-statutory-regulated-professionals.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a12-statutory-regulated-professionals.md",
+        "markdown": "# A12. 외부 협업 15개 국가 전문자격사\n\n<\!-- [왜] A12(외부 협업 15개 국가 전문자격사)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 3건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A12의 역할 메타데이터, 유즈케이스(UC-28, UC-55, UC-69), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A12 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`R1`](../slices/r1-fastapi-defense-sqlite-and-openapi.md) · [`R2`](../slices/r2-role-workspaces-and-chrome-e2e.md) · [`P1`](../slices/p1-compliance-privacy-and-regulated-professions.md) · [`B5`](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A12` · 비즈니스 액터 · 클러스터 `A11~A12` (`ROLE_AUDIT_COMPLIANCE`) |\n| **핵심 책임** | ComplianceGuardedArtifact 면책 봉투·15개 업역 핸드오프 수령 및 원본 SHA-256·좌표·수식 역검증 |\n| **진입 워크스페이스** | `/audit` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `audit` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(audit)` · `GET /api/v1/compliance/notice` · 해시 원장 및 인쇄(`@media print`) 검토 |\n| **담당 규모** | 유즈케이스 `3`건 (`UC-28, UC-55, UC-69`) · 직접 연결 API `5`건 |\n\n## 2. A12 담당 유즈케이스 (3건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-28` | ComplianceGuardedArtifact 비우회 면책 봉투 · 금지명칭 차단 · 15개 국가 전문자격사 핸드오프 | [`src/basisbook/domain/compliance`](../../../src/basisbook/domain/compliance) | [`tests/unit/test_privacy_and_compliance.py`](../../../tests/unit/test_privacy_and_compliance.py) |\n| `UC-55` | 핸드오프 패키지의 모든 수치에 대해 원본 SHA-256·행/줄 좌표·수식·기준일 역검증 | [`src/basisbook/domain/policies`](../../../src/basisbook/domain/policies) | [`tests/unit/test_estimation_engine.py`](../../../tests/unit/test_estimation_engine.py) |\n| `UC-69` | 법규 · 개인정보 HTTP 422 차단 · 15개 국가 전문자격사 면책 봉투 · 정형 증명 감사 포털(/audit) | [`src/basisbook/api`](../../../src/basisbook/api) | [`tests/unit/test_api_security.py`](../../../tests/unit/test_api_security.py) |\n\n## 3. A12 호출 API 엔드포인트 (5건)\n\n- `GET /audit`\n- `POST /api/v1/budget/optimize`\n- `POST /api/v1/estimates/from-file`\n- `POST /api/v1/hotel/operations/estimate`\n- `POST /api/v1/procurement/classify`\n\n## 4. A12 연결 수직 슬라이스 및 검증 명령\n\n- [`R1` · R1. FastAPI 5단계 입구 방어선 · 로컬 SQLite 3 (v2) · OpenAPI 3.1 계약](../slices/r1-fastapi-defense-sqlite-and-openapi.md)\n- [`R2` · R2. 5대 역할별 로컬 웹 워크스페이스 (/hub·/shop·/ops·/partner·/audit) · Chrome E2E](../slices/r2-role-workspaces-and-chrome-e2e.md)\n- [`P1` · P1. 15개 국가 전문자격사 면책 · 개인정보·고영향 AI HTTP 422 비반사 차단](../slices/p1-compliance-privacy-and-regulated-professions.md)\n- [`B5` · B5. 현장 노무·시설·인허가/조례 · 자금·가치평가·한국 5대 세목·인수실사·감사원장](../slices/b5-enterprise-hr-facility-permit-finance-tax-dd.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests.unit.test_estimation_engine.TestEstimationEngine.test_006_records_formula_source_locations_and_deterministic_hash -v\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_api_security.py -v\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_privacy_and_compliance.py -v\n```\n\n## 5. A12 Fail-Closed 금지 경계\n\n- 15개 국가 전문자격사 법정 고유 업무를 `basisbook` 자동 출력으로 대체 금지 (검토용 참고 산출물 한정).\n- 유료 고객 알선·소개 수수료 수취 연계 금지 (`paid_referral_prohibited=true`).\n- 기준 데이터 시행일 만료(`EXPIRED_BLOCKED`) 상태에서 사전 승인 없이 검토 종결 금지.\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A11` 보안 · 개인정보 보호 책임자 · 내부 감사자](a11-security-privacy-and-internal-audit.md) · 다음 액터: [`A13` 기준 데이터 팩 · 외곽 전처리 운영자](a13-data-pack-and-prestaging-operator.md)"
+      },
+      {
+        "id": "A13",
+        "slug": "a13-data-pack-and-prestaging-operator",
+        "cluster_code": "A13~A14",
+        "title": "A13. 기준 데이터 팩 · 외곽 전처리 운영자",
+        "label": "기준 데이터 팩 · 외곽 전처리 운영자",
+        "scope": "operations",
+        "jwt_role": "admin",
+        "workspace_path": "/ops · CLI",
+        "role_summary": "외곽 사람 서명 Document Pre-Staging Gate, 시행일 버전 기준 팩 관리·만료 승인, 공공 Open API·저작권 4등급 위생 검증",
+        "auth_boundary": "서명 커밋(-S) · 무우회 규칙셋 · WIF 3계정 최소 권한",
+        "use_case_count": 3,
+        "use_case_ids": [
+          "OPS-01",
+          "OPS-02",
+          "OPS-03"
+        ],
+        "api_route_count": 0,
+        "slices": [
+          "O1",
+          "O2",
+          "P2"
+        ],
+        "path": "docs/specs/actors/a13-data-pack-and-prestaging-operator.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a13-data-pack-and-prestaging-operator.md",
+        "markdown": "# A13. 기준 데이터 팩 · 외곽 전처리 운영자\n\n<\!-- [왜] A13(기준 데이터 팩 · 외곽 전처리 운영자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 3건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A13의 역할 메타데이터, 유즈케이스(OPS-01, OPS-02, OPS-03), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A13 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`O1`](../slices/o1-ci-ssot-security-and-formal-gates.md) · [`O2`](../slices/o2-terraform-cost-guard-and-dual-tag-rollback.md) · [`P2`](../slices/p2-pure-core-determinism-and-python314.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A13` · 운영 · 플랫폼 액터 · 클러스터 `A13~A14` (`ROLE_PLATFORM_SRE`) |\n| **핵심 책임** | 외곽 사람 서명 Document Pre-Staging Gate, 시행일 버전 기준 팩 관리·만료 승인, 공공 Open API·저작권 4등급 위생 검증 |\n| **진입 워크스페이스** | `/ops · CLI` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `admin` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(admin)` · `POST /api/v1/ref-packs` · `PATCH /api/v1/ref-packs/{pack_id}` (`ETag`/`If-Match` `412`) |\n| **담당 규모** | 유즈케이스 `3`건 (`OPS-01, OPS-02, OPS-03`) · 직접 연결 API `0`건 |\n\n## 2. A13 담당 유즈케이스 (3건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `OPS-01` | 외곽 사람 서명 Document Pre-Staging Gate (PDF·비정형 -> 7종 계약 파일 + SHA-256 봉투 정제 반입) | [`scripts/pre_staging_gate.py`](../../../scripts/pre_staging_gate.py) | [`tests/unit/test_stage1_ops_and_analytics.py`](../../../tests/unit/test_stage1_ops_and_analytics.py) |\n| `OPS-02` | 시행일 버전 기준 팩(effective_from/effective_to: 법령·노임·제비율·세율·조례) 등록·갱신 및 만료 경고 | [`src/basisbook/ref_packs`](../../../src/basisbook/ref_packs) | [`tests/unit/test_stage1_ops_and_analytics.py`](../../../tests/unit/test_stage1_ops_and_analytics.py) |\n| `OPS-03` | 공공 Open API 기준 데이터 동기화 및 references/ 저작권 4등급(저작권법 제7조·공공누리 제1유형) 위생 검증 | [`references/sync_references.py`](../../../references/sync_references.py) | [`references/test_sync_references.py`](../../../references/test_sync_references.py) |\n\n## 3. A13 관장 GitHub Actions 워크플로 (2건)\n\n- [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml)\n- [`.github/workflows/pages.yml`](../../../.github/workflows/pages.yml)\n\n## 4. A13 연결 수직 슬라이스 및 검증 명령\n\n- [`O1` · O1. 무우회 CI · Code-as-SSOT 양방향 잠금 · 보안 · 정형 검증 게이트](../slices/o1-ci-ssot-security-and-formal-gates.md)\n- [`O2` · O2. 로컬 전용 런처 · Tier 0 $10 비용 가드 · 이중 서명 태그 롤백](../slices/o2-terraform-cost-guard-and-dual-tag-rollback.md)\n- [`P2` · P2. 외부 의존성 0개 순수 코어 · Decimal 결정론 · Python 3.14 단일 런타임](../slices/p2-pure-core-determinism-and-python314.md)\n\n```bash\nPYTHONDONTWRITEBYTECODE=1 python3 -B references/sync_references.py --check --json && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest references/test_sync_references.py -v\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_stage1_ops_and_analytics.py -v\n```\n\n## 5. A13 Fail-Closed 금지 경계\n\n- 외부 웹사이트 HTML 무단 스크래핑(`--docs`) 및 저작권 4등급 외 비허용 원문 커밋 금지 (`ADR-0002 D25`).\n- 사람 서명 검수(`pre_staging_gate.py`) 없이 PDF·비정형 문서를 코어 저장소로 직접 반입 금지.\n- 기준 팩 동시 갱신 시 구버전 `ETag`로 최신 기준 팩을 무단 덮어쓰기 금지 (`HTTP 412 Precondition Failed`).\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A12` 외부 협업 15개 국가 전문자격사](a12-statutory-regulated-professionals.md) · 다음 액터: [`A14` 플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영자](a14-platform-sre-and-release-operator.md)"
+      },
+      {
+        "id": "A14",
+        "slug": "a14-platform-sre-and-release-operator",
+        "cluster_code": "A13~A14",
+        "title": "A14. 플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영자",
+        "label": "플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영자",
+        "scope": "operations",
+        "jwt_role": "admin",
+        "workspace_path": "/hub · CLI · GitHub Actions",
+        "role_summary": "Tier 0 Cloud Run 카나리/블루-그린 배포, 이중 서명 Git 태그 롤백(app-prod-*/infra-prod-*), 고아 과금 자원·비용 가드·거버넌스 감사",
+        "auth_boundary": "서명 커밋(-S) · 무우회 규칙셋 · WIF 3계정 최소 권한",
+        "use_case_count": 5,
+        "use_case_ids": [
+          "OPS-04",
+          "OPS-05",
+          "OPS-06",
+          "OPS-07",
+          "OPS-08"
+        ],
+        "api_route_count": 0,
+        "slices": [
+          "O1",
+          "O2",
+          "P2"
+        ],
+        "path": "docs/specs/actors/a14-platform-sre-and-release-operator.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a14-platform-sre-and-release-operator.md",
+        "markdown": "# A14. 플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영자\n\n<\!-- [왜] A14(플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 5건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A14의 역할 메타데이터, 유즈케이스(OPS-04, OPS-05, OPS-06, OPS-07, OPS-08), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A14 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`O1`](../slices/o1-ci-ssot-security-and-formal-gates.md) · [`O2`](../slices/o2-terraform-cost-guard-and-dual-tag-rollback.md) · [`P2`](../slices/p2-pure-core-determinism-and-python314.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A14` · 운영 · 플랫폼 액터 · 클러스터 `A13~A14` (`ROLE_PLATFORM_SRE`) |\n| **핵심 책임** | Tier 0 Cloud Run 카나리/블루-그린 배포, 이중 서명 Git 태그 롤백(app-prod-*/infra-prod-*), 고아 과금 자원·비용 가드·거버넌스 감사 |\n| **진입 워크스페이스** | `/hub · CLI · GitHub Actions` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `admin` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | 서명 커밋(`-S`) · 무우회 규칙셋(`bypass_actors: []`) · WIF 3계정 최소 권한 · TLA+/Z3 CI 게이트 |\n| **담당 규모** | 유즈케이스 `5`건 (`OPS-04, OPS-05, OPS-06, OPS-07, OPS-08`) · 직접 연결 API `0`건 |\n\n## 2. A14 담당 유즈케이스 (5건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `OPS-04` | Tier 0 Cloud Run 카나리(1->5->25->50->100%)·블루-그린(0% green) 배포 승격 및 장애 보고 | [`scripts/report_workflow_incident.py`](../../../scripts/report_workflow_incident.py) | [`scripts/test_ops_and_rollback.py`](../../../scripts/test_ops_and_rollback.py) |\n| `OPS-05` | 서명 앱 태그(app-prod-*) 봉인, 10~20초 즉시 롤백 및 30분 카나리 워치독 자동 롤백 | [`scripts/app_tag_rollback.py`](../../../scripts/app_tag_rollback.py) | [`scripts/test_ops_and_rollback.py`](../../../scripts/test_ops_and_rollback.py) |\n| `OPS-06` | 서명 인프라 태그(infra-prod-*) 봉인 및 격리 워크트리 terraform plan/apply 안전 롤백 | [`scripts/terraform_tag_rollback.py`](../../../scripts/terraform_tag_rollback.py) | [`scripts/test_ops_and_rollback.py`](../../../scripts/test_ops_and_rollback.py) |\n| `OPS-07` | 라이브 Cloud Run 프로브·보안 헤더·고아 과금 자원 5종·월 $10 비용 가드 일간 감사 | [`scripts/check_deploy_status.py`](../../../scripts/check_deploy_status.py) | [`scripts/test_ops_and_rollback.py`](../../../scripts/test_ops_and_rollback.py) |\n| `OPS-08` | 브랜치 보호·SPDX 라이선스/공급망·코드-유즈케이스 양방향 드리프트·온보딩 허브 거버넌스 검증 | [`scripts/sync_use_cases.py`](../../../scripts/sync_use_cases.py) | [`scripts/test_sync_use_cases.py`](../../../scripts/test_sync_use_cases.py) |\n\n## 3. A14 관장 GitHub Actions 워크플로 (9건)\n\n- [`.github/workflows/canary-watchdog.yml`](../../../.github/workflows/canary-watchdog.yml)\n- [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml)\n- [`.github/workflows/cost.yml`](../../../.github/workflows/cost.yml)\n- [`.github/workflows/deploy-cloudrun.yml`](../../../.github/workflows/deploy-cloudrun.yml)\n- [`.github/workflows/drift-check.yml`](../../../.github/workflows/drift-check.yml)\n- [`.github/workflows/pages.yml`](../../../.github/workflows/pages.yml)\n- [`.github/workflows/rollout-control.yml`](../../../.github/workflows/rollout-control.yml)\n- [`.github/workflows/security.yml`](../../../.github/workflows/security.yml)\n- [`.github/workflows/terraform-ref-rollback.yml`](../../../.github/workflows/terraform-ref-rollback.yml)\n\n## 4. A14 연결 수직 슬라이스 및 검증 명령\n\n- [`O1` · O1. 무우회 CI · Code-as-SSOT 양방향 잠금 · 보안 · 정형 검증 게이트](../slices/o1-ci-ssot-security-and-formal-gates.md)\n- [`O2` · O2. 로컬 전용 런처 · Tier 0 $10 비용 가드 · 이중 서명 태그 롤백](../slices/o2-terraform-cost-guard-and-dual-tag-rollback.md)\n- [`P2` · P2. 외부 의존성 0개 순수 코어 · Decimal 결정론 · Python 3.14 단일 런타임](../slices/p2-pure-core-determinism-and-python314.md)\n\n```bash\nPYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_ops_and_rollback.py -v\nPYTHONDONTWRITEBYTECODE=1 python3 -B infra/terraform/check_cost_guardrails.py && PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest scripts/test_ops_and_rollback.py -v\nmake verify-gates-and-tests\n```\n\n## 5. A14 Fail-Closed 금지 경계\n\n- `gh pr merge --admin`, `main` 직접 푸시, `--force` 푸시, 필수 CI 검사 우회 영구 금지.\n- `google_vpc_access_connector`, GPU, GKE 노드풀 등 월 `$10` 비용 가드레일 위반 리소스 추가 금지.\n- CI 비정상 종료 감지 시 로컬 로그 아카이브(`~/.local/bin/ci-log-archive`) 선행 저장 없이 원인 분석·재실행 금지.\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A13` 기준 데이터 팩 · 외곽 전처리 운영자](a13-data-pack-and-prestaging-operator.md) · 다음 액터: [`A15` 일반 소비자 · 워크인·온라인 구매 고객](a15-general-consumer-and-guest.md)"
+      },
+      {
+        "id": "A15",
+        "slug": "a15-general-consumer-and-guest",
+        "cluster_code": "A15~A17",
+        "title": "A15. 일반 소비자 · 워크인·온라인 구매 고객",
+        "label": "일반 소비자 · 워크인·온라인 구매 고객",
+        "scope": "business",
+        "jwt_role": "shop",
+        "workspace_path": "/shop",
+        "role_summary": "숙박 여부와 무관하게 화장품·의류·리넨·음료·주류·케이크·반려동물(CM-09)·웰니스(CM-10)·굿즈·이용권 및 연계 장소 번들 견적·구매(/shop)",
+        "auth_boundary": "/shop·/ops·/partner 역할 분리 (원가 비노출)",
+        "use_case_count": 5,
+        "use_case_ids": [
+          "UC-56",
+          "UC-57",
+          "UC-62",
+          "UC-64",
+          "UC-66"
+        ],
+        "api_route_count": 3,
+        "slices": [
+          "B4",
+          "R1",
+          "R2",
+          "P1"
+        ],
+        "path": "docs/specs/actors/a15-general-consumer-and-guest.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a15-general-consumer-and-guest.md",
+        "markdown": "# A15. 일반 소비자 · 워크인·온라인 구매 고객\n\n<\!-- [왜] A15(일반 소비자 · 워크인·온라인 구매 고객)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 5건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A15의 역할 메타데이터, 유즈케이스(UC-56, UC-57, UC-62, UC-64, UC-66), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A15 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`B4`](../slices/b4-commerce-pet-wellness-and-venues.md) · [`R1`](../slices/r1-fastapi-defense-sqlite-and-openapi.md) · [`R2`](../slices/r2-role-workspaces-and-chrome-e2e.md) · [`P1`](../slices/p1-compliance-privacy-and-regulated-professions.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A15` · 비즈니스 액터 · 클러스터 `A15~A17` (`ROLE_COMMERCE_PARTNER`) |\n| **핵심 책임** | 숙박 여부와 무관하게 화장품·의류·리넨·음료·주류·케이크·반려동물(CM-09)·웰니스(CM-10)·굿즈·이용권 및 연계 장소 번들 견적·구매(/shop) |\n| **진입 워크스페이스** | `/shop` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `shop` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(shop)` · `Idempotency-Key` · `X-Basisbook-Notice-Ack` (원가·사내 마진 비노출) |\n| **담당 규모** | 유즈케이스 `5`건 (`UC-56, UC-57, UC-62, UC-64, UC-66`) · 직접 연결 API `3`건 |\n\n## 2. A15 담당 유즈케이스 (5건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-56` | 전 품목 상품 10대 카테고리(CM-01~10 · 반려동물 · 웰니스 포함) 및 연계 장소 8대 기능군(VN-01~08) × 4속성 표준 사전 조회 | [`src/basisbook/domain/commerce`](../../../src/basisbook/domain/commerce) | [`tests/unit/test_commerce_and_venue_engine.py`](../../../tests/unit/test_commerce_and_venue_engine.py) |\n| `UC-57` | 일반 소비자(워크인·온라인) 대상 화장품·의류·리넨·음료·케이크·굿즈 + 연계 장소 결합 번들 견적 | [`src/basisbook/domain/commerce`](../../../src/basisbook/domain/commerce) | [`tests/unit/test_commerce_and_venue_engine.py`](../../../tests/unit/test_commerce_and_venue_engine.py) |\n| `UC-62` | 반려동물 동반 고객 대상 펫 푸드·케어·용품(CM-09) + 펫 친화 연계 장소(VN-08/02) 우천 대체 번들 견적 | [`src/basisbook/domain/commerce`](../../../src/basisbook/domain/commerce) | [`tests/unit/test_commerce_and_venue_engine.py`](../../../tests/unit/test_commerce_and_venue_engine.py) |\n| `UC-64` | 웰니스 고객 대상 건강기능식품·아로마·리커버리(CM-10) + 비의료 웰니스 스파(VN-03) 번들 견적 | [`src/basisbook/domain/commerce`](../../../src/basisbook/domain/commerce) | [`tests/unit/test_commerce_and_venue_engine.py`](../../../tests/unit/test_commerce_and_venue_engine.py) |\n| `UC-66` | 고객 스토어 · 번들 웹 워크스페이스(/shop) 및 세그먼트 URL 프리셋(?segment=pet/wellness/goods/dining/outdoor) | [`src/basisbook/api`](../../../src/basisbook/api) | [`tests/unit/test_api_security.py`](../../../tests/unit/test_api_security.py) |\n\n## 3. A15 호출 API 엔드포인트 (3건)\n\n- `GET /api/v1/commerce/catalog`\n- `GET /shop`\n- `POST /api/v1/commerce/bundle/estimate`\n\n## 4. A15 연결 수직 슬라이스 및 검증 명령\n\n- [`B4` · B4. 전 품목 커머스(반려동물 CM-09 · 웰니스 CM-10) · 연계 장소 8군 × 4속성 번들](../slices/b4-commerce-pet-wellness-and-venues.md)\n- [`R1` · R1. FastAPI 5단계 입구 방어선 · 로컬 SQLite 3 (v2) · OpenAPI 3.1 계약](../slices/r1-fastapi-defense-sqlite-and-openapi.md)\n- [`R2` · R2. 5대 역할별 로컬 웹 워크스페이스 (/hub·/shop·/ops·/partner·/audit) · Chrome E2E](../slices/r2-role-workspaces-and-chrome-e2e.md)\n- [`P1` · P1. 15개 국가 전문자격사 면책 · 개인정보·고영향 AI HTTP 422 비반사 차단](../slices/p1-compliance-privacy-and-regulated-professions.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_api_security.py -v\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_commerce_and_venue_engine.py -v\n```\n\n## 5. A15 Fail-Closed 금지 경계\n\n- 사내 운영(`/ops`), 감사 원장(`/audit`), 기준 팩 수정(`POST/PATCH /api/v1/ref-packs`) 호출 차단 (`HTTP 403`).\n- 비전통주 온라인 통신판매 배송, 동물용 의약품, 질병 치료 표방 웰니스·의료 스파 결제 시나리오 차단 (Alloy 6 9/9 증명).\n- 결제·예약 입력에 개인식별정보(주민번호·카드번호·휴대전화·이메일) 전송 금지 (`HTTP 422` 비반사 차단).\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A14` 플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영자](a14-platform-sre-and-release-operator.md) · 다음 액터: [`A16` 전 품목 커머스 · 상품 기획(MD) · 소싱 담당자](a16-commerce-md-and-sourcing.md)"
+      },
+      {
+        "id": "A16",
+        "slug": "a16-commerce-md-and-sourcing",
+        "cluster_code": "A15~A17",
+        "title": "A16. 전 품목 커머스 · 상품 기획(MD) · 소싱 담당자",
+        "label": "전 품목 커머스 · 상품 기획(MD) · 소싱 담당자",
+        "scope": "business",
+        "jwt_role": "ops",
+        "workspace_path": "/ops",
+        "role_summary": "OPEX 내부소비 대 고객판매 재고 분리, 10대 상품군 착지원가·권장 판매가·마진·주류/화장품/식품/동물용의약품/웰니스 규제 검증(/ops)",
+        "auth_boundary": "/shop·/ops·/partner 역할 분리 (원가 비노출)",
+        "use_case_count": 5,
+        "use_case_ids": [
+          "UC-58",
+          "UC-59",
+          "UC-63",
+          "UC-65",
+          "UC-67"
+        ],
+        "api_route_count": 3,
+        "slices": [
+          "B4",
+          "R1",
+          "R2",
+          "P1"
+        ],
+        "path": "docs/specs/actors/a16-commerce-md-and-sourcing.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a16-commerce-md-and-sourcing.md",
+        "markdown": "# A16. 전 품목 커머스 · 상품 기획(MD) · 소싱 담당자\n\n<\!-- [왜] A16(전 품목 커머스 · 상품 기획(MD) · 소싱 담당자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 5건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A16의 역할 메타데이터, 유즈케이스(UC-58, UC-59, UC-63, UC-65, UC-67), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A16 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`B4`](../slices/b4-commerce-pet-wellness-and-venues.md) · [`R1`](../slices/r1-fastapi-defense-sqlite-and-openapi.md) · [`R2`](../slices/r2-role-workspaces-and-chrome-e2e.md) · [`P1`](../slices/p1-compliance-privacy-and-regulated-professions.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A16` · 비즈니스 액터 · 클러스터 `A15~A17` (`ROLE_COMMERCE_PARTNER`) |\n| **핵심 책임** | OPEX 내부소비 대 고객판매 재고 분리, 10대 상품군 착지원가·권장 판매가·마진·주류/화장품/식품/동물용의약품/웰니스 규제 검증(/ops) |\n| **진입 워크스페이스** | `/ops` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `ops` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(ops)` · `Idempotency-Key` · `X-Basisbook-Notice-Ack` |\n| **담당 규모** | 유즈케이스 `5`건 (`UC-58, UC-59, UC-63, UC-65, UC-67`) · 직접 연결 API `3`건 |\n\n## 2. A16 담당 유즈케이스 (5건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-58` | 동일 품목(샴푸·리넨·음료·케이크)의 내부 운영 소비(OPEX) 대 고객 판매(RETAIL_MERCHANDISE) 트랙 분리 및 착지원가·마진 계산 | [`src/basisbook/domain/commerce`](../../../src/basisbook/domain/commerce) | [`tests/unit/test_commerce_and_venue_engine.py`](../../../tests/unit/test_commerce_and_venue_engine.py) |\n| `UC-59` | 주류(CM-05) 온라인 통신판매 금지(전통주 예외)·화장품 책임판매·제과 소비기한 및 이용권(CM-08) 선수금 부채 자동 판정 | [`src/basisbook/domain/commerce`](../../../src/basisbook/domain/commerce) | [`tests/unit/test_commerce_and_venue_engine.py`](../../../tests/unit/test_commerce_and_venue_engine.py) |\n| `UC-63` | 반려동물 상품(CM-09) 사료관리법 등록 확인 및 동물용 의약품 표방(PET_MEDICAL_DRUG_BLOCKED) Fail-Closed 차단 | [`src/basisbook/domain/commerce`](../../../src/basisbook/domain/commerce) | [`tests/unit/test_commerce_and_venue_engine.py`](../../../tests/unit/test_commerce_and_venue_engine.py) |\n| `UC-65` | 웰니스 상품(CM-10) 건강기능식품법 표시 확인 및 질병 치료·미허가 의료기기 표방(WELLNESS_MEDICAL_CLAIM_BLOCKED) 차단 | [`src/basisbook/domain/commerce`](../../../src/basisbook/domain/commerce) | [`tests/unit/test_commerce_and_venue_engine.py`](../../../tests/unit/test_commerce_and_venue_engine.py) |\n| `UC-67` | 사내 운영 · 재무 · MD 통합 웹 워크스페이스(/ops: CM-01~10 원가·36종 분류·7종 파일 가견적·USALI 12판) | [`src/basisbook/api`](../../../src/basisbook/api) | [`tests/unit/test_api_security.py`](../../../tests/unit/test_api_security.py) |\n\n## 3. A16 호출 API 엔드포인트 (3건)\n\n- `GET /hub`\n- `GET /ops`\n- `POST /api/v1/commerce/merchandise/estimate`\n\n## 4. A16 연결 수직 슬라이스 및 검증 명령\n\n- [`B4` · B4. 전 품목 커머스(반려동물 CM-09 · 웰니스 CM-10) · 연계 장소 8군 × 4속성 번들](../slices/b4-commerce-pet-wellness-and-venues.md)\n- [`R1` · R1. FastAPI 5단계 입구 방어선 · 로컬 SQLite 3 (v2) · OpenAPI 3.1 계약](../slices/r1-fastapi-defense-sqlite-and-openapi.md)\n- [`R2` · R2. 5대 역할별 로컬 웹 워크스페이스 (/hub·/shop·/ops·/partner·/audit) · Chrome E2E](../slices/r2-role-workspaces-and-chrome-e2e.md)\n- [`P1` · P1. 15개 국가 전문자격사 면책 · 개인정보·고영향 AI HTTP 422 비반사 차단](../slices/p1-compliance-privacy-and-regulated-professions.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_api_security.py -v\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_commerce_and_venue_engine.py -v\n```\n\n## 5. A16 Fail-Closed 금지 경계\n\n- 내부 소모품(`OPEX`)과 판매용 재고 상품(`retail_merchandise`)을 동일 원가 트랙에 이중 계상 금지 (Alloy 6 불변식).\n- 반려동물 사료 등록(`CM-09`)·건강기능식품 표시(`CM-10`) 누락 상품의 일반 소비자 판매 통과 금지.\n- 부가가치세 포함/별도·포장 단위·로스율을 혼합한 비정규화 단가 비교 금지.\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A15` 일반 소비자 · 워크인·온라인 구매 고객](a15-general-consumer-and-guest.md) · 다음 액터: [`A17` 연계 장소(VN-01~08) 파트너 · 입점 운영자](a17-linked-venue-partner.md)"
+      },
+      {
+        "id": "A17",
+        "slug": "a17-linked-venue-partner",
+        "cluster_code": "A15~A17",
+        "title": "A17. 연계 장소(VN-01~08) 파트너 · 입점 운영자",
+        "label": "연계 장소(VN-01~08) 파트너 · 입점 운영자",
+        "scope": "business",
+        "jwt_role": "partner",
+        "workspace_path": "/partner",
+        "role_summary": "8대 장소 기능군 × 4대 직교 속성(운영주체·K-IFRS 1115 정산·기상/우천 대체·고객군) 등록 및 번들 정산 검증(/partner)",
+        "auth_boundary": "/shop·/ops·/partner 역할 분리 (원가 비노출)",
+        "use_case_count": 3,
+        "use_case_ids": [
+          "UC-60",
+          "UC-61",
+          "UC-68"
+        ],
+        "api_route_count": 2,
+        "slices": [
+          "B4",
+          "R1",
+          "R2",
+          "P1"
+        ],
+        "path": "docs/specs/actors/a17-linked-venue-partner.md",
+        "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/a17-linked-venue-partner.md",
+        "markdown": "# A17. 연계 장소(VN-01~08) 파트너 · 입점 운영자\n\n<\!-- [왜] A17(연계 장소(VN-01~08) 파트너 · 입점 운영자)가 basisbook에서 사용하는 워크스페이스, VPC mTLS/JWT 역할 경계, 담당 유즈케이스 3건, 금지 경계를 단일 핸드북으로 명확히 분리한다. -->\n<\!-- [동작] A17의 역할 메타데이터, 유즈케이스(UC-60, UC-61, UC-68), 호출 API/워크플로, 연결 수직 슬라이스, Fail-Closed 금지 규칙을 정본 JSON에서 자동 합성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 python3 -B scripts/code_doc_impact_guard.py --check-refs. -->\n<\!-- [한계] 본 문서는 A17 관점의 진입·권한·추적 핸드북이며 세부 HTTP 오류·JWT·멱등성 규약 정본은 docs/specs/API_POLICY.md를 따른다. -->\n\n> 상위 색인: [`docs/specs/actors/README.md`](README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 결정 근거: [`ADR-0003`](../../adr/0003-api-design-and-vpc-jwt-policy.md) · 수직 슬라이스: [`B4`](../slices/b4-commerce-pet-wellness-and-venues.md) · [`R1`](../slices/r1-fastapi-defense-sqlite-and-openapi.md) · [`R2`](../slices/r2-role-workspaces-and-chrome-e2e.md) · [`P1`](../slices/p1-compliance-privacy-and-regulated-professions.md)\n\n## 1. 역할 개요 · 인증 경계 · 워크스페이스\n\n| 항목 | 확정 기준 |\n| :--- | :--- |\n| **액터 식별자 · 분류** | `A17` · 비즈니스 액터 · 클러스터 `A15~A17` (`ROLE_COMMERCE_PARTNER`) |\n| **핵심 책임** | 8대 장소 기능군 × 4대 직교 속성(운영주체·K-IFRS 1115 정산·기상/우천 대체·고객군) 등록 및 번들 정산 검증(/partner) |\n| **진입 워크스페이스** | `/partner` |\n| **JWT RBAC 역할 (`ADR-0003 D34`)** | `partner` (로컬 `local_dev` 무인증 / VPC `mTLS` + `EdDSA`/`RS256` JWT `tid` 격리) |\n| **HTTP · 헤더 계약** | `Bearer JWT(partner)` · `Idempotency-Key` · `X-Basisbook-Notice-Ack` |\n| **담당 규모** | 유즈케이스 `3`건 (`UC-60, UC-61, UC-68`) · 직접 연결 API `2`건 |\n\n## 2. A17 담당 유즈케이스 (3건)\n\n| 유즈케이스 | 제목 | 핵심 모듈 · 진입 경로 | 검증 테스트 |\n| :---: | :--- | :--- | :--- |\n| `UC-60` | 연계 장소 4대 직교 속성(운영주체·K-IFRS 1115 정산·실외 우천 대체·고객군) 4,096조합 불변식 검증 및 정산 산출 | [`src/basisbook/domain/commerce`](../../../src/basisbook/domain/commerce) | [`tests/unit/test_commerce_and_venue_engine.py`](../../../tests/unit/test_commerce_and_venue_engine.py) |\n| `UC-61` | 실외 기상 의존 장소(VN-02/07) 우천 실내 대체·환불 정책 강제 및 웰니스(VN-03) 의료행위 경계 차단 | [`src/basisbook/domain/commerce`](../../../src/basisbook/domain/commerce) | [`tests/unit/test_commerce_and_venue_engine.py`](../../../tests/unit/test_commerce_and_venue_engine.py) |\n| `UC-68` | 연계 장소 파트너 정산 · 4대 직교 속성 · 우천 대체 시뮬레이션 포털(/partner) | [`src/basisbook/api`](../../../src/basisbook/api) | [`tests/unit/test_api_security.py`](../../../tests/unit/test_api_security.py) |\n\n## 3. A17 호출 API 엔드포인트 (2건)\n\n- `GET /partner`\n- `POST /api/v1/commerce/bundle/estimate`\n\n## 4. A17 연결 수직 슬라이스 및 검증 명령\n\n- [`B4` · B4. 전 품목 커머스(반려동물 CM-09 · 웰니스 CM-10) · 연계 장소 8군 × 4속성 번들](../slices/b4-commerce-pet-wellness-and-venues.md)\n- [`R1` · R1. FastAPI 5단계 입구 방어선 · 로컬 SQLite 3 (v2) · OpenAPI 3.1 계약](../slices/r1-fastapi-defense-sqlite-and-openapi.md)\n- [`R2` · R2. 5대 역할별 로컬 웹 워크스페이스 (/hub·/shop·/ops·/partner·/audit) · Chrome E2E](../slices/r2-role-workspaces-and-chrome-e2e.md)\n- [`P1` · P1. 15개 국가 전문자격사 면책 · 개인정보·고영향 AI HTTP 422 비반사 차단](../slices/p1-compliance-privacy-and-regulated-professions.md)\n\n```bash\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_api_security.py -v\nPYTHONPATH=src python3 -B -m unittest tests/unit/test_commerce_and_venue_engine.py -v\n```\n\n## 5. A17 Fail-Closed 금지 경계\n\n- 비교 벤치마크 전용(`BenchmarkOnly`) 외부 장소를 실제 예약·정산 번들로 편입 금지 (Alloy 6 증명).\n- 실외 날씨 의존 장소(`VN-02`/`VN-07`/`VN-08`)를 실내 우천 대체 장소나 자동 환불 조건 없이 번들 확정 금지.\n- 타 파트너·사내 재무/인사/감사 API 경로 호출 차단 (`HTTP 403 insufficient_role`).\n\n- [전체 17대 액터 색인](README.md) · 이전 액터: [`A16` 전 품목 커머스 · 상품 기획(MD) · 소싱 담당자](a16-commerce-md-and-sourcing.md)"
       }
     ],
     "viewpoints": [
@@ -925,10 +1433,10 @@ window.BASISBOOK_SHOWCASE_DATA = {
       },
       {
         "id": "tla-tlc-formal",
-        "badge": "TLA+ TLC 상태 머신",
-        "title": "승인·정산 상태 전이 데드락·우회 부재",
+        "badge": "TLA+ TLC 3종 상태 머신",
+        "title": "승인·정산 · API 멱등성 · VPC JWT 키 회전 검증",
         "metric": "31,277 고유 상태 · 0 위반",
-        "detail": "사람 승인 우회·이중 정산·불변 원장 변조 불가 불변식을 TLC 모델 체커로 검증.",
+        "detail": "승인 우회·이중 정산, Idempotency 3상태(TLC 8단계 Dirty-Read 반례 교정), VPC JWT/JWKS 3단계 회전을 TLC로 전수 검증.",
         "verify_command": "make verify-formal-specs"
       },
       {
@@ -4639,7 +5147,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "tests/unit/test_domain_policies.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_domain_policies.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 42,
+      "captured_duration_millis": 89,
       "captured_output": "test_comparison_blocks_currency_period_and_basis_mismatch (tests.unit.test_domain_policies.TestDomainPolicies.test_comparison_blocks_currency_period_and_basis_mismatch) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -4702,8 +5210,8 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/ports/control_ports.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ports/control_ports.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 132,
-      "captured_output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.131s\n\nOK"
+      "captured_duration_millis": 150,
+      "captured_output": "test_domain_core_imports_only_stdlib_and_domain_modules (tests.unit.test_domain_policies.TestDomainPolicies.test_domain_core_imports_only_stdlib_and_domain_modules) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.150s\n\nOK"
     },
     {
       "id": "05-onboarding-ssot-security-gate",
@@ -4723,7 +5231,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "scripts/build_site.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/scripts/build_site.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 8,
+      "captured_duration_millis": 9,
       "captured_output": "test_real_catalog_passes_validation_and_cli_check (scripts.test_tech_stack_docs.TestTechStackDocs.test_real_catalog_passes_validation_and_cli_check) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.006s\n\nOK"
     },
     {
@@ -4765,7 +5273,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "tests/unit/test_estimation_engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/tests/unit/test_estimation_engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 0,
+      "captured_duration_millis": 1,
       "captured_output": "test_007_triggers_human_approval_on_ungrounded_expired_or_threshold (tests.unit.test_estimation_engine.TestEstimationEngine.test_007_triggers_human_approval_on_ungrounded_expired_or_threshold) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -4786,7 +5294,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/budget_optimizer/optimizer.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/budget_optimizer/optimizer.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 3,
+      "captured_duration_millis": 5,
       "captured_output": "test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options (tests.unit.test_hotel_budget_and_remodeling.TestHotelBudgetAndRemodeling.test_104_knapsack_matches_brute_force_global_optimum_with_multiple_options) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -4828,7 +5336,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/hotel_operations/engine.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/hotel_operations/engine.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 3,
+      "captured_duration_millis": 2,
       "captured_output": "test_110_housekeeping_and_front_desk_night_shift_50pct_premium (tests.unit.test_hotel_operations_engine.TestHotelOperationsEngine.test_110_housekeeping_and_front_desk_night_shift_50pct_premium) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
@@ -4871,7 +5379,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/ingestion/deterministic_parsers.py",
       "captured_status": "PASS",
       "captured_duration_millis": 2,
-      "captured_output": "test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance (tests.unit.test_input_format_and_parsers.TestInputFormatAndParsers.test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+      "captured_output": "test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance (tests.unit.test_input_format_and_parsers.TestInputFormatAndParsers.test_012_parses_csv_tsv_json_jsonl_yaml_markdown_and_txt_with_provenance) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
     },
     {
       "id": "13-expenditure-taxonomy-opex-capex-split",
@@ -4892,7 +5400,7 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "evidence_path": "src/basisbook/domain/expenditure_taxonomy/classifier.py",
       "evidence_url": "https://github.com/coralstay/basisbook/blob/main/src/basisbook/domain/expenditure_taxonomy/classifier.py",
       "captured_status": "PASS",
-      "captured_duration_millis": 3,
+      "captured_duration_millis": 2,
       "captured_output": "test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex (tests.unit.test_expenditure_taxonomy.TestExpenditureTaxonomy.test_017_classifies_all_five_domains_and_strictly_splits_opex_from_capex) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
     }
   ],
@@ -5114,6 +5622,16 @@ window.BASISBOOK_SHOWCASE_DATA = {
       "path": "docs/anatomy/00_full_dependency_blueprint.md",
       "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/anatomy/00_full_dependency_blueprint.md",
       "markdown": "# 00. 전체 파일 의존성 역추적 해부도 (1차 목표 -> 2차 목표 -> 3차 목표)\n\n<\!-- [왜] 코드를 위에서 아래로 무작정 읽지 않고, 외부 의존성이 0개인 순수 수치 불변식에서 바깥 어댑터로 나아가는 단방향 읽기 순서를 제공해 학습과 프로그래밍을 동시에 진행한다. -->\n<\!-- [동작] 1차(순수 코어·포트) -> 2차(파싱·원장·샌드박스) -> 3차(오케스트레이션·제어 평면·채널·평가) 목표별 진입 파일과 검증 게이트를 표로 연결한다. -->\n<\!-- [확인] python3 -B scripts/build_site.py --check --strict --json (본 문서의 모든 상대 링크 실존 검증). -->\n<\!-- [한계] 0단계 시점에는 1차 목표 코어와 온보딩 동기화 장치 코드만 실존하며 2~3차 목표 어댑터 파일은 구현 시점에 링크를 추가한다. -->\n\n> `basisbook` 코드베이스는 바깥의 프레임워크·인프라 어댑터가 안쪽의 순수 도메인 불변식에 의존하는 단방향 구조다. 아래 3단계 순서로 읽고 1줄 파괴 반증 실험을 수행하며 학습한다.\n\n## 1. 3단계 학습 목표 총괄표\n\n| 목표 단계 | 담당 영역 | 진입 장 | 현재 상태 및 판정 게이트 |\n| :--- | :--- | :--- | :--- |\n| **1차 목표 · 순수 도메인 코어와 14개 포트** | 불변 모델(`Decimal`·좌표) · 비교 가능성 정책 · 주장 근거 검증기 · 예산/소유권 가드 · 14개 `Protocol` 포트 | [01장](01_core_numeric_policies_and_ports.md) | **구현 완료** · `make test-unit-domain`, `make lint-headers-code-srs` |\n| **2차 목표 · 7종 파일 파싱 · 불변 저장 · 격리 계산** | PDF 제외 7종 파싱(`CSV`·`TSV` / `JSON`·`JSONL`·`YAML` / `Markdown`·`TXT`) · `Decimal` 적산 · 불변 저장 · 격리 계산 | [02장](02_ingestion_ledger_and_sandbox.md) | **순수 7종 파서 구현 완료** · `make test-unit-domain` |\n| **3차 목표 · 오케스트레이션 · 제어 평면 · 채널 · 동기화** | `LangGraph` · `Temporal` · `Redis Streams` · `LiteLLM`/`Gemini` · 5개 채널 · 온보딩 동기화 엔진 | [03장](03_orchestration_temporal_channels_and_eval.md) | **온보딩 동기화 구현 완료** · `make check-onboarding-site` |\n| **4차 목표 · 로컬 SQLite 3 · 5대 워크스페이스 · OpenAPI 3.1** | `SQLite 3` WAL `v1->v2` · 해시 체인 · 백업/복원 · FastAPI 55경로 방어선 · Headless Chrome E2E | [04장](04_local_sqlite_web_and_api_hardening.md) | **구현 완료** · `make test-integration-api`, `make test-e2e-browser` |\n| **5차 목표 · 적대적 파괴 반증 20선 · 자가 점검 24문항** | 비정상 경로·법규·SQLite 변조·OpenAPI 파괴·비용 이탈 20선 반증 및 백지 복원 점검 24문항 | [05장](05_adversarial_falsification_experiments.md) · [06장](06_full_codebase_reconstruction_guide.md) | **구현 완료** · `make verify-gates-and-tests`, `make verify-formal-specs` |\n\n## 2. 현재 실존 파일 역추적 지도 (0단계)\n\n### 2-1. 순수 함수형 코어 (외부 의존성 `0`개)\n\n| 파일 | 역할 |\n| :--- | :--- |\n| [`models.py`](../../src/basisbook/domain/models.py) | `SourceLocation`, `DocumentSnapshot`, `NumericFactRecord`, `CalculationRecord`, `DraftNumericClaim`, `ExecutionBudgetLimit`, `RunOwnershipRecord` 불변 모델 |\n| [`comparison_policy.py`](../../src/basisbook/domain/policies/comparison_policy.py) | 통화·단위·기간 길이·회계기준 비교 가능성 판정 및 잠정치 대 확정치 상충 수치 탐지 |\n| [`claim_verification_policy.py`](../../src/basisbook/domain/policies/claim_verification_policy.py) | 보고서 초안의 수치 주장을 원장·계산 기록과 `Decimal` 정밀도로 1:1 대조하는 강제 검증기 |\n| [`control_guard_policy.py`](../../src/basisbook/domain/policies/control_guard_policy.py) | 단계·토큰·비용·시간 회로 차단기 및 테넌트·소유자·승인자 역할 인가 규칙 |\n| [`control_ports.py`](../../src/basisbook/domain/ports/control_ports.py) | 12개 제어·도메인 계층을 고정하는 14개 추상 `Protocol` 계약 정본 |\n| [`estimation/models.py`](../../src/basisbook/domain/estimation/models.py) · [`estimation/engine.py`](../../src/basisbook/domain/estimation/engine.py) · [`estimation/formatter.py`](../../src/basisbook/domain/estimation/formatter.py) | 재료·노무·경비 가견적 모델, 부가가치세·포장 단위·환율 정규화, 4종 단가 채택, `Decimal` 적산·3구간·시나리오 비교 및 마크다운 보고서 |\n| [`budget_optimizer/optimizer.py`](../../src/basisbook/domain/budget_optimizer/optimizer.py) · [`remodeling/composite_unit_price.py`](../../src/basisbook/domain/remodeling/composite_unit_price.py) · [`remodeling/korea_public_rates.py`](../../src/basisbook/domain/remodeling/korea_public_rates.py) | 증빙 기반 `P0`/`P1` 분리, 다중 선택 배낭 최적화, 대한건설협회 2026 하반기 시중노임·조달청 제비율 호텔 리모델링 일위대가 |\n| [`hotel_operations/standards_2026.py`](../../src/basisbook/domain/hotel_operations/standards_2026.py) · [`hotel_operations/engine.py`](../../src/basisbook/domain/hotel_operations/engine.py) | `USALI 12판` 월간 호텔 운영 가견적, 2026 최저임금·4대보험·야간 50% 가산, 린넨 `3~5 PAR`, 2026 등급보류·레지오넬라 감사 |\n| [`input_format_policy.py`](../../src/basisbook/domain/policies/input_format_policy.py) · [`deterministic_parsers.py`](../../src/basisbook/domain/ingestion/deterministic_parsers.py) | `PDF`·바이너리·`XML`/`HTML` 차단 및 `CSV`·`TSV`·`JSON`·`JSONL`·`YAML`·`Markdown`·`TXT` 7종 결정론적 파싱 |\n| [`test_domain_policies.py`](../../tests/unit/test_domain_policies.py) · [`test_estimation_engine.py`](../../tests/unit/test_estimation_engine.py) · [`test_hotel_budget_and_remodeling.py`](../../tests/unit/test_hotel_budget_and_remodeling.py) · [`test_hotel_operations_engine.py`](../../tests/unit/test_hotel_operations_engine.py) · [`test_input_format_and_parsers.py`](../../tests/unit/test_input_format_and_parsers.py) | 순수 정책, 가견적, 배낭 최적화, 리모델링, `USALI` 호텔 운영, 7종 파서·`PDF` 차단 및 외부 `import` `0`건 AST 테스트 |\n\n### 2-2. 학습·온보딩 동기화 및 정적 보안 감사 장치\n\n| 파일 | 역할 |\n| :--- | :--- |\n| [`showcase_catalog.py`](../../scripts/showcase_catalog.py) | 12개 제어 계층, 반증 실험 시나리오, 핵심 문서 기둥 정적 메타데이터 정본 |\n| [`site_data.py`](../../scripts/site_data.py) | 실저장소 파일·포트·기술스택·해부 장 파생 및 `OWASP ASVS` 정적 웹 보안 감사 순수 코어 |\n| [`build_site.py`](../../scripts/build_site.py) | `docs/data.json` · `docs/data.js` 원자적 생성 및 `--check --strict --json` CLI |\n| [`generate_tech_stack_docs.py`](../../scripts/generate_tech_stack_docs.py) | `docs/tech-stack/catalog.json` 정본 기반 마크다운 허브 생성 및 `pyproject.toml` 커버리지 검증기 |\n| [`docs/index.html`](../index.html) · [`docs/app.js`](../app.js) · [`docs/styles.css`](../styles.css) | 외부 CDN·빌드 도구 의존성 `0`개의 정적 온보딩·학습 허브 및 안전 마크다운 모달 리더 |\n\n- **다음 장**: [01. 순수 도메인 모델 · 수치 비교 정책 · 14개 포트 계약](01_core_numeric_policies_and_ports.md)",
+      "mermaid_svg_paths": []
+    },
+    {
+      "id": "actor-handbooks-index",
+      "badge": "17대 액터 핸드북",
+      "title": "17대 비즈니스·운영 액터별 전용 핸드북 색인 (A01~A17)",
+      "summary": "15대 비즈니스 액터(A01~A12·A15~A17)와 2대 운영 액터(A13~A14)의 JWT RBAC 역할·워크스페이스·담당 유즈케이스·호출 API·Fail-Closed 금지 경계 총괄 색인.",
+      "path": "docs/specs/actors/README.md",
+      "github_url": "https://github.com/coralstay/basisbook/blob/main/docs/specs/actors/README.md",
+      "markdown": "# 17대 액터별 핸드북 허브 (`docs/specs/actors/`)\n\n<\!-- [왜] 69개 비즈니스 유즈케이스와 8개 운영 유즈케이스가 얽힌 복잡한 도메인을 역할(액터) 단위로 쪼개 각 담당자가 자기 워크스페이스·API·금지 경계만 3분 안에 파악할 수 있게 한다. -->\n<\!-- [동작] scripts/sync_actor_docs.py가 docs/use-cases/catalog.json, docs/runbooks/ops-use-cases.json, docs/specs/slices/catalog.json에서 17개 개별 핸드북과 본 색인을 자동 생성한다. -->\n<\!-- [확인] python3 -B scripts/sync_actor_docs.py --check --json 및 make verify-gates-and-tests. -->\n<\!-- [한계] 본 디렉터리의 모든 마크다운은 자동 생성 산출물이므로 수동 편집 대신 원본 카탈로그와 scripts/sync_actor_docs.py를 수정한 뒤 재생성한다. -->\n\n> 상위 색인: [`docs/specs/README.md`](../README.md) · 수직 슬라이스 허브: [`docs/specs/slices/README.md`](../slices/README.md) · API 정책 정본: [`API_POLICY.md`](../API_POLICY.md) · 전체 `17`개 액터 · `77`건 유즈케이스(`69` 비즈니스 + `8` 운영)\n\n## 1. 17대 액터별 전용 핸드북 목록 (`A01`~`A17`)\n\n| 액터 | 클러스터 | 역할명 (핸드북 바로가기) | JWT RBAC | 워크스페이스 | 유즈케이스 | API |\n| :---: | :---: | :--- | :---: | :---: | :---: | :---: |\n| `A01` | `A01~A05` | [호텔 구매 · 객실 · 자재 담당자](a01-procurement-and-rooms.md) | `ops` | `/ops` | `9`건 | `9`건 |\n| `A02` | `A01~A05` | [총지배인 · 전사 예산 결재자](a02-general-manager-and-budget-approver.md) | `ops` | `/ops` | `9`건 | `6`건 |\n| `A03` | `A01~A05` | [식음료(F&B) · 연회 · 세일즈(OTA) 담당자](a03-fnb-banquet-and-ota-sales.md) | `ops` | `/ops` | `2`건 | `2`건 |\n| `A04` | `A01~A05` | [컨시어지 · 제휴 상품 기획자](a04-concierge-and-partner-planner.md) | `ops` | `/partner` | `3`건 | `3`건 |\n| `A05` | `A01~A05` | [사무 · 경영지원 · IT · FinOps 담당자](a05-office-it-and-finops.md) | `ops` | `/ops` | `3`건 | `4`건 |\n| `A06` | `A06~A08` | [인사 · 노무 · 현장 인력 관리자](a06-hr-and-labor-manager.md) | `ops` | `/ops` | `4`건 | `4`건 |\n| `A07` | `A06~A08` | [시설관리(FM) · 안전 · 에너지 관리자](a07-facility-safety-and-energy.md) | `ops` | `/ops` | `4`건 | `4`건 |\n| `A08` | `A06~A08` | [신축 · 리모델링 · 실내건축 담당자](a08-construction-and-remodeling.md) | `ops` | `/ops` | `6`건 | `4`건 |\n| `A09` | `A09~A10` | [자금 · 보험 · 리스 · 결제(Treasury) 담당자](a09-treasury-insurance-and-payments.md) | `ops` | `/ops` | `3`건 | `3`건 |\n| `A10` | `A09~A10` | [소유주 · 자산운용 · 재무 · 세무 · 회계 담당자](a10-owner-valuation-tax-and-accounting.md) | `ops` | `/ops` | `6`건 | `6`건 |\n| `A11` | `A11~A12` | [보안 · 개인정보 보호 책임자 · 내부 감사자](a11-security-privacy-and-internal-audit.md) | `audit` | `/audit` | `4`건 | `9`건 |\n| `A12` | `A11~A12` | [외부 협업 15개 국가 전문자격사](a12-statutory-regulated-professionals.md) | `audit` | `/audit` | `3`건 | `5`건 |\n| `A13` | `A13~A14` | [기준 데이터 팩 · 외곽 전처리 운영자](a13-data-pack-and-prestaging-operator.md) | `admin` | `/ops · CLI` | `3`건 | `0`건 |\n| `A14` | `A13~A14` | [플랫폼 · 사이트 신뢰성 공학(SRE) · 릴리스 운영자](a14-platform-sre-and-release-operator.md) | `admin` | `/hub · CLI · GitHub Actions` | `5`건 | `0`건 |\n| `A15` | `A15~A17` | [일반 소비자 · 워크인·온라인 구매 고객](a15-general-consumer-and-guest.md) | `shop` | `/shop` | `5`건 | `3`건 |\n| `A16` | `A15~A17` | [전 품목 커머스 · 상품 기획(MD) · 소싱 담당자](a16-commerce-md-and-sourcing.md) | `ops` | `/ops` | `5`건 | `3`건 |\n| `A17` | `A15~A17` | [연계 장소(VN-01~08) 파트너 · 입점 운영자](a17-linked-venue-partner.md) | `partner` | `/partner` | `3`건 | `2`건 |\n\n## 2. 동기화 및 검증 명령\n\n```bash\nPYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync_actor_docs.py --sync\nPYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync_actor_docs.py --check --json\n```",
       "mermaid_svg_paths": []
     },
     {

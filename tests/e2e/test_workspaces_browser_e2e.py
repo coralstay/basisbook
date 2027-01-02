@@ -487,22 +487,38 @@ class TestWorkspacesBrowserE2E(unittest.TestCase):
                         client.wait_until(
                             """(() => {
                                 const c4Svg = document.querySelector('#onboarding-system-map svg');
+                                const actorHandbooks = document.querySelectorAll('#actor-handbooks-grid .actor-handbook-card').length;
                                 const slices = document.querySelectorAll('#onboarding-slices-grid .slice-card').length;
                                 const openapiRows = document.querySelectorAll('#openapi-tbody tr').length;
                                 const techRows = document.querySelectorAll('#tech-tbody tr').length;
                                 const formalCards = document.querySelectorAll('#formal-verification-banner .formal-card').length;
                                 const techTotal = (document.getElementById('tech-total-count')?.textContent || '').trim();
-                                if (!c4Svg || slices < 11 || openapiRows < 15 || techRows < 10 || formalCards < 4) return '';
-                                return JSON.stringify({slices, openapiRows, techRows, formalCards, techTotal});
+                                if (!c4Svg || actorHandbooks < 17 || slices < 11 || openapiRows < 15 || techRows < 10 || formalCards < 4) return '';
+                                return JSON.stringify({actorHandbooks, slices, openapiRows, techRows, formalCards, techTotal});
                             })()"""
                         )
                     )
                 )
+                self.assertEqual(summary["actorHandbooks"], 17)
                 self.assertEqual(summary["slices"], 11)
                 self.assertEqual(summary["openapiRows"], 15)
                 self.assertEqual(summary["techRows"], 10)
                 self.assertEqual(summary["formalCards"], 4)
                 self.assertEqual(summary["techTotal"], "18")
+
+                client.evaluate("document.querySelector('#actor-handbooks-grid .actor-handbook-card .btn-primary-link').click()")
+                actor_modal_text = str(
+                    client.wait_until(
+                        """(() => {
+                            const modal = document.getElementById('doc-reader-dialog');
+                            if (!modal || !modal.open) return '';
+                            const bodyText = document.getElementById('doc-reader-body')?.innerText || '';
+                            return bodyText.includes('A01') ? bodyText : '';
+                        })()"""
+                    )
+                )
+                self.assertIn("A01", actor_modal_text)
+                client.evaluate("document.getElementById('doc-reader-close').click()")
 
                 client.evaluate("document.getElementById('open-parity-inventory-btn').click()")
                 modal_text = str(

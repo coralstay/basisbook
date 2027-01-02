@@ -128,7 +128,7 @@
           </div>
           <div class="verify-pills">
             <span class="chip chip-pass">종합 판정: <span id="verify-status">PASS</span></span>
-            <span class="chip chip-pass">단위 테스트: <span id="verify-tests">116 / 116</span></span>
+            <span class="chip chip-pass">단위 테스트: <span id="verify-tests">119 / 119</span></span>
             <span class="chip chip-pass">커버리지(줄/분기): <span id="verify-coverage">0.0% / 0.0%</span></span>
             <span class="chip chip-pass">ruff 위반: <span id="verify-ruff">0</span>건</span>
             <span class="chip chip-pass">gitleaks 유출: <span id="verify-gitleaks">0</span>건</span>
@@ -176,10 +176,16 @@
           <div class="onboarding-panel-head">
             <div>
               <span class="badge">6 Actor Groups · 17 Actors · Compliance &amp; Role Separation</span>
-              <h3>2. 액터군 권한 · 격리 경계 지도 (클릭 시 해당 액터군 관여 슬라이스 필터링)</h3>
+              <h3>2. 액터군 권한 · 격리 경계 지도 (클릭 시 아래 17개 개별 액터 핸드북 및 슬라이스 동시 필터링)</h3>
             </div>
+            <button type="button" id="open-actors-index-btn" class="btn-ghost">17대 액터 색인 열기</button>
           </div>
           <div id="actor-matrix-grid" class="actor-grid"></div>
+          <div class="actor-handbooks-header">
+            <h4>2-1. 17대 개별 액터별 전용 핸드북 (<code>docs/specs/actors/</code> · JWT RBAC · 워크스페이스 · 금지 경계 · 웹 바로 읽기)</h4>
+            <span id="actor-handbooks-status" class="table-footnote" aria-live="polite"></span>
+          </div>
+          <div id="actor-handbooks-grid" class="actor-handbooks-grid"></div>
         </div>
 
         <h3 class="sub-heading">3. 4대 관점 · 11개 수직 슬라이스 온보딩 탐색기 (인라인 흐름 SVG · 코드 점프 카드 · 웹 바로 읽기)</h3>

@@ -44,6 +44,7 @@ from showcase_catalog import (
     REFERENCE_PILLAR_DEFINITIONS,
     REPO_URL,
 )
+from sync_actor_docs import build_actor_records
 
 SCHEMA_VERSION = 2
 DATA_JS_PREFIX = '"use strict";\nwindow.BASISBOOK_SHOWCASE_DATA = '
@@ -663,6 +664,38 @@ def _load_openapi_operations(repository_root: Path) -> tuple[int, list[dict[str,
     return len(paths_obj) if isinstance(paths_obj, dict) else 0, operations
 
 
+def _load_actor_handbooks(repository_root: Path) -> list[dict[str, Any]]:
+    actor_handbooks: list[dict[str, Any]] = []
+    for actor in build_actor_records(repository_root):
+        relative_path = str(actor["path"])
+        handbook_file = repository_root / relative_path
+        cleaned_markdown = ""
+        if handbook_file.is_file():
+            cleaned_markdown = _strip_yaml_frontmatter(
+                sanitize_public_text(handbook_file.read_text(encoding="utf-8"))
+            ).strip()
+        actor_handbooks.append({
+            "id": str(actor["id"]),
+            "slug": str(actor["slug"]),
+            "cluster_code": str(actor["cluster_code"]),
+            "title": f"{actor['id']}. {actor['label']}",
+            "label": str(actor["label"]),
+            "scope": str(actor["scope"]),
+            "jwt_role": str(actor["jwt_role"]),
+            "workspace_path": str(actor["workspace_path"]),
+            "role_summary": str(actor["role_summary"]),
+            "auth_boundary": str(actor["auth_boundary"]),
+            "use_case_count": len(actor["use_cases"]),
+            "use_case_ids": list(actor["use_case_ids"]),
+            "api_route_count": len(actor["api_routes"]),
+            "slices": [str(item["id"]) for item in actor["slices"]],
+            "path": relative_path,
+            "github_url": f"{BLOB_BASE}/{relative_path}",
+            "markdown": cleaned_markdown,
+        })
+    return actor_handbooks
+
+
 def _load_onboarding_hub(repository_root: Path, verification_summary: Mapping[str, Any]) -> dict[str, Any]:
     slices_dir = repository_root / "docs" / "specs" / "slices"
     catalog = _load_json_dict(slices_dir / "catalog.json")
@@ -723,10 +756,10 @@ def _load_onboarding_hub(repository_root: Path, verification_summary: Mapping[st
         },
         {
             "id": "tla-tlc-formal",
-            "badge": "TLA+ TLC 상태 머신",
-            "title": "승인·정산 상태 전이 데드락·우회 부재",
+            "badge": "TLA+ TLC 3종 상태 머신",
+            "title": "승인·정산 · API 멱등성 · VPC JWT 키 회전 검증",
             "metric": f"{verification_summary['tla_distinct_states']:,} 고유 상태 · 0 위반",
-            "detail": "사람 승인 우회·이중 정산·불변 원장 변조 불가 불변식을 TLC 모델 체커로 검증.",
+            "detail": "승인 우회·이중 정산, Idempotency 3상태(TLC 8단계 Dirty-Read 반례 교정), VPC JWT/JWKS 3단계 회전을 TLC로 전수 검증.",
             "verify_command": "make verify-formal-specs",
         },
         {
@@ -742,6 +775,7 @@ def _load_onboarding_hub(repository_root: Path, verification_summary: Mapping[st
     return {
         "reader_personas": list(catalog.get("reader_personas") or []),
         "actors": list(catalog.get("actors") or []),
+        "actor_handbooks": _load_actor_handbooks(repository_root),
         "viewpoints": list(catalog.get("viewpoints") or []),
         "slices": hydrated_slices,
         "formal_guarantees": formal_guarantees,
@@ -866,6 +900,7 @@ def build_showcase_dataset(repository_root: Path) -> dict[str, Any]:
     counts = {
         **code_counts,
         "onboarding_slices": len(onboarding["slices"]),
+        "actor_handbooks": len(onboarding["actor_handbooks"]),
         "openapi_paths": openapi_paths_count,
         "openapi_operations": len(openapi_operations),
         "fitness_functions": len(fitness_catalog.get("functions") or []),
@@ -1273,6 +1308,7 @@ def _check_strict_content_gates(
         (loaded.get("anatomy_chapters", []), "path", "anatomy chapter"),
         (loaded.get("reference_pillars", []), "path", "reference pillar"),
         ((loaded.get("onboarding") or {}).get("slices", []), "path", "onboarding slice"),
+        ((loaded.get("onboarding") or {}).get("actor_handbooks", []), "path", "actor handbook"),
     ):
         for entry in entry_list:
             relative_path = str(entry.get(path_key, ""))

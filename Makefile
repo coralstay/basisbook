@@ -5,7 +5,7 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 코드 변경 직후 실측 캡처·docsync·기술 스택·피트니스·Code-as-SSOT·카오스·정적 온보딩 웹 허브·린트·보안 검증을
 #   일관된 명령으로 실행해 코드와 문서·GitHub Pages 간 드리프트를 차단한다.
@@ -24,7 +24,7 @@ REQ_LINT_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/req-lint,req-lint)
 TERRAFORM_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/terraform,terraform)
 TFLINT_BIN ?= $(if $(BIN_DIR),$(BIN_DIR)/tflint,tflint)
 
-.PHONY: help install-git-hooks lint-headers-code-srs lint-typecheck-pyright scan-secrets-gitleaks test-unit-all test-unit-domain test-unit-scripts test-integration-api test-e2e-browser measure-test-coverage update-openapi-contract check-openapi-compat check-web-bundle-budget capture-evidence-snapshots sync-docsync-ledger check-docsync-ledger build-tech-stack-docs check-tech-stack-docs check-tech-stack-links sync-use-cases-and-diagrams check-use-cases-and-ast render-mermaid-diagrams check-mermaid-diagrams check-references-copyright verify-formal-specs check-fitness-functions check-code-doc-ssot check-doc-dedup build-verification-report check-verification-report build-ops-report check-ops-report run-chaos-fast check-chaos-report check-weekly-review check-cutover-readiness simulate-cloud-pricing check-terraform-cost check-spdx-licenses check-terraform-format test-terraform-unit lint-terraform-tflint build-onboarding-site check-onboarding-site sync-docs-and-evidence demo-preliminary-estimate demo-hotel-budget-knapsack demo-hotel-usali-ops serve-onboarding-site serve-local-app check-local-db verify-gates-and-tests
+.PHONY: help install-git-hooks lint-headers-code-srs lint-typecheck-pyright scan-secrets-gitleaks test-unit-all test-unit-domain test-unit-scripts test-integration-api test-e2e-browser measure-test-coverage update-openapi-contract check-openapi-compat check-web-bundle-budget capture-evidence-snapshots sync-docsync-ledger check-docsync-ledger build-tech-stack-docs check-tech-stack-docs check-tech-stack-links sync-use-cases-and-diagrams check-use-cases-and-ast sync-actor-docs check-actor-docs render-mermaid-diagrams check-mermaid-diagrams check-references-copyright verify-formal-specs check-fitness-functions check-code-doc-ssot check-doc-dedup build-verification-report check-verification-report build-ops-report check-ops-report run-chaos-fast check-chaos-report check-weekly-review check-cutover-readiness simulate-cloud-pricing check-terraform-cost check-spdx-licenses check-terraform-format test-terraform-unit lint-terraform-tflint build-onboarding-site check-onboarding-site sync-docs-and-evidence demo-preliminary-estimate demo-hotel-budget-knapsack demo-hotel-usali-ops serve-onboarding-site serve-local-app check-local-db verify-gates-and-tests
 
 help: ## 사용 가능한 타깃 목록 출력
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-32s %s\n", $$1, $$2}'
@@ -94,6 +94,12 @@ sync-use-cases-and-diagrams: ## 코드 AST 지문 잠금(code-sync.lock.json) �
 
 check-use-cases-and-ast: ## 코드-유즈케이스 양방향 커버리지·정규화 AST 지문·문서 드리프트 엄격 검증
 	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync_use_cases.py --check
+
+sync-actor-docs: ## 17대 비즈니스·운영 액터(A01~A17)별 개별 핸드북(docs/specs/actors/) 자동 생성
+	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync_actor_docs.py --sync
+
+check-actor-docs: ## 17대 액터별 핸드북 드리프트·미선언 고아 파일 엄격 검증
+	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync_actor_docs.py --check --json
 
 render-mermaid-diagrams: ## docs/ 전체 Mermaid 블록을 엄격 CSP 호환 정적 SVG(docs/diagrams/)로 사전 렌더링
 	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/render_mermaid_diagrams.py
@@ -166,7 +172,7 @@ check-onboarding-site: ## 정적 온보딩 웹 보안(OWASP ASVS) · 경로 비�
 	PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/build_site.py --check --strict --json
 	@if command -v node >/dev/null 2>&1; then node --check docs/app.js src/basisbook/web/workspace.js; fi
 
-sync-docs-and-evidence: build-tech-stack-docs sync-use-cases-and-diagrams capture-evidence-snapshots build-verification-report build-ops-report run-chaos-fast sync-docsync-ledger build-onboarding-site ## 코드 기준 기술 스택·유즈케이스·실측 캡처·봉인 리포트·카오스·docsync·온보딩 일괄 동기화
+sync-docs-and-evidence: build-tech-stack-docs sync-use-cases-and-diagrams sync-actor-docs capture-evidence-snapshots build-verification-report build-ops-report run-chaos-fast sync-docsync-ledger build-onboarding-site ## 코드 기준 기술 스택·유즈케이스·액터 핸드북·실측 캡처·봉인 리포트·카오스·docsync·온보딩 일괄 동기화
 
 demo-preliminary-estimate: ## 재료·노무·경비 가견적 및 2종 가격 기준 비교 마크다운 데모 실행
 	PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/run_estimate_demo.py
@@ -187,4 +193,4 @@ check-local-db: ## 로컬 SQLite 3 데이터베이스 스키마·해시 체인 �
 	PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B -m basisbook.cli db status --json
 	PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B -m basisbook.cli ref-packs audit --json
 
-verify-gates-and-tests: lint-headers-code-srs check-tech-stack-docs check-use-cases-and-ast check-mermaid-diagrams check-references-copyright check-openapi-compat check-web-bundle-budget check-fitness-functions check-code-doc-ssot check-doc-dedup check-verification-report check-ops-report check-chaos-report check-weekly-review check-terraform-cost check-spdx-licenses check-terraform-format check-docsync-ledger check-onboarding-site test-unit-all ## 전 오프라인 거버넌스·보안·리포트·카오스·docsync·온보딩·단위 테스트 일괄 검증
+verify-gates-and-tests: lint-headers-code-srs check-tech-stack-docs check-use-cases-and-ast check-actor-docs check-mermaid-diagrams check-references-copyright check-openapi-compat check-web-bundle-budget check-fitness-functions check-code-doc-ssot check-doc-dedup check-verification-report check-ops-report check-chaos-report check-weekly-review check-terraform-cost check-spdx-licenses check-terraform-format check-docsync-ledger check-onboarding-site test-unit-all ## 전 오프라인 거버넌스·보안·리포트·카오스·docsync·온보딩·단위 테스트 일괄 검증

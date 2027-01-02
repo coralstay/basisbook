@@ -27,6 +27,7 @@ updated_date: '2027-01-02'
 | :--- | :--- |
 | [코드 연동 명세 · 정형 검증 허브 (`specs/README.md`)](specs/README.md) | 5대 시스템 전략 명세, 피트니스 함수, 카오스 정본, EARS 요구사항 4종, 수직 슬라이스 허브, Alloy·TLA+·Z3 통합 진입점 |
 | [액터 · 관점 · 수직 슬라이스 온보딩 허브 (`specs/slices/README.md`)](specs/slices/README.md) | 17대 액터, 5대 독자 5분 진입 경로, 4대 관점 11개 개별 슬라이스 문서(`b1`~`p2`), 역방향 커버리지 100% 지도 |
+| [17대 액터별 전용 핸드북 허브 (`specs/actors/README.md`)](specs/actors/README.md) | `A01`~`A17` 각 액터의 JWT RBAC 역할·워크스페이스·담당 유즈케이스·호출 API·금지 경계 개별 문서 17종 자동 동기화 |
 | [아키텍처 피트니스 함수 정본 (`specs/fitness-functions/README.md`)](specs/fitness-functions/README.md) | 6대 영역 15종 아키텍처 피트니스 함수 5중 근거 계보 매트릭스([`catalog.json`](specs/fitness-functions/catalog.json)) |
 | [API 설계 · VPC mTLS/JWT · RFC 9457/9745 · 멱등성 · 커서/ETag 정책 (`specs/API_POLICY.md`)](specs/API_POLICY.md) | VPC mTLS + RFC 8725 비대칭 JWT, TLA+ 선행 검증 2모델, RFC 9457 오류, IETF `Idempotency-Key`(400/409/422), 커서·`ETag`, RFC 9745 폐기 정본 |
 | [서버리스 배포 전략 · 이중 서명 태그 롤백 (`specs/DEPLOYMENT_STRATEGY.md`)](specs/DEPLOYMENT_STRATEGY.md) | Cloud Run v2 카나리·블루-그린, `app-prod-*`/`infra-prod-*` 이중 태그 롤백, WIF 3계정 최소 권한 |
