@@ -5,7 +5,7 @@ authors: [coralstay, ai-antigravity]
 license: MIT
 status: draft
 created_date: '2027-01-01'
-updated_date: '2027-01-01'
+updated_date: '2027-01-02'
 ---
 
 # START HERE — 업무 유형별 착수 · 구현 · 검증 · 완료 안내서 (`basisbook`)
@@ -15,7 +15,7 @@ updated_date: '2027-01-01'
 <!-- [확인] make verify-gates-and-tests, ~/githubs/bin/source-header lint --strict ., ~/githubs/bin/docsync check . --strict. -->
 <!-- [한계] 기술별 상세 원리는 docs/tech-stack/README.md, 아키텍처 피트니스 함수는 docs/specs/fitness-functions/README.md, 장애 복구 상세 절차는 docs/runbooks/incident-response.md를 단일 정본으로 참조한다. -->
 
-> 저장소 대문: [`README.md`](README.md) · 상세 가이드: [`docs/GUIDE.md`](docs/GUIDE.md) · 전체 문서 색인: [`docs/README.md`](docs/README.md) · 11개 수직 슬라이스 온보딩: [`docs/specs/slices/README.md`](docs/specs/slices/README.md) · 피트니스 함수 정본: [`docs/specs/fitness-functions/README.md`](docs/specs/fitness-functions/README.md) · 공개 웹 허브: [GitHub Pages](https://coralstay.github.io/basisbook/)
+> **다음 세션 인계 메모 (재개 명령 · 확정 결정)**: [`docs/reference/NEXT_SESSION_HANDOFF.md`](docs/reference/NEXT_SESSION_HANDOFF.md) · 저장소 대문: [`README.md`](README.md) · 상세 가이드: [`docs/GUIDE.md`](docs/GUIDE.md) · 전체 문서 색인: [`docs/README.md`](docs/README.md) · 11개 수직 슬라이스 온보딩: [`docs/specs/slices/README.md`](docs/specs/slices/README.md) · 17개 액터 핸드북: [`docs/specs/actors/README.md`](docs/specs/actors/README.md) · 공개 웹 허브: [GitHub Pages](https://coralstay.github.io/basisbook/)
 
 ---
 
