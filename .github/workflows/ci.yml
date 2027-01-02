@@ -139,7 +139,7 @@ jobs:
           node --check docs/app.js src/basisbook/web/workspace.js
 
       - name: Verify docsync v2 manifest and badges
-        uses: coralstay/docsync/actions/check@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
+        uses: coralstay/docsync/actions/check@47be8c12ca582a654ded95ce8c245c7c123c51ec # v2.1.0
         with:
           strict: "true"
 
