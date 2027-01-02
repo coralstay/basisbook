@@ -5,13 +5,13 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] settlebook 보안·공급망 게이트 수준을 파이썬 컨테이너에 그대로 적용해
 #   비밀 키 유출, Dockerfile/Workflow 취약 구성, 파이썬 패키지 취약점, 컨테이너 HIGH/CRITICAL CVE, 금지 라이선스 유입을 병합 전에 차단한다.
 # [동작] Gitleaks -> Checkov(dockerfile, github_actions) -> pip-audit -> Docker 빌드 + 컨테이너 API 통합 테스트 ->
 #   Trivy CVE + SARIF + CycloneDX SBOM -> check_license_policy.py 실행.
-# [확인] ~/githubs/bin/actionlint .github/workflows/security.yml 및 GitHub Actions PR/일간 스케줄 실행.
+# [확인] ~/githubs/hub-bin/actionlint .github/workflows/security.yml 및 GitHub Actions PR/일간 스케줄 실행.
 # [한계] SARIF 보안 탭 업로드는 저장소가 공개(public)이거나 GHAS가 활성화된 환경에서 동작한다.
 
 name: Security & Supply Chain

@@ -13,7 +13,7 @@
 # [동작] 입력: git pre-push 인자(remote_name, remote_url)와 stdin ref 목록 ->
 #   처리: SSH 원격 검사 -> main 직접 푸시 차단 -> 발신 커밋 경로 금지 목록 검사 -> gitleaks git 스캔 -> make verify-gates-and-tests ->
 #   출력: 전 항목 통과 시 종료 코드 0, 하나라도 실패하면 종료 코드 1(fail-closed).
-# [확인] python3 -B -m unittest scripts/test_guard_source_header_edit.py -v 및 ~/githubs/bin/source-header lint --strict .githooks/pre-push.
+# [확인] python3 -B -m unittest scripts/test_guard_source_header_edit.py -v 및 ~/githubs/hub-bin/source-header lint --strict .githooks/pre-push.
 # [한계] git push --no-verify 우회는 .agents/hooks.json(PreToolUse)과 GitHub 원격 규칙셋·ci.yml·security.yml이 이중 보완한다.
 
 """Fail-closed Git pre-push hook enforcing SSH-only transport, path hygiene, gitleaks, and verify-gates-and-tests."""
@@ -29,7 +29,7 @@ from pathlib import Path
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 ZERO_COMMIT_SHA = "0" * 40
-GITLEAKS_FALLBACK_PATH = Path.home() / "githubs" / "bin" / "gitleaks"
+GITLEAKS_FALLBACK_PATH = Path.home() / "githubs" / "hub-bin" / "gitleaks"
 FORBIDDEN_PATH_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"^references/(?:books|official-docs|oss-src)/"),
     re.compile(r"(?:^|/)\.env(?:\.(?!example$).+)?$"),
@@ -66,7 +66,7 @@ def find_forbidden_paths(candidate_paths: list[str]) -> list[str]:
 
 
 def find_gitleaks_binary() -> str | None:
-    """Resolve gitleaks executable from GITLEAKS_BIN, PATH, or ~/githubs/bin/gitleaks."""
+    """Resolve gitleaks executable from GITLEAKS_BIN, PATH, or ~/githubs/hub-bin/gitleaks."""
     override_path = os.environ.get("GITLEAKS_BIN")
     if override_path:
         candidate = Path(override_path)
@@ -217,7 +217,7 @@ def main(
     if gitleaks_binary is None:
         sys.stderr.write(
             "[pre-push] BLOCKED: gitleaks binary not found (fail-closed). "
-            "Put ~/githubs/bin on PATH or set GITLEAKS_BIN.\n"
+            "Put ~/githubs/hub-bin on PATH or set GITLEAKS_BIN.\n"
         )
         return 1
 

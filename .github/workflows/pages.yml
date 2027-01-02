@@ -5,7 +5,7 @@
 # license: MIT
 # status: draft
 # created_date: '2026-12-28'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] main 브랜치에 코드가 변경될 때마다 최신 코드 파일 수·AST 포트 계약·기술 스택·해부 장·실측 테스트 로그를
 #   자동으로 온보딩 페이지(docs/)에 반영하고 GitHub Pages에 즉시 배포한다.
@@ -13,7 +13,7 @@
 #   처리: capture_evidence.py --ci -> generate_tech_stack_docs.py --check -> build_site.py ->
 #   build_site.py --check --strict --json -> node --check docs/app.js -> upload-pages-artifact -> deploy-pages ->
 #   출력: 코드 정본과 1:1 동기화된 최신 GitHub Pages 사이트 게시.
-# [확인] ~/githubs/bin/actionlint, ~/githubs/bin/source-header lint --strict .github/workflows/pages.yml.
+# [확인] ~/githubs/hub-bin/actionlint, ~/githubs/hub-bin/source-header lint --strict .github/workflows/pages.yml.
 # [한계] 저장소 Settings -> Pages -> Source를 'GitHub Actions'로 1회 활성화해야 원격 배포가 동작한다.
 
 name: Deploy Onboarding Hub to GitHub Pages

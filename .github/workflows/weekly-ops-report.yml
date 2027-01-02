@@ -5,11 +5,11 @@
 # license: MIT
 # status: draft
 # created_date: '2027-01-01'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 주간 단위로 운영 모드·클라우드 유휴 비용($0)·OpenAPI 경로 수·라이선스/비밀 상태를 SHA-256 봉인 스냅샷으로 갱신한다.
 # [동작] 매주 월요일 00:15 UTC 및 수동 실행 -> generate_ops_report.py --write --check -> docsync/온보딩 동기화 -> 변경 시 PR 갱신.
-# [확인] ~/githubs/bin/actionlint .github/workflows/weekly-ops-report.yml 및 workflow_dispatch dry_run.
+# [확인] ~/githubs/hub-bin/actionlint .github/workflows/weekly-ops-report.yml 및 workflow_dispatch dry_run.
 # [한계] 클라우드 배포가 유휴 상태이므로 --skip-http 로컬 기준 스냅샷을 사용한다.
 
 name: Weekly Service Operations Report
@@ -57,12 +57,12 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/generate_ops_report.py --check
 
       - name: Sync and verify docsync v2 ledger and badges
-        uses: coralstay/docsync/actions/sync@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
+        uses: coralstay/cli-docsync-doc-integrity/actions/sync@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
         with:
           commit_sha: ${{ github.sha }}
 
       - name: Verify offline docsync v2 strict consistency
-        uses: coralstay/docsync/actions/check@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
+        uses: coralstay/cli-docsync-doc-integrity/actions/check@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
         with:
           strict: "true"
 

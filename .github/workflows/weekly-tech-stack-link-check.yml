@@ -5,12 +5,12 @@
 # license: MIT
 # status: draft
 # created_date: '2027-01-01'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 외부 공식 문서 사이트 개편이나 오픈소스 저장소 이동은 오프라인 PR 게이트만으로 탐지할 수 없으므로
 #   주간 정기 실행으로 링크 유효성을 자동 검증한다.
 # [동작] 매주 월요일 00:45 UTC 및 수동 실행 시 generate_tech_stack_docs.py --check --verify-links --warn-on-rate-limit를 실행하고 Step Summary에 기록한다.
-# [확인] ~/githubs/bin/actionlint .github/workflows/weekly-tech-stack-link-check.yml 및 scripts/test_pipeline_and_reports.py.
+# [확인] ~/githubs/hub-bin/actionlint .github/workflows/weekly-tech-stack-link-check.yml 및 scripts/test_pipeline_and_reports.py.
 # [한계] 외부 사이트의 일시적 속도 제한(HTTP 429)은 --warn-on-rate-limit 옵션으로 경고 처리한다.
 
 name: Weekly Tech Stack Link Verification

@@ -5,12 +5,12 @@
 # license: MIT
 # status: draft
 # created_date: '2027-01-01'
-# updated_date: '2027-01-01'
+# updated_date: '2027-01-02'
 # ---
 # [왜] 주간 단위로 전체 검증 실측치와 SHA-256 봉인 리포트·docsync 원장·GitHub Pages 데이터를 자동 갱신해
 #   장기 드리프트를 방지하고 서명 커밋(Verified) PR로 안전하게 검토·병합한다.
 # [동작] 매주 월요일 00:00 UTC 및 수동 실행 -> 원시 실측 갱신 -> SHA-256 봉인 및 docsync/온보딩 동기화 -> 변경 시 Verified PR 생성.
-# [확인] ~/githubs/bin/actionlint .github/workflows/weekly-report.yml 및 workflow_dispatch dry_run.
+# [확인] ~/githubs/hub-bin/actionlint .github/workflows/weekly-report.yml 및 workflow_dispatch dry_run.
 # [한계] PR_APP_CLIENT_ID / PR_APP_PRIVATE_KEY 미설정 시 아티팩트와 Step Summary만 보존하고 기본 토큰으로 안전하게 처리한다.
 
 name: Weekly Verification Report
@@ -64,12 +64,12 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/generate_verification_reports.py --check
 
       - name: Sync and verify docsync v2 ledger and badges
-        uses: coralstay/docsync/actions/sync@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
+        uses: coralstay/cli-docsync-doc-integrity/actions/sync@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
         with:
           commit_sha: ${{ github.sha }}
 
       - name: Verify offline docsync v2 strict consistency
-        uses: coralstay/docsync/actions/check@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
+        uses: coralstay/cli-docsync-doc-integrity/actions/check@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
         with:
           strict: "true"
 
