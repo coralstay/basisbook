@@ -39,7 +39,7 @@
       "id": "unit_tests",
       "parser": "junit_file",
       "raw_path": "docs/reports/raw/unit-tests.xml",
-      "sha256": "03d62cefed429d831f0cd622f51b071d6dcab1ba1387d7ac958f8b9a3869758a",
+      "sha256": "862dc1ea5a493862489d0d89e80d7bd57ce2818c3e3c3351f07af869fd6a85e7",
       "source": "collected"
     }
   ],
