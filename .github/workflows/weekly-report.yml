@@ -64,12 +64,12 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/generate_verification_reports.py --check
 
       - name: Sync and verify docsync v2 ledger and badges
-        uses: coralstay/cli-docsync-doc-integrity/actions/sync@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
+        uses: coralstay/cli-docsync-doc-integrity/actions/sync@47be8c12ca582a654ded95ce8c245c7c123c51ec # v2.1.0
         with:
           commit_sha: ${{ github.sha }}
 
       - name: Verify offline docsync v2 strict consistency
-        uses: coralstay/cli-docsync-doc-integrity/actions/check@7818a21c596813b0ab6cec4562be319cf91d448c # v2.1.0
+        uses: coralstay/cli-docsync-doc-integrity/actions/check@47be8c12ca582a654ded95ce8c245c7c123c51ec # v2.1.0
         with:
           strict: "true"
 
